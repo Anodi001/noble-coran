@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /*?lang=
+Disallow: /*?v=
 
 Sitemap: https://corantafsir.com/sitemap.xml

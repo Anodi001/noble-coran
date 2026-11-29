@@ -2211,3 +2211,21 @@ body.wbw-fullscreen-mode .verse-stage .wbw-trans {
   margin-top: 8px !important;
   line-height: 1.35 !important;
 }
+
+/* LANG_SWITCHER_MOBILE_FIX_V1 */
+@media (max-width: 768px) {
+  .lang-switcher-group {
+    display: inline-flex !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    padding: 6px !important;
+    gap: 5px !important;
+    border-radius: 18px !important;
+  }
+  .lang-switcher-group .lang-pill-btn {
+    border-radius: 12px !important;
+    padding: 5px 9px !important;
+  }
+}

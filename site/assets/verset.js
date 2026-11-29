@@ -4798,7 +4798,7 @@ let modeMotAMotActif = localStorage.getItem('coran_wbw_mode') === '1';
   function chargerLexiqueStatiqueFr() {
     if (lexiqueStatiqueFr) return Promise.resolve(lexiqueStatiqueFr);
     if (!promesseLexiqueFr) {
-      promesseLexiqueFr = fetch('/lexique-wbw-fr.json?v=40')
+      promesseLexiqueFr = fetch('/lexique-wbw-fr.json?v=41')
         .then(function(r) { return r.ok ? r.json() : null; })
         .then(function(d) {
           if (d && (d.en || d.ar || d.versets)) lexiqueStatiqueFr = d;
@@ -4877,12 +4877,12 @@ let modeMotAMotActif = localStorage.getItem('coran_wbw_mode') === '1';
     return s;
   }
 
-  function chercherDansLexiqueStatiqueFr(sourceEn, arNorm, cleVerset, idxMot) {
+  function chercherDansLexiqueStatiqueFr(sourceEn, arNorm, cleVerset, idxMot, totalMots) {
     if (!lexiqueStatiqueFr) return '';
     // 1. Verset certifié mot-à-mot
     if (cleVerset && idxMot >= 0 && lexiqueStatiqueFr.versets && lexiqueStatiqueFr.versets[cleVerset]) {
       var tab = lexiqueStatiqueFr.versets[cleVerset];
-      if (tab[idxMot]) return tab[idxMot];
+      if ((!totalMots || tab.length === totalMots) && tab[idxMot]) return tab[idxMot];
     }
     // 2. Forme arabe strictement univoque
     if (arNorm && lexiqueStatiqueFr.ar && lexiqueStatiqueFr.ar[arNorm]) {
@@ -5013,7 +5013,8 @@ let modeMotAMotActif = localStorage.getItem('coran_wbw_mode') === '1';
     }
 
     if (lang === 'fr') {
-      var trLex = chercherDansLexiqueStatiqueFr(sourceEn || brutDom, arNorm, cleVerset, idxMot);
+      var nbMotsVerset = (Array.isArray(window.__wbwMotsCourants) && window.__wbwCleVersetActuelle === cleVerset) ? window.__wbwMotsCourants.length : (carteParent && carteParent.parentElement ? carteParent.parentElement.querySelectorAll('.wbw-word-box, .wbw-card-v110, .wbw-card-unit').length : 0);
+      var trLex = chercherDansLexiqueStatiqueFr(sourceEn || brutDom, arNorm, cleVerset, idxMot, nbMotsVerset);
       if (trLex) {
         figerTraduction(trLex);
         return;
