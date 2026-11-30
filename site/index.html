@@ -1912,13 +1912,18 @@ html body #btnLangRuV77.active-ext-v77 {
         .replace(/^[:\s]+/, '')
         .trim();
     };
+    var _cleanOrder = function(s){
+      return _stripEmo(s)
+        .replace(/^(Ordre|Order|Orden|Reihenfolge|Ordine|Urutan|Порядок)\s*[:：]\s*/i, '')
+        .trim();
+    };
     var _cleanOpts = function(hOpt){
       return String(hOpt || '')
         .replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, '')
         .replace(/[\u2600-\u27BF\uFE0F]/g, '')
         .replace(/>\s+/g, '>');
     };
-    var _ordLbl = ord === 'revelation' ? _stripEmo(t.ordRev) : (ord === 'decroissant' ? _stripEmo(t.ordDesc) : _stripEmo(t.ordAsc));
+    var _ordLbl = ord === 'revelation' ? _cleanOrder(t.ordRev) : (ord === 'decroissant' ? _cleanOrder(t.ordDesc) : _cleanOrder(t.ordAsc));
     var _planLbl = m + ' ' + (lang === 'en' ? (m === 1 ? 'Month' : 'Months') : 'Mois') + ' · ' + _ordLbl;
     var _barW = estTermine ? 100 : Math.max(3, Number(pct));
     var _prevW = typeof window.__khatmPrevBarW === 'number' ? window.__khatmPrevBarW : _barW;
@@ -1964,9 +1969,9 @@ html body #btnLangRuV77.active-ext-v77 {
               '<div class="kv5-setl">' +
                 '<select class="khatm-reciter-select" data-khatm-sel="months">' + _cleanOpts(construireOptionsMoisKhatmV2(lang, m)) + '</select>' +
                 '<select class="khatm-reciter-select" data-khatm-sel="order">' +
-                  '<option value="revelation"' + (ord === 'revelation' ? ' selected="selected"' : '') + '>' + _stripEmo(t.ordRev) + '</option>' +
-                  '<option value="croissant"' + (ord === 'croissant' ? ' selected="selected"' : '') + '>' + _stripEmo(t.ordAsc) + '</option>' +
-                  '<option value="decroissant"' + (ord === 'decroissant' ? ' selected="selected"' : '') + '>' + _stripEmo(t.ordDesc) + '</option>' +
+                  '<option value="revelation"' + (ord === 'revelation' ? ' selected="selected"' : '') + '>' + _cleanOrder(t.ordRev) + '</option>' +
+                  '<option value="croissant"' + (ord === 'croissant' ? ' selected="selected"' : '') + '>' + _cleanOrder(t.ordAsc) + '</option>' +
+                  '<option value="decroissant"' + (ord === 'decroissant' ? ' selected="selected"' : '') + '>' + _cleanOrder(t.ordDesc) + '</option>' +
                 '</select>' +
                 _cleanOpts(controlePositionHtml) +
               '</div>' +
@@ -5030,15 +5035,20 @@ html body #btnLangRuV77.active-ext-v77 {
   }
 
 
+
+
+
+
 /* UI_DESIGN_V5_START */
 :root {
-  --v5-gold: #f3d078;
-  --v5-gold-soft: #f6e4b5;
+  --v5-gold: #f0cb75;
+  --v5-gold-soft: #f5d88c;
+  --v5-gold-bright: #fde68a;
   --v5-cyan: #38bdf8;
   --v5-emerald: #34d399;
-  --v5-glass: linear-gradient(155deg, rgba(13, 27, 48, 0.84) 0%, rgba(5, 13, 25, 0.94) 100%);
+  --v5-glass: linear-gradient(155deg, rgba(10, 21, 39, 0.92) 0%, rgba(4, 10, 21, 0.97) 100%);
   --v5-border: rgba(148, 163, 184, 0.16);
-  --v5-border-gold: rgba(243, 208, 120, 0.45);
+  --v5-border-gold: rgba(240, 203, 117, 0.46);
 }
 
 html, body {
@@ -5059,7 +5069,7 @@ html, body {
   z-index: 10;
 }
 
-/* Suppression totale du cadre residuel autour de header.hero (lune/soleil restent visibles) */
+/* Suppression totale du cadre residuel autour de header.hero (lune/soleil restent 100% visibles) */
 header.hero,
 header.panneau-opaque-v77,
 header:has(#khatmPlannerWidgetV77),
@@ -5085,16 +5095,16 @@ header.panneau-opaque-v77::after {
   background: none !important;
 }
 
-/* Basmala en or champagne lumineux + lisibilite du titre quand la lune passe derriere */
+/* Basmala en or champagne lumineux + lisibilite du titre au passage de la lune */
 .hero-ornament-top {
   color: var(--v5-gold-soft) !important;
-  text-shadow: 0 2px 14px rgba(2, 6, 14, 0.9), 0 0 22px rgba(243, 208, 120, 0.32) !important;
+  text-shadow: 0 2px 14px rgba(2, 6, 14, 0.92), 0 0 22px rgba(240, 203, 117, 0.34) !important;
 }
 #heroTitleEl {
-  filter: drop-shadow(0 4px 16px rgba(2, 6, 15, 0.92)) !important;
+  filter: drop-shadow(0 4px 16px rgba(2, 6, 15, 0.94)) !important;
 }
 .hero-glow-line {
-  background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.55), rgba(243, 208, 120, 0.85), rgba(52, 211, 153, 0.55), transparent) !important;
+  background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.55), rgba(240, 203, 117, 0.88), rgba(52, 211, 153, 0.55), transparent) !important;
   height: 1px !important;
   opacity: 0.85 !important;
 }
@@ -5110,7 +5120,7 @@ header.panneau-opaque-v77::after {
 /* Barre de langues : capsule verre fumee sans doublons de drapeaux Windows */
 .lang-switcher-group,
 :has(> [data-lang]) {
-  background: rgba(7, 16, 30, 0.80) !important;
+  background: rgba(7, 16, 30, 0.82) !important;
   border: 1px solid rgba(148, 163, 184, 0.18) !important;
   backdrop-filter: blur(14px) !important;
   -webkit-backdrop-filter: blur(14px) !important;
@@ -5152,7 +5162,7 @@ header.panneau-opaque-v77::after {
 }
 
 /* =========================================================
-   CARTE KHATM V5 — SANCTUARY GLASS (CLS = 0 + MICRO-ANIMATIONS)
+   CARTE KHATM V5.2 — SANCTUARY GLASS (CLS = 0 + TIROIR 1 LIGNE)
    ========================================================= */
 #khatmPlannerWidgetV77 {
   max-width: 800px !important;
@@ -5172,18 +5182,17 @@ header.panneau-opaque-v77::after {
   padding: 20px 24px;
   background:
     radial-gradient(ellipse 65% 90% at 8% 0%, rgba(56, 189, 248, 0.14) 0%, transparent 62%),
-    radial-gradient(ellipse 52% 85% at 96% 100%, rgba(243, 208, 120, 0.11) 0%, transparent 60%),
-    linear-gradient(160deg, rgba(11, 24, 44, 0.90) 0%, rgba(4, 11, 22, 0.96) 100%);
-  border: 1px solid rgba(243, 208, 120, 0.20);
+    radial-gradient(ellipse 52% 85% at 96% 100%, rgba(240, 203, 117, 0.11) 0%, transparent 60%),
+    linear-gradient(160deg, rgba(10, 22, 40, 0.93) 0%, rgba(4, 10, 21, 0.97) 100%);
+  border: 1px solid rgba(240, 203, 117, 0.22);
   box-shadow:
-    0 20px 48px rgba(0, 0, 0, 0.55),
+    0 20px 48px rgba(0, 0, 0, 0.56),
     0 0 0 1px rgba(255, 255, 255, 0.03) inset,
     0 1px 0 rgba(255, 255, 255, 0.12) inset;
   backdrop-filter: blur(18px) saturate(135%);
   -webkit-backdrop-filter: blur(18px) saturate(135%);
 }
 
-/* Liseret lumineux superieur cyan -> or champagne -> emeraude */
 .kv5-card::before {
   content: "";
   position: absolute;
@@ -5191,7 +5200,7 @@ header.panneau-opaque-v77::after {
   left: 10%;
   right: 10%;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.6), rgba(243, 208, 120, 0.88), rgba(52, 211, 153, 0.6), transparent);
+  background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.6), rgba(240, 203, 117, 0.9), rgba(52, 211, 153, 0.6), transparent);
   pointer-events: none;
 }
 
@@ -5224,8 +5233,8 @@ header.panneau-opaque-v77::after {
   transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .kv5-plan-btn:hover {
-  background: rgba(243, 208, 120, 0.12);
-  border-color: rgba(243, 208, 120, 0.45);
+  background: rgba(240, 203, 117, 0.12);
+  border-color: rgba(240, 203, 117, 0.45);
   color: #ffffff;
 }
 .kv5-plan-btn.open {
@@ -5249,8 +5258,8 @@ header.panneau-opaque-v77::after {
 .kv5-meta-pct {
   color: var(--v5-gold);
   font-weight: 700;
-  background: rgba(243, 208, 120, 0.11);
-  border: 1px solid rgba(243, 208, 120, 0.28);
+  background: rgba(240, 203, 117, 0.11);
+  border: 1px solid rgba(240, 203, 117, 0.30);
   padding: 2px 8px;
   border-radius: 999px;
 }
@@ -5291,10 +5300,11 @@ header.panneau-opaque-v77::after {
   align-items: center;
   flex-wrap: wrap;
   gap: 10px;
+  min-height: 36px;
   margin-bottom: 6px;
 }
 .kv5-surah {
-  font-size: 1.50rem;
+  font-size: 1.46rem;
   font-weight: 800;
   color: #ffffff;
   letter-spacing: -0.02em;
@@ -5302,8 +5312,8 @@ header.panneau-opaque-v77::after {
   text-shadow: 0 2px 14px rgba(56, 189, 248, 0.20);
 }
 .kv5-badge {
-  background: linear-gradient(135deg, rgba(243, 208, 120, 0.20), rgba(56, 189, 248, 0.14));
-  border: 1px solid rgba(243, 208, 120, 0.46);
+  background: linear-gradient(135deg, rgba(240, 203, 117, 0.20), rgba(56, 189, 248, 0.14));
+  border: 1px solid rgba(240, 203, 117, 0.46);
   color: var(--v5-gold-soft);
   padding: 3px 10px;
   border-radius: 999px;
@@ -5334,7 +5344,7 @@ header.panneau-opaque-v77::after {
 .kv5-fill {
   height: 100%;
   border-radius: 999px;
-  background: linear-gradient(90deg, #0ea5e9 0%, #2dd4bf 52%, #f3d078 100%);
+  background: linear-gradient(90deg, #0ea5e9 0%, #2dd4bf 52%, #f0cb75 100%);
   box-shadow: 0 0 14px rgba(45, 212, 191, 0.55);
   transition: width 0.50s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -5399,8 +5409,8 @@ header.panneau-opaque-v77::after {
   transition: all 0.2s ease;
 }
 .kv5-sec:hover {
-  background: rgba(243, 208, 120, 0.11);
-  border-color: rgba(243, 208, 120, 0.48);
+  background: rgba(240, 203, 117, 0.11);
+  border-color: rgba(240, 203, 117, 0.48);
   color: #ffffff !important;
 }
 .kv5-sec.is-done {
@@ -5410,12 +5420,12 @@ header.panneau-opaque-v77::after {
   box-shadow: 0 0 16px rgba(16, 185, 129, 0.28);
 }
 
-/* Tiroir Reglages fluide (grid-template-rows) */
+/* Tiroir Reglages fluide — 1 seule ligne propre sur desktop */
 .kv5-drawer {
   display: grid;
   grid-template-rows: 0fr;
   opacity: 0;
-  transition: grid-template-rows 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease, margin-top 0.26s ease;
+  transition: grid-template-rows 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease, margin-top 0.24s ease;
   margin-top: 0;
 }
 .kv5-drawer.open {
@@ -5428,16 +5438,18 @@ header.panneau-opaque-v77::after {
 }
 .kv5-set {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  padding-top: 15px;
+  gap: 8px;
+  padding-top: 14px;
   border-top: 1px solid rgba(148, 163, 184, 0.15);
 }
 .kv5-setl {
   display: flex;
-  flex-wrap: wrap;
+  flex: 1 1 auto;
+  min-width: 0;
+  flex-wrap: nowrap;
   gap: 8px;
   align-items: center;
 }
@@ -5448,19 +5460,28 @@ header.panneau-opaque-v77::after {
   border-radius: 10px !important;
   height: 36px !important;
   color: #f1f5f9 !important;
-  font-size: 0.78rem !important;
-  padding: 0 30px 0 12px !important;
+  font-size: 0.77rem !important;
+  padding: 0 26px 0 10px !important;
+  flex: 1 1 0 !important;
+  min-width: 0 !important;
+  max-width: 215px !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
 }
 #khatmPlannerWidgetV77 select:hover,
 #khatmPlannerWidgetV77 select:focus {
-  border-color: rgba(243, 208, 120, 0.58) !important;
-  box-shadow: 0 0 0 2px rgba(243, 208, 120, 0.15) !important;
+  border-color: rgba(240, 203, 117, 0.58) !important;
+  box-shadow: 0 0 0 2px rgba(240, 203, 117, 0.15) !important;
 }
 .kv5-rst {
+  flex-shrink: 0;
+  white-space: nowrap;
+  height: 36px;
   background: rgba(239, 68, 68, 0.08);
   border: 1px solid rgba(248, 113, 113, 0.30);
   color: #fca5a5;
-  padding: 7px 13px;
+  padding: 0 13px;
   border-radius: 10px;
   font-size: 0.75rem;
   font-weight: 600;
@@ -5485,7 +5506,7 @@ header.panneau-opaque-v77::after {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: rgba(9, 20, 38, 0.74);
+  background: rgba(9, 20, 38, 0.78);
   border: 1px solid rgba(148, 163, 184, 0.20);
   color: #cbd5e1;
   padding: 7px 16px;
@@ -5499,15 +5520,15 @@ header.panneau-opaque-v77::after {
 }
 .ui-v4-guide-toggle:hover,
 .ui-v4-guide-toggle.is-open {
-  background: rgba(243, 208, 120, 0.11);
-  border-color: rgba(243, 208, 120, 0.44);
+  background: rgba(240, 203, 117, 0.11);
+  border-color: rgba(240, 203, 117, 0.44);
   color: var(--v5-gold-soft);
 }
 .ui-v4-guide-toggle .ui-v4-chev {
   display: inline-block;
   font-size: 0.74rem;
   color: var(--v5-gold);
-  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .ui-v4-guide-toggle.is-open .ui-v4-chev {
   transform: rotate(180deg);
@@ -5523,13 +5544,13 @@ header.panneau-opaque-v77::after {
   padding-bottom: 0 !important;
   transform: translateY(-6px);
   pointer-events: none;
-  transition: max-height 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease, transform 0.28s ease, margin 0.28s ease !important;
+  transition: max-height 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.20s ease, transform 0.24s ease, margin 0.24s ease !important;
 }
 #guideGridEl.ui-v4-open {
-  max-height: 540px !important;
+  max-height: 520px !important;
   opacity: 1 !important;
   margin-top: 4px !important;
-  margin-bottom: 20px !important;
+  margin-bottom: 16px !important;
   transform: translateY(0);
   pointer-events: auto;
 }
@@ -5537,6 +5558,7 @@ header.panneau-opaque-v77::after {
   background: var(--v5-glass) !important;
   border: 1px solid var(--v5-border) !important;
   border-radius: 18px !important;
+  padding: 14px 18px !important;
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
   backdrop-filter: blur(14px) !important;
 }
@@ -5555,7 +5577,7 @@ header.panneau-opaque-v77::after {
   padding: 5px !important;
   gap: 6px !important;
   border-radius: 16px !important;
-  background: rgba(7, 17, 32, 0.82) !important;
+  background: rgba(7, 17, 32, 0.85) !important;
   border: 1px solid rgba(148, 163, 184, 0.18) !important;
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
   backdrop-filter: blur(14px) !important;
@@ -5588,10 +5610,10 @@ header.panneau-opaque-v77::after {
 }
 .controls .sort-btn.miracle-tab-btn:hover,
 .controls .sort-btn.miracle-tab-btn.active {
-  background: linear-gradient(135deg, rgba(243, 208, 120, 0.22), rgba(217, 119, 6, 0.14)) !important;
-  border: 1px solid rgba(243, 208, 120, 0.55) !important;
+  background: linear-gradient(135deg, rgba(240, 203, 117, 0.22), rgba(217, 119, 6, 0.14)) !important;
+  border: 1px solid rgba(240, 203, 117, 0.55) !important;
   color: var(--v5-gold-soft) !important;
-  box-shadow: 0 4px 16px rgba(243, 208, 120, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
+  box-shadow: 0 4px 16px rgba(240, 203, 117, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
 }
 
 /* Barre de recherche verre profond avec loupe doree integree */
@@ -5605,8 +5627,8 @@ header.panneau-opaque-v77::after {
   border-radius: 15px !important;
   color: #f8fafc !important;
   font-size: 0.88rem !important;
-  background-color: rgba(7, 16, 30, 0.88) !important;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23f3d078' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cline x1='21' y1='21' x2='16.65' y2='16.65'/%3E%3C/svg%3E") !important;
+  background-color: rgba(7, 16, 30, 0.90) !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23f0cb75' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cline x1='21' y1='21' x2='16.65' y2='16.65'/%3E%3C/svg%3E") !important;
   background-repeat: no-repeat !important;
   background-position: 16px center !important;
   background-size: 17px 17px !important;
@@ -5620,17 +5642,17 @@ header.panneau-opaque-v77::after {
   color: #7c8ea6 !important;
 }
 #searchInput.search-box:hover {
-  border-color: rgba(243, 208, 120, 0.38) !important;
+  border-color: rgba(240, 203, 117, 0.38) !important;
 }
 #searchInput.search-box:focus {
-  border-color: rgba(243, 208, 120, 0.68) !important;
+  border-color: rgba(240, 203, 117, 0.68) !important;
   background-color: rgba(9, 21, 38, 0.96) !important;
-  box-shadow: 0 0 0 3px rgba(243, 208, 120, 0.14), 0 12px 30px rgba(0, 0, 0, 0.45) !important;
+  box-shadow: 0 0 0 3px rgba(240, 203, 117, 0.14), 0 12px 30px rgba(0, 0, 0, 0.45) !important;
   outline: none !important;
 }
 
 /* =========================================================
-   GRILLE DES SOURATES — CARTES TACTILES LUXE + ALIGNEMENT YUNUS
+   GRILLE DES SOURATES — ZERO RECTANGLES PARASITES + OR CHAMPAGNE
    ========================================================= */
 #grid {
   gap: 14px !important;
@@ -5639,12 +5661,12 @@ header.panneau-opaque-v77::after {
 #grid > * {
   position: relative !important;
   min-height: 98px !important;
-  padding: 16px 18px !important;
+  padding: 15px 17px !important;
   border-radius: 18px !important;
   background: var(--v5-glass) !important;
   border: 1px solid var(--v5-border) !important;
   box-shadow:
-    0 8px 22px rgba(0, 0, 0, 0.36),
+    0 8px 22px rgba(0, 0, 0, 0.38),
     inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
   backdrop-filter: blur(12px) !important;
   -webkit-backdrop-filter: blur(12px) !important;
@@ -5656,79 +5678,132 @@ header.panneau-opaque-v77::after {
 /* Carte miracle (ex: 10. Yunus) : meme fond noble avec discret reflet or */
 #grid > *[class*="miracle"] {
   background:
-    radial-gradient(ellipse 60% 80% at 100% 0%, rgba(243, 208, 120, 0.10) 0%, transparent 65%),
+    radial-gradient(ellipse 60% 80% at 100% 0%, rgba(240, 203, 117, 0.10) 0%, transparent 65%),
     var(--v5-glass) !important;
-  border: 1px solid rgba(243, 208, 120, 0.24) !important;
+  border: 1px solid rgba(240, 203, 117, 0.24) !important;
   box-shadow:
-    0 8px 22px rgba(0, 0, 0, 0.36),
-    inset 0 1px 0 rgba(243, 208, 120, 0.14) !important;
+    0 8px 22px rgba(0, 0, 0, 0.38),
+    inset 0 1px 0 rgba(240, 203, 117, 0.14) !important;
 }
 
 #grid > *:hover {
   transform: translateY(-3px) !important;
   border-color: var(--v5-border-gold) !important;
   background:
-    radial-gradient(ellipse 75% 90% at 100% 0%, rgba(243, 208, 120, 0.12) 0%, transparent 65%),
-    linear-gradient(155deg, rgba(16, 34, 60, 0.93) 0%, rgba(7, 17, 33, 0.98) 100%) !important;
+    radial-gradient(ellipse 75% 90% at 100% 0%, rgba(240, 203, 117, 0.12) 0%, transparent 65%),
+    linear-gradient(155deg, rgba(14, 30, 54, 0.96) 0%, rgba(6, 15, 30, 0.98) 100%) !important;
   box-shadow:
     0 16px 34px rgba(0, 0, 0, 0.54),
-    0 0 24px rgba(243, 208, 120, 0.10),
+    0 0 24px rgba(240, 203, 117, 0.10),
     inset 0 1px 0 rgba(255, 255, 255, 0.15) !important;
 }
 
-/* Badge numero de sourate (1er enfant) */
-#grid > * > :first-child {
-  background: linear-gradient(145deg, rgba(56, 189, 248, 0.16), rgba(10, 22, 42, 0.90)) !important;
+/* CORRECTIF RECTANGLE 1 : supprimer le cadre parasite autour du bloc gauche (numero + titre) */
+#grid > * > :first-child,
+#grid > *:hover > :first-child {
+  background: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  min-width: 0 !important;
+}
+
+/* Vrai petit carre du numero de sourate (1er enfant DANS le bloc gauche) */
+#grid > * > :first-child > :first-child {
+  background: linear-gradient(145deg, rgba(56, 189, 248, 0.16), rgba(10, 22, 42, 0.92)) !important;
   border: 1px solid rgba(56, 189, 248, 0.30) !important;
   border-radius: 12px !important;
   color: #7dd3fc !important;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10) !important;
+  flex-shrink: 0 !important;
   transition: all 0.22s ease !important;
 }
-#grid > *:hover > :first-child {
-  background: linear-gradient(145deg, rgba(243, 208, 120, 0.24), rgba(14, 165, 233, 0.18)) !important;
-  border-color: rgba(243, 208, 120, 0.62) !important;
-  color: var(--v5-gold-soft) !important;
-  box-shadow: 0 0 14px rgba(243, 208, 120, 0.22) !important;
+#grid > *:hover > :first-child > :first-child {
+  background: linear-gradient(145deg, rgba(240, 203, 117, 0.24), rgba(14, 165, 233, 0.18)) !important;
+  border-color: rgba(240, 203, 117, 0.65) !important;
+  color: var(--v5-gold-bright) !important;
+  box-shadow: 0 0 14px rgba(240, 203, 117, 0.22) !important;
 }
 
-/* Calligraphie arabe (dernier enfant) : or champagne lumineux, jamais coupee */
-#grid > * > :last-child {
+/* CORRECTIF RECTANGLE 2 : supprimer le fond kaki/jaune et le trait pointille orange sous la calligraphie arabe */
+#grid > * > :last-child,
+#grid > * > :last-child *,
+#grid > *:hover > :last-child,
+#grid > *:hover > :last-child *,
+#grid > * > :last-child:hover,
+#grid > * > :last-child:focus,
+#grid > * .ar-name,
+#grid > * .arabic-name,
+#grid > * .surah-ar,
+#grid > * .surah-arabic {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  border-bottom: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  text-decoration: none !important;
+  border-radius: 0 !important;
   white-space: nowrap !important;
   flex-shrink: 0 !important;
-  color: var(--v5-gold-soft) !important;
-  text-shadow: 0 2px 12px rgba(243, 208, 120, 0.18) !important;
+  color: var(--v5-gold) !important;
+  text-shadow: 0 2px 14px rgba(240, 203, 117, 0.24) !important;
   transition: color 0.22s ease, text-shadow 0.22s ease !important;
 }
-#grid > *:hover > :last-child {
-  color: #fde68a !important;
-  text-shadow: 0 0 18px rgba(243, 208, 120, 0.45) !important;
+#grid > * > :last-child::before,
+#grid > * > :last-child::after,
+#grid > * > :last-child *::before,
+#grid > * > :last-child *::after {
+  display: none !important;
+  content: none !important;
+  border: none !important;
+  background: none !important;
+}
+#grid > *:hover > :last-child,
+#grid > *:hover > :last-child * {
+  color: var(--v5-gold-bright) !important;
+  text-shadow: 0 0 18px rgba(240, 203, 117, 0.48) !important;
 }
 
-/* Badges compacts sur 1 ligne (empeche 10. Yunus de passer sur 3 lignes) */
-#grid > * > div {
+/* Alignement des metadonnees sur 1 seule ligne (corrige le passage sur 3 lignes de 10. Yunus) */
+#grid > * > :first-child > :last-child {
   min-width: 0 !important;
 }
-#grid > * .revelation-pill {
-  font-size: 0.62rem !important;
-  padding: 2px 7px !important;
-  letter-spacing: 0.03em !important;
+#grid > * [class*="meta"],
+#grid > * [class*="sub"],
+#grid > * [class*="badges"],
+#grid > * div:has(> .revelation-pill) {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  gap: 5px !important;
   white-space: nowrap !important;
 }
+#grid > * .revelation-pill {
+  font-size: 0.58rem !important;
+  padding: 2px 6px !important;
+  letter-spacing: 0.03em !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+}
 #grid > * .revelation-pill.miracle-pill,
-#grid > * [class*="miracle"] {
-  font-size: 0.59rem !important;
+#grid > * [class*="miracle"]:not(#grid > *) {
+  font-size: 0.56rem !important;
   padding: 2px 6px !important;
   border-radius: 999px !important;
   white-space: nowrap !important;
-  border: 1px solid rgba(243, 208, 120, 0.42) !important;
-  background: rgba(243, 208, 120, 0.10) !important;
+  flex-shrink: 0 !important;
+  border: 1px solid rgba(240, 203, 117, 0.44) !important;
+  background: rgba(240, 203, 117, 0.10) !important;
   color: var(--v5-gold) !important;
   box-shadow: none !important;
 }
 
-/* Responsive mobile propre */
-@media (max-width: 680px) {
+/* Responsive mobile / tablette etroite */
+@media (max-width: 719px) {
   #khatmPlannerWidgetV77 { min-height: 235px !important; }
   .kv5-card { padding: 17px 16px; border-radius: 18px; }
   .kv5-top { flex-direction: column; align-items: flex-start; gap: 8px; }
@@ -5737,7 +5812,10 @@ header.panneau-opaque-v77::after {
   .kv5-acts { width: 100%; min-width: 0; }
   .kv5-pri { width: 100%; min-height: 48px; }
   .kv5-sec { width: 100%; min-height: 42px; }
-  .kv5-setl, .kv5-setl select { width: 100%; }
+  .kv5-set { flex-wrap: wrap; }
+  .kv5-setl { flex-wrap: wrap; width: 100%; }
+  #khatmPlannerWidgetV77 select { flex: 1 1 100% !important; max-width: 100% !important; width: 100% !important; }
+  .kv5-rst { width: 100%; }
   .controls { border-radius: 14px !important; width: 100% !important; }
   .controls .sort-btn { flex: 1 1 calc(50% - 6px); text-align: center; padding: 8px 10px !important; font-size: 0.75rem !important; }
 }
@@ -7387,6 +7465,30 @@ header.panneau-opaque-v77::after {
     initUiCleanV4();
   }
 })();
+
+
+/* UI_V52_MIRACLE_SHORT_START */
+(function(){
+  function compactMiraclePills(){
+    document.querySelectorAll('#grid .miracle-pill').forEach(function(el){
+      var txt = (el.textContent || '').trim();
+      if (/MIRACLE\s*\(/i.test(txt)) {
+        el.textContent = txt.replace(/MIRACLE\s*\(([^)]+)\)/i, '$1').replace(/\s+/g, ' ').trim();
+      }
+    });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', compactMiraclePills);
+  } else {
+    compactMiraclePills();
+  }
+  var gridEl = document.getElementById('grid');
+  if (gridEl && window.MutationObserver) {
+    new MutationObserver(compactMiraclePills).observe(gridEl, { childList: true, subtree: true });
+  }
+})();
+/* UI_V52_MIRACLE_SHORT_END */
+
 </script>
 </body>
 </html>
