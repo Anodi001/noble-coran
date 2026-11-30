@@ -1031,7 +1031,7 @@ let modeMotAMotActif = localStorage.getItem('coran_wbw_mode') === '1';
         vtCle = cleVt;
       }
       const vt = vtCache;
-      const ratioTemps = Math.min(0.999, Math.max(0, mainAudioEl(.currentTime + 0.22) / mainAudioEl.duration));
+      const ratioTemps = Math.min(0.999, Math.max(0, (mainAudioEl.currentTime + 0.22) / mainAudioEl.duration));
 
       if (vt && vt.segments && vt.segments.length > 0) {
         const dureeQdcMs = Math.max(500, vt.timestamp_to - vt.timestamp_from);
