@@ -7433,6 +7433,93 @@ html.ct-black-mode body #grid a.card.rum-featured-card:hover .ar-name {
   -webkit-text-fill-color: #ece0c2 !important;
   text-shadow: none !important;
 }
+
+
+
+
+
+
+/* CT_V512_INDEX_PATCH_START */
+html.ct-black-mode,
+:root.ct-black-mode {
+  --bg-main: #000000 !important;
+  --bg-card: #09090b !important;
+  --bg-elevated: #0e0e11 !important;
+  --sky-accent: #52525b !important;
+  --sky-bright: #a1a1aa !important;
+  --sky-light: #d4d4d8 !important;
+  --sky-dim: rgba(255, 255, 255, 0.06) !important;
+  --gold-soft: #cbb686 !important;
+  --gold-dim: rgba(203, 182, 134, 0.08) !important;
+  --text-main: #e4e4e7 !important;
+  --text-muted: #9a9aa4 !important;
+  --border-color: rgba(255, 255, 255, 0.09) !important;
+}
+
+html, body {
+  max-width: 100% !important;
+  overflow-x: hidden !important;
+}
+
+a, button, select, input {
+  -webkit-tap-highlight-color: transparent !important;
+}
+a:focus:not(:focus-visible),
+button:focus:not(:focus-visible) {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* Suppression du bleu residuel sur le bouton PWA (#appInstallBtnEl) en Mode Noir OLED */
+html.ct-black-mode #appInstallBtnEl,
+html.ct-black-mode .hero-bottom-bar #appInstallBtnEl,
+html.ct-black-mode button#appInstallBtnEl,
+html.ct-black-mode a#appInstallBtnEl {
+  background: #111114 !important;
+  background-color: #111114 !important;
+  background-image: none !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  color: #c8c8d0 !important;
+  -webkit-text-fill-color: #c8c8d0 !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  animation: none !important;
+}
+
+/* Cadrage iPhone Safari : bouton Mode noir jamais coupe + pilule Khatm sur 1 ligne */
+@media (max-width: 600px) {
+  #ctNightToggleBtn {
+    top: max(8px, env(safe-area-inset-top)) !important;
+    right: 10px !important;
+    left: auto !important;
+    height: 26px !important;
+    padding: 0 9px !important;
+    font-size: 0.66rem !important;
+    gap: 4px !important;
+    max-width: calc(100vw - 20px) !important;
+    box-sizing: border-box !important;
+    white-space: nowrap !important;
+  }
+  #ctNightToggleBtn svg {
+    width: 12px !important;
+    height: 12px !important;
+  }
+}
+@media (max-width: 480px) {
+  .kv5-plan-btn {
+    font-size: 0.71rem !important;
+    padding: 7px 11px !important;
+    gap: 6px !important;
+  }
+  .kv5-plan-btn .kv5-plan-sum {
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    max-width: 56vw !important;
+  }
+}
+/* CT_V512_INDEX_PATCH_END */
+
 </style>
 <script id="ctV510EnhanceScript">
 (function(){
