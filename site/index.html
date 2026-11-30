@@ -5085,11 +5085,277 @@ html.ct-black-mode #grid a.card .revelation-pill.miracle-pill {
 /* UI_DESIGN_V5_END */
 
 </style>
+
+<style id="ctAdGrantsStyle">
+/* CT_ADGRANTS_V1_START */
+.ct-asso-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 18px;
+  max-width: 1120px;
+  margin: 0 auto 14px auto;
+  padding: 10px 16px;
+  border-radius: 14px;
+  background: rgba(7, 16, 30, 0.78);
+  border: 1px solid rgba(125, 211, 252, 0.18);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-sizing: border-box;
+}
+.ct-asso-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #f1f5f9;
+  text-decoration: none;
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+.ct-asso-badge {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.30);
+  color: #bae6fd;
+  white-space: nowrap;
+}
+.ct-asso-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+}
+.ct-asso-links a {
+  color: #cbd5e1;
+  text-decoration: none;
+  font-size: 0.84rem;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 8px;
+  transition: color 0.18s ease, background 0.18s ease;
+}
+.ct-asso-links a:hover,
+.ct-asso-links a:focus-visible {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+  outline: none;
+}
+.ct-asso-links a.ct-nav-cta {
+  background: rgba(56, 189, 248, 0.16);
+  border: 1px solid rgba(56, 189, 248, 0.36);
+  color: #e0f2fe;
+  padding: 5px 12px;
+}
+.ct-asso-mission-section {
+  max-width: 1120px;
+  margin: 42px auto 26px auto;
+  padding: 26px 24px;
+  border-radius: 18px;
+  background: rgba(7, 16, 30, 0.82);
+  border: 1px solid rgba(125, 211, 252, 0.18);
+  color: #e2e8f0;
+  text-align: left;
+  box-sizing: border-box;
+}
+.ct-asso-mission-kicker {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #7dd3fc;
+  margin-bottom: 8px;
+}
+.ct-asso-mission-section h2 {
+  margin: 0 0 12px 0;
+  font-size: 1.35rem;
+  line-height: 1.35;
+  color: #f8fafc;
+}
+.ct-asso-mission-section p {
+  margin: 0 0 14px 0;
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: #cbd5e1;
+}
+.ct-asso-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+  margin: 18px 0 20px 0;
+}
+.ct-asso-card {
+  padding: 15px 16px;
+  border-radius: 13px;
+  background: rgba(15, 23, 42, 0.65);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+}
+.ct-asso-card .ct-card-date {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #eab308;
+  margin-bottom: 6px;
+}
+.ct-asso-card h3 {
+  margin: 0 0 6px 0;
+  font-size: 0.96rem;
+  color: #f1f5f9;
+}
+.ct-asso-card p {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: #cbd5e1;
+}
+.ct-asso-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 12px;
+  margin-top: 16px;
+}
+.ct-btn-primary,
+.ct-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.15s ease, background 0.18s ease, border-color 0.18s ease;
+}
+.ct-btn-primary {
+  background: #0284c7;
+  color: #ffffff;
+  border: 1px solid #38bdf8;
+}
+.ct-btn-primary:hover {
+  background: #0369a1;
+  transform: translateY(-1px);
+}
+.ct-btn-secondary {
+  background: rgba(255, 255, 255, 0.05);
+  color: #e2e8f0;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+}
+.ct-btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.10);
+  transform: translateY(-1px);
+}
+.ct-asso-footer {
+  max-width: 1120px;
+  margin: 18px auto 34px auto;
+  padding: 22px 24px;
+  border-radius: 16px;
+  background: rgba(4, 10, 20, 0.88);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  color: #cbd5e1;
+  font-size: 0.84rem;
+  line-height: 1.6;
+  text-align: center;
+  box-sizing: border-box;
+}
+.ct-asso-footer strong {
+  color: #f8fafc;
+}
+.ct-asso-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 18px;
+  margin: 12px 0;
+}
+.ct-asso-footer-links a {
+  color: #93c5fd;
+  text-decoration: none;
+  font-weight: 600;
+}
+.ct-asso-footer-links a:hover {
+  text-decoration: underline;
+  color: #ffffff;
+}
+.ct-asso-footer-meta {
+  font-size: 0.79rem;
+  color: #94a3b8;
+  margin: 6px 0 0 0;
+}
+
+/* Adaptation 100% OLED Noir Pur (#000000) sans bleu/cyan */
+html.ct-black-mode .ct-asso-nav,
+html.ct-black-mode .ct-asso-mission-section,
+html.ct-black-mode .ct-asso-footer {
+  background: #070709 !important;
+  border-color: rgba(255, 255, 255, 0.09) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+html.ct-black-mode .ct-asso-card {
+  background: #0c0c10 !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+html.ct-black-mode .ct-asso-badge,
+html.ct-black-mode .ct-asso-links a.ct-nav-cta {
+  background: #14120d !important;
+  border-color: rgba(203, 182, 134, 0.32) !important;
+  color: #e6d5a8 !important;
+}
+html.ct-black-mode .ct-asso-mission-kicker,
+html.ct-black-mode .ct-asso-card .ct-card-date,
+html.ct-black-mode .ct-asso-footer-links a {
+  color: #cbb686 !important;
+}
+html.ct-black-mode .ct-btn-primary {
+  background: #1a1711 !important;
+  border-color: rgba(203, 182, 134, 0.44) !important;
+  color: #fff8e6 !important;
+}
+html.ct-black-mode .ct-btn-secondary {
+  background: #111115 !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+  color: #e4e4e7 !important;
+}
+@media (max-width: 768px) {
+  .ct-asso-nav {
+    padding: 9px 12px;
+    padding-right: 78px;
+  }
+  .ct-asso-mission-section,
+  .ct-asso-footer {
+    padding: 18px 15px;
+  }
+}
+/* CT_ADGRANTS_V1_END */
+</style>
 </head>
 <body>
   <div class="cosmos-exterior-wrapper"><div id="dynamicSkyLighting"></div><canvas id="fullPageSkyCanvas"></canvas><div class="flat-earth-sun" id="flatEarthSun"><div class="sun-core"></div></div><div class="flat-earth-moon" id="flatEarthMoon"><div class="moon-white-core"></div></div></div>
   <div class="wrapper interface-layer">
     <header class="hero">
+<!-- CT_ADGRANTS_NAV_START -->
+    <nav class="ct-asso-nav" aria-label="Navigation principale de l'association">
+      <a href="/" class="ct-asso-brand">
+        <span>Institut Numérique Culture, Langues &amp; Textes</span>
+        <span class="ct-asso-badge">Association Loi 1901</span>
+      </a>
+      <div class="ct-asso-links">
+        <a href="/#grid">114 Sourates</a>
+        <a href="/a-propos">Notre mission</a>
+        <a href="/actualites">Actualités 2026</a>
+        <a href="/mentions-legales">Mentions légales</a>
+        <a href="/contact" class="ct-nav-cta">Nous contacter</a>
+      </div>
+    </nav>
+<!-- CT_ADGRANTS_NAV_END -->
+
       <div class="hero-top-lang-bar">
         <div class="lang-switcher-group">
           <button type="button" class="lang-pill-btn" data-lang="fr" onclick="changerLangueAccueil('fr')">🇫🇷 FR</button>
@@ -5148,9 +5414,57 @@ html.ct-black-mode #grid a.card .revelation-pill.miracle-pill {
     <div id="grid" class="grid"></div>
 
     <!-- BOUTON MENTIONS LÉGALES VISIBLE UNIQUEMENT TOUT EN BAS DE L'ONGLET 1 (ORDRE CLASSIQUE) -->
-    <div id="classicLegalWrap" style="text-align:center; margin-top:34px; padding-bottom:10px;">
-      <button type="button" class="discreet-legal-btn" id="legalBtnEl" onclick="document.getElementById('legalModal').classList.add('open')">Mentions légales</button>
-    </div>
+    <!-- CT_ADGRANTS_FOOTER_START -->
+    <section class="ct-asso-mission-section" id="missionAssociation" aria-labelledby="missionTitleEl">
+      <span class="ct-asso-mission-kicker">Association Loi 1901 à but non lucratif • 100 % gratuit &amp; sans publicité</span>
+      <h2 id="missionTitleEl">Institut Numérique Culture, Langues et Textes Fondamentaux</h2>
+      <p>
+        <strong>corantafsir.com</strong> est un portail éducatif, linguistique et culturel d'intérêt général édité par l'association
+        <strong>Institut Numérique Culture, Langues et Textes Fondamentaux</strong> (siège social à Montpellier, France).
+        Notre mission est de rendre l'étude des textes fondamentaux, de la langue arabe classique et de l'exégèse (Tafsir)
+        accessible gratuitement au plus grand nombre, sans aucune publicité commerciale ni barrière financière.
+      </p>
+      <div class="ct-asso-grid">
+        <article class="ct-asso-card">
+          <span class="ct-card-date">Novembre 2026 • Mise à jour</span>
+          <h3>Synchronisation audio mot-à-mot haute précision</h3>
+          <p>Déploiement du suivi visuel synchronisé à 60 images/seconde sur les 6 236 versets, accompagné des règles de Tajwid et du mode lecture nocturne OLED.</p>
+        </article>
+        <article class="ct-asso-card">
+          <span class="ct-card-date">Octobre 2026 • Ressources</span>
+          <h3>Exégèse (Tafsir) et traductions en 8 langues</h3>
+          <p>Enrichissement des fiches pédagogiques en français, anglais, espagnol, arabe, allemand, italien, indonésien et russe avec recherche directe par verset.</p>
+        </article>
+        <article class="ct-asso-card">
+          <span class="ct-card-date">Septembre 2026 • Accès libre</span>
+          <h3>Planificateur de lecture et application web (PWA)</h3>
+          <p>Mise à disposition d'un outil de suivi de lecture personnalisé et d'une installation rapide sur mobile pour accompagner les étudiants au quotidien.</p>
+        </article>
+      </div>
+      <div class="ct-asso-cta-row">
+        <a href="/sourate-1-verset-1" class="ct-btn-primary">Commencer l'étude (Sourate 1)</a>
+        <a href="/a-propos" class="ct-btn-secondary">Découvrir notre mission</a>
+        <a href="/actualites" class="ct-btn-secondary">Voir toutes les actualités 2026</a>
+        <a href="/contact" class="ct-btn-secondary">Contacter ou contribuer à l'Institut</a>
+      </div>
+    </section>
+
+    <footer class="ct-asso-footer" role="contentinfo">
+      <div><strong>INSTITUT NUMÉRIQUE CULTURE, LANGUES ET TEXTES FONDAMENTAUX</strong></div>
+      <div>Association déclarée Loi 1901 à but non lucratif • Portail éducatif gratuit, sans publicité commerciale (sans AdSense)</div>
+      <nav class="ct-asso-footer-links" aria-label="Liens institutionnels">
+        <a href="/">Accueil</a>
+        <a href="/a-propos">À propos &amp; Mission</a>
+        <a href="/actualites">Actualités 2026</a>
+        <a href="/contact">Contact &amp; Bénévolat</a>
+        <a href="/mentions-legales">Mentions légales &amp; Confidentialité</a>
+      </nav>
+      <p class="ct-asso-footer-meta">
+        RNA : W343035331 • SIRET : 13288669800019 • Siège : Montpellier (34000), France (adresse postale complète communiquée sur demande) •
+        Contact : <a href="mailto:contact@corantafsir.com" style="color:inherit;text-decoration:underline;">contact@corantafsir.com</a>
+      </p>
+    </footer>
+<!-- CT_ADGRANTS_FOOTER_END -->
   </div>
 
   <div class="app-modal-overlay" id="appInstallModal" onclick="if(event.target===this)this.classList.remove('open')">
