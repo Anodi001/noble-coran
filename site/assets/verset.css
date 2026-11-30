@@ -2299,24 +2299,25 @@ html body a.home-btn {
   padding: 4px 2px !important;
 }
 
-/* Espacement propre des gloses mot-a-mot (evite que les traductions francaises se collent) */
+/* Espacement genereux des gloses mot-a-mot (aucune traduction ne se colle) */
 html body .wbw-stage-grid,
 html body #wbwStageContainer {
-  column-gap: 12px !important;
-  row-gap: 14px !important;
+  gap: 16px 18px !important;
+  padding: 12px 8px !important;
 }
 html body .wbw-word-box {
-  padding: 5px 8px !important;
-  border-radius: 10px !important;
+  padding: 10px 14px !important;
+  min-width: 96px !important;
+  border-radius: 14px !important;
   transition:
-    opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 0.22s ease,
-    border-color 0.22s ease !important;
+    opacity 0.20s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.20s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.20s ease,
+    border-color 0.20s ease !important;
 }
 
 /* =====================================================================
-   ANIMATIONS APPLE MUSIC LYRICS V5.15 (MONTEE RAPIDE ~110ms + FLASH CHAMPAGNE)
+   ANIMATIONS APPLE MUSIC LYRICS V5.17 (FLASH CHAMPAGNE CHAUD, 0% BLEU)
    ===================================================================== */
 @keyframes ctOledAppleFlash {
   0% {
@@ -2324,17 +2325,17 @@ html body .wbw-word-box {
     text-shadow: 0 0 0 rgba(255, 248, 230, 0);
   }
   24% {
-    transform: translateY(-3px) scale(1.065);
+    transform: translateY(-3px) scale(1.06);
     text-shadow:
       0 0 12px rgba(255, 248, 228, 0.85),
-      0 0 26px rgba(234, 179, 8, 0.44),
-      0 0 44px rgba(203, 182, 134, 0.20);
+      0 0 26px rgba(234, 179, 8, 0.42),
+      0 0 42px rgba(203, 182, 134, 0.18);
   }
   100% {
-    transform: translateY(-1.5px) scale(1.035);
+    transform: translateY(-1.5px) scale(1.03);
     text-shadow:
-      0 0 8px rgba(255, 246, 220, 0.52),
-      0 0 20px rgba(234, 179, 8, 0.28);
+      0 0 8px rgba(255, 246, 220, 0.50),
+      0 0 18px rgba(234, 179, 8, 0.26);
   }
 }
 
@@ -2344,14 +2345,14 @@ html body .wbw-word-box {
     text-shadow: 0 0 0 rgba(255, 255, 255, 0);
   }
   26% {
-    transform: translateY(-3px) scale(1.065);
+    transform: translateY(-3px) scale(1.06);
     text-shadow:
       0 0 12px rgba(255, 255, 255, 0.88),
       0 0 24px rgba(56, 189, 248, 0.68),
       0 0 40px rgba(234, 179, 8, 0.22);
   }
   100% {
-    transform: translateY(-1.5px) scale(1.035);
+    transform: translateY(-1.5px) scale(1.03);
     text-shadow:
       0 0 8px rgba(255, 255, 255, 0.68),
       0 0 18px rgba(56, 189, 248, 0.48);
@@ -2363,6 +2364,7 @@ html body #arabicVerseEl,
 html body #arabicVerseEl *,
 html body .arabic-glow-verse,
 html body .arabic-glow-verse *,
+html body #wbwStageContainer .wbw-word-box,
 html body #wbwStageContainer .wbw-word-box * {
   -webkit-text-fill-color: currentColor !important;
 }
@@ -2557,6 +2559,18 @@ html.ct-black-mode body #verseStage.playing {
   background-color: #09090c !important;
   background-image: none !important;
   border: 1px solid rgba(203, 182, 134, 0.22) !important;
+}
+/* Ligne d'aide/info au-dessus du bloc verset (supprime la teinte cyan residuelle) */
+html.ct-black-mode body #verseStage > div:not(#arabicVerseEl):not(#wbwStageContainer):not(#frenchVerseEl):not(.stage-blue-nav):not([class*="progress"]),
+html.ct-black-mode body #verseStage > p:not(#frenchVerseEl),
+html.ct-black-mode body [class*="wbw-info"],
+html.ct-black-mode body [class*="wbw-hint"],
+html.ct-black-mode body [class*="wbw-tip"],
+html.ct-black-mode body [class*="stage-hint"],
+html.ct-black-mode body [class*="follow-hint"] {
+  color: #8e8e98 !important;
+  -webkit-text-fill-color: #8e8e98 !important;
+  text-shadow: none !important;
 }
 html.ct-black-mode body [class*="tafsir"]:not(h1):not(h2):not(h3):not(p):not(span):not(a),
 html.ct-black-mode body [class*="asbab"]:not(h1):not(h2):not(h3):not(p):not(span):not(a),
@@ -2781,6 +2795,7 @@ html.ct-black-mode body .arabic-glow-verse span.speaking,
 html.ct-black-mode body .arabic-glow-verse span.playing,
 html.ct-black-mode body .arabic-glow-verse span.current,
 html.ct-black-mode body .arabic-glow-verse span.highlight,
+html.ct-black-mode body #arabicVerseEl .inline-clickable-word.playing,
 html.ct-black-mode body .inline-clickable-word.playing,
 html.ct-black-mode body .inline-clickable-word.active,
 html.ct-black-mode body .ar-word-follow.active,
@@ -2800,30 +2815,40 @@ html.ct-black-mode body [data-ct-widx].active {
   color: #fff8e6 !important;
   filter: none !important;
   text-shadow:
-    0 0 8px rgba(255, 246, 220, 0.52),
-    0 0 20px rgba(234, 179, 8, 0.28) !important;
+    0 0 8px rgba(255, 246, 220, 0.50),
+    0 0 18px rgba(234, 179, 8, 0.26) !important;
   animation: ctOledAppleFlash 0.46s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
 }
 
-/* 6) APPLE MUSIC LYRICS OLED — MODE MOT-A-MOT (WBW) : ZERO HALO CYAN #00e5ff ! */
-html.ct-black-mode body #wbwStageContainer .wbw-word-box {
-  background: transparent !important;
-  background-color: transparent !important;
+/* 6) APPLE MUSIC LYRICS OLED — MODE MOT-A-MOT (.wbw-ar & .wbw-tr EXPLICITEMENT PURGES DE TOUT CYAN) */
+html.ct-black-mode body #wbwStageContainer .wbw-word-box,
+html.ct-black-mode body .wbw-word-box {
+  background: #09090c !important;
+  background-color: #09090c !important;
   background-image: none !important;
-  border: 1px solid transparent !important;
+  border: 1px solid rgba(255, 255, 255, 0.06) !important;
   box-shadow: none !important;
   filter: none !important;
 }
-html.ct-black-mode body #wbwStageContainer .wbw-word-box *,
-html.ct-black-mode body #wbwStageContainer .wbw-word-box.playing *,
-html.ct-black-mode body #wbwStageContainer .wbw-word-box.ct-w-now * {
-  filter: none !important;
-  box-shadow: none !important;
+html.ct-black-mode body #wbwStageContainer .wbw-word-box .wbw-ar,
+html.ct-black-mode body .wbw-ar {
+  color: #e2d5b8 !important;
   text-shadow: none !important;
+  filter: none !important;
 }
-html.ct-black-mode body #wbwStageContainer .wbw-word-box:hover {
-  background: rgba(255, 255, 255, 0.04) !important;
-  border-color: rgba(203, 182, 134, 0.20) !important;
+html.ct-black-mode body #wbwStageContainer .wbw-word-box .wbw-tr,
+html.ct-black-mode body .wbw-tr {
+  color: #9e9ea9 !important;
+  border-top-color: rgba(255, 255, 255, 0.08) !important;
+  text-shadow: none !important;
+  filter: none !important;
+}
+html.ct-black-mode body #wbwStageContainer .wbw-word-box:hover,
+html.ct-black-mode body .wbw-word-box:hover {
+  background: #111116 !important;
+  background-image: none !important;
+  border-color: rgba(203, 182, 134, 0.24) !important;
+  box-shadow: none !important;
 }
 /* Vague Apple Music sur les mots du mode Mot-a-mot */
 html.ct-black-mode body #wbwStageContainer.ct-wbw-lyrics-active .wbw-word-box.ct-w-next {
@@ -2838,34 +2863,39 @@ html.ct-black-mode body #wbwStageContainer.ct-wbw-lyrics-active .wbw-word-box.ct
   opacity: 0.80 !important;
   transform: translateY(0) scale(1) !important;
 }
+/* Case active en Mot-a-mot : sable mat discret (ECRASSE border:#60a5fa, gradient cyan et shadow jaune!) */
 html.ct-black-mode body #wbwStageContainer .wbw-word-box.playing,
-html.ct-black-mode body #wbwStageContainer .wbw-word-box.ct-w-now {
+html.ct-black-mode body #wbwStageContainer .wbw-word-box.ct-w-now,
+html.ct-black-mode body .wbw-word-box.playing {
   opacity: 1 !important;
-  background: rgba(203, 182, 134, 0.07) !important;
-  background-color: rgba(203, 182, 134, 0.07) !important;
+  background: #15130e !important;
+  background-color: #15130e !important;
   background-image: none !important;
-  border: 1px solid rgba(203, 182, 134, 0.26) !important;
+  border: 1px solid rgba(203, 182, 134, 0.34) !important;
+  border-color: rgba(203, 182, 134, 0.34) !important;
   box-shadow: none !important;
   filter: none !important;
-  transform: translateY(-2px) scale(1.04) !important;
+  transform: translateY(-2.5px) scale(1.035) !important;
 }
-/* Mot arabe actif dans la case Mot-a-mot : flash champagne doux (ZERO bleu cyan) */
-html.ct-black-mode body #wbwStageContainer .wbw-word-box.playing > :first-child,
-html.ct-black-mode body #wbwStageContainer .wbw-word-box.ct-w-now > :first-child,
-html.ct-black-mode body #wbwStageContainer .wbw-word-box.playing [class*="ar"],
-html.ct-black-mode body #wbwStageContainer .wbw-word-box.ct-w-now [class*="ar"] {
+/* Mot arabe actif (.wbw-ar) : flash champagne chaud, ZERO #38bdf8 / #7dd3fc / #f0f9ff */
+html.ct-black-mode body #wbwStageContainer .wbw-word-box.playing .wbw-ar,
+html.ct-black-mode body #wbwStageContainer .wbw-word-box.ct-w-now .wbw-ar,
+html.ct-black-mode body .wbw-word-box.playing .wbw-ar {
   color: #fff8e6 !important;
   filter: none !important;
   text-shadow:
-    0 0 8px rgba(255, 246, 220, 0.56),
-    0 0 22px rgba(234, 179, 8, 0.32) !important;
+    0 0 8px rgba(255, 246, 220, 0.54),
+    0 0 20px rgba(234, 179, 8, 0.30) !important;
   animation: ctOledAppleFlash 0.46s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
 }
-/* Glose francaise/traduite dans la case active : sable clair discret */
-html.ct-black-mode body #wbwStageContainer .wbw-word-box.playing > :not(:first-child),
-html.ct-black-mode body #wbwStageContainer .wbw-word-box.ct-w-now > :not(:first-child) {
+/* Traduction active (.wbw-tr) : sable clair mat (ECRASSE #93c5fd !important) */
+html.ct-black-mode body #wbwStageContainer .wbw-word-box.playing .wbw-tr,
+html.ct-black-mode body #wbwStageContainer .wbw-word-box.ct-w-now .wbw-tr,
+html.ct-black-mode body .wbw-word-box.playing .wbw-tr {
   color: #e6d5a8 !important;
+  border-top-color: rgba(203, 182, 134, 0.28) !important;
   text-shadow: none !important;
+  filter: none !important;
   animation: none !important;
 }
 

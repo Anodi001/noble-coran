@@ -1,5 +1,5 @@
 /* Service Worker Coran Tafsir — Navigations & redirections natives + assets toujours frais */
-const CACHE_NAME = 'coran-tafsir-pwa-v795886';
+const CACHE_NAME = 'coran-tafsir-pwa-v111361';
 
 self.addEventListener('install', () => {
   self.skipWaiting();
