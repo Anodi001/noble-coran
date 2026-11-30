@@ -586,7 +586,7 @@ let modeMotAMotActif = localStorage.getItem('coran_wbw_mode') === '1';
     };
 
     const QDC_RECITER_IDS = {
-      "Yasser_Ad-Dussary_128kbps": 97,
+      "Yasser_Ad-Dussary_128kbps": 174,
       "Alafasy_128kbps": 7,
       "Abdurrahmaan_As-Sudais_192kbps": 3,
       "Saood_ash-Shuraym_128kbps": 10,
@@ -1031,7 +1031,7 @@ let modeMotAMotActif = localStorage.getItem('coran_wbw_mode') === '1';
         vtCle = cleVt;
       }
       const vt = vtCache;
-      const ratioTemps = Math.min(0.999, Math.max(0, (mainAudioEl.currentTime + 0.22) / mainAudioEl.duration));
+      const ratioTemps = Math.min(0.999, Math.max(0, (mainAudioEl.currentTime + 0.12) / mainAudioEl.duration));
 
       if (vt && vt.segments && vt.segments.length > 0) {
         const audioDurMs = (mainAudioEl.duration && isFinite(mainAudioEl.duration)) ? mainAudioEl.duration * 1000 : 0;
@@ -3561,7 +3561,7 @@ let modeMotAMotActif = localStorage.getItem('coran_wbw_mode') === '1';
   }
 
   var MAP_NOMS_VERS_QDC = {
-    dosari: [97], dossari: [97], yasser: [97],
+    dosari: [174, 97], dossari: [97], yasser: [174, 97],
     afasy: [7], alafasy: [7], mishary: [7],
     sudais: [3], soudais: [3],
     shuraim: [10], shuraym: [10],
@@ -3876,7 +3876,7 @@ let modeMotAMotActif = localStorage.getItem('coran_wbw_mode') === '1';
         var vk = obtenirCleVerset();
         var t = aud.currentTime;
         var d = aud.duration;
-        var ratioDirect = Math.max(0, Math.min(0.9999, t / d));
+        var ratioDirect = Math.max(0, Math.min(0.9999, (t + 0.12) / d));
         var debutVoix = Math.min(0.15, d * 0.03);
         var finVoix = Math.max(debutVoix + 0.25, d - Math.min(0.28, d * 0.05));
         var ratioEstime = Math.max(0, Math.min(0.999, (t - debutVoix) / (finVoix - debutVoix)));
@@ -3950,7 +3950,7 @@ let modeMotAMotActif = localStorage.getItem('coran_wbw_mode') === '1';
         var el = items[m];
 
         var cibleElevation = lectureEnCours && m === idxEntier ? 1.0 : 0.0;
-        var omegaA = cibleElevation > energiesMots[m] ? 15.5 : 9.5;
+        var omegaA = cibleElevation > energiesMots[m] ? 19.5 : 10.5;
         var resSpringA = window.__aeSpringStep(energiesMots[m], _stA.velE[m], cibleElevation, omegaA, _dtA);
         energiesMots[m] = resSpringA[0];
         _stA.velE[m] = resSpringA[1];
