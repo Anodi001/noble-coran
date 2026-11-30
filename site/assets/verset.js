@@ -6664,7 +6664,7 @@ let modeMotAMotActif = localStorage.getItem('coran_wbw_mode') === '1';
 
   function isBlackMode(){ return document.documentElement.classList.contains('ct-black-mode'); }
 
-  function applyVersetAstres(){
+  function applyVersetMinimalOled(){
     if (_busyV) return;
     _busyV = true;
     try {
@@ -6674,29 +6674,20 @@ let modeMotAMotActif = localStorage.getItem('coran_wbw_mode') === '1';
       var moonWrap = document.getElementById('flatEarthMoon') || document.querySelector('.flat-earth-moon');
       if (black) {
         if (canvas) {
+          canvas.style.setProperty('display', 'block', 'important');
           canvas.style.setProperty('z-index', '2', 'important');
-          canvas.style.setProperty('opacity', '0.48', 'important');
-          canvas.style.setProperty('filter', 'grayscale(100%) contrast(1.50) brightness(1.35)', 'important');
+          canvas.style.setProperty('opacity', '0.45', 'important');
+          canvas.style.setProperty('filter', 'grayscale(100%) contrast(1.50) brightness(1.32)', 'important');
           canvas.style.setProperty('mix-blend-mode', 'screen', 'important');
         }
-        if (sunWrap) {
-          sunWrap.style.setProperty('z-index', '4', 'important');
-          sunWrap.style.setProperty('opacity', '0.36', 'important');
-          sunWrap.style.setProperty('border-radius', '50%', 'important');
-          sunWrap.style.setProperty('background', 'radial-gradient(circle, #000000 0%, #000000 58%, #1f0702 68%, #b45309 76%, rgba(180, 83, 9, 0.34) 86%, transparent 100%)', 'important');
-          sunWrap.style.setProperty('box-shadow', '0 0 22px 2px rgba(180, 83, 9, 0.30), 0 0 56px 12px rgba(124, 45, 18, 0.16)', 'important');
-          sunWrap.style.setProperty('filter', 'none', 'important');
-        }
-        if (moonWrap) {
-          moonWrap.style.setProperty('z-index', '4', 'important');
-          moonWrap.style.setProperty('opacity', '0.32', 'important');
-          moonWrap.style.setProperty('border-radius', '50%', 'important');
-          moonWrap.style.setProperty('background', 'radial-gradient(circle at 36% 36%, #6e1d1d 0%, #3b0f0f 48%, #170606 76%, rgba(0, 0, 0, 0) 100%)', 'important');
-          moonWrap.style.setProperty('box-shadow', '0 0 22px 4px rgba(153, 27, 27, 0.26), 0 0 52px 12px rgba(69, 10, 10, 0.16)', 'important');
-          moonWrap.style.setProperty('filter', 'none', 'important');
-        }
+        [sunWrap, moonWrap].forEach(function(el){
+          if (!el) return;
+          el.style.setProperty('display', 'none', 'important');
+          el.style.setProperty('opacity', '0', 'important');
+          el.style.setProperty('visibility', 'hidden', 'important');
+        });
       } else {
-        var props = ['background', 'box-shadow', 'filter', 'opacity', 'mix-blend-mode', 'z-index', 'border-radius'];
+        var props = ['background', 'box-shadow', 'filter', 'animation', 'opacity', 'mix-blend-mode', 'z-index', 'border-radius', 'display', 'visibility'];
         [canvas, sunWrap, moonWrap].forEach(function(el){
           if (!el) return;
           props.forEach(function(p){ el.style.removeProperty(p); });
@@ -6719,7 +6710,7 @@ let modeMotAMotActif = localStorage.getItem('coran_wbw_mode') === '1';
   }
 
   function mount(){
-    applyVersetAstres();
+    applyVersetMinimalOled();
     if (document.getElementById('ctNightToggleBtn') || !document.body) return;
     var btn = document.createElement('button');
     btn.type = 'button';
@@ -6730,12 +6721,12 @@ let modeMotAMotActif = localStorage.getItem('coran_wbw_mode') === '1';
       var nextOn = !isBlackMode();
       document.documentElement.classList.toggle('ct-black-mode', nextOn);
       try { localStorage.setItem(STORAGE_KEY, nextOn ? '1' : '0'); } catch(e){}
-      applyVersetAstres();
+      applyVersetMinimalOled();
       renderBtn(btn);
     });
     document.body.appendChild(btn);
     renderBtn(btn);
-    setTimeout(applyVersetAstres, 300);
+    setTimeout(applyVersetMinimalOled, 300);
   }
 
   if (document.readyState === 'loading') {
