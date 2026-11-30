@@ -3646,6 +3646,19 @@ let modeMotAMotActif = localStorage.getItem('coran_wbw_mode') === '1';
                 }
               }
               if (valides.length > 0 && maxMs > minMs) {
+                /* CT_ANTIBLIP_V61 : corrige les faux sauts QDC (<850ms) juste avant une reprise vocale (ex: 2:17) */
+                for (var bi = 1; bi < valides.length - 1; bi++) {
+                  var bPrev = valides[bi - 1], bCur = valides[bi], bNext = valides[bi + 1];
+                  if (bCur.wordIndex > bPrev.wordIndex && bNext.wordIndex < bCur.wordIndex && (bCur.t2 - bCur.t1) < 850) {
+                    var bLater = false;
+                    for (var bk = bi + 1; bk < valides.length; bk++) {
+                      if (valides[bk].wordIndex === bCur.wordIndex) { bLater = true; break; }
+                    }
+                    if (bLater) {
+                      bCur.wordIndex = bNext.wordIndex > 0 ? (bNext.wordIndex - 1) : bPrev.wordIndex;
+                    }
+                  }
+                }
                 var baseFrom = (typeof vt.timestamp_from === "number" && vt.timestamp_from <= minMs) ? vt.timestamp_from : minMs;
                 var baseTo = (typeof vt.timestamp_to === "number" && vt.timestamp_to >= maxMs) ? vt.timestamp_to : maxMs;
                 var span = Math.max(1, baseTo - baseFrom);
