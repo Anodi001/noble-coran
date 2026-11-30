@@ -11,9 +11,7 @@
     try { if (localStorage.getItem('corantafsir_oled_night') === '1') document.documentElement.classList.add('ct-black-mode'); } catch(e){}
   </script>
   <style>
-    :root {
-      color-scheme: dark;
-    }
+    :root { color-scheme: dark; }
     * { box-sizing: border-box; }
     body {
       margin: 0;
@@ -21,8 +19,8 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Plus Jakarta Sans", Arial, sans-serif;
       background: radial-gradient(circle at top, #0b1c33 0%, #040a14 55%, #02050a 100%);
       color: #e2e8f0;
-      line-height: 1.68;
-      padding: 18px 16px 40px 16px;
+      line-height: 1.75;
+      padding: 16px 18px 48px 18px;
     }
     html.ct-black-mode body {
       background: #000000 !important;
@@ -32,228 +30,398 @@
       max-width: 960px;
       margin: 0 auto;
     }
+    .inst-top-meta {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 6px;
+      margin: 0 auto 14px auto;
+    }
+    .inst-lang-btn {
+      background: transparent;
+      border: 1px solid rgba(148, 163, 184, 0.20);
+      color: #94a3b8;
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .inst-lang-btn.active {
+      background: rgba(56, 189, 248, 0.14);
+      border-color: rgba(56, 189, 248, 0.36);
+      color: #ffffff;
+    }
+    html.ct-black-mode .inst-lang-btn {
+      border-color: rgba(255, 255, 255, 0.12) !important;
+      color: #71717a !important;
+    }
+    html.ct-black-mode .inst-lang-btn.active {
+      background: #14120d !important;
+      border-color: rgba(203, 182, 134, 0.38) !important;
+      color: #e6d5a8 !important;
+    }
     main.inst-card {
-      background: rgba(7, 16, 30, 0.86);
-      border: 1px solid rgba(125, 211, 252, 0.20);
+      background: rgba(7, 16, 30, 0.80);
+      border: 1px solid rgba(148, 163, 184, 0.16);
       border-radius: 18px;
-      padding: 32px 28px;
-      margin: 18px 0 24px 0;
+      padding: 38px 36px;
+      margin: 12px 0 24px 0;
     }
     html.ct-black-mode main.inst-card {
       background: #070709 !important;
-      border-color: rgba(255, 255, 255, 0.09) !important;
+      border-color: rgba(255, 255, 255, 0.08) !important;
     }
     .inst-badge {
       display: inline-block;
-      padding: 5px 12px;
+      padding: 4px 11px;
       border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      background: rgba(56, 189, 248, 0.14);
-      border: 1px solid rgba(56, 189, 248, 0.34);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      background: rgba(56, 189, 248, 0.10);
+      border: 1px solid rgba(56, 189, 248, 0.26);
       color: #bae6fd;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
     html.ct-black-mode .inst-badge {
-      background: #14120d !important;
-      border-color: rgba(203, 182, 134, 0.34) !important;
-      color: #e6d5a8 !important;
+      background: rgba(203, 182, 134, 0.08) !important;
+      border-color: rgba(203, 182, 134, 0.28) !important;
+      color: #d8c69a !important;
     }
     h1 {
-      margin: 0 0 14px 0;
-      font-size: clamp(1.45rem, 3vw, 2rem);
-      line-height: 1.25;
+      margin: 0 0 18px 0;
+      font-size: clamp(1.45rem, 3vw, 1.95rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.26;
       color: #f8fafc;
+      max-width: 44ch;
     }
     h2 {
-      margin: 26px 0 10px 0;
-      font-size: 1.18rem;
+      margin: 30px 0 12px 0;
+      font-size: 1.12rem;
+      font-weight: 600;
       color: #7dd3fc;
     }
-    html.ct-black-mode h2 {
-      color: #cbb686 !important;
+    html.ct-black-mode h2 { color: #cbb686 !important; }
+    main.inst-card p {
+      margin: 0 0 16px 0;
+      color: #cbd5e1;
+      max-width: 72ch;
     }
-    p { margin: 0 0 14px 0; color: #cbd5e1; }
-    ul { margin: 0 0 16px 0; padding-left: 20px; color: #cbd5e1; }
-    li { margin-bottom: 8px; }
+    html.ct-black-mode main.inst-card p { color: #a1a1aa !important; }
+    main.inst-card ul {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 0 0 20px 0;
+      padding-left: 20px;
+      color: #cbd5e1;
+      max-width: 72ch;
+    }
+    html.ct-black-mode main.inst-card ul { color: #a1a1aa !important; }
+    main.inst-card[dir="rtl"] ul {
+      padding-left: 0;
+      padding-right: 20px;
+    }
+    main.inst-card li { margin: 0; line-height: 1.68; }
+    main.inst-card strong { color: #f4f4f5; }
     .info-box {
-      padding: 18px 20px;
+      padding: 20px 22px;
       border-radius: 14px;
-      background: rgba(15, 23, 42, 0.72);
-      border: 1px solid rgba(148, 163, 184, 0.22);
-      margin: 18px 0;
+      background: rgba(15, 23, 42, 0.62);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      margin: 22px 0;
+      line-height: 1.8;
     }
     html.ct-black-mode .info-box {
-      background: #0d0d11 !important;
-      border-color: rgba(255, 255, 255, 0.09) !important;
+      background: #0c0c10 !important;
+      border-color: rgba(255, 255, 255, 0.08) !important;
     }
     .mail-highlight {
       display: inline-block;
-      font-size: 1.12rem;
-      font-weight: 800;
+      font-size: 1.08rem;
+      font-weight: 700;
       color: #38bdf8;
       text-decoration: none;
       margin-top: 4px;
     }
-    html.ct-black-mode .mail-highlight {
-      color: #e6d5a8 !important;
-    }
+    html.ct-black-mode .mail-highlight { color: #e6d5a8 !important; }
     .mail-highlight:hover { text-decoration: underline; }
     .news-item {
-      padding: 18px 20px;
+      padding: 20px 22px;
       border-radius: 14px;
-      background: rgba(15, 23, 42, 0.65);
-      border: 1px solid rgba(148, 163, 184, 0.18);
-      margin-bottom: 14px;
+      background: rgba(15, 23, 42, 0.56);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      margin-bottom: 16px;
     }
     html.ct-black-mode .news-item {
       background: #0c0c10 !important;
-      border-color: rgba(255, 255, 255, 0.08) !important;
+      border-color: rgba(255, 255, 255, 0.07) !important;
     }
     .news-date {
       display: inline-block;
-      font-size: 0.76rem;
+      font-size: 0.72rem;
       font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
       color: #eab308;
       margin-bottom: 6px;
     }
-    html.ct-black-mode .news-date {
-      color: #cbb686 !important;
-    }
-    .news-item h2 { margin: 0 0 8px 0; font-size: 1.08rem; color: #f8fafc; }
+    html.ct-black-mode .news-date { color: #cbb686 !important; }
+    .news-item h2 { margin: 0 0 8px 0; font-size: 1.06rem; color: #f8fafc; }
+    .news-item p { margin: 0; }
     
-/* CT_ADGRANTS_V1_START */
+/* CT_ADGRANTS_V3_START */
+#ctNightToggleBtn {
+  position: fixed !important;
+  top: 12px !important;
+  right: 14px !important;
+  left: auto !important;
+  z-index: 999999 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  height: 32px !important;
+  padding: 0 11px !important;
+  border-radius: 999px !important;
+  background: rgba(7, 16, 30, 0.88) !important;
+  border: 1px solid rgba(234, 179, 8, 0.36) !important;
+  color: #e2e8f0 !important;
+  -webkit-text-fill-color: #e2e8f0 !important;
+  font-family: inherit !important;
+  font-size: 0.72rem !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+  white-space: nowrap !important;
+  cursor: pointer !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  box-sizing: border-box !important;
+}
+#ctNightToggleBtn svg {
+  width: 13px !important;
+  height: 13px !important;
+  flex-shrink: 0 !important;
+  color: #eab308 !important;
+}
+html.ct-black-mode #ctNightToggleBtn {
+  background: #0d0d10 !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+  color: #cbb686 !important;
+  -webkit-text-fill-color: #cbb686 !important;
+  box-shadow: none !important;
+}
+html.ct-black-mode #ctNightToggleBtn svg {
+  color: #cbb686 !important;
+}
+
+/* Top Navigation ultra-epuree (1 seule ligne, zero grosse boite lourde) */
 .ct-asso-nav {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   justify-content: space-between;
-  gap: 10px 18px;
-  max-width: 1120px;
-  margin: 0 auto 14px auto;
-  padding: 10px 16px;
-  border-radius: 14px;
-  background: rgba(7, 16, 30, 0.78);
-  border: 1px solid rgba(125, 211, 252, 0.18);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  gap: 12px 20px;
+  max-width: 1080px;
+  width: 100%;
+  margin: 0 auto 18px auto;
+  padding: 10px 4px 12px 4px;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+  border-radius: 0;
   box-sizing: border-box;
 }
 .ct-asso-brand {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 9px;
+  min-width: 0;
   color: #f1f5f9;
   text-decoration: none;
-  font-size: 0.84rem;
-  font-weight: 700;
-  letter-spacing: 0.01em;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.ct-asso-brand:hover {
+  color: #ffffff;
+}
+.ct-asso-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #38bdf8;
+  flex-shrink: 0;
 }
 .ct-asso-badge {
-  display: inline-block;
-  font-size: 0.68rem;
-  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
   padding: 2px 8px;
   border-radius: 999px;
-  background: rgba(56, 189, 248, 0.14);
-  border: 1px solid rgba(56, 189, 248, 0.30);
+  background: rgba(56, 189, 248, 0.10);
+  border: 1px solid rgba(56, 189, 248, 0.24);
   color: #bae6fd;
   white-space: nowrap;
 }
 .ct-asso-links {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
-  gap: 6px 14px;
+  gap: 2px 6px;
+  flex-shrink: 0;
 }
 .ct-asso-links a {
-  color: #cbd5e1;
+  color: rgba(203, 213, 225, 0.84);
   text-decoration: none;
-  font-size: 0.84rem;
-  font-weight: 600;
-  padding: 4px 8px;
+  font-size: 0.79rem;
+  font-weight: 500;
+  padding: 5px 10px;
   border-radius: 8px;
-  transition: color 0.18s ease, background 0.18s ease;
+  white-space: nowrap;
+  transition: color 0.16s ease, background 0.16s ease, border-color 0.16s ease;
 }
 .ct-asso-links a:hover,
 .ct-asso-links a:focus-visible {
   color: #ffffff;
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.06);
   outline: none;
 }
 .ct-asso-links a.ct-nav-cta {
-  background: rgba(56, 189, 248, 0.16);
-  border: 1px solid rgba(56, 189, 248, 0.36);
-  color: #e0f2fe;
+  margin-left: 4px;
   padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.30);
+  color: #e0f2fe;
+  font-weight: 600;
 }
+.ct-asso-links a.ct-nav-cta:hover {
+  background: rgba(56, 189, 248, 0.22);
+  color: #ffffff;
+}
+
+/* Micro-ligne editoriale discrete sous le titre Hero (zero boite lourde, 100% visible above-the-fold) */
+.ct-hero-asso-sub {
+  max-width: 780px;
+  margin: 6px auto 14px auto;
+  padding: 0 12px;
+  text-align: center;
+  font-size: 0.79rem;
+  line-height: 1.5;
+  color: rgba(203, 213, 225, 0.78);
+  letter-spacing: 0.005em;
+}
+.ct-hero-asso-sub a {
+  color: #7dd3fc;
+  text-decoration: none;
+  font-weight: 600;
+  margin-left: 4px;
+  white-space: nowrap;
+}
+.ct-hero-asso-sub a:hover {
+  text-decoration: underline;
+}
+
+/* Section Mission & Actualites 2026 (en bas de page, harmonisee au design system du site) */
 .ct-asso-mission-section {
-  max-width: 1120px;
-  margin: 42px auto 26px auto;
-  padding: 26px 24px;
+  max-width: 1080px;
+  margin: 54px auto 22px auto;
+  padding: 32px 30px;
   border-radius: 18px;
-  background: rgba(7, 16, 30, 0.82);
-  border: 1px solid rgba(125, 211, 252, 0.18);
+  background: rgba(7, 16, 30, 0.76);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   color: #e2e8f0;
   text-align: left;
   box-sizing: border-box;
 }
+.ct-asso-mission-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-bottom: 14px;
+}
 .ct-asso-mission-kicker {
   display: inline-block;
-  font-size: 0.74rem;
+  font-size: 0.70rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.09em;
   color: #7dd3fc;
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
 .ct-asso-mission-section h2 {
-  margin: 0 0 12px 0;
-  font-size: 1.35rem;
-  line-height: 1.35;
+  margin: 0;
+  font-size: 1.28rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
   color: #f8fafc;
 }
-.ct-asso-mission-section p {
-  margin: 0 0 14px 0;
-  font-size: 0.94rem;
-  line-height: 1.65;
-  color: #cbd5e1;
+.ct-asso-mission-section > p {
+  margin: 0 0 22px 0;
+  font-size: 0.91rem;
+  line-height: 1.7;
+  color: rgba(203, 213, 225, 0.88);
+  max-width: 74ch;
 }
 .ct-asso-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 14px;
-  margin: 18px 0 20px 0;
+  margin: 0 0 24px 0;
 }
 .ct-asso-card {
-  padding: 15px 16px;
-  border-radius: 13px;
-  background: rgba(15, 23, 42, 0.65);
-  border: 1px solid rgba(148, 163, 184, 0.18);
+  padding: 18px 18px;
+  border-radius: 14px;
+  background: rgba(15, 23, 42, 0.56);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  transition: border-color 0.18s ease, transform 0.18s ease;
+}
+.ct-asso-card:hover {
+  border-color: rgba(148, 163, 184, 0.30);
+  transform: translateY(-1px);
 }
 .ct-asso-card .ct-card-date {
   display: inline-block;
-  font-size: 0.72rem;
+  font-size: 0.69rem;
   font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   color: #eab308;
-  margin-bottom: 6px;
+  margin-bottom: 8px;
 }
 .ct-asso-card h3 {
-  margin: 0 0 6px 0;
-  font-size: 0.96rem;
-  color: #f1f5f9;
+  margin: 0 0 7px 0;
+  font-size: 0.93rem;
+  font-weight: 600;
+  line-height: 1.38;
+  color: #f8fafc;
 }
 .ct-asso-card p {
   margin: 0;
-  font-size: 0.85rem;
-  line-height: 1.55;
-  color: #cbd5e1;
+  font-size: 0.82rem;
+  line-height: 1.58;
+  color: rgba(203, 213, 225, 0.82);
 }
 .ct-asso-cta-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px 12px;
-  margin-top: 16px;
+  align-items: center;
+  gap: 10px;
 }
 .ct-btn-primary,
 .ct-btn-secondary {
@@ -261,157 +429,251 @@
   align-items: center;
   justify-content: center;
   gap: 6px;
-  padding: 10px 16px;
+  padding: 9px 16px;
   border-radius: 10px;
-  font-size: 0.86rem;
-  font-weight: 700;
+  font-size: 0.82rem;
+  font-weight: 600;
   text-decoration: none;
-  transition: transform 0.15s ease, background 0.18s ease, border-color 0.18s ease;
+  transition: transform 0.15s ease, background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
 }
 .ct-btn-primary {
-  background: #0284c7;
+  background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
   color: #ffffff;
-  border: 1px solid #38bdf8;
+  border: 1px solid rgba(125, 211, 252, 0.45);
 }
 .ct-btn-primary:hover {
-  background: #0369a1;
+  filter: brightness(1.08);
   transform: translateY(-1px);
 }
 .ct-btn-secondary {
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(255, 255, 255, 0.04);
   color: #e2e8f0;
-  border: 1px solid rgba(148, 163, 184, 0.28);
+  border: 1px solid rgba(148, 163, 184, 0.22);
 }
 .ct-btn-secondary:hover {
-  background: rgba(255, 255, 255, 0.10);
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(148, 163, 184, 0.36);
   transform: translateY(-1px);
 }
+
+/* Footer minimaliste et digne */
 .ct-asso-footer {
-  max-width: 1120px;
-  margin: 18px auto 34px auto;
-  padding: 22px 24px;
+  max-width: 1080px;
+  margin: 14px auto 40px auto;
+  padding: 22px 20px;
   border-radius: 16px;
-  background: rgba(4, 10, 20, 0.88);
-  border: 1px solid rgba(148, 163, 184, 0.16);
-  color: #cbd5e1;
-  font-size: 0.84rem;
-  line-height: 1.6;
+  background: rgba(4, 10, 20, 0.65);
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  color: #94a3b8;
+  font-size: 0.80rem;
+  line-height: 1.65;
   text-align: center;
   box-sizing: border-box;
 }
-.ct-asso-footer strong {
-  color: #f8fafc;
+.ct-asso-footer-title {
+  color: #f1f5f9;
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  margin-bottom: 2px;
 }
 .ct-asso-footer-links {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 8px 18px;
+  gap: 6px 18px;
   margin: 12px 0;
 }
 .ct-asso-footer-links a {
-  color: #93c5fd;
+  color: #cbd5e1;
   text-decoration: none;
-  font-weight: 600;
+  font-weight: 500;
+  transition: color 0.16s ease;
 }
 .ct-asso-footer-links a:hover {
-  text-decoration: underline;
   color: #ffffff;
+  text-decoration: underline;
 }
 .ct-asso-footer-meta {
-  font-size: 0.79rem;
-  color: #94a3b8;
+  font-size: 0.76rem;
+  color: #64748b;
   margin: 6px 0 0 0;
 }
 
-/* Adaptation 100% OLED Noir Pur (#000000) sans bleu/cyan */
-html.ct-black-mode .ct-asso-nav,
+/* Support RTL arabe */
+[dir="rtl"].ct-asso-mission-section { text-align: right; }
+
+/* =====================================================================
+   THEME OLED NOIR PUR (#000000) — CHAMPAGNE #cbb686, ZERO BLEU / CYAN
+   ===================================================================== */
+html.ct-black-mode .ct-asso-nav {
+  background: transparent !important;
+  border-bottom-color: rgba(255, 255, 255, 0.08) !important;
+}
+html.ct-black-mode .ct-asso-dot {
+  background: #cbb686 !important;
+}
+html.ct-black-mode .ct-asso-brand {
+  color: #f4f4f5 !important;
+}
+html.ct-black-mode .ct-asso-badge {
+  background: rgba(203, 182, 134, 0.08) !important;
+  border-color: rgba(203, 182, 134, 0.26) !important;
+  color: #d8c69a !important;
+}
+html.ct-black-mode .ct-asso-links a {
+  color: #a1a1aa !important;
+}
+html.ct-black-mode .ct-asso-links a:hover {
+  color: #ffffff !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+}
+html.ct-black-mode .ct-asso-links a.ct-nav-cta {
+  background: #14120d !important;
+  border-color: rgba(203, 182, 134, 0.34) !important;
+  color: #e6d5a8 !important;
+}
+html.ct-black-mode .ct-asso-links a.ct-nav-cta:hover {
+  background: #1d1911 !important;
+  color: #fff8e6 !important;
+}
+html.ct-black-mode .ct-hero-asso-sub {
+  color: #8e8e93 !important;
+}
+html.ct-black-mode .ct-hero-asso-sub a {
+  color: #cbb686 !important;
+}
 html.ct-black-mode .ct-asso-mission-section,
 html.ct-black-mode .ct-asso-footer {
   background: #070709 !important;
-  border-color: rgba(255, 255, 255, 0.09) !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
 }
 html.ct-black-mode .ct-asso-card {
   background: #0c0c10 !important;
-  border-color: rgba(255, 255, 255, 0.08) !important;
+  border-color: rgba(255, 255, 255, 0.07) !important;
 }
-html.ct-black-mode .ct-asso-badge,
-html.ct-black-mode .ct-asso-links a.ct-nav-cta {
-  background: #14120d !important;
-  border-color: rgba(203, 182, 134, 0.32) !important;
-  color: #e6d5a8 !important;
+html.ct-black-mode .ct-asso-card:hover {
+  border-color: rgba(203, 182, 134, 0.28) !important;
 }
 html.ct-black-mode .ct-asso-mission-kicker,
-html.ct-black-mode .ct-asso-card .ct-card-date,
-html.ct-black-mode .ct-asso-footer-links a {
+html.ct-black-mode .ct-asso-card .ct-card-date {
   color: #cbb686 !important;
 }
+html.ct-black-mode .ct-asso-mission-section > p,
+html.ct-black-mode .ct-asso-card p {
+  color: #a1a1aa !important;
+}
 html.ct-black-mode .ct-btn-primary {
-  background: #1a1711 !important;
+  background: #1b1811 !important;
   border-color: rgba(203, 182, 134, 0.44) !important;
   color: #fff8e6 !important;
 }
 html.ct-black-mode .ct-btn-secondary {
-  background: #111115 !important;
-  border-color: rgba(255, 255, 255, 0.14) !important;
-  color: #e4e4e7 !important;
+  background: #101014 !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+  color: #d4d4d8 !important;
 }
-@media (max-width: 768px) {
+html.ct-black-mode .ct-asso-footer-links a {
+  color: #cbb686 !important;
+}
+html.ct-black-mode .ct-asso-footer-meta {
+  color: #71717a !important;
+}
+/* Harmonisation finition OLED sur l'onglet Miracles (supprime le liseret cyan) */
+html.ct-black-mode .miracle-tab-btn {
+  border-color: rgba(203, 182, 134, 0.34) !important;
+}
+
+/* Responsive propre */
+@media (max-width: 1360px) {
   .ct-asso-nav {
-    padding: 9px 12px;
-    padding-right: 78px;
-  }
-  .ct-asso-mission-section,
-  .ct-asso-footer {
-    padding: 18px 15px;
+    margin-top: 34px;
   }
 }
-/* CT_ADGRANTS_V1_END */
+@media (max-width: 860px) {
+  .ct-asso-nav {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 12px;
+    padding: 8px 4px 10px 4px;
+    margin-top: 34px;
+  }
+  .ct-asso-links {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 6px;
+  }
+  .ct-asso-grid {
+    grid-template-columns: 1fr;
+  }
+  .ct-asso-mission-section {
+    padding: 22px 18px;
+  }
+  .ct-asso-footer {
+    padding: 18px 14px;
+  }
+  #ctNightToggleBtn {
+    top: max(8px, env(safe-area-inset-top)) !important;
+    right: 10px !important;
+    height: 28px !important;
+    padding: 0 9px !important;
+    font-size: 0.68rem !important;
+  }
+}
+/* CT_ADGRANTS_V3_END */
 
     @media (max-width: 640px) {
-      main.inst-card { padding: 22px 16px; }
+      main.inst-card { padding: 24px 18px; }
     }
   </style>
 </head>
 <body>
   <div class="page-wrap">
-    <nav class="ct-asso-nav" aria-label="Navigation principale de l'association">
+    <nav class="ct-asso-nav" id="ctAssoNav" aria-label="Navigation principale de l'association">
       <a href="/" class="ct-asso-brand">
-        <span>Institut Numérique Culture, Langues &amp; Textes</span>
-        <span class="ct-asso-badge">Association Loi 1901</span>
+        <span class="ct-asso-dot" aria-hidden="true"></span>
+        <span data-ct-i18n="brandShort">Institut Numérique</span>
+        <span class="ct-asso-badge" data-ct-i18n="badge1901">Loi 1901 · Sans pub</span>
       </a>
       <div class="ct-asso-links">
-        <a href="/">Accueil</a>
-        <a href="/a-propos">Notre mission</a>
-        <a href="/actualites">Actualités 2026</a>
-        <a href="/mentions-legales">Mentions légales</a>
-        <a href="/contact" class="ct-nav-cta" style="color:#ffffff;text-decoration:underline;text-underline-offset:4px;">Nous contacter</a>
+        <a href="/" data-ct-i18n="navHome">Accueil</a>
+        <a href="/a-propos" data-ct-i18n="navMission">Notre mission</a>
+        <a href="/actualites" data-ct-i18n="navNews">Actualités 2026</a>
+        <a href="/mentions-legales" data-ct-i18n="navLegal">Mentions</a>
+        <a href="/contact" class="ct-nav-cta" style="color:#ffffff;font-weight:600;" data-ct-i18n="navContact">Contact</a>
       </div>
     </nav>
 
-    <main class="inst-card">
+    <div class="inst-top-meta" aria-label="Langue / Language">
+      <button type="button" class="inst-lang-btn active" data-inst-lang="fr">FR</button>
+      <button type="button" class="inst-lang-btn" data-inst-lang="en">EN</button>
+      <button type="button" class="inst-lang-btn" data-inst-lang="es">ES</button>
+      <button type="button" class="inst-lang-btn" data-inst-lang="ar">AR</button>
+    </div>
+
+    <main class="inst-card" id="instMainCard">
       
-      <span class="inst-badge">Contact officiel &amp; Contributions</span>
-      <h1>Contactez notre Institut</h1>
-      <p>
+      <span class="inst-badge" data-ct-i18n="pBadge">Contact officiel &amp; Contributions</span>
+      <h1 data-ct-i18n="pTitle">Contactez notre Institut</h1>
+      <p data-ct-i18n="pIntro">
         Vous avez une question sur notre mission éducative, souhaitez signaler une coquille linguistique, proposer une amélioration d'accessibilité ou contribuer bénévolement au portail <strong>corantafsir.com</strong> ?
         Notre équipe associative vous répond directement par courriel.
       </p>
 
       <div class="info-box" style="text-align:center;">
-        <div style="font-size:0.86rem;color:#94a3b8;margin-bottom:4px;">Courriel officiel de l'association :</div>
+        <div style="font-size:0.84rem;color:#94a3b8;margin-bottom:4px;" data-ct-i18n="pMailLabel">Courriel officiel de l'association :</div>
         <a href="mailto:contact@corantafsir.com" class="mail-highlight">contact@corantafsir.com</a>
-        <div style="font-size:0.82rem;color:#94a3b8;margin-top:8px;">Délai moyen de réponse : 48 à 72 heures ouvrées.</div>
+        <div style="font-size:0.80rem;color:#94a3b8;margin-top:8px;" data-ct-i18n="pDelay">Délai moyen de réponse : 48 à 72 heures ouvrées.</div>
       </div>
 
-      <h2>Pour quels motifs nous écrire ?</h2>
-      <ul>
+      <h2 data-ct-i18n="pH2Reasons">Pour quels motifs nous écrire ?</h2>
+      <ul data-ct-i18n="pListReasons">
         <li><strong>Questions pédagogiques &amp; linguistiques :</strong> demandes d'informations sur les traductions, les commentaires (Tafsir) ou les outils d'étude mot-à-mot.</li>
         <li><strong>Signalement d'erreur ou support technique :</strong> signaler un problème d'affichage mobile, un lien cassé ou un décalage audio sur un verset.</li>
-        <li><strong>Bénévolat &amp; partenariats éducatifs :</strong> relecture linguistique, traduction, accessibilité numérique ou collaborations avec des établissements et associations culturelles.</li>
-        <li><strong>Demandes institutionnelles &amp; légales :</strong> communication de l'adresse postale complète du siège social, demandes liées aux données personnelles ou à la presse.</li>
+        <li><strong>Bénévolat &amp; partenariats éducatifs :</strong> relecture linguistique, traduction, accessibilité numérique ou collaborations culturelles.</li>
+        <li><strong>Demandes institutionnelles &amp; légales :</strong> communication de l'adresse postale complète du siège social, RGPD ou presse.</li>
       </ul>
 
       <div class="info-box">
@@ -421,28 +683,153 @@ html.ct-black-mode .ct-btn-secondary {
       </div>
 
       <div class="ct-asso-cta-row">
-        <a href="mailto:contact@corantafsir.com?subject=Contact%20Institut%20-%20corantafsir.com" class="ct-btn-primary">Envoyer un e-mail à l'Institut</a>
-        <a href="/a-propos" class="ct-btn-secondary">Découvrir notre mission</a>
-        <a href="/" class="ct-btn-secondary">Retour à la bibliothèque</a>
+        <a href="mailto:contact@corantafsir.com?subject=Contact%20Institut%20-%20corantafsir.com" class="ct-btn-primary" data-ct-i18n="pCta1">Envoyer un e-mail à l'Institut</a>
+        <a href="/a-propos" class="ct-btn-secondary" data-ct-i18n="pCta2">Découvrir notre mission</a>
+        <a href="/" class="ct-btn-secondary" data-ct-i18n="pCta3">Retour à la bibliothèque</a>
       </div>
   
     </main>
 
-    <footer class="ct-asso-footer" role="contentinfo">
-      <div><strong>INSTITUT NUMÉRIQUE CULTURE, LANGUES ET TEXTES FONDAMENTAUX</strong></div>
-      <div>Association déclarée Loi 1901 à but non lucratif • Portail éducatif gratuit, sans publicité commerciale</div>
+    <footer class="ct-asso-footer" id="ctAssoFooter" role="contentinfo">
+      <div class="ct-asso-footer-title">INSTITUT NUMÉRIQUE CULTURE, LANGUES ET TEXTES FONDAMENTAUX</div>
+      <div data-ct-i18n="footerSub">Association déclarée Loi 1901 à but non lucratif • Portail éducatif gratuit, sans publicité commerciale</div>
       <nav class="ct-asso-footer-links" aria-label="Liens institutionnels">
-        <a href="/">Accueil</a>
-        <a href="/a-propos">À propos &amp; Mission</a>
-        <a href="/actualites">Actualités 2026</a>
-        <a href="/contact">Contact &amp; Bénévolat</a>
-        <a href="/mentions-legales">Mentions légales &amp; Confidentialité</a>
+        <a href="/" data-ct-i18n="navHome">Accueil</a>
+        <a href="/a-propos" data-ct-i18n="footerAbout">À propos &amp; Mission</a>
+        <a href="/actualites" data-ct-i18n="navNews">Actualités 2026</a>
+        <a href="/contact" data-ct-i18n="footerContact">Contact &amp; Bénévolat</a>
+        <a href="/mentions-legales" data-ct-i18n="footerLegal">Mentions légales &amp; Confidentialité</a>
       </nav>
-      <p class="ct-asso-footer-meta">
+      <p class="ct-asso-footer-meta" data-ct-i18n="footerMeta">
         RNA : W343035331 • SIRET : 13288669800019 • Siège : Montpellier (34000), France (adresse postale complète communiquée sur demande) •
         Contact : <a href="mailto:contact@corantafsir.com" style="color:inherit;text-decoration:underline;">contact@corantafsir.com</a>
       </p>
     </footer>
   </div>
+
+  <script>
+  (function(){
+    var STORAGE_OLED = 'corantafsir_oled_night';
+    var SHARED_I18N = {
+      fr: {
+        brandShort: "Institut Numérique",
+        badge1901: "Loi 1901 · Sans pub",
+        navHome: "Accueil",
+        navMission: "Notre mission",
+        navNews: "Actualités 2026",
+        navLegal: "Mentions",
+        navContact: "Contact",
+        footerSub: "Association déclarée Loi 1901 à but non lucratif • Portail éducatif gratuit, sans publicité commerciale",
+        footerAbout: "À propos & Mission",
+        footerContact: "Contact & Bénévolat",
+        footerLegal: "Mentions légales & Confidentialité",
+        footerMeta: "RNA : W343035331 • SIRET : 13288669800019 • Siège : Montpellier (34000), France (adresse postale complète communiquée sur demande) • Contact : <a href=\"mailto:contact@corantafsir.com\" style=\"color:inherit;text-decoration:underline;\">contact@corantafsir.com</a>"
+      },
+      en: {
+        brandShort: "Digital Institute",
+        badge1901: "Nonprofit · Ad-Free",
+        navHome: "Home",
+        navMission: "Our Mission",
+        navNews: "2026 Updates",
+        navLegal: "Legal",
+        navContact: "Contact",
+        footerSub: "Registered French Nonprofit Association (Loi 1901) • Free educational portal, zero commercial advertising",
+        footerAbout: "About & Mission",
+        footerContact: "Contact & Volunteering",
+        footerLegal: "Legal Notice & Privacy",
+        footerMeta: "RNA: W343035331 • SIRET: 13288669800019 • Headquarters: Montpellier (34000), France (full postal address available upon request) • Contact: <a href=\"mailto:contact@corantafsir.com\" style=\"color:inherit;text-decoration:underline;\">contact@corantafsir.com</a>"
+      },
+      es: {
+        brandShort: "Instituto Digital",
+        badge1901: "Sin lucro · Sin anuncios",
+        navHome: "Inicio",
+        navMission: "Misión",
+        navNews: "Noticias 2026",
+        navLegal: "Aviso legal",
+        navContact: "Contacto",
+        footerSub: "Asociación francesa sin ánimo de lucro (Ley 1901) • Portal educativo gratuito, sin publicidad comercial",
+        footerAbout: "Acerca de y Misión",
+        footerContact: "Contacto y Voluntariado",
+        footerLegal: "Aviso legal y Privacidad",
+        footerMeta: "RNA: W343035331 • SIRET: 13288669800019 • Sede: Montpellier (34000), Francia (dirección postal completa bajo solicitud) • Contacto: <a href=\"mailto:contact@corantafsir.com\" style=\"color:inherit;text-decoration:underline;\">contact@corantafsir.com</a>"
+      },
+      ar: {
+        brandShort: "المعهد الرقمي",
+        badge1901: "غير ربحية · بدون إعلانات",
+        navHome: "الرئيسية",
+        navMission: "رسالتنا",
+        navNews: "مستجدات 2026",
+        navLegal: "قانوني",
+        navContact: "تواصل",
+        footerSub: "جمعية فرنسية غير ربحية (قانون 1901) • بوابة تعليمية مجانية بدون إعلانات تجارية",
+        footerAbout: "من نحن والرسالة",
+        footerContact: "اتصل بنا والتطوع",
+        footerLegal: "الشروط القانونية والخصوصية",
+        footerMeta: "RNA: W343035331 • SIRET: 13288669800019 • المقر: مونبلييه (34000)، فرنسا (العنوان البريدي الكامل يُتاح عند الطلب) • البريد: <a href=\"mailto:contact@corantafsir.com\" style=\"color:inherit;text-decoration:underline;\">contact@corantafsir.com</a>"
+      }
+    };
+    var PAGE_I18N = {"fr":{"pBadge":"Contact officiel & Contributions","pTitle":"Contactez notre Institut","pIntro":"Vous avez une question sur notre mission éducative, souhaitez signaler une coquille linguistique, proposer une amélioration d'accessibilité ou contribuer bénévolement au portail <strong>corantafsir.com</strong> ? Notre équipe associative vous répond directement par courriel.","pMailLabel":"Courriel officiel de l'association :","pDelay":"Délai moyen de réponse : 48 à 72 heures ouvrées.","pH2Reasons":"Pour quels motifs nous écrire ?","pListReasons":"<li><strong>Questions pédagogiques &amp; linguistiques :</strong> demandes d'informations sur les traductions, les commentaires (Tafsir) ou les outils d'étude mot-à-mot.</li><li><strong>Signalement d'erreur ou support technique :</strong> signaler un problème d'affichage mobile, un lien cassé ou un décalage audio sur un verset.</li><li><strong>Bénévolat &amp; partenariats éducatifs :</strong> relecture linguistique, traduction, accessibilité numérique ou collaborations culturelles.</li><li><strong>Demandes institutionnelles &amp; légales :</strong> communication de l'adresse postale complète du siège social, RGPD ou presse.</li>","pCta1":"Envoyer un e-mail à l'Institut","pCta2":"Découvrir notre mission","pCta3":"Retour à la bibliothèque"},"en":{"pBadge":"Official Contact & Contributions","pTitle":"Contact Our Institute","pIntro":"Have a question about our educational mission, want to report a linguistic typo, suggest an accessibility improvement, or volunteer for <strong>corantafsir.com</strong>? Reach out directly by email.","pMailLabel":"Official association email:","pDelay":"Average response time: 48 to 72 business hours.","pH2Reasons":"How can we help?","pListReasons":"<li><strong>Educational &amp; Linguistic Inquiries:</strong> questions about translations, Tafsir commentaries, or word-by-word tools.</li><li><strong>Bug Reports &amp; Technical Support:</strong> report a mobile layout issue, broken link, or verse audio sync discrepancy.</li><li><strong>Volunteering &amp; Partnerships:</strong> proofreading, translation, accessibility, or educational collaborations.</li><li><strong>Institutional &amp; Legal Requests:</strong> full postal headquarters address on request, privacy (GDPR), or press.</li>","pCta1":"Email the Institute","pCta2":"Discover Our Mission","pCta3":"Back to the Library"},"es":{"pBadge":"Contacto oficial y Contribuciones","pTitle":"Contacta con nuestro Instituto","pIntro":"¿Tienes preguntas sobre nuestra misión educativa, deseas señalar un error lingüístico o colaborar como voluntario en <strong>corantafsir.com</strong>? Escríbenos directamente.","pMailLabel":"Correo oficial de la asociación:","pDelay":"Tiempo medio de respuesta: 48 a 72 horas laborables.","pH2Reasons":"¿Por qué motivos escribirnos?","pListReasons":"<li><strong>Consultas pedagógicas y lingüísticas:</strong> dudas sobre traducciones, Tafsir o herramientas palabra por palabra.</li><li><strong>Soporte técnico:</strong> informar de un error visual móvil, enlace roto o desfase de audio.</li><li><strong>Voluntariado y colaboraciones:</strong> revisión lingüística, traducción o accesibilidad.</li><li><strong>Consultas institucionales y legales:</strong> dirección postal completa bajo solicitud o privacidad.</li>","pCta1":"Enviar un correo al Instituto","pCta2":"Descubrir nuestra misión","pCta3":"Volver a la biblioteca"},"ar":{"pBadge":"التواصل الرسمي والمساهمة","pTitle":"تواصل مع معهدنا","pIntro":"هل لديك سؤال حول رسالتنا التعليمية أو ترغب في الإبلاغ عن خطأ لغوي أو تقني أو التطوع لدعم بوابة <strong>corantafsir.com</strong>؟ يسعدنا تواصلك معنا عبر البريد الإلكتروني.","pMailLabel":"البريد الإلكتروني الرسمي للجمعية:","pDelay":"متوسط مدة الرد: من 48 إلى 72 ساعة عمل.","pH2Reasons":"موضوعات التواصل","pListReasons":"<li><strong>الاستفسارات التعليمية واللغوية:</strong> حول الترجمات والتفسير وأدوات الدراسة كلمة بكلمة.</li><li><strong>الدعم التقني:</strong> الإبلاغ عن خلل في العرض على الهاتف أو رابط معطل أو مزامنة صوتية.</li><li><strong>التطوع والشراكات الثقافية:</strong> التدقيق اللغوي والترجمة وتحسين إمكانية الوصول.</li><li><strong>الطلبات المؤسسية والقانونية:</strong> طلب العنوان البريدي الكامل للمقر أو الاستفسارات القانونية.</li>","pCta1":"إرسال رسالة إلى المعهد","pCta2":"اكتشف رسالتنا","pCta3":"العودة إلى المكتبة"}};
+    var currentLang = 'fr';
+
+    function isBlack() { return document.documentElement.classList.contains('ct-black-mode'); }
+
+    function renderOledBtn(btn) {
+      if (!btn) return;
+      var on = isBlack();
+      var lblOn = ({ fr: 'Mode normal', en: 'Normal mode', es: 'Modo normal', ar: 'الوضع العادي' })[currentLang] || 'Mode normal';
+      var lblOff = ({ fr: 'Mode noir', en: 'Pure black', es: 'Modo negro', ar: 'وضع أسود' })[currentLang] || 'Mode noir';
+      var moon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+      var sun = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>';
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.innerHTML = (on ? sun : moon) + '<span>' + (on ? lblOn : lblOff) + '</span>';
+    }
+
+    function applyLang(lg) {
+      currentLang = SHARED_I18N[lg] ? lg : 'fr';
+      try { localStorage.setItem('ct_asso_lang', currentLang); } catch(e){}
+      document.documentElement.lang = currentLang;
+      var shared = SHARED_I18N[currentLang];
+      var pagePack = PAGE_I18N[currentLang] || {};
+      document.querySelectorAll('[data-ct-i18n]').forEach(function(el){
+        var k = el.getAttribute('data-ct-i18n');
+        if (pagePack[k] != null) el.innerHTML = pagePack[k];
+        else if (shared[k] != null) el.innerHTML = shared[k];
+      });
+      var rtl = currentLang === 'ar';
+      ['ctAssoNav', 'instMainCard', 'ctAssoFooter'].forEach(function(id){
+        var el = document.getElementById(id);
+        if (el) el.setAttribute('dir', rtl ? 'rtl' : 'ltr');
+      });
+      document.querySelectorAll('[data-inst-lang]').forEach(function(b){
+        b.classList.toggle('active', b.getAttribute('data-inst-lang') === currentLang);
+      });
+      renderOledBtn(document.getElementById('ctNightToggleBtn'));
+    }
+
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.id = 'ctNightToggleBtn';
+    btn.className = 'notranslate';
+    btn.setAttribute('translate', 'no');
+    btn.addEventListener('click', function(){
+      var next = !isBlack();
+      document.documentElement.classList.toggle('ct-black-mode', next);
+      try { localStorage.setItem(STORAGE_OLED, next ? '1' : '0'); } catch(e){}
+      renderOledBtn(btn);
+    });
+    document.body.appendChild(btn);
+
+    document.querySelectorAll('[data-inst-lang]').forEach(function(b){
+      b.addEventListener('click', function(){ applyLang(b.getAttribute('data-inst-lang')); });
+    });
+
+    var initLang = 'fr';
+    try {
+      var saved = localStorage.getItem('ct_asso_lang') || localStorage.getItem('coran_lang') || '';
+      if (SHARED_I18N[saved]) initLang = saved;
+    } catch(e){}
+    applyLang(initLang);
+  })();
+  </script>
 </body>
 </html>
