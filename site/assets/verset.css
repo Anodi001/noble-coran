@@ -2229,3 +2229,125 @@ body.wbw-fullscreen-mode .verse-stage .wbw-trans {
     padding: 5px 9px !important;
   }
 }
+
+/* CT_NIGHT_OLED_V1_START */
+#ctNightToggleBtn {
+  position: fixed; top: 12px; right: 14px; z-index: 99999;
+  display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; border-radius: 999px;
+  background: rgba(7, 16, 30, 0.88); border: 1px solid rgba(234, 179, 8, 0.38); color: #e2e8f0;
+  font-family: inherit; font-size: 0.74rem; font-weight: 700; cursor: pointer;
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.42);
+  transition: all 0.2s ease; user-select: none;
+}
+#ctNightToggleBtn svg { width: 14px; height: 14px; flex-shrink: 0; color: #eab308; }
+#ctNightToggleBtn:hover { border-color: rgba(234, 179, 8, 0.78); color: #fde68a; }
+
+html.ct-black-mode,
+html.ct-black-mode body {
+  background: #000000 !important;
+  background-color: #000000 !important;
+  background-image: none !important;
+  color: #d4d4d8 !important;
+}
+
+/* Etoiles blanches douces + Eclipse discrete en page de lecture */
+html.ct-black-mode .cosmos-exterior-wrapper {
+  display: block !important; visibility: visible !important;
+  background: #000000 !important; background-image: none !important;
+}
+html.ct-black-mode #fullPageSkyCanvas {
+  display: block !important; visibility: visible !important; z-index: 2 !important;
+  opacity: 0.48 !important;
+  filter: grayscale(100%) contrast(1.50) brightness(1.35) !important;
+  mix-blend-mode: screen !important;
+}
+html.ct-black-mode .flat-earth-sun,
+html.ct-black-mode #flatEarthSun {
+  display: block !important; visibility: visible !important; z-index: 4 !important; opacity: 0.36 !important;
+  border-radius: 50% !important;
+  background: radial-gradient(circle, #000000 0%, #000000 58%, #1f0702 68%, #b45309 76%, rgba(180, 83, 9, 0.34) 86%, transparent 100%) !important;
+  border: 1px solid rgba(217, 119, 6, 0.42) !important;
+  box-shadow: 0 0 22px 2px rgba(180, 83, 9, 0.30), 0 0 56px 12px rgba(124, 45, 18, 0.16) !important;
+  filter: none !important;
+}
+html.ct-black-mode .flat-earth-sun > *,
+html.ct-black-mode #flatEarthSun > * { opacity: 0 !important; visibility: hidden !important; }
+
+html.ct-black-mode .flat-earth-moon,
+html.ct-black-mode #flatEarthMoon {
+  display: block !important; visibility: visible !important; z-index: 4 !important; opacity: 0.32 !important;
+  border-radius: 50% !important;
+  background: radial-gradient(circle at 36% 36%, #6e1d1d 0%, #3b0f0f 48%, #170606 76%, rgba(0, 0, 0, 0) 100%) !important;
+  border: 1px solid rgba(185, 28, 28, 0.32) !important;
+  box-shadow: 0 0 22px 4px rgba(153, 27, 27, 0.26), 0 0 52px 12px rgba(69, 10, 10, 0.16) !important;
+  filter: none !important;
+}
+html.ct-black-mode .flat-earth-moon > *,
+html.ct-black-mode #flatEarthMoon > * { opacity: 0 !important; visibility: hidden !important; }
+
+html.ct-black-mode #ctNightToggleBtn {
+  background: #0d0d0f !important; border: 1px solid rgba(203, 182, 134, 0.24) !important;
+  color: #b4b4bc !important; box-shadow: none !important; backdrop-filter: none !important;
+}
+html.ct-black-mode #ctNightToggleBtn svg { color: #d97706 !important; }
+
+html.ct-black-mode header,
+html.ct-black-mode main,
+html.ct-black-mode section,
+html.ct-black-mode article,
+html.ct-black-mode nav,
+html.ct-black-mode footer,
+html.ct-black-mode [class*="card"],
+html.ct-black-mode [class*="box"],
+html.ct-black-mode [class*="panel"],
+html.ct-black-mode [class*="verset"],
+html.ct-black-mode [class*="ayah"],
+html.ct-black-mode [class*="tafsir"],
+html.ct-black-mode [class*="player"],
+html.ct-black-mode [class*="toolbar"],
+html.ct-black-mode [class*="bar"] {
+  background-image: none !important; box-shadow: none !important;
+  backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+}
+
+html.ct-black-mode [class*="card"],
+html.ct-black-mode [class*="verset-block"],
+html.ct-black-mode [class*="verset-box"],
+html.ct-black-mode [class*="ayah-card"],
+html.ct-black-mode [class*="tafsir"],
+html.ct-black-mode .guide-box,
+html.ct-black-mode .panel,
+html.ct-black-mode .box {
+  background-color: #09090b !important; border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+html.ct-black-mode [class*="player"],
+html.ct-black-mode [class*="sticky"],
+html.ct-black-mode header {
+  background-color: rgba(5, 5, 6, 0.96) !important; border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+html.ct-black-mode h1, html.ct-black-mode h2, html.ct-black-mode h3, html.ct-black-mode h4 {
+  color: #dcdce0 !important; -webkit-text-fill-color: #dcdce0 !important; text-shadow: none !important; filter: none !important;
+}
+html.ct-black-mode p, html.ct-black-mode li,
+html.ct-black-mode [class*="translation"], html.ct-black-mode [class*="trad"], html.ct-black-mode [class*="tafsir"] {
+  color: #c8c8d0 !important; text-shadow: none !important;
+}
+html.ct-black-mode [class*="arabic"], html.ct-black-mode [class*="ar-text"],
+html.ct-black-mode [class*="quran-text"], html.ct-black-mode [dir="rtl"], html.ct-black-mode [lang="ar"] {
+  color: #e2d5b8 !important; -webkit-text-fill-color: #e2d5b8 !important; text-shadow: none !important;
+}
+html.ct-black-mode button:not(#ctNightToggleBtn), html.ct-black-mode select, html.ct-black-mode input {
+  background-color: #111114 !important; background-image: none !important;
+  border-color: rgba(255, 255, 255, 0.12) !important; color: #d4d4d8 !important; box-shadow: none !important;
+}
+html.ct-black-mode a { color: #cbb686 !important; text-shadow: none !important; }
+html.ct-black-mode [class*="wbw"]:hover, html.ct-black-mode [class*="word"]:hover {
+  background-color: #18181b !important; color: #f0e2c2 !important;
+}
+@media (max-width: 600px) {
+  #ctNightToggleBtn { top: 8px; right: 8px; height: 32px; padding: 0 9px; font-size: 0.70rem; }
+}
+/* CT_NIGHT_OLED_V1_END */
+

@@ -6649,3 +6649,100 @@ let modeMotAMotActif = localStorage.getItem('coran_wbw_mode') === '1';
     attacherArretAuto: attacherArretAuto
   };
 })();
+
+/* CT_NIGHT_OLED_JS_V1_START */
+(function(){
+  if (window.__ctOledVersetMounted) return;
+  window.__ctOledVersetMounted = true;
+  var STORAGE_KEY = 'corantafsir_oled_night';
+  var _busyV = false;
+  try {
+    if (localStorage.getItem(STORAGE_KEY) === '1') {
+      document.documentElement.classList.add('ct-black-mode');
+    }
+  } catch(e){}
+
+  function isBlackMode(){ return document.documentElement.classList.contains('ct-black-mode'); }
+
+  function applyVersetAstres(){
+    if (_busyV) return;
+    _busyV = true;
+    try {
+      var black = isBlackMode();
+      var canvas = document.getElementById('fullPageSkyCanvas');
+      var sunWrap = document.getElementById('flatEarthSun') || document.querySelector('.flat-earth-sun');
+      var moonWrap = document.getElementById('flatEarthMoon') || document.querySelector('.flat-earth-moon');
+      if (black) {
+        if (canvas) {
+          canvas.style.setProperty('z-index', '2', 'important');
+          canvas.style.setProperty('opacity', '0.48', 'important');
+          canvas.style.setProperty('filter', 'grayscale(100%) contrast(1.50) brightness(1.35)', 'important');
+          canvas.style.setProperty('mix-blend-mode', 'screen', 'important');
+        }
+        if (sunWrap) {
+          sunWrap.style.setProperty('z-index', '4', 'important');
+          sunWrap.style.setProperty('opacity', '0.36', 'important');
+          sunWrap.style.setProperty('border-radius', '50%', 'important');
+          sunWrap.style.setProperty('background', 'radial-gradient(circle, #000000 0%, #000000 58%, #1f0702 68%, #b45309 76%, rgba(180, 83, 9, 0.34) 86%, transparent 100%)', 'important');
+          sunWrap.style.setProperty('box-shadow', '0 0 22px 2px rgba(180, 83, 9, 0.30), 0 0 56px 12px rgba(124, 45, 18, 0.16)', 'important');
+          sunWrap.style.setProperty('filter', 'none', 'important');
+        }
+        if (moonWrap) {
+          moonWrap.style.setProperty('z-index', '4', 'important');
+          moonWrap.style.setProperty('opacity', '0.32', 'important');
+          moonWrap.style.setProperty('border-radius', '50%', 'important');
+          moonWrap.style.setProperty('background', 'radial-gradient(circle at 36% 36%, #6e1d1d 0%, #3b0f0f 48%, #170606 76%, rgba(0, 0, 0, 0) 100%)', 'important');
+          moonWrap.style.setProperty('box-shadow', '0 0 22px 4px rgba(153, 27, 27, 0.26), 0 0 52px 12px rgba(69, 10, 10, 0.16)', 'important');
+          moonWrap.style.setProperty('filter', 'none', 'important');
+        }
+      } else {
+        var props = ['background', 'box-shadow', 'filter', 'opacity', 'mix-blend-mode', 'z-index', 'border-radius'];
+        [canvas, sunWrap, moonWrap].forEach(function(el){
+          if (!el) return;
+          props.forEach(function(p){ el.style.removeProperty(p); });
+        });
+      }
+    } finally {
+      _busyV = false;
+    }
+  }
+
+  function renderBtn(btn){
+    var on = isBlackMode();
+    var lang = (document.documentElement.lang || 'fr').toLowerCase().slice(0, 2);
+    var lblOn = { fr:'Mode normal', en:'Normal', es:'Normal', ar:'عادي', de:'Normal', it:'Normale', id:'Normal', ru:'Обычный' }[lang] || 'Mode normal';
+    var lblOff = { fr:'Mode noir', en:'Pure black', es:'Modo negro', ar:'أسود', de:'Schwarz', it:'Nero', id:'Hitam', ru:'Чёрный' }[lang] || 'Mode noir';
+    var moon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+    var sun = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>';
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.innerHTML = (on ? sun : moon) + '<span>' + (on ? lblOn : lblOff) + '</span>';
+  }
+
+  function mount(){
+    applyVersetAstres();
+    if (document.getElementById('ctNightToggleBtn') || !document.body) return;
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.id = 'ctNightToggleBtn';
+    btn.className = 'notranslate';
+    btn.setAttribute('translate', 'no');
+    btn.addEventListener('click', function(){
+      var nextOn = !isBlackMode();
+      document.documentElement.classList.toggle('ct-black-mode', nextOn);
+      try { localStorage.setItem(STORAGE_KEY, nextOn ? '1' : '0'); } catch(e){}
+      applyVersetAstres();
+      renderBtn(btn);
+    });
+    document.body.appendChild(btn);
+    renderBtn(btn);
+    setTimeout(applyVersetAstres, 300);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mount);
+  } else {
+    mount();
+  }
+})();
+/* CT_NIGHT_OLED_JS_V1_END */
+
