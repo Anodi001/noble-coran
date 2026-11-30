@@ -256,4 +256,4 @@ writeSafe(workerPath, worker);
 
 const nbRecits = Object.keys(data.recits).length;
 const nbVersets = Object.values(data.recits).reduce((acc, r) => acc + (Array.isArray(r.versets) ? r.versets.length : 1), 0);
-console.log(`✅ Lot 1 (Al-Baqarah) intégré ! Total actuel : ${nbRecits} récits Sahīh couvrant ${nbVersets} versets en 8 langues.`);
+console.log(`✅ Lot 1 (Al-Baqarah) intégré ! Total actuel : ${nbRecits} récits Sahīh couvrant ${nbVersets} versets en 8 langues.`);vvvvvvvvvvv

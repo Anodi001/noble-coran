@@ -1054,6 +1054,214 @@ html body #btnLangRuV77.active-ext-v77 {
   letter-spacing: 0.01em !important;
 }
 
+
+/* KHATM_UI_V3_CARD */
+#khatmPlannerWidgetV77 {
+  max-width: 780px !important;
+  margin: 18px auto 6px auto !important;
+  padding: 0 !important;
+  border-top: none !important;
+  text-align: start !important;
+}
+.kv3-card {
+  background: linear-gradient(155deg, rgba(9, 20, 36, 0.94) 0%, rgba(4, 11, 21, 0.97) 100%);
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  border-radius: 20px;
+  padding: 18px 22px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+.kv3-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+  font-size: 0.74rem;
+  color: #94a3b8;
+}
+.kv3-plan {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(56, 189, 248, 0.08);
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  color: #cbd5e1;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.73rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+.kv3-plan:hover,
+.kv3-plan.open {
+  background: rgba(56, 189, 248, 0.18);
+  border-color: rgba(56, 189, 248, 0.55);
+  color: #ffffff;
+}
+.kv3-meta {
+  font-variant-numeric: tabular-nums;
+  color: #94a3b8;
+  font-weight: 500;
+}
+.kv3-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.kv3-info {
+  flex: 1;
+  min-width: 0;
+}
+.kv3-trow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+.kv3-surah {
+  font-size: 1.28rem;
+  font-weight: 800;
+  color: #f8fafc;
+  letter-spacing: -0.01em;
+}
+.kv3-badge {
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  color: #38bdf8;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.kv3-goal {
+  font-size: 0.82rem;
+  color: #94a3b8;
+  margin-bottom: 12px;
+}
+.kv3-goal strong {
+  color: #38bdf8;
+  font-weight: 600;
+}
+.kv3-track {
+  width: 100%;
+  height: 6px;
+  background: rgba(15, 23, 42, 0.95);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid rgba(56, 189, 248, 0.16);
+}
+.kv3-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #0ea5e9, #38bdf8, #34d399);
+  border-radius: 999px;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.45);
+  transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.kv3-acts {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex-shrink: 0;
+  min-width: 215px;
+}
+.kv3-pri {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #10b981 0%, #0ea5e9 100%);
+  color: #03131d !important;
+  font-size: 0.86rem;
+  font-weight: 800;
+  text-decoration: none !important;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(16, 185, 129, 0.25);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+}
+.kv3-pri:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+  box-shadow: 0 8px 22px rgba(14, 165, 233, 0.35);
+}
+.kv3-sec {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 0 14px;
+  border-radius: 11px;
+  background: rgba(56, 189, 248, 0.07);
+  border: 1px solid rgba(56, 189, 248, 0.26);
+  color: #cbd5e1 !important;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+.kv3-sec:hover {
+  background: rgba(56, 189, 248, 0.16);
+  border-color: rgba(56, 189, 248, 0.55);
+  color: #ffffff !important;
+}
+.kv3-set {
+  display: none;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(56, 189, 248, 0.14);
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.kv3-set.open {
+  display: flex;
+}
+.kv3-setl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.kv3-rst {
+  background: transparent;
+  border: 1px solid rgba(248, 113, 113, 0.28);
+  color: #fca5a5;
+  padding: 6px 12px;
+  border-radius: 10px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+.kv3-rst:hover {
+  background: rgba(239, 68, 68, 0.2);
+  border-color: rgba(248, 113, 113, 0.6);
+  color: #ffffff;
+}
+@media (max-width: 680px) {
+  .kv3-card { padding: 16px; border-radius: 18px; }
+  .kv3-top { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .kv3-main { flex-direction: column; align-items: stretch; gap: 14px; }
+  .kv3-acts { width: 100%; min-width: 0; }
+  .kv3-pri { width: 100%; min-height: 46px; }
+  .kv3-sec { width: 100%; min-height: 42px; }
+  .kv3-setl { width: 100%; }
+  .kv3-setl select { width: 100%; }
+}
+
+
+
+
+
 </style>
 <script id="script-master-v77">(function codeClientV77() {
   var LANGUES_EXT_SUPPORTEES = { de: 27, it: 153, id: 33, ru: 45 };
@@ -1697,30 +1905,114 @@ html body #btnLangRuV77.active-ext-v77 {
     var texteStatutFin = estTermine
       ? ('6236 / 6236 (100%) • ' + t.termine)
       : (versetsValides + ' / 6236 (' + pct + '%) • ~' + joursRestants + ' ' + t.jours);
+    var _stripEmo = function(s){
+      return String(s || '')
+        .replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, '')
+        .replace(/[\u2600-\u27BF\uFE0F]/g, '')
+        .replace(/^[:\s]+/, '')
+        .trim();
+    };
+    var _cleanOpts = function(hOpt){
+      return String(hOpt || '')
+        .replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, '')
+        .replace(/[\u2600-\u27BF\uFE0F]/g, '')
+        .replace(/>\s+/g, '>');
+    };
+    var _ordLbl = ord === 'revelation' ? _stripEmo(t.ordRev) : (ord === 'decroissant' ? _stripEmo(t.ordDesc) : _stripEmo(t.ordAsc));
+    var _planLbl = m + ' ' + (lang === 'en' ? (m === 1 ? 'Month' : 'Months') : 'Mois') + ' · ' + _ordLbl;
+    var _barW = estTermine ? 100 : Math.max(3, Number(pct));
+    var _prevW = typeof window.__khatmPrevBarW === 'number' ? window.__khatmPrevBarW : _barW;
+    var _isSetOpen = Boolean(window.__khatmSettingsOpen);
+    var _justDone = Boolean(window.__khatmValidatedUntil && Date.now() < window.__khatmValidatedUntil);
+    var _kickerMap = {
+      fr: 'Lecture en cours', en: 'Currently reading', es: 'Lectura actual',
+      ar: 'القراءة الحالية', de: 'Aktuelle Lektüre', it: 'Lettura in corso',
+      id: 'Bacaan saat ini', ru: 'Текущее чтение'
+    };
+    var _kickerTxt = _kickerMap[lang] || _kickerMap.fr;
+    var _resumeClean = _stripEmo(t.reprendre).replace(/[:\s]+$/, '');
+    var _validerClean = _stripEmo(t.validerEtape);
+    var _gearSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>';
+    var _metaHtml = estTermine
+      ? '<span class="kv5-meta-pct">100%</span><span>6 236 / 6 236 · ' + t.termine + '</span>'
+      : '<span>' + versetsValides + ' / 6 236</span><span class="kv5-meta-pct">' + pct + '%</span><span>~' + joursRestants + ' ' + t.jours + '</span>';
 
     widget.innerHTML =
-      '<div class="khatm-compact-row">' +
-        '<select class="khatm-reciter-select" data-khatm-sel="months">' + construireOptionsMoisKhatmV2(lang, m) + '</select>' +
-        '<select class="khatm-reciter-select" data-khatm-sel="order">' +
-          '<option value="revelation"' + (ord === "revelation" ? ' selected="selected"' : '') + '>' + t.ordRev + '</option>' +
-          '<option value="croissant"' + (ord === "croissant" ? ' selected="selected"' : '') + '>' + t.ordAsc + '</option>' +
-          '<option value="decroissant"' + (ord === "decroissant" ? ' selected="selected"' : '') + '>' + t.ordDesc + '</option>' +
-        '</select>' +
-        controlePositionHtml +
-        '<a href="' + urlReprise + '" class="khatm-btn-green-compact" data-khatm-act="resume" data-target-s="' + posInfo.s + '" data-target-v="' + posInfo.v + '">' +
-          t.reprendre + ' ' + nomSourateAct + ' (v.' + posInfo.v + ')' +
-        '</a>' +
-        '<button type="button" class="khatm-btn-cyan-compact" data-khatm-act="step-day">' +
-          t.validerEtape + ' (+' + vParJour + ')' +
-        '</button>' +
-        '<button type="button" class="khatm-btn-reset-mini" data-khatm-act="reset" title="Reset">' + t.reset + '</button>' +
-      '</div>' +
-      '<div class="khatm-mini-footer">' +
-        '<span class="khatm-stat-pill">' + t.posActuelle + ' <strong class="khatm-stat-pos">' + nomSourateAct + ' (' + posInfo.s + ':' + posInfo.v + ')</strong></span>' +
-        '<span class="khatm-stat-pill">' + t.objJour + ' <strong class="khatm-stat-goal">' + nomSourateCible + ' (' + cibleInfo.s + ':' + cibleInfo.v + ')</strong></span>' +
-        '<div class="khatm-mini-bar-wrap"><div class="khatm-mini-bar-fill" style="width:' + Math.max(2, Number(pct)) + '%;"></div></div>' +
-        '<span dir="ltr" class="khatm-stat-pct" style="display:inline-block;">' + texteStatutFin + '</span>' +
+      '<div class="kv5-card">' +
+        '<div class="kv5-top">' +
+          '<button type="button" class="kv5-plan-btn' + (_isSetOpen ? ' open' : '') + '" data-khatm-toggle="settings">' + _gearSvg + '<span>' + _planLbl + '</span></button>' +
+          '<div dir="ltr" class="kv5-meta">' + _metaHtml + '</div>' +
+        '</div>' +
+        '<div class="kv5-main">' +
+          '<div class="kv5-info">' +
+            '<div class="kv5-kicker"><span class="kv5-kicker-dot"></span><span>' + _kickerTxt + '</span></div>' +
+            '<div class="kv5-title-row">' +
+              '<span class="kv5-surah">' + nomSourateAct + '</span>' +
+              '<span class="kv5-badge">' + posInfo.s + ':' + posInfo.v + '</span>' +
+            '</div>' +
+            '<div class="kv5-goal">' + t.objJour + ' <strong>' + nomSourateCible + ' (' + cibleInfo.s + ':' + cibleInfo.v + ')</strong></div>' +
+            '<div class="kv5-track"><div class="kv5-fill" style="width:' + _prevW + '%;"></div></div>' +
+          '</div>' +
+          '<div class="kv5-acts">' +
+            '<a href="' + urlReprise + '" class="kv5-pri" data-khatm-act="resume" data-target-s="' + posInfo.s + '" data-target-v="' + posInfo.v + '">' + _resumeClean + ' · ' + posInfo.s + ':' + posInfo.v + ' →</a>' +
+            '<button type="button" class="kv5-sec' + (_justDone ? ' is-done' : '') + '" data-khatm-act="step-day">' + (_justDone ? ('✓ +' + vParJour) : (_validerClean + ' (+' + vParJour + ')')) + '</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="kv5-drawer' + (_isSetOpen ? ' open' : '') + '">' +
+          '<div class="kv5-drawer-inner">' +
+            '<div class="kv5-set">' +
+              '<div class="kv5-setl">' +
+                '<select class="khatm-reciter-select" data-khatm-sel="months">' + _cleanOpts(construireOptionsMoisKhatmV2(lang, m)) + '</select>' +
+                '<select class="khatm-reciter-select" data-khatm-sel="order">' +
+                  '<option value="revelation"' + (ord === 'revelation' ? ' selected="selected"' : '') + '>' + _stripEmo(t.ordRev) + '</option>' +
+                  '<option value="croissant"' + (ord === 'croissant' ? ' selected="selected"' : '') + '>' + _stripEmo(t.ordAsc) + '</option>' +
+                  '<option value="decroissant"' + (ord === 'decroissant' ? ' selected="selected"' : '') + '>' + _stripEmo(t.ordDesc) + '</option>' +
+                '</select>' +
+                _cleanOpts(controlePositionHtml) +
+              '</div>' +
+              '<button type="button" class="kv5-rst" data-khatm-act="reset" title="Reset">' + (_stripEmo(t.reset) || '↺') + '</button>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
       '</div>';
+
+    var _fillEl = widget.querySelector('.kv5-fill');
+    if (_fillEl) {
+      if (_prevW !== _barW) {
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () {
+            _fillEl.style.width = _barW + '%';
+          });
+        });
+      } else {
+        _fillEl.style.width = _barW + '%';
+      }
+      window.__khatmPrevBarW = _barW;
+    }
+
+    var _btnSet = widget.querySelector("[data-khatm-toggle='settings']");
+    var _boxDrawer = widget.querySelector('.kv5-drawer');
+    if (_btnSet && _boxDrawer) {
+      _btnSet.addEventListener('click', function () {
+        var nowOpen = _boxDrawer.classList.toggle('open');
+        _btnSet.classList.toggle('open', nowOpen);
+        window.__khatmSettingsOpen = nowOpen;
+      });
+    }
+
+    var _btnStep = widget.querySelector("[data-khatm-act='step-day']");
+    if (_btnStep) {
+      _btnStep.addEventListener('click', function () {
+        window.__khatmValidatedUntil = Date.now() + 1400;
+        setTimeout(function () {
+          var bNow = widget.querySelector("[data-khatm-act='step-day']");
+          if (bNow && bNow.classList.contains('is-done')) {
+            bNow.classList.remove('is-done');
+            bNow.textContent = _validerClean + ' (+' + vParJour + ')';
+          }
+        }, 1450);
+      });
+    }
 
     var selMonths = widget.querySelector("select[data-khatm-sel='months']");
     if (selMonths) {
@@ -4199,7 +4491,9 @@ html body #btnLangRuV77.active-ext-v77 {
         <button type="button" class="app-install-trigger" id="appInstallBtnEl" onclick="document.getElementById('appInstallModal').classList.add('open')">📲 Mettre le site en application sur téléphone (Safari / Android)</button>
         <a href="#" id="resumeReadingBtn" class="resume-reading-pill" onclick="sauvegarderConfigCiel()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span id="resumeTextSpan">Reprendre ma lecture</span></a>
       </div>
+          <div id="khatmPlannerWidgetV77" class="notranslate" translate="no"></div>
     </header>
+    <div class="ui-v4-guide-toggle-wrap" id="uiV4GuideToggleWrap"><button type="button" class="ui-v4-guide-toggle" id="uiV4GuideToggleBtn" aria-expanded="false"><span id="uiV4GuideToggleLabel">Mecquoise vs Médinoise</span><span class="ui-v4-chev">▾</span></button></div>
     <section class="revelation-guide-grid" id="guideGridEl">
       <div class="guide-box"><div class="guide-header"><h3 id="mecTitleEl">Qu'est-ce qu'une Sourate Mecquoise ?</h3><span class="revelation-pill mecquoise" id="mecPillEl">Mecquoise • 86 Sourates</span></div><p id="mecDescEl">Révélée au début de la révélation (avant l'Hégire), lorsque les croyants étaient encore peu nombreux à La Mecque : fonde l'Unicité pure d'Allah (Tawhid), les preuves de la foi, le Jugement dernier et l'histoire des Prophètes.</p></div>
       <div class="guide-box"><div class="guide-header"><h3 id="medTitleEl">Qu'est-ce qu'une Sourate Médinoise ?</h3><span class="revelation-pill medinoise" id="medPillEl">Médinoise • 28 Sourates</span></div><p id="medDescEl">Révélée après l'Hégire, lorsque les musulmans sont devenus nombreux, unis à Médine, victorieux lors des grandes batailles (comme Badr) et jusqu'à la conquête de La Mecque : détaille les adorations, les lois sociales et la justice.</p></div>
@@ -4734,6 +5028,721 @@ html body #btnLangRuV77.active-ext-v77 {
   html body .verse-stage [class*="ham_wasl"], html body .verse-stage [class*="slnt"] {
     color: #94a3b8 !important; text-shadow: none !important;
   }
+
+
+/* UI_DESIGN_V5_START */
+:root {
+  --v5-gold: #f3d078;
+  --v5-gold-soft: #f6e4b5;
+  --v5-cyan: #38bdf8;
+  --v5-emerald: #34d399;
+  --v5-glass: linear-gradient(155deg, rgba(13, 27, 48, 0.84) 0%, rgba(5, 13, 25, 0.94) 100%);
+  --v5-border: rgba(148, 163, 184, 0.16);
+  --v5-border-gold: rgba(243, 208, 120, 0.45);
+}
+
+html, body {
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Centrage propre sur grand ecran */
+.wrapper.interface-layer,
+*:has(> #guideGridEl) {
+  margin-left: auto !important;
+  margin-right: auto !important;
+  max-width: 1120px !important;
+  width: calc(100% - 32px) !important;
+  box-sizing: border-box !important;
+  position: relative;
+  z-index: 10;
+}
+
+/* Suppression totale du cadre residuel autour de header.hero (lune/soleil restent visibles) */
+header.hero,
+header.panneau-opaque-v77,
+header:has(#khatmPlannerWidgetV77),
+header:has(#appInstallBtnEl) {
+  position: relative !important;
+  background: transparent !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-radius: 20px !important; /* garde >= 12px pour trouverBoiteHeroPourInsertionInterne */
+  padding: 20px 8px 10px 8px !important;
+  margin-bottom: 6px !important;
+}
+header.hero::before,
+header.hero::after,
+header.panneau-opaque-v77::before,
+header.panneau-opaque-v77::after {
+  display: none !important;
+  content: none !important;
+  border: none !important;
+  background: none !important;
+}
+
+/* Basmala en or champagne lumineux + lisibilite du titre quand la lune passe derriere */
+.hero-ornament-top {
+  color: var(--v5-gold-soft) !important;
+  text-shadow: 0 2px 14px rgba(2, 6, 14, 0.9), 0 0 22px rgba(243, 208, 120, 0.32) !important;
+}
+#heroTitleEl {
+  filter: drop-shadow(0 4px 16px rgba(2, 6, 15, 0.92)) !important;
+}
+.hero-glow-line {
+  background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.55), rgba(243, 208, 120, 0.85), rgba(52, 211, 153, 0.55), transparent) !important;
+  height: 1px !important;
+  opacity: 0.85 !important;
+}
+
+/* Masquer le bouton PWA mobile sur ordinateur */
+@media (min-width: 769px) {
+  .hero-bottom-bar:has(#appInstallBtnEl),
+  div:has(> #appInstallBtnEl) {
+    display: none !important;
+  }
+}
+
+/* Barre de langues : capsule verre fumee sans doublons de drapeaux Windows */
+.lang-switcher-group,
+:has(> [data-lang]) {
+  background: rgba(7, 16, 30, 0.80) !important;
+  border: 1px solid rgba(148, 163, 184, 0.18) !important;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.07) !important;
+  padding: 4px !important;
+  user-select: none !important;
+}
+.lang-switcher-group > button > span:first-child:not(:only-child),
+:has(> [data-lang]) > button > span:first-child:not(:only-child),
+:has(> [data-lang]) > a > span:first-child:not(:only-child) {
+  display: none !important;
+}
+.lang-switcher-group > button,
+:has(> [data-lang]) > button,
+:has(> [data-lang]) > a {
+  padding: 5px 11px !important;
+  min-height: 30px !important;
+  font-size: 0.74rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.06em !important;
+  color: #94a3b8 !important;
+  border-radius: 999px !important;
+  transition: all 0.2s ease !important;
+}
+.lang-switcher-group > button:hover,
+:has(> [data-lang]) > button:hover,
+:has(> [data-lang]) > a:hover {
+  color: #f8fafc !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+}
+.lang-switcher-group > button.active,
+.lang-switcher-group > button.active-ext-v77,
+:has(> [data-lang]) > button.active,
+:has(> [data-lang]) > button.active-ext-v77 {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.28), rgba(14, 165, 233, 0.34)) !important;
+  border: 1px solid rgba(56, 189, 248, 0.55) !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
+}
+
+/* =========================================================
+   CARTE KHATM V5 — SANCTUARY GLASS (CLS = 0 + MICRO-ANIMATIONS)
+   ========================================================= */
+#khatmPlannerWidgetV77 {
+  max-width: 800px !important;
+  min-height: 174px !important;
+  margin: 18px auto 6px auto !important;
+  padding: 0 !important;
+  border: none !important;
+  background: transparent !important;
+  text-align: left !important;
+  user-select: none !important;
+}
+
+.kv5-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  padding: 20px 24px;
+  background:
+    radial-gradient(ellipse 65% 90% at 8% 0%, rgba(56, 189, 248, 0.14) 0%, transparent 62%),
+    radial-gradient(ellipse 52% 85% at 96% 100%, rgba(243, 208, 120, 0.11) 0%, transparent 60%),
+    linear-gradient(160deg, rgba(11, 24, 44, 0.90) 0%, rgba(4, 11, 22, 0.96) 100%);
+  border: 1px solid rgba(243, 208, 120, 0.20);
+  box-shadow:
+    0 20px 48px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(255, 255, 255, 0.03) inset,
+    0 1px 0 rgba(255, 255, 255, 0.12) inset;
+  backdrop-filter: blur(18px) saturate(135%);
+  -webkit-backdrop-filter: blur(18px) saturate(135%);
+}
+
+/* Liseret lumineux superieur cyan -> or champagne -> emeraude */
+.kv5-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.6), rgba(243, 208, 120, 0.88), rgba(52, 211, 153, 0.6), transparent);
+  pointer-events: none;
+}
+
+.kv5-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.kv5-plan-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  color: #cbd5e1;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.73rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.kv5-plan-btn svg {
+  width: 13px;
+  height: 13px;
+  color: var(--v5-gold);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.kv5-plan-btn:hover {
+  background: rgba(243, 208, 120, 0.12);
+  border-color: rgba(243, 208, 120, 0.45);
+  color: #ffffff;
+}
+.kv5-plan-btn.open {
+  background: rgba(56, 189, 248, 0.14);
+  border-color: rgba(56, 189, 248, 0.55);
+  color: #ffffff;
+}
+.kv5-plan-btn.open svg {
+  transform: rotate(65deg);
+}
+
+.kv5-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  color: #94a3b8;
+  font-weight: 500;
+}
+.kv5-meta-pct {
+  color: var(--v5-gold);
+  font-weight: 700;
+  background: rgba(243, 208, 120, 0.11);
+  border: 1px solid rgba(243, 208, 120, 0.28);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.kv5-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.kv5-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.kv5-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.67rem;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--v5-gold);
+  margin-bottom: 5px;
+  opacity: 0.94;
+}
+.kv5-kicker-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--v5-emerald);
+  box-shadow: 0 0 8px rgba(52, 211, 153, 0.9);
+}
+
+.kv5-title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+.kv5-surah {
+  font-size: 1.50rem;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  text-shadow: 0 2px 14px rgba(56, 189, 248, 0.20);
+}
+.kv5-badge {
+  background: linear-gradient(135deg, rgba(243, 208, 120, 0.20), rgba(56, 189, 248, 0.14));
+  border: 1px solid rgba(243, 208, 120, 0.46);
+  color: var(--v5-gold-soft);
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.kv5-goal {
+  font-size: 0.84rem;
+  color: #94a3b8;
+  margin-bottom: 14px;
+}
+.kv5-goal strong {
+  color: #e2e8f0;
+  font-weight: 600;
+}
+
+.kv5-track {
+  width: 100%;
+  height: 7px;
+  background: rgba(2, 8, 18, 0.88);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.7);
+}
+.kv5-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #0ea5e9 0%, #2dd4bf 52%, #f3d078 100%);
+  box-shadow: 0 0 14px rgba(45, 212, 191, 0.55);
+  transition: width 0.50s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.kv5-acts {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex-shrink: 0;
+  min-width: 228px;
+}
+
+.kv5-pri {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 46px;
+  padding: 0 20px;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #34d399 0%, #0ea5e9 100%);
+  color: #03131d !important;
+  font-size: 0.88rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+  text-decoration: none !important;
+  border: none;
+  cursor: pointer;
+  box-shadow:
+    0 10px 26px rgba(14, 165, 233, 0.34),
+    0 1px 0 rgba(255, 255, 255, 0.44) inset;
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, filter 0.18s ease;
+}
+.kv5-pri:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.07);
+  box-shadow:
+    0 14px 32px rgba(16, 185, 129, 0.40),
+    0 1px 0 rgba(255, 255, 255, 0.55) inset;
+}
+.kv5-pri:active {
+  transform: translateY(0) scale(0.99);
+}
+
+.kv5-sec {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 0 15px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  color: #e2e8f0 !important;
+  font-size: 0.79rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.kv5-sec:hover {
+  background: rgba(243, 208, 120, 0.11);
+  border-color: rgba(243, 208, 120, 0.48);
+  color: #ffffff !important;
+}
+.kv5-sec.is-done {
+  background: rgba(16, 185, 129, 0.24) !important;
+  border-color: rgba(52, 211, 153, 0.75) !important;
+  color: #6ee7b7 !important;
+  box-shadow: 0 0 16px rgba(16, 185, 129, 0.28);
+}
+
+/* Tiroir Reglages fluide (grid-template-rows) */
+.kv5-drawer {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease, margin-top 0.26s ease;
+  margin-top: 0;
+}
+.kv5-drawer.open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  margin-top: 16px;
+}
+.kv5-drawer-inner {
+  overflow: hidden;
+}
+.kv5-set {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 15px;
+  border-top: 1px solid rgba(148, 163, 184, 0.15);
+}
+.kv5-setl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+#khatmPlannerWidgetV77 select {
+  color-scheme: dark !important;
+  background-color: rgba(7, 17, 32, 0.96) !important;
+  border: 1px solid rgba(148, 163, 184, 0.26) !important;
+  border-radius: 10px !important;
+  height: 36px !important;
+  color: #f1f5f9 !important;
+  font-size: 0.78rem !important;
+  padding: 0 30px 0 12px !important;
+}
+#khatmPlannerWidgetV77 select:hover,
+#khatmPlannerWidgetV77 select:focus {
+  border-color: rgba(243, 208, 120, 0.58) !important;
+  box-shadow: 0 0 0 2px rgba(243, 208, 120, 0.15) !important;
+}
+.kv5-rst {
+  background: rgba(239, 68, 68, 0.08);
+  border: 1px solid rgba(248, 113, 113, 0.30);
+  color: #fca5a5;
+  padding: 7px 13px;
+  border-radius: 10px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+.kv5-rst:hover {
+  background: rgba(239, 68, 68, 0.24);
+  border-color: rgba(248, 113, 113, 0.65);
+  color: #ffffff;
+}
+
+/* =========================================================
+   ACCORDEON MECQUOISE / MEDINOISE FLUIDE
+   ========================================================= */
+.ui-v4-guide-toggle-wrap {
+  display: flex;
+  justify-content: center;
+  margin: 10px auto 12px auto;
+}
+.ui-v4-guide-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(9, 20, 38, 0.74);
+  border: 1px solid rgba(148, 163, 184, 0.20);
+  color: #cbd5e1;
+  padding: 7px 16px;
+  border-radius: 999px;
+  font-size: 0.77rem;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+  backdrop-filter: blur(10px);
+  transition: all 0.2s ease;
+}
+.ui-v4-guide-toggle:hover,
+.ui-v4-guide-toggle.is-open {
+  background: rgba(243, 208, 120, 0.11);
+  border-color: rgba(243, 208, 120, 0.44);
+  color: var(--v5-gold-soft);
+}
+.ui-v4-guide-toggle .ui-v4-chev {
+  display: inline-block;
+  font-size: 0.74rem;
+  color: var(--v5-gold);
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ui-v4-guide-toggle.is-open .ui-v4-chev {
+  transform: rotate(180deg);
+}
+
+#guideGridEl {
+  max-height: 0 !important;
+  opacity: 0 !important;
+  overflow: hidden !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  transform: translateY(-6px);
+  pointer-events: none;
+  transition: max-height 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease, transform 0.28s ease, margin 0.28s ease !important;
+}
+#guideGridEl.ui-v4-open {
+  max-height: 540px !important;
+  opacity: 1 !important;
+  margin-top: 4px !important;
+  margin-bottom: 20px !important;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+#guideGridEl .guide-box {
+  background: var(--v5-glass) !important;
+  border: 1px solid var(--v5-border) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+  backdrop-filter: blur(14px) !important;
+}
+
+/* =========================================================
+   DOCK D'ONGLETS DE TRI + BARRE DE RECHERCHE EDITORIALE
+   ========================================================= */
+.controls {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  align-items: center !important;
+  width: fit-content !important;
+  max-width: 100% !important;
+  margin: 10px auto 16px auto !important;
+  padding: 5px !important;
+  gap: 6px !important;
+  border-radius: 16px !important;
+  background: rgba(7, 17, 32, 0.82) !important;
+  border: 1px solid rgba(148, 163, 184, 0.18) !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+  backdrop-filter: blur(14px) !important;
+  user-select: none !important;
+}
+.controls .sort-btn {
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  border-radius: 12px !important;
+  color: #94a3b8 !important;
+  font-size: 0.80rem !important;
+  font-weight: 600 !important;
+  padding: 9px 15px !important;
+  box-shadow: none !important;
+  transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+.controls .sort-btn:hover {
+  color: #f8fafc !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  transform: none !important;
+}
+.controls .sort-btn.active {
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.26), rgba(16, 185, 129, 0.18)) !important;
+  border: 1px solid rgba(56, 189, 248, 0.48) !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 16px rgba(14, 165, 233, 0.20), inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
+}
+.controls .sort-btn.miracle-tab-btn {
+  color: #e6d5a8 !important;
+}
+.controls .sort-btn.miracle-tab-btn:hover,
+.controls .sort-btn.miracle-tab-btn.active {
+  background: linear-gradient(135deg, rgba(243, 208, 120, 0.22), rgba(217, 119, 6, 0.14)) !important;
+  border: 1px solid rgba(243, 208, 120, 0.55) !important;
+  color: var(--v5-gold-soft) !important;
+  box-shadow: 0 4px 16px rgba(243, 208, 120, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
+}
+
+/* Barre de recherche verre profond avec loupe doree integree */
+#searchInput.search-box {
+  display: block !important;
+  width: 100% !important;
+  max-width: 800px !important;
+  margin: 0 auto 24px auto !important;
+  min-height: 48px !important;
+  padding: 0 18px 0 46px !important;
+  border-radius: 15px !important;
+  color: #f8fafc !important;
+  font-size: 0.88rem !important;
+  background-color: rgba(7, 16, 30, 0.88) !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23f3d078' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cline x1='21' y1='21' x2='16.65' y2='16.65'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: 16px center !important;
+  background-size: 17px 17px !important;
+  border: 1px solid rgba(148, 163, 184, 0.22) !important;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.34), inset 0 2px 6px rgba(0, 0, 0, 0.35) !important;
+  backdrop-filter: blur(12px) !important;
+  box-sizing: border-box !important;
+  transition: all 0.2s ease !important;
+}
+#searchInput.search-box::placeholder {
+  color: #7c8ea6 !important;
+}
+#searchInput.search-box:hover {
+  border-color: rgba(243, 208, 120, 0.38) !important;
+}
+#searchInput.search-box:focus {
+  border-color: rgba(243, 208, 120, 0.68) !important;
+  background-color: rgba(9, 21, 38, 0.96) !important;
+  box-shadow: 0 0 0 3px rgba(243, 208, 120, 0.14), 0 12px 30px rgba(0, 0, 0, 0.45) !important;
+  outline: none !important;
+}
+
+/* =========================================================
+   GRILLE DES SOURATES — CARTES TACTILES LUXE + ALIGNEMENT YUNUS
+   ========================================================= */
+#grid {
+  gap: 14px !important;
+}
+
+#grid > * {
+  position: relative !important;
+  min-height: 98px !important;
+  padding: 16px 18px !important;
+  border-radius: 18px !important;
+  background: var(--v5-glass) !important;
+  border: 1px solid var(--v5-border) !important;
+  box-shadow:
+    0 8px 22px rgba(0, 0, 0, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.22s ease, background 0.22s ease !important;
+}
+
+/* Carte miracle (ex: 10. Yunus) : meme fond noble avec discret reflet or */
+#grid > *[class*="miracle"] {
+  background:
+    radial-gradient(ellipse 60% 80% at 100% 0%, rgba(243, 208, 120, 0.10) 0%, transparent 65%),
+    var(--v5-glass) !important;
+  border: 1px solid rgba(243, 208, 120, 0.24) !important;
+  box-shadow:
+    0 8px 22px rgba(0, 0, 0, 0.36),
+    inset 0 1px 0 rgba(243, 208, 120, 0.14) !important;
+}
+
+#grid > *:hover {
+  transform: translateY(-3px) !important;
+  border-color: var(--v5-border-gold) !important;
+  background:
+    radial-gradient(ellipse 75% 90% at 100% 0%, rgba(243, 208, 120, 0.12) 0%, transparent 65%),
+    linear-gradient(155deg, rgba(16, 34, 60, 0.93) 0%, rgba(7, 17, 33, 0.98) 100%) !important;
+  box-shadow:
+    0 16px 34px rgba(0, 0, 0, 0.54),
+    0 0 24px rgba(243, 208, 120, 0.10),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15) !important;
+}
+
+/* Badge numero de sourate (1er enfant) */
+#grid > * > :first-child {
+  background: linear-gradient(145deg, rgba(56, 189, 248, 0.16), rgba(10, 22, 42, 0.90)) !important;
+  border: 1px solid rgba(56, 189, 248, 0.30) !important;
+  border-radius: 12px !important;
+  color: #7dd3fc !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10) !important;
+  transition: all 0.22s ease !important;
+}
+#grid > *:hover > :first-child {
+  background: linear-gradient(145deg, rgba(243, 208, 120, 0.24), rgba(14, 165, 233, 0.18)) !important;
+  border-color: rgba(243, 208, 120, 0.62) !important;
+  color: var(--v5-gold-soft) !important;
+  box-shadow: 0 0 14px rgba(243, 208, 120, 0.22) !important;
+}
+
+/* Calligraphie arabe (dernier enfant) : or champagne lumineux, jamais coupee */
+#grid > * > :last-child {
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+  color: var(--v5-gold-soft) !important;
+  text-shadow: 0 2px 12px rgba(243, 208, 120, 0.18) !important;
+  transition: color 0.22s ease, text-shadow 0.22s ease !important;
+}
+#grid > *:hover > :last-child {
+  color: #fde68a !important;
+  text-shadow: 0 0 18px rgba(243, 208, 120, 0.45) !important;
+}
+
+/* Badges compacts sur 1 ligne (empeche 10. Yunus de passer sur 3 lignes) */
+#grid > * > div {
+  min-width: 0 !important;
+}
+#grid > * .revelation-pill {
+  font-size: 0.62rem !important;
+  padding: 2px 7px !important;
+  letter-spacing: 0.03em !important;
+  white-space: nowrap !important;
+}
+#grid > * .revelation-pill.miracle-pill,
+#grid > * [class*="miracle"] {
+  font-size: 0.59rem !important;
+  padding: 2px 6px !important;
+  border-radius: 999px !important;
+  white-space: nowrap !important;
+  border: 1px solid rgba(243, 208, 120, 0.42) !important;
+  background: rgba(243, 208, 120, 0.10) !important;
+  color: var(--v5-gold) !important;
+  box-shadow: none !important;
+}
+
+/* Responsive mobile propre */
+@media (max-width: 680px) {
+  #khatmPlannerWidgetV77 { min-height: 235px !important; }
+  .kv5-card { padding: 17px 16px; border-radius: 18px; }
+  .kv5-top { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .kv5-main { flex-direction: column; align-items: stretch; gap: 16px; }
+  .kv5-surah { font-size: 1.32rem; }
+  .kv5-acts { width: 100%; min-width: 0; }
+  .kv5-pri { width: 100%; min-height: 48px; }
+  .kv5-sec { width: 100%; min-height: 42px; }
+  .kv5-setl, .kv5-setl select { width: 100%; }
+  .controls { border-radius: 14px !important; width: 100% !important; }
+  .controls .sort-btn { flex: 1 1 calc(50% - 6px); text-align: center; padding: 8px 10px !important; font-size: 0.75rem !important; }
+}
+/* UI_DESIGN_V5_END */
+
 </style>
 <script id="wbw-colle-v110">
 (function() {
@@ -6332,6 +7341,52 @@ html body #btnLangRuV77.active-ext-v77 {
 
 <script>/* __SW_AUTO_UPDATE_IDX_V1__ */
 (function(){if(!('serviceWorker' in navigator))return;var had=Boolean(navigator.serviceWorker.controller),done=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(!had||done)return;try{var t=Number(sessionStorage.getItem('__swReloadTs')||0);if(Date.now()-t<15000)return;sessionStorage.setItem('__swReloadTs',String(Date.now()));}catch(e){}done=true;window.location.reload();});window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).then(function(r){try{r.update();}catch(e){}}).catch(function(){});});})();
+</script>
+
+<script id="uiCleanV4Script">
+(function () {
+  var LABELS = {
+    fr: "Mecquoise vs Médinoise — Comprendre la différence",
+    en: "Meccan vs Medinan — Understand the difference",
+    es: "Mequí vs Medinés — Entender la diferencia",
+    ar: "المكي والمدني — فهم الفرق",
+    de: "Mekkanisch vs. Medinensisch — Unterschied",
+    it: "Meccana vs Medinese — Capire la differenza",
+    id: "Makkiyah vs Madaniyah — Pahami perbedaannya",
+    ru: "Мекканские и мединские суры — В чём разница"
+  };
+
+  function updateGuideToggleLabel() {
+    var lbl = document.getElementById("uiV4GuideToggleLabel");
+    if (!lbl) return;
+    var lang = (document.documentElement.getAttribute("lang") || "fr").toLowerCase().slice(0, 2);
+    lbl.textContent = LABELS[lang] || LABELS.fr;
+  }
+
+  function initUiCleanV4() {
+    var btn = document.getElementById("uiV4GuideToggleBtn");
+    var grid = document.getElementById("guideGridEl");
+    if (btn && grid && !btn.getAttribute("data-v4-bound")) {
+      btn.setAttribute("data-v4-bound", "1");
+      btn.addEventListener("click", function () {
+        var open = grid.classList.toggle("ui-v4-open");
+        btn.classList.toggle("is-open", open);
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+    }
+    updateGuideToggleLabel();
+    if (window.MutationObserver && document.documentElement) {
+      var obs = new MutationObserver(updateGuideToggleLabel);
+      obs.observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initUiCleanV4);
+  } else {
+    initUiCleanV4();
+  }
+})();
 </script>
 </body>
 </html>
