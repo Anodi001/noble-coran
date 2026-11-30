@@ -2299,7 +2299,7 @@ html body a.home-btn {
   padding: 4px 2px !important;
 }
 
-/* Espacement genereux des gloses mot-a-mot (aucune traduction ne se colle) */
+/* Espacement genereux des gloses mot-a-mot (meme a grand zoom A+) */
 html body .wbw-stage-grid,
 html body #wbwStageContainer {
   gap: 16px 18px !important;
@@ -2307,17 +2307,21 @@ html body #wbwStageContainer {
 }
 html body .wbw-word-box {
   padding: 10px 14px !important;
-  min-width: 96px !important;
+  margin: 0 2px !important;
+  min-width: 98px !important;
   border-radius: 14px !important;
   transition:
-    opacity 0.20s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.20s cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 0.20s ease,
-    border-color 0.20s ease !important;
+    opacity 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.18s ease,
+    border-color 0.18s ease !important;
+}
+html body .wbw-tr {
+  padding: 5px 6px 0 !important;
 }
 
 /* =====================================================================
-   ANIMATIONS APPLE MUSIC LYRICS V5.17 (FLASH CHAMPAGNE CHAUD, 0% BLEU)
+   ANIMATIONS APPLE MUSIC LYRICS V5.18 (FLASH CHAMPAGNE CHAUD, 0% BLEU)
    ===================================================================== */
 @keyframes ctOledAppleFlash {
   0% {
@@ -2384,10 +2388,10 @@ html body #wbwStageContainer .wbw-word-box * {
   padding: 0 3px !important;
   will-change: opacity, transform, text-shadow;
   transition:
-    opacity 0.20s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.18s cubic-bezier(0.22, 1, 0.36, 1),
     color 0.18s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.20s cubic-bezier(0.22, 1, 0.36, 1),
-    text-shadow 0.20s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+    text-shadow 0.18s cubic-bezier(0.22, 1, 0.36, 1) !important;
 }
 
 /* Mode Normal : vague fluide Apple Music */
@@ -2413,7 +2417,7 @@ html:not(.ct-black-mode) #arabicVerseEl.ct-lyrics-active .ct-w-now {
   opacity: 1 !important;
   color: #ffffff !important;
   filter: none !important;
-  animation: ctNormalAppleFlash 0.46s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
+  animation: ctNormalAppleFlash 0.44s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
 }
 
 /* =====================================================================
@@ -2520,7 +2524,7 @@ html.ct-black-mode body [class*="glow"]::after {
   animation: none !important;
 }
 
-/* 1) SURFACES PRINCIPALES (UN SEUL NIVEAU DE BORDURE ULTRA-SOBRE) */
+/* 1) SURFACES PRINCIPALES */
 html.ct-black-mode body header.top-nav {
   background: transparent !important;
   background-image: none !important;
@@ -2560,7 +2564,7 @@ html.ct-black-mode body #verseStage.playing {
   background-image: none !important;
   border: 1px solid rgba(203, 182, 134, 0.22) !important;
 }
-/* Ligne d'aide/info au-dessus du bloc verset (supprime la teinte cyan residuelle) */
+/* Ligne d'aide/info au-dessus du bloc verset */
 html.ct-black-mode body #verseStage > div:not(#arabicVerseEl):not(#wbwStageContainer):not(#frenchVerseEl):not(.stage-blue-nav):not([class*="progress"]),
 html.ct-black-mode body #verseStage > p:not(#frenchVerseEl),
 html.ct-black-mode body [class*="wbw-info"],
@@ -2585,7 +2589,7 @@ html.ct-black-mode body .guide-box {
   border-color: rgba(255, 255, 255, 0.07) !important;
 }
 
-/* Barre de progression audio : sable champagne discret (zero bleu) */
+/* Barre de progression audio : sable champagne discret */
 html.ct-black-mode body [class*="progress-track"],
 html.ct-black-mode body [class*="progress-bg"],
 html.ct-black-mode body .audio-progress-wrap {
@@ -2599,7 +2603,7 @@ html.ct-black-mode body [id*="ProgressBar"] {
   box-shadow: none !important;
 }
 
-/* 2) SUPPRESSION TOTALE DES DOUBLE-BORDURES ("HITBOXES" SUR LES WRAPPERS PARENTS) */
+/* 2) SUPPRESSION TOTALE DES DOUBLE-BORDURES */
 html.ct-black-mode body .interface-layer,
 html.ct-black-mode body .centered-container,
 html.ct-black-mode body .main-header,
@@ -2634,7 +2638,7 @@ html.ct-black-mode body .lang-switcher-group {
   padding: 2px 0 !important;
 }
 
-/* Lien Retour aux 114 Sourates : 100% propre, sans cadre ni bleu sur le logo */
+/* Lien Retour aux 114 Sourates */
 html.ct-black-mode body a.home-btn {
   background: transparent !important;
   border: none !important;
@@ -2650,7 +2654,7 @@ html.ct-black-mode body a.home-btn span {
   -webkit-text-fill-color: #a1a1aa !important;
 }
 
-/* Badges d'en-tete : sobres et mats */
+/* Badges d'en-tete & Bouton PDF Book (desature en sable mat OLED) */
 html.ct-black-mode body .revelation-pill,
 html.ct-black-mode body #typeSouratePillEl,
 html.ct-black-mode body .badge-num,
@@ -2663,7 +2667,10 @@ html.ct-black-mode body #badgeNumEl {
   -webkit-text-fill-color: #b4b4bc !important;
 }
 html.ct-black-mode body #revOrderTagEl,
-html.ct-black-mode body .meta-badges .tag {
+html.ct-black-mode body .meta-badges .tag,
+html.ct-black-mode body a[href*=".pdf"],
+html.ct-black-mode body a[class*="pdf"],
+html.ct-black-mode body button[class*="pdf"] {
   background: #13110d !important;
   background-color: #13110d !important;
   background-image: none !important;
@@ -2672,7 +2679,7 @@ html.ct-black-mode body .meta-badges .tag {
   -webkit-text-fill-color: #cbb686 !important;
 }
 
-/* 3) SWITCH "ENCHAINER AUTOMATIQUEMENT" : GEOMETRIE INTACTE */
+/* 3) SWITCH "ENCHAINER AUTOMATIQUEMENT" */
 html.ct-black-mode body .auto-scroll-toggle .switch-slider {
   filter: grayscale(100%) sepia(32%) brightness(0.82) contrast(0.95) !important;
   box-shadow: none !important;
@@ -2682,7 +2689,7 @@ html.ct-black-mode body .auto-scroll-toggle .switch-text {
   -webkit-text-fill-color: #b8b8c2 !important;
 }
 
-/* 4) BOUTONS INTERACTIFS (1 SEULE BORDURE PROPRE) */
+/* 4) BOUTONS INTERACTIFS */
 html.ct-black-mode body button:not(#ctNightToggleBtn),
 html.ct-black-mode body a.btn-blue-nav,
 html.ct-black-mode body #prevVerseLink,
@@ -2721,7 +2728,7 @@ html.ct-black-mode body #reciterPicker > div {
   border: 1px solid rgba(255, 255, 255, 0.12) !important;
 }
 
-/* Mode Plein Ecran : noir pur #000000 sans halo bleu */
+/* Mode Plein Ecran */
 html.ct-black-mode body [class*="fullscreen"],
 html.ct-black-mode body [id*="fullscreen"],
 html.ct-black-mode body [class*="zen-mode"],
@@ -2732,7 +2739,7 @@ html.ct-black-mode body :fullscreen {
   background-image: none !important;
 }
 
-/* Typographie douce nocturne (preserve 100% des couleurs Tajwid) */
+/* Typographie douce nocturne */
 html.ct-black-mode body h1,
 html.ct-black-mode body h2,
 html.ct-black-mode body h3,
@@ -2757,7 +2764,7 @@ html.ct-black-mode body #arabicVerseEl {
   color: #e2d5b8 !important;
 }
 
-/* 5) APPLE MUSIC LYRICS OLED — LECTURE NORMALE (ZERO CYAN + COMPATIBLE TAJWID) */
+/* 5) APPLE MUSIC LYRICS OLED — LECTURE NORMALE */
 html.ct-black-mode body #arabicVerseEl.ct-lyrics-active .ct-w-next,
 html.ct-black-mode body #arabicVerseEl.follow-active .ar-word-follow:not(.active):not(.speaking):not(.playing):not(.ct-w-now):not(.ct-w-done):not(.ct-w-soon),
 html.ct-black-mode body #arabicVerseEl.follow-active .inline-clickable-word:not(.active):not(.speaking):not(.playing):not(.ct-w-now):not(.ct-w-done):not(.ct-w-soon) {
@@ -2817,10 +2824,10 @@ html.ct-black-mode body [data-ct-widx].active {
   text-shadow:
     0 0 8px rgba(255, 246, 220, 0.50),
     0 0 18px rgba(234, 179, 8, 0.26) !important;
-  animation: ctOledAppleFlash 0.46s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
+  animation: ctOledAppleFlash 0.44s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
 }
 
-/* 6) APPLE MUSIC LYRICS OLED — MODE MOT-A-MOT (.wbw-ar & .wbw-tr EXPLICITEMENT PURGES DE TOUT CYAN) */
+/* 6) APPLE MUSIC LYRICS OLED — MODE MOT-A-MOT (.wbw-ar & .wbw-tr SANS CYAN) */
 html.ct-black-mode body #wbwStageContainer .wbw-word-box,
 html.ct-black-mode body .wbw-word-box {
   background: #09090c !important;
@@ -2850,7 +2857,6 @@ html.ct-black-mode body .wbw-word-box:hover {
   border-color: rgba(203, 182, 134, 0.24) !important;
   box-shadow: none !important;
 }
-/* Vague Apple Music sur les mots du mode Mot-a-mot */
 html.ct-black-mode body #wbwStageContainer.ct-wbw-lyrics-active .wbw-word-box.ct-w-next {
   opacity: 0.34 !important;
   transform: translateY(0) scale(1) !important;
@@ -2863,7 +2869,6 @@ html.ct-black-mode body #wbwStageContainer.ct-wbw-lyrics-active .wbw-word-box.ct
   opacity: 0.80 !important;
   transform: translateY(0) scale(1) !important;
 }
-/* Case active en Mot-a-mot : sable mat discret (ECRASSE border:#60a5fa, gradient cyan et shadow jaune!) */
 html.ct-black-mode body #wbwStageContainer .wbw-word-box.playing,
 html.ct-black-mode body #wbwStageContainer .wbw-word-box.ct-w-now,
 html.ct-black-mode body .wbw-word-box.playing {
@@ -2877,7 +2882,6 @@ html.ct-black-mode body .wbw-word-box.playing {
   filter: none !important;
   transform: translateY(-2.5px) scale(1.035) !important;
 }
-/* Mot arabe actif (.wbw-ar) : flash champagne chaud, ZERO #38bdf8 / #7dd3fc / #f0f9ff */
 html.ct-black-mode body #wbwStageContainer .wbw-word-box.playing .wbw-ar,
 html.ct-black-mode body #wbwStageContainer .wbw-word-box.ct-w-now .wbw-ar,
 html.ct-black-mode body .wbw-word-box.playing .wbw-ar {
@@ -2886,9 +2890,8 @@ html.ct-black-mode body .wbw-word-box.playing .wbw-ar {
   text-shadow:
     0 0 8px rgba(255, 246, 220, 0.54),
     0 0 20px rgba(234, 179, 8, 0.30) !important;
-  animation: ctOledAppleFlash 0.46s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
+  animation: ctOledAppleFlash 0.44s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
 }
-/* Traduction active (.wbw-tr) : sable clair mat (ECRASSE #93c5fd !important) */
 html.ct-black-mode body #wbwStageContainer .wbw-word-box.playing .wbw-tr,
 html.ct-black-mode body #wbwStageContainer .wbw-word-box.ct-w-now .wbw-tr,
 html.ct-black-mode body .wbw-word-box.playing .wbw-tr {
@@ -2899,7 +2902,7 @@ html.ct-black-mode body .wbw-word-box.playing .wbw-tr {
   animation: none !important;
 }
 
-/* Compatibilite Tajwid + Karaoke : les balises colorees internes gardent leurs couleurs Tajwid */
+/* Compatibilite Tajwid + Karaoke */
 html.ct-black-mode body #arabicVerseEl tajweed,
 html.ct-black-mode body #arabicVerseEl [class*="taj"],
 html.ct-black-mode body #arabicVerseEl [class*="tj-"],
