@@ -1,0 +1,819 @@
+(function(){
+  window.allerAuVersetDepuisRef = function(numVerset) {
+    if (typeof window.allerAuVerset === 'function') {
+      window.allerAuVerset(Number(numVerset), false);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    var sel = document.getElementById('verseJumperSelect');
+    if (sel && sel.options) {
+      for (var i = 0; i < sel.options.length; i++) {
+        var optTxt = sel.options[i].textContent || '';
+        var m = optTxt.match(/(\d+)/);
+        if (m && parseInt(m[1], 10) === Number(numVerset)) {
+          sel.selectedIndex = i;
+          sel.dispatchEvent(new Event('change', { bubbles: true }));
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          return;
+        }
+      }
+    }
+  };
+
+  function rendreReferencesCliquables() {
+    var blocs = document.querySelectorAll('#mainExplanationEl, .consensus-note, .miracle-summary, .miracle-deep-details');
+    for (var i = 0; i < blocs.length; i++) {
+      var el = blocs[i];
+      var sig = (el.textContent || '').length;
+      if (el.dataset.refsSig === String(sig) || el.querySelector('button, select')) continue;
+      var html = el.innerHTML;
+      if (!html) continue;
+
+      var nvHtml = html.replace(/\b(v\.|verset\s+|aleya\s+|آية\s*)(\d+)(?:\s*[–\-]\s*\d+)?/gi, function(match, prefix, num) {
+        return '<span class="tafsir-ref-link" onclick="window.allerAuVersetDepuisRef(' + num + ')" title="Aller directement au verset ' + num + '">' + match + '</span>';
+      });
+
+      if (nvHtml !== html) {
+        el.innerHTML = nvHtml;
+      }
+      el.dataset.refsSig = String((el.textContent || '').length);
+    }
+  }
+
+  document.addEventListener('click', function(){ setTimeout(rendreReferencesCliquables, 50); });
+  document.addEventListener('change', function(){ setTimeout(rendreReferencesCliquables, 50); });
+  window.addEventListener('DOMContentLoaded', rendreReferencesCliquables);
+})();;
+
+const sourates = [{"id":1,"nom":"Al-Fatihah","nomFr":"L'ouverture","nomEn":"The Opener","nomEs":"La Apertura","nomAr":"الفاتحة","versets":7,"ordreRev":5,"typeLabel":"Mecquoise","typeLabelEn":"Meccan","typeLabelEs":"Mequí","typeLabelAr":"مكية","typeClasse":"mecquoise","hasMiracle":false,"miracleVerset":1},{"id":2,"nom":"Al-Baqarah","nomFr":"La vache","nomEn":"The Cow","nomEs":"La Vaca","nomAr":"البقرة","versets":286,"ordreRev":87,"typeLabel":"Médinoise","typeLabelEn":"Medinan","typeLabelEs":"Medinense","typeLabelAr":"مدنية","typeClasse":"medinoise","hasMiracle":false,"miracleVerset":1},{"id":3,"nom":"Ali 'Imran","nomFr":"La famille d'Imran","nomEn":"Family of Imran","nomEs":"La Familia de Imrán","nomAr":"آل عمران","versets":200,"ordreRev":89,"typeLabel":"Médinoise","typeLabelEn":"Medinan","typeLabelEs":"Medinense","typeLabelAr":"مدنية","typeClasse":"medinoise","hasMiracle":false,"miracleVerset":1},{"id":4,"nom":"An-Nisa","nomFr":"Les femmes","nomEn":"The Women","nomEs":"Las Mujeres","nomAr":"النساء","versets":176,"ordreRev":92,"typeLabel":"Médinoise","typeLabelEn":"Medinan","typeLabelEs":"Medinense","typeLabelAr":"مدنية","typeClasse":"medinoise","hasMiracle":false,"miracleVerset":1},{"id":5,"nom":"Al-Ma'idah","nomFr":"La table servie","nomEn":"The Table Spread","nomEs":"La Mesa Servida","nomAr":"المائدة","versets":120,"ordreRev":112,"typeLabel":"Médinoise","typeLabelEn":"Medinan","typeLabelEs":"Medinense","typeLabelAr":"مدنية","typeClasse":"medinoise","hasMiracle":false,"miracleVerset":1},{"id":6,"nom":"Al-An'am","nomFr":"Les bestiaux","nomEn":"The Cattle","nomEs":"Los Rebaños","nomAr":"الأنعام","versets":165,"ordreRev":55,"typeLabel":"Mecquoise","typeLabelEn":"Meccan","typeLabelEs":"Mequí","typeLabelAr":"مكية","typeClasse":"mecquoise","hasMiracle":false,"miracleVerset":1},{"id":7,"nom":"Al-A'raf","nomFr":"Al-A'raf","nomEn":"The Heights","nomEs":"Los Lugares Elevados","nomAr":"الأعراف","versets":206,"ordreRev":39,"typeLabel":"Mecquoise","typeLabelEn":"Meccan","typeLabelEs":"Mequí","typeLabelAr":"مكية","typeClasse":"mecquoise","hasMiracle":false,"miracleVerset":1},{"id":8,"nom":"Al-Anfal","nomFr":"Le butin","nomEn":"The Spoils of War","nomEs":"El Botín","nomAr":"الأنفال","versets":75,"ordreRev":88,"typeLabel":"Médinoise","typeLabelEn":"Medinan","typeLabelEs":"Medinense","typeLabelAr":"مدنية","typeClasse":"medinoise","hasMiracle":false,"miracleVerset":1},{"id":9,"nom":"At-Tawbah","nomFr":"Le repentir","nomEn":"The Repentance","nomEs":"El Arrepentimiento","nomAr":"التوبة","versets":129,"ordreRev":113,"typeLabel":"Médinoise","typeLabelEn":"Medinan","typeLabelEs":"Medinense","typeLabelAr":"مدنية","typeClasse":"medinoise","hasMiracle":false,"miracleVerset":1},{"id":10,"nom":"Yunus","nomFr":"Jonas","nomEn":"Jonah","nomEs":"Jonás","nomAr":"يونس","versets":109,"ordreRev":51,"typeLabel":"Mecquoise","typeLabelEn":"Meccan","typeLabelEs":"Mequí","typeLabelAr":"مكية","typeClasse":"mecquoise","hasMiracle":true,"miracleVerset":92},{"id":11,"nom":"Hud","nomFr":"Houd","nomEn":"Hud","nomEs":"Hud","nomAr":"هود","versets":123,"ordreRev":52,"typeLabel":"Mecquoise","typeLabelEn":"Meccan","typeLabelEs":"Mequí","typeLabelAr":"مكية","typeClasse":"mecquoise","hasMiracle":false,"miracleVerset":1},{"id":12,"nom":"Yusuf","nomFr":"Joseph","nomEn":"Joseph","nomEs":"José","nomAr":"يوسف","versets":111,"ordreRev":53,"typeLabel":"Mecquoise","typeLabelEn":"Meccan","typeLabelEs":"Mequí","typeLabelAr":"مكية","typeClasse":"mecquoise","hasMiracle":false,"miracleVerset":1},{"id":13,"nom":"Ar-Ra'd","nomFr":"Le tonnerre","nomEn":"The Thunder","nomEs":"El Trueno","nomAr":"الرعد","versets":43,"ordreRev":96,"typeLabel":"Médinoise","typeLabelEn":"Medinan","typeLabelEs":"Medinense","typeLabelAr":"مدنية","typeClasse":"medinoise","hasMiracle":false,"miracleVerset":1},{"id":14,"nom":"Ibrahim","nomFr":"Abraham","nomEn":"Abraham","nomEs":"Abraham","nomAr":"ابراهيم","versets":52,"ordreRev":72,"typeLabel":"Mecquoise","typeLabelEn":"Meccan","typeLabelEs":"Mequí","typeLabelAr":"مكية","typeClasse":"mecquoise","hasMiracle":false,"miracleVerset":1},{"id":15,"nom":"Al-Hijr","nomFr":"Al-Hijr","nomEn":"The Rocky Tract","nomEs":"Al-Hiyr","nomAr":"الحجر","versets":99,"ordreRev":54,"typeLabel":"Mecquoise","typeLabelEn":"Meccan","typeLabelEs":"Mequí","typeLabelAr":"مكية","typeClasse":"mecquoise","hasMiracle":false,"miracleVerset":1},{"id":16,"nom":"An-Nahl","nomFr":"Les abeilles","nomEn":"The Bee","nomEs":"Las Abejas","nomAr":"النحل","versets":128,"ordreRev":70,"typeLabel":"Mecquoise","typeLabelEn":"Meccan","typeLabelEs":"Mequí","typeLabelAr":"مكية","typeClasse":"mecquoise","hasMiracle":false,"miracleVerset":1},{"id":17,"nom":"Al-Isra","nomFr":"Le voyage nocturne","nomEn":"The Night Journey","nomEs":"El Viaje Nocturno","nomAr":"الإسراء","versets":111,"ordreRev":50,"typeLabel":"Mecquoise","typeLabelEn":"Meccan","typeLabelEs":"Mequí","typeLabelAr":"مكية","typeClasse":"mecquoise","hasMiracle":false,"miracleVerset":1},{"id":18,"nom":"Al-Kahf","nomFr":"La caverne","nomEn":"The Cave","nomEs":"La Caverna","nomAr":"الكهف","versets":110,"ordreRev":69,"typeLabel":"Mecquoise","typeLabelEn":"Meccan","typeLabelEs":"Mequí","typeLabelAr":"مكية","typeClasse":"mecquoise","hasMiracle":false,"miracleVerset":1},{"id":19,"nom":"Maryam","nomFr":"Marie","nomEn":"Mary","nomEs":"María","nomAr":"مريم","versets":98,"ordreRev":44,"typeLabel":"Mecquoise","typeLabelEn":"Meccan","typeLabelEs":"Mequí","typeLabelAr":"مكية","typeClasse":"mecquoise","hasMiracle":false,"miracleVerset":1},{"id":20,"nom":"Taha","nomFr":"Ta-Ha","nomEn":"Ta-Ha","nomEs":"Ta-Ha","nomAr":"طه","versets":135,"ordreRev":45,"typeLabel":"Mecquoise","typeLabelEn":"Meccan","typeLabelEs":"Mequí","typeLabelAr":"مكية","typeClasse":"mecquoise","hasMiracle":false,"miracleVerset":1},{"id":21,"nom":"Al-Anbya","nomFr":"Les prophètes","nomEn":"The Prophets","nomEs":"Los Profetas","nomAr":"الأنبياء","versets":112,"ordreRev":73,"typeLabel":"Mecquoise","typeLabelEn":"Meccan","typeLabelEs":"Mequí","typeLabelAr":"مكية","typeClasse":"mecquoise","hasMiracle":false,"miracleVerset":1},{"id":22,"nom":"Al-Hajj","nomFr":"Le pèlerinage","nomEn":"The Pilgrimage","nomEs":"La Peregrinación","nomAr":"الحج","versets":78,"ordreRev":103,"typeLabel":"Médinoise","typeLabelEn":"Medinan","typeLabelEs":"Medinense","typeLabelAr":"مدنية","typeClasse":"medinoise","hasMiracle":false,"miracleVerset":1},{"id":23,"nom":"Al-Mu'minun","nomFr":"Les croyants","nomEn":"The Believers","nomEs":"Los Creyentes","nomAr":"المؤمنون","versets":118,"ordreRev":74,"typeLabel":"Mecquoise","typeLabelEn":"Meccan","typeLabelEs":"Mequí","typeLabelAr":"مكية","typeClasse":"mecquoise","hasMiracle":true,"miracleVerset":14},{"id":24,"nom":"An-Nur","nomFr":"La lumière","nomEn":"The Light","nomEs":"La Luz","nomAr":"النور","versets":64,"ordreRev":102,"typeLabel":"Médinoise","typeLabelEn":"Medinan","typeLabelEs":"Medinense","typeLabelAr":"مدنية","typeClasse":"medinoise","hasMiracle":false,"miracleVerset":1},{"id":25,"nom":"Al-Furqan","nomFr":"Le discernement","nomEn":"The Criterion","nomEs":"El Criterio","nomAr":"الفرقان","versets":77,"ordreRev":42,"typeLabel":"Mecquoise","typeLabelEn":"Meccan","typeLabelEs":"Mequí","typeLabelAr":"مكية","typeClasse":"mecquoise","hasMiracle":false,"miracleVerset":1},{"id":26,"nom":"Ash-Shu'ara","nomFr":"Les poètes","nomEn":"The Poets","nomEs":"Los Poetas","nomAr":"الشعراء","versets":227,"ordreRev":47,"typeLabel":"Mecquoise","typeLabelEn":"Meccan","typeLabelEs":"Mequí","typeLabelAr":"مكية","typeClasse":"mecquoise","hasMiracle":false,"miracleVerset":1},{"id":27,"nom":"An-Naml","nomFr":"Les fourmis","nomEn":"The Ant","nomEs":"Las Hormigas","nomAr":"النمل","versets":93,"ordreRev":48,"typeLabel":"Mecquoise","typeLabelEn":"Meccan","typeLabelEs":"Mequí","typeLabelAr":"مكية","typeClasse":"mecquoise","hasMiracle":false,"miracleVerset":1},{"id":28,"nom":"Al-Qasas","nomFr":"Le récit","nomEn":"The Stories","nomEs":"Los Relatos","nomAr":"القصص","versets":88,"ordreRev":49,"typeLabel":"Mecquoise","typeLabelEn":"Meccan","typeLabelEs":"Mequí","typeLabelAr":"مكية","typeClasse":"mecquoise","hasMiracle":false,"miracleVerset":1},{"id":29,"nom":"Al-'Ankabut","nomFr":"L'araignée","nomEn":"The Spider","nomEs":"La Araña","nomAr":"العنكبوت","versets":69,"ordreRev":85,"typeLabel":"Mecquoise","typeLabelEn":"Meccan","typeLabelEs":"Mequí","typeLabelAr":"مكية","typeClasse":"mecquoise","hasMiracle":false,"miracleVerset":1},{"id":30,"nom":"Ar-Rum","nomFr":"Les romains","nomEn":"The Romans","nomEs":"Los Romanos","nomAr":"الروم","versets":60,"ordreRev":84,"typeLabel":"Mecquoise","typeLabelEn":"Meccan","typeLabelEs":"Mequí","typeLabelAr":"مكية","typeClasse":"mecquoise","hasMiracle":true,"miracleVerset":1},{"id":31,"nom":"Luqman","nomFr":"Louqman","nomEn":"Luqman","nomEs":"Luqmán","nomAr":"لقمان","versets":34,"ordreRev":57,"typeLabel":"Mecquoise","typeLabelEn":"Meccan","typeLabelEs":"Mequí","typeLabelAr":"مكية","typeClasse":"mecquoise","hasMiracle":false,"miracleVerset":1},{"id":32,"nom":"As-Sajdah","nomFr":"La prosternation","nomEn":"The Prostration","nomEs":"La Postración","nomAr":"السجدة","versets":30,"ordreRev":75,"typeLabel":"Mecquoise","typeLabelEn":"Meccan","typeLabelEs":"Mequí","typeLabelAr":"مكية","typeClasse":"mecquoise","hasMiracle":false,"miracleVerset":1},{"id":33,"nom":"Al-Ahzab","nomFr":"Les coalisés","nomEn":"The Combined Forces","nomEs":"Los Coaligados","nomAr":"الأحزاب","versets":73,"ordreRev":90,"typeLabel":"Médinoise","typeLabelEn":"Medinan","typeLabelEs":"Medinense","typeLabelAr":"مدنية","typeClasse":"medinoise","hasMiracle":false,"miracleVerset":1},{"id":34,"nom":"Saba","nomFr":"Saba'","nomEn":"Sheba","nomEs":"Saba","nomAr":"سبإ","versets":54,"ordreRev":58,"typeLabel":"Mecquoise","typeLabelEn":"Meccan","typeLabelEs":"Mequí","typeLabelAr":"مكية","typeClasse":"mecquoise","hasMiracle":false,"miracleVerset":1},{"id":35,"nom":"Fatir","nomFr":"Le Créateur","nomEn":"Originator","nomEs":"El Originador","nomAr":"فاطر","versets":45,"ordreRev":43,"typeLabel":"Mecquoise","typeLabelEn":"Meccan","typeLabelEs":"Mequí","typeLabelAr":"مكية","typeClasse":"mecquoise","hasMiracle":false,"miracleVerset":1},{"id":36,"nom":"Ya-Sin","nomFr":"Ya-Sin","nomEn":"Ya Sin","nomEs":"Ya-Sin","nomAr":"يس","versets":83,"ordreRev":41,"typeLabel":"Mecquoise","typeLabelEn":"Meccan","typeLabelEs":"Mequí","typeLabelAr":"مكية","typeClasse":"mecquoise","hasMiracle":false,"miracleVerset":1},{"id":37,"nom":"As-Saffat","nomFr":"Les rangés","nomEn":"Those who set the Ranks","nomEs":"Los Ordenados en Filas","nomAr":"الصافات","versets":182,"ordreRev":56,"typeLabel":"Mecquoise","typeLabelEn":"Meccan","typeLabelEs":"Mequí","typeLabelAr":"مكية","typeClasse":"mecquoise","hasMiracle":false,"miracleVerset":1},{"id":38,"nom":"Sad","nomFr":"Sad","nomEn":"The Letter \"Saad\"","nomEs":"Sad","nomAr":"ص","versets":88,"ordreRev":38,"typeLabel":"Mecquoise","typeLabelEn":"Meccan","typeLabelEs":"Mequí","typeLabelAr":"مكية","typeClasse":"mecquoise","hasMiracle":false,"miracleVerset":1},{"id":39,"nom":"Az-Zumar","nomFr":"Les groupes","nomEn":"The Troops","nomEs":"Los Grupos","nomAr":"الزمر","versets":75,"ordreRev":59,"typeLabel":"Mecquoise","typeLabelEn":"Meccan","typeLabelEs":"Mequí","typeLabelAr":"مكية","typeClasse":"mecquoise","hasMiracle":false,"miracleVerset":1},{"id":40,"nom":"Ghafir","nomFr":"Le Pardonneur","nomEn":"The Forgiver","nomEs":"El Perdonador","nomAr":"غافر","versets":85,"ordreRev":60,"typeLabel":"Mecquoise","typeLabelEn":"Meccan","typeLabelEs":"Mequí","typeLabelAr":"مكية","typeClasse":"mecquoise","hasMiracle":false,"miracleVerset":1},{"id":41,"nom":"Fussilat","nomFr":"Les versets explicites","nomEn":"Explained in Detail","nomEs":"Explicadas Detalladamente","nomAr":"فصلت","versets":54,"ordreRev":61,"typeLabel":"Mecquoise","typeLabelEn":"Meccan","typeLabelEs":"Mequí","typeLabelAr":"مكية","typeClasse":"mecquoise","hasMiracle":false,"miracleVerset":1},{"id":42,"nom":"Ash-Shuraa","nomFr":"La concertation","nomEn":"The Consultation","nomEs":"La Consulta","nomAr":"الشورى","versets":53,"ordreRev":62,"typeLabel":"Mecquoise","typeLabelEn":"Meccan","typeLabelEs":"Mequí","typeLabelAr":"مكية","typeClasse":"mecquoise","hasMiracle":false,"miracleVerset":1},{"id":43,"nom":"Az-Zukhruf","nomFr":"L'ornement","nomEn":"The Ornaments of Gold","nomEs":"Los Adornos Dorados","nomAr":"الزخرف","versets":89,"ordreRev":63,"typeLabel":"Mecquoise","typeLabelEn":"Meccan","typeLabelEs":"Mequí","typeLabelAr":"مكية","typeClasse":"mecquoise","hasMiracle":false,"miracleVerset":1},{"id":44,"nom":"Ad-Dukhan","nomFr":"La fumée","nomEn":"The Smoke","nomEs":"El Humo","nomAr":"الدخان","versets":59,"ordreRev":64,"typeLabel":"Mecquoise","typeLabelEn":"Meccan","typeLabelEs":"Mequí","typeLabelAr":"مكية","typeClasse":"mecquoise","hasMiracle":false,"miracleVerset":1},{"id":45,"nom":"Al-Jathiyah","nomFr":"L'agenouillée","nomEn":"The Crouching","nomEs":"La Arrodillada","nomAr":"الجاثية","versets":37,"ordreRev":65,"typeLabel":"Mecquoise","typeLabelEn":"Meccan","typeLabelEs":"Mequí","typeLabelAr":"مكية","typeClasse":"mecquoise","hasMiracle":false,"miracleVerset":1},{"id":46,"nom":"Al-Ahqaf","nomFr":"Al-Ahqaf","nomEn":"The Wind-Curved Sandhills","nomEs":"Las Dunas","nomAr":"الأحقاف","versets":35,"ordreRev":66,"typeLabel":"Mecquoise","typeLabelEn":"Meccan","typeLabelEs":"Mequí","typeLabelAr":"مكية","typeClasse":"mecquoise","hasMiracle":false,"miracleVerset":1},{"id":47,"nom":"Muhammad","nomFr":"Mouhammad","nomEn":"Muhammad","nomEs":"Muhammad","nomAr":"محمد","versets":38,"ordreRev":95,"typeLabel":"Médinoise","typeLabelEn":"Medinan","typeLabelEs":"Medinense","typeLabelAr":"مدنية","typeClasse":"medinoise","hasMiracle":false,"miracleVerset":1},{"id":48,"nom":"Al-Fath","nomFr":"La victoire éclatante","nomEn":"The Victory","nomEs":"La Victoria","nomAr":"الفتح","versets":29,"ordreRev":111,"typeLabel":"Médinoise","typeLabelEn":"Medinan","typeLabelEs":"Medinense","typeLabelAr":"مدنية","typeClasse":"medinoise","hasMiracle":false,"miracleVerset":1},{"id":49,"nom":"Al-Hujurat","nomFr":"Les appartements","nomEn":"The Rooms","nomEs":"Los Aposentos Privados","nomAr":"الحجرات","versets":18,"ordreRev":106,"typeLabel":"Médinoise","typeLabelEn":"Medinan","typeLabelEs":"Medinense","typeLabelAr":"مدنية","typeClasse":"medinoise","hasMiracle":false,"miracleVerset":1},{"id":50,"nom":"Qaf","nomFr":"Qaf","nomEn":"The Letter \"Qaf\"","nomEs":"Qaf","nomAr":"ق","versets":45,"ordreRev":34,"typeLabel":"Mecquoise","typeLabelEn":"Meccan","typeLabelEs":"Mequí","typeLabelAr":"مكية","typeClasse":"mecquoise","hasMiracle":false,"miracleVerset":1},{"id":51,"nom":"Adh-Dhariyat","nomFr":"Qui éparpillent","nomEn":"The Winnowing Winds","nomEs":"Los Vientos que Esparcen","nomAr":"الذاريات","versets":60,"ordreRev":67,"typeLabel":"Mecquoise","typeLabelEn":"Meccan","typeLabelEs":"Mequí","typeLabelAr":"مكية","typeClasse":"mecquoise","hasMiracle":false,"miracleVerset":1},{"id":52,"nom":"At-Tur","nomFr":"Le mont At-Tour","nomEn":"The Mount","nomEs":"El Monte","nomAr":"الطور","versets":49,"ordreRev":76,"typeLabel":"Mecquoise","typeLabelEn":"Meccan","typeLabelEs":"Mequí","typeLabelAr":"مكية","typeClasse":"mecquoise","hasMiracle":false,"miracleVerset":1},{"id":53,"nom":"An-Najm","nomFr":"L'étoile","nomEn":"The Star","nomEs":"La Estrella","nomAr":"النجم","versets":62,"ordreRev":23,"typeLabel":"Mecquoise","typeLabelEn":"Meccan","typeLabelEs":"Mequí","typeLabelAr":"مكية","typeClasse":"mecquoise","hasMiracle":false,"miracleVerset":1},{"id":54,"nom":"Al-Qamar","nomFr":"La lune","nomEn":"The Moon","nomEs":"La Luna","nomAr":"القمر","versets":55,"ordreRev":37,"typeLabel":"Mecquoise","typeLabelEn":"Meccan","typeLabelEs":"Mequí","typeLabelAr":"مكية","typeClasse":"mecquoise","hasMiracle":true,"miracleVerset":1},{"id":55,"nom":"Ar-Rahman","nomFr":"Le Tout Miséricordieux","nomEn":"The Beneficent","nomEs":"El Misericordioso","nomAr":"الرحمن","versets":78,"ordreRev":97,"typeLabel":"Médinoise","typeLabelEn":"Medinan","typeLabelEs":"Medinense","typeLabelAr":"مدنية","typeClasse":"medinoise","hasMiracle":true,"miracleVerset":19},{"id":56,"nom":"Al-Waqi'ah","nomFr":"L'inévitable","nomEn":"The Inevitable","nomEs":"El Suceso Inminente","nomAr":"الواقعة","versets":96,"ordreRev":46,"typeLabel":"Mecquoise","typeLabelEn":"Meccan","typeLabelEs":"Mequí","typeLabelAr":"مكية","typeClasse":"mecquoise","hasMiracle":false,"miracleVerset":1},{"id":57,"nom":"Al-Hadid","nomFr":"Le fer","nomEn":"The Iron","nomEs":"El Hierro","nomAr":"الحديد","versets":29,"ordreRev":94,"typeLabel":"Médinoise","typeLabelEn":"Medinan","typeLabelEs":"Medinense","typeLabelAr":"مدنية","typeClasse":"medinoise","hasMiracle":true,"miracleVerset":25},{"id":58,"nom":"Al-Mujadila","nomFr":"La discussion","nomEn":"The Pleading Woman","nomEs":"La Mujer que Discute","nomAr":"المجادلة","versets":22,"ordreRev":105,"typeLabel":"Médinoise","typeLabelEn":"Medinan","typeLabelEs":"Medinense","typeLabelAr":"مدنية","typeClasse":"medinoise","hasMiracle":false,"miracleVerset":1},{"id":59,"nom":"Al-Hashr","nomFr":"L'exode","nomEn":"The Exile","nomEs":"El Destierro","nomAr":"الحشر","versets":24,"ordreRev":101,"typeLabel":"Médinoise","typeLabelEn":"Medinan","typeLabelEs":"Medinense","typeLabelAr":"مدنية","typeClasse":"medinoise","hasMiracle":false,"miracleVerset":1},{"id":60,"nom":"Al-Mumtahanah","nomFr":"L'éprouvée","nomEn":"She that is to be examined","nomEs":"La Examinada","nomAr":"الممتحنة","versets":13,"ordreRev":91,"typeLabel":"Médinoise","typeLabelEn":"Medinan","typeLabelEs":"Medinense","typeLabelAr":"مدنية","typeClasse":"medinoise","hasMiracle":false,"miracleVerset":1},{"id":61,"nom":"As-Saf","nomFr":"Le rang","nomEn":"The Ranks","nomEs":"La Fila","nomAr":"الصف","versets":14,"ordreRev":109,"typeLabel":"Médinoise","typeLabelEn":"Medinan","typeLabelEs":"Medinense","typeLabelAr":"مدنية","typeClasse":"medinoise","hasMiracle":false,"miracleVerset":1},{"id":62,"nom":"Al-Jumu'ah","nomFr":"Le vendredi","nomEn":"The Congregation, Friday","nomEs":"El Viernes","nomAr":"الجمعة","versets":11,"ordreRev":110,"typeLabel":"Médinoise","typeLabelEn":"Medinan","typeLabelEs":"Medinense","typeLabelAr":"مدنية","typeClasse":"medinoise","hasMiracle":false,"miracleVerset":1},{"id":63,"nom":"Al-Munafiqun","nomFr":"Les hypocrites","nomEn":"The Hypocrites","nomEs":"Los Hipócritas","nomAr":"المنافقون","versets":11,"ordreRev":104,"typeLabel":"Médinoise","typeLabelEn":"Medinan","typeLabelEs":"Medinense","typeLabelAr":"مدنية","typeClasse":"medinoise","hasMiracle":false,"miracleVerset":1},{"id":64,"nom":"At-Taghabun","nomFr":"La grande perte","nomEn":"The Mutual Disillusion","nomEs":"El Desengaño","nomAr":"التغابن","versets":18,"ordreRev":108,"typeLabel":"Médinoise","typeLabelEn":"Medinan","typeLabelEs":"Medinense","typeLabelAr":"مدنية","typeClasse":"medinoise","hasMiracle":false,"miracleVerset":1},{"id":65,"nom":"At-Talaq","nomFr":"Le divorce","nomEn":"The Divorce","nomEs":"El Divorcio","nomAr":"الطلاق","versets":12,"ordreRev":99,"typeLabel":"Médinoise","typeLabelEn":"Medinan","typeLabelEs":"Medinense","typeLabelAr":"مدنية","typeClasse":"medinoise","hasMiracle":false,"miracleVerset":1},{"id":66,"nom":"At-Tahrim","nomFr":"L'interdiction","nomEn":"The Prohibition","nomEs":"La Prohibición","nomAr":"التحريم","versets":12,"ordreRev":107,"typeLabel":"Médinoise","typeLabelEn":"Medinan","typeLabelEs":"Medinense","typeLabelAr":"مدنية","typeClasse":"medinoise","hasMiracle":false,"miracleVerset":1},{"id":67,"nom":"Al-Mulk","nomFr":"La royauté","nomEn":"The Sovereignty","nomEs":"La Soberanía","nomAr":"الملك","versets":30,"ordreRev":77,"typeLabel":"Mecquoise","typeLabelEn":"Meccan","typeLabelEs":"Mequí","typeLabelAr":"مكية","typeClasse":"mecquoise","hasMiracle":false,"miracleVerset":1},{"id":68,"nom":"Al-Qalam","nomFr":"La plume","nomEn":"The Pen","nomEs":"El Cálamo","nomAr":"القلم","versets":52,"ordreRev":2,"typeLabel":"Mecquoise","typeLabelEn":"Meccan","typeLabelEs":"Mequí","typeLabelAr":"مكية","typeClasse":"mecquoise","hasMiracle":false,"miracleVerset":1},{"id":69,"nom":"Al-Haqqah","nomFr":"L'inéluctable","nomEn":"The Reality","nomEs":"La Realidad Inevitable","nomAr":"الحاقة","versets":52,"ordreRev":78,"typeLabel":"Mecquoise","typeLabelEn":"Meccan","typeLabelEs":"Mequí","typeLabelAr":"مكية","typeClasse":"mecquoise","hasMiracle":false,"miracleVerset":1},{"id":70,"nom":"Al-Ma'arij","nomFr":"Les voies d'ascension","nomEn":"The Ascending Stairways","nomEs":"Las Vías de Ascenso","nomAr":"المعارج","versets":44,"ordreRev":79,"typeLabel":"Mecquoise","typeLabelEn":"Meccan","typeLabelEs":"Mequí","typeLabelAr":"مكية","typeClasse":"mecquoise","hasMiracle":false,"miracleVerset":1},{"id":71,"nom":"Nuh","nomFr":"Noé","nomEn":"Noah","nomEs":"Noé","nomAr":"نوح","versets":28,"ordreRev":71,"typeLabel":"Mecquoise","typeLabelEn":"Meccan","typeLabelEs":"Mequí","typeLabelAr":"مكية","typeClasse":"mecquoise","hasMiracle":false,"miracleVerset":1},{"id":72,"nom":"Al-Jinn","nomFr":"Les djinns","nomEn":"The Jinn","nomEs":"Los Genios","nomAr":"الجن","versets":28,"ordreRev":40,"typeLabel":"Mecquoise","typeLabelEn":"Meccan","typeLabelEs":"Mequí","typeLabelAr":"مكية","typeClasse":"mecquoise","hasMiracle":false,"miracleVerset":1},{"id":73,"nom":"Al-Muzzammil","nomFr":"L'enveloppé","nomEn":"The Enshrouded One","nomEs":"El Envuelto en su Manto","nomAr":"المزمل","versets":20,"ordreRev":3,"typeLabel":"Mecquoise","typeLabelEn":"Meccan","typeLabelEs":"Mequí","typeLabelAr":"مكية","typeClasse":"mecquoise","hasMiracle":false,"miracleVerset":1},{"id":74,"nom":"Al-Muddaththir","nomFr":"Celui qui se couvre","nomEn":"The Cloaked One","nomEs":"El Arropado","nomAr":"المدثر","versets":56,"ordreRev":4,"typeLabel":"Mecquoise","typeLabelEn":"Meccan","typeLabelEs":"Mequí","typeLabelAr":"مكية","typeClasse":"mecquoise","hasMiracle":false,"miracleVerset":1},{"id":75,"nom":"Al-Qiyamah","nomFr":"La résurrection","nomEn":"The Resurrection","nomEs":"La Resurrección","nomAr":"القيامة","versets":40,"ordreRev":31,"typeLabel":"Mecquoise","typeLabelEn":"Meccan","typeLabelEs":"Mequí","typeLabelAr":"مكية","typeClasse":"mecquoise","hasMiracle":false,"miracleVerset":1},{"id":76,"nom":"Al-Insan","nomFr":"L'homme","nomEn":"The Man","nomEs":"El Ser Humano","nomAr":"الانسان","versets":31,"ordreRev":98,"typeLabel":"Médinoise","typeLabelEn":"Medinan","typeLabelEs":"Medinense","typeLabelAr":"مدنية","typeClasse":"medinoise","hasMiracle":false,"miracleVerset":1},{"id":77,"nom":"Al-Mursalat","nomFr":"Les envoyés","nomEn":"The Emissaries","nomEs":"Los Enviados","nomAr":"المرسلات","versets":50,"ordreRev":33,"typeLabel":"Mecquoise","typeLabelEn":"Meccan","typeLabelEs":"Mequí","typeLabelAr":"مكية","typeClasse":"mecquoise","hasMiracle":false,"miracleVerset":1},{"id":78,"nom":"An-Naba","nomFr":"La nouvelle","nomEn":"The Tidings","nomEs":"La Gran Noticia","nomAr":"النبإ","versets":40,"ordreRev":80,"typeLabel":"Mecquoise","typeLabelEn":"Meccan","typeLabelEs":"Mequí","typeLabelAr":"مكية","typeClasse":"mecquoise","hasMiracle":false,"miracleVerset":1},{"id":79,"nom":"An-Nazi'at","nomFr":"Ceux qui arrachent","nomEn":"Those who drag forth","nomEs":"Los que Arrancan","nomAr":"النازعات","versets":46,"ordreRev":81,"typeLabel":"Mecquoise","typeLabelEn":"Meccan","typeLabelEs":"Mequí","typeLabelAr":"مكية","typeClasse":"mecquoise","hasMiracle":false,"miracleVerset":1},{"id":80,"nom":"'Abasa","nomFr":"Il s'est renfrogné","nomEn":"He Frowned","nomEs":"Frunció el Ceño","nomAr":"عبس","versets":42,"ordreRev":24,"typeLabel":"Mecquoise","typeLabelEn":"Meccan","typeLabelEs":"Mequí","typeLabelAr":"مكية","typeClasse":"mecquoise","hasMiracle":false,"miracleVerset":1},{"id":81,"nom":"At-Takwir","nomFr":"L'obscurcissement","nomEn":"The Overthrowing","nomEs":"El Oscurecimiento","nomAr":"التكوير","versets":29,"ordreRev":7,"typeLabel":"Mecquoise","typeLabelEn":"Meccan","typeLabelEs":"Mequí","typeLabelAr":"مكية","typeClasse":"mecquoise","hasMiracle":false,"miracleVerset":1},{"id":82,"nom":"Al-Infitar","nomFr":"La rupture","nomEn":"The Cleaving","nomEs":"La Hendidura","nomAr":"الإنفطار","versets":19,"ordreRev":82,"typeLabel":"Mecquoise","typeLabelEn":"Meccan","typeLabelEs":"Mequí","typeLabelAr":"مكية","typeClasse":"mecquoise","hasMiracle":false,"miracleVerset":1},{"id":83,"nom":"Al-Mutaffifin","nomFr":"Les fraudeurs","nomEn":"The Defrauding","nomEs":"Los Defraudadores","nomAr":"المطففين","versets":36,"ordreRev":86,"typeLabel":"Mecquoise","typeLabelEn":"Meccan","typeLabelEs":"Mequí","typeLabelAr":"مكية","typeClasse":"mecquoise","hasMiracle":false,"miracleVerset":1},{"id":84,"nom":"Al-Inshiqaq","nomFr":"La déchirure","nomEn":"The Sundering","nomEs":"El Resquebrajamiento","nomAr":"الإنشقاق","versets":25,"ordreRev":83,"typeLabel":"Mecquoise","typeLabelEn":"Meccan","typeLabelEs":"Mequí","typeLabelAr":"مكية","typeClasse":"mecquoise","hasMiracle":false,"miracleVerset":1},{"id":85,"nom":"Al-Buruj","nomFr":"Les constellations","nomEn":"The Mansions of the Stars","nomEs":"Las Constelaciones","nomAr":"البروج","versets":22,"ordreRev":27,"typeLabel":"Mecquoise","typeLabelEn":"Meccan","typeLabelEs":"Mequí","typeLabelAr":"مكية","typeClasse":"mecquoise","hasMiracle":false,"miracleVerset":1},{"id":86,"nom":"At-Tariq","nomFr":"L'astre nocturne","nomEn":"The Nightcomer","nomEs":"El Astro Nocturno","nomAr":"الطارق","versets":17,"ordreRev":36,"typeLabel":"Mecquoise","typeLabelEn":"Meccan","typeLabelEs":"Mequí","typeLabelAr":"مكية","typeClasse":"mecquoise","hasMiracle":false,"miracleVerset":1},{"id":87,"nom":"Al-A'la","nomFr":"Le Très-Haut","nomEn":"The Most High","nomEs":"El Altísimo","nomAr":"الأعلى","versets":19,"ordreRev":8,"typeLabel":"Mecquoise","typeLabelEn":"Meccan","typeLabelEs":"Mequí","typeLabelAr":"مكية","typeClasse":"mecquoise","hasMiracle":false,"miracleVerset":1},{"id":88,"nom":"Al-Ghashiyah","nomFr":"L'enveloppante","nomEn":"The Overwhelming","nomEs":"El Evento Abrumador","nomAr":"الغاشية","versets":26,"ordreRev":68,"typeLabel":"Mecquoise","typeLabelEn":"Meccan","typeLabelEs":"Mequí","typeLabelAr":"مكية","typeClasse":"mecquoise","hasMiracle":true,"miracleVerset":17},{"id":89,"nom":"Al-Fajr","nomFr":"L'aube","nomEn":"The Dawn","nomEs":"La Aurora","nomAr":"الفجر","versets":30,"ordreRev":10,"typeLabel":"Mecquoise","typeLabelEn":"Meccan","typeLabelEs":"Mequí","typeLabelAr":"مكية","typeClasse":"mecquoise","hasMiracle":false,"miracleVerset":1},{"id":90,"nom":"Al-Balad","nomFr":"La cité","nomEn":"The City","nomEs":"La Ciudad","nomAr":"البلد","versets":20,"ordreRev":35,"typeLabel":"Mecquoise","typeLabelEn":"Meccan","typeLabelEs":"Mequí","typeLabelAr":"مكية","typeClasse":"mecquoise","hasMiracle":false,"miracleVerset":1},{"id":91,"nom":"Ash-Shams","nomFr":"Le soleil","nomEn":"The Sun","nomEs":"El Sol","nomAr":"الشمس","versets":15,"ordreRev":26,"typeLabel":"Mecquoise","typeLabelEn":"Meccan","typeLabelEs":"Mequí","typeLabelAr":"مكية","typeClasse":"mecquoise","hasMiracle":false,"miracleVerset":1},{"id":92,"nom":"Al-Layl","nomFr":"La nuit","nomEn":"The Night","nomEs":"La Noche","nomAr":"الليل","versets":21,"ordreRev":9,"typeLabel":"Mecquoise","typeLabelEn":"Meccan","typeLabelEs":"Mequí","typeLabelAr":"مكية","typeClasse":"mecquoise","hasMiracle":false,"miracleVerset":1},{"id":93,"nom":"Ad-Duhaa","nomFr":"Le jour montant","nomEn":"The Morning Hours","nomEs":"La Mañana","nomAr":"الضحى","versets":11,"ordreRev":11,"typeLabel":"Mecquoise","typeLabelEn":"Meccan","typeLabelEs":"Mequí","typeLabelAr":"مكية","typeClasse":"mecquoise","hasMiracle":false,"miracleVerset":1},{"id":94,"nom":"Ash-Sharh","nomFr":"L'ouverture","nomEn":"The Relief","nomEs":"La Apertura del Pecho","nomAr":"الشرح","versets":8,"ordreRev":12,"typeLabel":"Mecquoise","typeLabelEn":"Meccan","typeLabelEs":"Mequí","typeLabelAr":"مكية","typeClasse":"mecquoise","hasMiracle":false,"miracleVerset":1},{"id":95,"nom":"At-Tin","nomFr":"Les figues","nomEn":"The Fig","nomEs":"La Higuera","nomAr":"التين","versets":8,"ordreRev":28,"typeLabel":"Mecquoise","typeLabelEn":"Meccan","typeLabelEs":"Mequí","typeLabelAr":"مكية","typeClasse":"mecquoise","hasMiracle":false,"miracleVerset":1},{"id":96,"nom":"Al-'Alaq","nomFr":"L'adhérence","nomEn":"The Clot","nomEs":"El Coágulo","nomAr":"العلق","versets":19,"ordreRev":1,"typeLabel":"Mecquoise","typeLabelEn":"Meccan","typeLabelEs":"Mequí","typeLabelAr":"مكية","typeClasse":"mecquoise","hasMiracle":true,"miracleVerset":2},{"id":97,"nom":"Al-Qadr","nomFr":"La destinée","nomEn":"The Power","nomEs":"El Decreto","nomAr":"القدر","versets":5,"ordreRev":25,"typeLabel":"Mecquoise","typeLabelEn":"Meccan","typeLabelEs":"Mequí","typeLabelAr":"مكية","typeClasse":"mecquoise","hasMiracle":false,"miracleVerset":1},{"id":98,"nom":"Al-Bayyinah","nomFr":"La preuve","nomEn":"The Clear Proof","nomEs":"La Prueba Clara","nomAr":"البينة","versets":8,"ordreRev":100,"typeLabel":"Médinoise","typeLabelEn":"Medinan","typeLabelEs":"Medinense","typeLabelAr":"مدنية","typeClasse":"medinoise","hasMiracle":false,"miracleVerset":1},{"id":99,"nom":"Az-Zalzalah","nomFr":"Le séisme","nomEn":"The Earthquake","nomEs":"El Terremoto","nomAr":"الزلزلة","versets":8,"ordreRev":93,"typeLabel":"Médinoise","typeLabelEn":"Medinan","typeLabelEs":"Medinense","typeLabelAr":"مدنية","typeClasse":"medinoise","hasMiracle":false,"miracleVerset":1},{"id":100,"nom":"Al-'Adiyat","nomFr":"Les coursiers","nomEn":"The Courser","nomEs":"Los Corceles","nomAr":"العاديات","versets":11,"ordreRev":14,"typeLabel":"Mecquoise","typeLabelEn":"Meccan","typeLabelEs":"Mequí","typeLabelAr":"مكية","typeClasse":"mecquoise","hasMiracle":false,"miracleVerset":1},{"id":101,"nom":"Al-Qari'ah","nomFr":"Le fracas","nomEn":"The Calamity","nomEs":"La Calamidad","nomAr":"القارعة","versets":11,"ordreRev":30,"typeLabel":"Mecquoise","typeLabelEn":"Meccan","typeLabelEs":"Mequí","typeLabelAr":"مكية","typeClasse":"mecquoise","hasMiracle":false,"miracleVerset":1},{"id":102,"nom":"At-Takathur","nomFr":"La course aux richesses","nomEn":"The Rivalry in world increase","nomEs":"El Afán de Acumular","nomAr":"التكاثر","versets":8,"ordreRev":16,"typeLabel":"Mecquoise","typeLabelEn":"Meccan","typeLabelEs":"Mequí","typeLabelAr":"مكية","typeClasse":"mecquoise","hasMiracle":false,"miracleVerset":1},{"id":103,"nom":"Al-'Asr","nomFr":"Le temps","nomEn":"The Declining Day","nomEs":"El Tiempo","nomAr":"العصر","versets":3,"ordreRev":13,"typeLabel":"Mecquoise","typeLabelEn":"Meccan","typeLabelEs":"Mequí","typeLabelAr":"مكية","typeClasse":"mecquoise","hasMiracle":false,"miracleVerset":1},{"id":104,"nom":"Al-Humazah","nomFr":"Les calomniateurs","nomEn":"The Traducer","nomEs":"El Difamador","nomAr":"الهمزة","versets":9,"ordreRev":32,"typeLabel":"Mecquoise","typeLabelEn":"Meccan","typeLabelEs":"Mequí","typeLabelAr":"مكية","typeClasse":"mecquoise","hasMiracle":false,"miracleVerset":1},{"id":105,"nom":"Al-Fil","nomFr":"L'éléphant","nomEn":"The Elephant","nomEs":"El Elefante","nomAr":"الفيل","versets":5,"ordreRev":19,"typeLabel":"Mecquoise","typeLabelEn":"Meccan","typeLabelEs":"Mequí","typeLabelAr":"مكية","typeClasse":"mecquoise","hasMiracle":false,"miracleVerset":1},{"id":106,"nom":"Quraysh","nomFr":"Les Quraysh","nomEn":"Quraysh","nomEs":"Quraysh","nomAr":"قريش","versets":4,"ordreRev":29,"typeLabel":"Mecquoise","typeLabelEn":"Meccan","typeLabelEs":"Mequí","typeLabelAr":"مكية","typeClasse":"mecquoise","hasMiracle":false,"miracleVerset":1},{"id":107,"nom":"Al-Ma'un","nomFr":"L'entraide","nomEn":"The Small kindnesses","nomEs":"La Ayuda Mínima","nomAr":"الماعون","versets":7,"ordreRev":17,"typeLabel":"Mecquoise","typeLabelEn":"Meccan","typeLabelEs":"Mequí","typeLabelAr":"مكية","typeClasse":"mecquoise","hasMiracle":false,"miracleVerset":1},{"id":108,"nom":"Al-Kawthar","nomFr":"L'abondance","nomEn":"The Abundance","nomEs":"La Abundancia","nomAr":"الكوثر","versets":3,"ordreRev":15,"typeLabel":"Mecquoise","typeLabelEn":"Meccan","typeLabelEs":"Mequí","typeLabelAr":"مكية","typeClasse":"mecquoise","hasMiracle":false,"miracleVerset":1},{"id":109,"nom":"Al-Kafirun","nomFr":"Les mécréants","nomEn":"The Disbelievers","nomEs":"Los Incrédulos","nomAr":"الكافرون","versets":6,"ordreRev":18,"typeLabel":"Mecquoise","typeLabelEn":"Meccan","typeLabelEs":"Mequí","typeLabelAr":"مكية","typeClasse":"mecquoise","hasMiracle":false,"miracleVerset":1},{"id":110,"nom":"An-Nasr","nomFr":"Le secours","nomEn":"The Divine Support","nomEs":"El Socorro Divino","nomAr":"النصر","versets":3,"ordreRev":114,"typeLabel":"Médinoise","typeLabelEn":"Medinan","typeLabelEs":"Medinense","typeLabelAr":"مدنية","typeClasse":"medinoise","hasMiracle":false,"miracleVerset":1},{"id":111,"nom":"Al-Masad","nomFr":"Les fibres","nomEn":"The Palm Fiber","nomEs":"Las Fibras de Palma","nomAr":"المسد","versets":5,"ordreRev":6,"typeLabel":"Mecquoise","typeLabelEn":"Meccan","typeLabelEs":"Mequí","typeLabelAr":"مكية","typeClasse":"mecquoise","hasMiracle":true,"miracleVerset":1},{"id":112,"nom":"Al-Ikhlas","nomFr":"La sincérité","nomEn":"The Sincerity","nomEs":"La Unicidad Pura","nomAr":"الإخلاص","versets":4,"ordreRev":22,"typeLabel":"Mecquoise","typeLabelEn":"Meccan","typeLabelEs":"Mequí","typeLabelAr":"مكية","typeClasse":"mecquoise","hasMiracle":false,"miracleVerset":1},{"id":113,"nom":"Al-Falaq","nomFr":"L'aube naissante","nomEn":"The Daybreak","nomEs":"El Amanecer","nomAr":"الفلق","versets":5,"ordreRev":20,"typeLabel":"Mecquoise","typeLabelEn":"Meccan","typeLabelEs":"Mequí","typeLabelAr":"مكية","typeClasse":"mecquoise","hasMiracle":false,"miracleVerset":1},{"id":114,"nom":"An-Nas","nomFr":"Les humains","nomEn":"Mankind","nomEs":"La Humanidad","nomAr":"الناس","versets":6,"ordreRev":21,"typeLabel":"Mecquoise","typeLabelEn":"Meccan","typeLabelEs":"Mequí","typeLabelAr":"مكية","typeClasse":"mecquoise","hasMiracle":false,"miracleVerset":1}];
+    const V_STAMP = "1794528199798";
+    let modeTri = 'croissant', currentLang = 'fr', lastReadData = null;
+    try {
+      const sl = localStorage.getItem('site_lang_v32');
+      if (['fr','en','es','ar'].includes(sl)) currentLang = sl;
+      const sr = localStorage.getItem('last_read_v28');
+      if (sr) {
+        const p = JSON.parse(sr);
+        if (p && p.s && p.v) lastReadData = p;
+      }
+    } catch(e){}
+    function trier(m, btn) { modeTri = m; document.querySelectorAll('.sort-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); afficher(); }
+    function changerLangueAccueil(l) { currentLang = l; try { localStorage.setItem('site_lang_v32', l); } catch(e){} appliquerLangueAccueil(); }
+    function appliquerLangueAccueil() {
+      document.querySelectorAll('.lang-pill-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-lang') === currentLang));
+      const isAr = currentLang === 'ar', isEn = currentLang === 'en', isEs = currentLang === 'es';
+
+      document.getElementById('heroTitleEl').textContent = isAr ? "القرآن الكريم والتفسير المختصر" : (isEn ? "THE NOBLE QURAN & TAFSIR" : (isEs ? "EL NOBLE CORÁN Y TAFSIR" : "LE NOBLE CORAN & TAFSIR"));
+
+      const appBtn = document.getElementById('appInstallBtnEl');
+      if (appBtn) {
+        appBtn.textContent = isAr
+          ? "📲 تثبيت الموقع كتطبيق على الهاتف (آيفون / أندرويد)"
+          : (isEn ? "📲 Add website as an App on phone (Safari / Android)" : (isEs ? "📲 Instalar como aplicación en el móvil (Safari / Android)" : "📲 Mettre le site en application sur téléphone (Safari / Android)"));
+      }
+
+      if (lastReadData) {
+        const btnR = document.getElementById('resumeReadingBtn');
+        const spanR = document.getElementById('resumeTextSpan');
+        btnR.href = "/sourate-" + lastReadData.s + "-verset-" + lastReadData.v;
+        const pref = isAr ? "متابعة القراءة : " : (isEn ? "Resume: " : (isEs ? "Continuar: " : "Reprendre : "));
+        const motV = isAr ? "آية " : (isEs ? "a." : "v.");
+        spanR.textContent = pref + (lastReadData.nom || ("Surah " + lastReadData.s)) + " (" + motV + lastReadData.v + ")";
+        btnR.style.display = "inline-flex";
+      }
+
+      const guideGrid = document.getElementById('guideGridEl');
+      if (guideGrid) {
+        guideGrid.setAttribute('dir', isAr ? 'rtl' : 'ltr');
+        guideGrid.style.textAlign = isAr ? 'right' : 'left';
+      }
+      document.getElementById('mecTitleEl').textContent = isAr ? "ما هي السورة المكية؟" : (isEn ? "What is a Meccan Surah?" : (isEs ? "¿Qué es una Sura Mequí?" : "Qu'est-ce qu'une Sourate Mecquoise ?"));
+      document.getElementById('mecPillEl').textContent = isAr ? "مكية • 86 سورة" : (isEn ? "Meccan • 86 Surahs" : (isEs ? "Mequí • 86 Suras" : "Mecquoise • 86 Sourates"));
+      document.getElementById('mecDescEl').textContent = isAr
+        ? "نزلت في بداية الوحي (قبل الهجرة) حين كان المسلمون قلة مستضعفين بمكة : ترسّخ التوحيد الخالص لله، ودلائل الإيمان، والبعث وقصص الأنبياء."
+        : (isEn
+            ? "Revealed at the beginning of revelation (before the Hijrah), when the believers were still few in Makkah: establishes the pure Oneness of Allah (Tawhid), proofs of faith, the Hereafter, and the stories of the Prophets."
+            : (isEs
+                ? "Revelada al inicio de la revelación (antes de la Hégira), cuando los creyentes aún eran pocos en La Meca: establece el Monoteísmo puro de Allah (Tawhid), las pruebas de la fe, el Juicio Final y las historias de los Profetas."
+                : "Révélée au début de la révélation (avant l'Hégire), lorsque les croyants étaient encore peu nombreux à La Mecque : fonde l'Unicité pure d'Allah (Tawhid), les preuves de la foi, le Jugement dernier et l'histoire des Prophètes."));
+
+      document.getElementById('medTitleEl').textContent = isAr ? "ما هي السورة المدنية؟" : (isEn ? "What is a Medinan Surah?" : (isEs ? "¿Qué es una Sura Medinense?" : "Qu'est-ce qu'une Sourate Médinoise ?"));
+      document.getElementById('medPillEl').textContent = isAr ? "مدنية • 28 سورة" : (isEn ? "Medinan • 28 Surahs" : (isEs ? "Medinense • 28 Suras" : "Médinoise • 28 Sourates"));
+      document.getElementById('medDescEl').textContent = isAr
+        ? "نزلت بعد الهجرة حين كثر المسلمون وقويت شوكتهم بالمدينة وانتصروا في الغزوات (كبدر) وحتى فتح مكة : تفصّل العبادات والشرائع والعدل."
+        : (isEn
+            ? "Revealed after the Hijrah, when the Muslims grew numerous, united in Madinah, victorious in major battles (like Badr) and up to the Conquest of Makkah: details worship, social laws, and justice."
+            : (isEs
+                ? "Revelada después de la Hégira, cuando los musulmanes se hicieron numerosos en Medina, victoriosos en las batallas (como Badr) y hasta la conquista de La Meca: detalla las adoraciones, las leyes sociales y la justicia."
+                : "Révélée après l'Hégire, lorsque les musulmans sont devenus nombreux, unis à Médine, victorieux lors des grandes batailles (comme Badr) et jusqu'à la conquête de La Mecque : détaille les adorations, les lois sociales et la justice."));
+
+      const _svgAsc = '<svg class="sort-order-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20v-4"/><path d="M9 20v-8"/><path d="M14 20v-12"/><path d="M19 20V5"/><path d="M16 8l3-3 3 3"/></svg>';
+      const _svgDesc = '<svg class="sort-order-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20v-12"/><path d="M9 20v-8"/><path d="M14 20v-4"/><path d="M19 5v15"/><path d="M16 17l3 3 3-3"/></svg>';
+      document.getElementById('sortBtn1').innerHTML = _svgAsc + '<span>' + (isAr ? "2. ترتيب تصاعدي (1 ← 114)" : (isEn ? "2. Ascending Order (1 → 114)" : (isEs ? "2. Orden ascendente (1 → 114)" : "2. Ordre croissant (1 → 114)"))) + '</span>';
+      const _bDesc = document.getElementById('sortBtnDesc');
+      if (_bDesc) _bDesc.innerHTML = _svgDesc + '<span>' + (isAr ? "3. ترتيب تنازلي (114 ← 1)" : (isEn ? "3. Descending Order (114 → 1)" : (isEs ? "3. Orden descendente (114 → 1)" : "3. Ordre décroissant (114 → 1)"))) + '</span>';
+      document.getElementById('sortBtn2').textContent = isAr ? "1. ترتيب النزول (1 إلى 114)" : (isEn ? "1. Revelation Order (1 to 114)" : (isEs ? "1. Orden de Revelación (1 a 114)" : "1. Ordre de Révélation (1 à 114)"));
+      document.getElementById('sortBtn3').innerHTML = isAr
+        ? '4. <span class="gold-star-icon">★</span> آيات الإعجاز القرآني'
+        : (isEn ? '4. <span class="gold-star-icon">★</span> Miracles of the Quran' : (isEs ? '4. <span class="gold-star-icon">★</span> Milagros del Corán' : '4. <span class="gold-star-icon">★</span> Les Miracles du Coran'));
+
+      // Traduction complète de la fenêtre "Installer l'application" (FR / EN / ES / AR)
+      const appCard = document.getElementById('appInstallModalCard');
+      if (appCard) {
+        appCard.setAttribute('dir', isAr ? 'rtl' : 'ltr');
+        appCard.style.textAlign = isAr ? 'right' : 'left';
+      }
+      const appTitle = document.getElementById('appModalTitleEl');
+      if (appTitle) appTitle.textContent = isAr ? "📲 تثبيت الموقع كتطبيق على هاتفك" : (isEn ? "📲 Install CoranTafsir on your phone" : (isEs ? "📲 Instalar CoranTafsir en tu teléfono" : "📲 Installer CoranTafsir sur votre téléphone"));
+      const appIos = document.getElementById('appModalIosEl');
+      if (appIos) appIos.innerHTML = isAr
+        ? "<strong>على آيفون (Safari) :</strong> اضغط على أيقونة <strong>المشاركة</strong> (المربع الذي يخرج منه سهم للأعلى في أسفل الشاشة)، ثم اختر <strong>«إضافة إلى الشاشة الرئيسية»</strong>."
+        : (isEn
+            ? "<strong>On iPhone (Safari):</strong> Tap the <strong>Share</strong> icon (the square with an upward arrow at the bottom of the screen), then select <strong>«Add to Home Screen»</strong>."
+            : (isEs
+                ? "<strong>En iPhone (Safari):</strong> Pulsa el icono <strong>Compartir</strong> (el cuadrado con una flecha hacia arriba en la parte inferior) y elige <strong>«Añadir a la pantalla de inicio»</strong>."
+                : "<strong>Sur iPhone (Safari) :</strong> Appuyez sur l'icône <strong>Partager</strong> (le carré avec une flèche vers le haut en bas de l'écran), puis choisissez <strong>« Sur l'écran d'accueil »</strong>."));
+      const appAndroid = document.getElementById('appModalAndroidEl');
+      if (appAndroid) appAndroid.innerHTML = isAr
+        ? "<strong>على أندرويد (Chrome) :</strong> اضغط على <strong>النقاط الثلاث</strong> في أعلى اليمين، ثم اختر <strong>«الإضافة إلى الشاشة الرئيسية»</strong>."
+        : (isEn
+            ? "<strong>On Android (Chrome):</strong> Tap the <strong>3 dots</strong> in the top right corner, then select <strong>«Add to Home screen»</strong>."
+            : (isEs
+                ? "<strong>En Android (Chrome):</strong> Pulsa los <strong>3 puntos</strong> arriba a la derecha y selecciona <strong>«Añadir a pantalla de inicio»</strong>."
+                : "<strong>Sur Android (Chrome) :</strong> Appuyez sur les <strong>3 petits points</strong> en haut à droite, puis sélectionnez <strong>« Ajouter à l'écran d'accueil »</strong>."));
+      const appClose = document.getElementById('appModalCloseEl');
+      if (appClose) appClose.textContent = isAr ? "إغلاق" : (isEn ? "Close" : (isEs ? "Cerrar" : "Fermer"));
+
+      // Traduction complète du bouton et de la fenêtre "Mentions légales" (FR / EN / ES / AR)
+      const legCard = document.getElementById('legalModalCard');
+      if (legCard) legCard.setAttribute('dir', isAr ? 'rtl' : 'ltr');
+      const legBtn = document.getElementById('legalBtnEl');
+      if (legBtn) legBtn.textContent = isAr ? "الإشعار القانوني" : (isEn ? "Legal Notice" : (isEs ? "Aviso legal" : "Mentions légales"));
+      const legTitle = document.getElementById('legalModalTitleEl');
+      if (legTitle) legTitle.textContent = isAr ? "⚖️ الإشعار القانوني" : (isEn ? "⚖️ Legal Notice" : (isEs ? "⚖️ Aviso legal" : "⚖️ Mentions légales"));
+      const legDesc = document.getElementById('legalModalDescEl');
+      if (legDesc) legDesc.textContent = isAr
+        ? "بوابة تعليمية ولغوية وثقافية مجانية (بدون إعلانات تجارية) تصدر عن الجمعية غير الربحية :"
+        : (isEn
+            ? "Free educational, linguistic and cultural portal (ad-free) published by the non-profit organization:"
+            : (isEs
+                ? "Portal educativo, lingüístico y cultural gratuito (sin publicidad comercial) editado por la asociación sin ánimo de lucro:"
+                : "Portail éducatif, linguistique et culturel gratuit (sans publicité commerciale) édité par l'Association Loi 1901 à but non lucratif :"));
+      const legClose = document.getElementById('legalModalCloseEl');
+      if (legClose) legClose.textContent = isAr ? "إغلاق" : (isEn ? "Close" : (isEs ? "Cerrar" : "Fermer"));
+
+      document.getElementById('searchInput').placeholder = isAr
+        ? "ابحث عن سورة أو آية مباشرة (مثال: 30:1، 54:1، 2:255...)"
+        : (isEn ? "Search a surah or direct verse (e.g., 30:1, 54:1, 2:255...)" : (isEs ? "Buscar una sura o aleya directa (ej: 30:1, 54:1, 2:255...)" : "Rechercher une sourate ou un verset direct (ex: 30:1, 54:1, 2:255...)"));
+
+      afficher();
+    }
+    function afficher() {
+      const q = document.getElementById('searchInput').value.toLowerCase().trim();
+      const isAr = currentLang === 'ar', isEn = currentLang === 'en', isEs = currentLang === 'es';
+
+      // Affichage du bouton Mentions légales uniquement tout en bas de l'Ordre classique
+      const legWrap = document.getElementById('classicLegalWrap');
+      if (legWrap) {
+        legWrap.style.display = (modeTri !== 'miracles' && !q) ? 'block' : 'none';
+      }
+
+      let directHTML = '';
+      const mv = q.match(/^(\d{1,3})\s*[:\/-]\s*(\d{1,3})$/);
+      if (mv) {
+        const ns = Number(mv[1]), nv = Number(mv[2]), st = sourates.find(x => x.id === ns);
+        if (st && nv >= 1 && nv <= st.versets) {
+          const txtOuvrir = isAr ? ('فتح سورة ' + st.nomAr + ' — الآية ' + nv) : (isEn ? ('Open Surah ' + st.nom + ' — Verse ' + nv) : (isEs ? ('Abrir Sura ' + st.nom + ' — Aleya ' + nv) : ('Ouvrir Sourate ' + st.nom + ' — Verset ' + nv)));
+          directHTML = '<a href="/sourate-' + ns + '-verset-' + nv + '" class="card miracle-card-glow"><div class="card-left"><div class="num-badge">' + ns + ':' + nv + '</div><div class="card-info"><h2>' + txtOuvrir + '</h2></div></div><div class="ar-name">' + st.nomAr + '</div></a>';
+        }
+      }
+      let liste = sourates.filter(s => {
+        if (modeTri === 'miracles' && !s.hasMiracle) return false;
+        if (mv) return s.id === Number(mv[1]);
+        return s.nom.toLowerCase().includes(q) || s.nomFr.toLowerCase().includes(q) || s.nomEn.toLowerCase().includes(q) || s.nomEs.toLowerCase().includes(q) || s.nomAr.includes(q) || String(s.id) === q;
+      });
+
+      if (modeTri === 'miracles') {
+        liste.sort((a, b) => {
+          if (a.id === 30) return -1;
+          if (b.id === 30) return 1;
+          return a.id - b.id;
+        });
+      } else if (modeTri === 'chrono') {
+        liste.sort((a, b) => a.ordreRev - b.ordreRev);
+      } else if (modeTri === 'decroissant') {
+        liste.sort((a, b) => b.id - a.id);
+      } else {
+        liste.sort((a, b) => a.id - b.id);
+      }
+
+      document.getElementById('grid').innerHTML = directHTML + liste.map(s => {
+        const badge = modeTri === 'chrono' ? s.ordreRev : s.id;
+        const nomT = isEn ? s.nomEn : (isEs ? s.nomEs : s.nomFr);
+        const titre = isAr ? ("سورة " + s.nomAr + " (" + s.nom + ")") : (s.nom + " (" + nomT + ")");
+        const typeP = isAr ? s.typeLabelAr : (isEn ? s.typeLabelEn : (isEs ? s.typeLabelEs : s.typeLabel));
+        const vCible = (modeTri === 'miracles' && s.hasMiracle) ? s.miracleVerset : 1;
+
+        let txtBadgeMiracle = '';
+        if (s.id === 30) {
+          txtBadgeMiracle = isAr
+            ? '<span class="gold-star-icon">★</span> 3 معجزات (آية 1-5)'
+            : (isEs ? '<span class="gold-star-icon">★</span> 3 Milagros (a.1-5)' : '<span class="gold-star-icon">★</span> 3 Miracles (v.1-5)');
+        } else {
+          txtBadgeMiracle = isAr
+            ? ('<span class="gold-star-icon">★</span> إعجاز (آية ' + s.miracleVerset + ')')
+            : (isEs ? ('<span class="gold-star-icon">★</span> Milagro (a.' + s.miracleVerset + ')') : ('<span class="gold-star-icon">★</span> Miracle (v.' + s.miracleVerset + ')'));
+        }
+
+        const mPill = s.hasMiracle ? '<span class="revelation-pill miracle-pill">' + txtBadgeMiracle + '</span>' : '';
+        const txtNbV = isAr ? (s.versets + ' آية') : (isEs ? (s.versets + ' a.') : (s.versets + ' v.'));
+        const classesCarte = 'card' + (s.hasMiracle ? ' miracle-card-glow' : '') + (s.id === 30 && modeTri === 'miracles' ? ' rum-featured-card' : '');
+        return '<a href="/sourate-' + s.id + '-verset-' + vCible + '" class="' + classesCarte + '" onclick="sauvegarderConfigCiel()"><div class="card-left"><div class="num-badge">' + badge + '</div><div class="card-info"><h2>' + titre + '</h2><div class="card-meta-row"><span class="revelation-pill ' + s.typeClasse + '">' + typeP + '</span>' + mPill + '<span class="card-meta-text">' + txtNbV + '</span></div></div></div><div class="ar-name">' + s.nomAr + '</div></a>';
+      }).join('');
+    }
+    appliquerLangueAccueil();
+    
+  const bgCanvas = document.getElementById('fullPageSkyCanvas');
+  const bgCtx = bgCanvas.getContext('2d', { alpha: true, desynchronized: true });
+  const sunEl = document.getElementById('flatEarthSun');
+  const moonEl = document.getElementById('flatEarthMoon');
+  if (sunEl) sunEl.style.display = 'flex';
+  if (moonEl) moonEl.style.display = 'flex';
+
+  const isMobileScreen = window.innerWidth <= 820;
+  let wScreen = window.innerWidth, hScreen = window.innerHeight, stars = [], flakes = [], angleOrbite = 0.35;
+  try { const sa = sessionStorage.getItem('orbit_angle_v21'); if (sa !== null && !isNaN(Number(sa))) angleOrbite = Number(sa); } catch(e){}
+  function sauvegarderConfigCiel() { try { sessionStorage.setItem('orbit_angle_v21', String(angleOrbite)); } catch(e){} }
+  window.addEventListener('beforeunload', sauvegarderConfigCiel);
+
+  function resizeFullSky() {
+    wScreen = window.innerWidth;
+    hScreen = window.innerHeight;
+    bgCanvas.width = wScreen;
+    bgCanvas.height = hScreen;
+  }
+  resizeFullSky();
+
+  const starSprite = document.createElement('canvas');
+  starSprite.width = 24; starSprite.height = 24;
+  const sCtx = starSprite.getContext('2d');
+  const radGrad = sCtx.createRadialGradient(12, 12, 0.5, 12, 12, 11);
+  radGrad.addColorStop(0, 'rgba(255, 255, 255, 1)');
+  radGrad.addColorStop(0.35, 'rgba(103, 232, 249, 0.9)');
+  radGrad.addColorStop(1, 'rgba(6, 182, 212, 0)');
+  sCtx.fillStyle = radGrad;
+  sCtx.beginPath(); sCtx.arc(12, 12, 11, 0, Math.PI * 2); sCtx.fill();
+
+  const flakeSprite = document.createElement('canvas');
+  flakeSprite.width = 40; flakeSprite.height = 40;
+  const fCtx = flakeSprite.getContext('2d');
+  fCtx.translate(20, 20);
+  fCtx.strokeStyle = 'rgba(103, 232, 249, 0.92)';
+  fCtx.shadowColor = 'rgba(0, 245, 255, 0.95)';
+  fCtx.shadowBlur = 4;
+  fCtx.lineWidth = 1.35;
+  fCtx.beginPath();
+  const rad = 12;
+  for (let b = 0; b < 6; b++) {
+    const ang = (b * Math.PI) / 3;
+    const cos = Math.cos(ang), sin = Math.sin(ang);
+    fCtx.moveTo(0, 0); fCtx.lineTo(cos * rad, sin * rad);
+    const mx = cos * (rad * 0.58), my = sin * (rad * 0.58), rBr = rad * 0.34;
+    fCtx.moveTo(mx, my); fCtx.lineTo(mx + Math.cos(ang + 0.55) * rBr, my + Math.sin(ang + 0.55) * rBr);
+    fCtx.moveTo(mx, my); fCtx.lineTo(mx + Math.cos(ang - 0.55) * rBr, my + Math.sin(ang - 0.55) * rBr);
+  }
+  fCtx.stroke();
+
+  const nbStars = isMobileScreen ? 60 : 110;
+  for (let i = 0; i < nbStars; i++) {
+    const br = Math.random() < 0.28;
+    stars.push({
+      x: Math.random() * wScreen,
+      y: Math.random() * hScreen,
+      size: br ? (Math.random() * 6 + 7.5) : (Math.random() * 4.5 + 4),
+      a: Math.random() * 0.58 + 0.32,
+      p: Math.random() * 6.28,
+      s: Math.random() * 0.018 + 0.008,
+      vx: (Math.random() - 0.5) * 0.14,
+      vy: Math.random() * 0.24 + 0.08
+    });
+  }
+
+  const nbFlakes = isMobileScreen ? 10 : 20;
+  for (let i = 0; i < nbFlakes; i++) {
+    flakes.push({
+      x: Math.random() * wScreen,
+      y: Math.random() * hScreen,
+      scale: (Math.random() * 0.5 + 0.45),
+      a: Math.random() * 0.42 + 0.2,
+      rot: Math.random() * 6.28,
+      vRot: (Math.random() - 0.5) * 0.005,
+      vx: (Math.random() - 0.5) * 0.18,
+      vy: Math.random() * 0.28 + 0.12
+    });
+  }
+
+  let prevTime = performance.now();
+  function renderFullSky(now) {
+    requestAnimationFrame(renderFullSky);
+    if (document.hidden) return;
+    now = now || performance.now();
+    const dt = Math.min(2.5, Math.max(0.1, (now - prevTime) / 16.6667));
+    prevTime = now;
+
+    bgCtx.clearRect(0, 0, wScreen, hScreen);
+
+    for (let i = 0; i < stars.length; i++) {
+      const st = stars[i];
+      st.p += st.s * dt;
+      st.x += st.vx * dt;
+      st.y += st.vy * dt;
+      if (st.y > hScreen + 12) { st.y = -12; st.x = Math.random() * wScreen; }
+      if (st.x < -12) st.x = wScreen + 12;
+      if (st.x > wScreen + 12) st.x = -12;
+      bgCtx.globalAlpha = Math.max(0.15, Math.min(0.95, st.a + Math.sin(st.p) * 0.25));
+      bgCtx.drawImage(starSprite, st.x - st.size * 0.5, st.y - st.size * 0.5, st.size, st.size);
+    }
+
+    for (let i = 0; i < flakes.length; i++) {
+      const fl = flakes[i];
+      fl.x += fl.vx * dt;
+      fl.y += fl.vy * dt;
+      fl.rot += fl.vRot * dt;
+      if (fl.y > hScreen + 24) { fl.y = -24; fl.x = Math.random() * wScreen; }
+      if (fl.x < -24) fl.x = wScreen + 24;
+      if (fl.x > wScreen + 24) fl.x = -24;
+      bgCtx.save();
+      bgCtx.globalAlpha = fl.a;
+      bgCtx.translate(fl.x, fl.y);
+      bgCtx.rotate(fl.rot);
+      const d = 32 * fl.scale;
+      bgCtx.drawImage(flakeSprite, -d * 0.5, -d * 0.5, d, d);
+      bgCtx.restore();
+    }
+    bgCtx.globalAlpha = 1;
+
+    if (sunEl || moonEl) {
+      angleOrbite += 0.0018 * dt;
+      const cx = wScreen * 0.5, cy = hScreen * 0.48;
+      const rx = Math.max(260, wScreen * 0.36), ry = Math.max(180, hScreen * 0.34);
+      const sx = cx + Math.cos(angleOrbite) * rx, sy = cy + Math.sin(angleOrbite) * ry;
+      const mx = cx + Math.cos(angleOrbite - Math.PI) * rx, my = cy + Math.sin(angleOrbite - Math.PI) * ry;
+      if (sunEl) sunEl.style.transform = "translate3d(" + (sx - 55) + "px," + (sy - 55) + "px,0)";
+      if (moonEl) moonEl.style.transform = "translate3d(" + (mx - 55) + "px," + (my - 55) + "px,0)";
+    }
+  }
+  window.addEventListener('resize', resizeFullSky);
+  renderFullSky(performance.now());;
+
+(function () {
+  var LABELS = {
+    fr: "Mecquoise vs Médinoise — Comprendre la différence",
+    en: "Meccan vs Medinan — Understand the difference",
+    es: "Mequí vs Medinés — Entender la diferencia",
+    ar: "المكي والمدني — فهم الفرق",
+    de: "Mekkanisch vs. Medinensisch — Unterschied",
+    it: "Meccana vs Medinese — Capire la differenza",
+    id: "Makkiyah vs Madaniyah — Pahami perbedaannya",
+    ru: "Мекканские и мединские суры — В чём разница"
+  };
+
+  function updateGuideToggleLabel() {
+    var lbl = document.getElementById("uiV4GuideToggleLabel");
+    if (!lbl) return;
+    var lang = (document.documentElement.getAttribute("lang") || "fr").toLowerCase().slice(0, 2);
+    lbl.textContent = LABELS[lang] || LABELS.fr;
+  }
+
+  function initUiCleanV4() {
+    var btn = document.getElementById("uiV4GuideToggleBtn");
+    var grid = document.getElementById("guideGridEl");
+    if (btn && grid && !btn.getAttribute("data-v4-bound")) {
+      btn.setAttribute("data-v4-bound", "1");
+      btn.addEventListener("click", function () {
+        var open = grid.classList.toggle("ui-v4-open");
+        btn.classList.toggle("is-open", open);
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+    }
+    updateGuideToggleLabel();
+    if (window.MutationObserver && document.documentElement) {
+      var obs = new MutationObserver(updateGuideToggleLabel);
+      obs.observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initUiCleanV4);
+  } else {
+    initUiCleanV4();
+  }
+})();;
+
+(function(){
+  var STORAGE_KEY = 'corantafsir_oled_night';
+  var _busyAstres = false;
+
+  function isBlackMode(){
+    return document.documentElement.classList.contains('ct-black-mode');
+  }
+
+  function getActiveLang(){
+    var activeBtn = document.querySelector('[data-lang].active, [data-lang].active-ext-v77');
+    if (activeBtn && activeBtn.getAttribute('data-lang')) {
+      return activeBtn.getAttribute('data-lang').toLowerCase().slice(0, 2);
+    }
+    return (document.documentElement.lang || 'fr').toLowerCase().slice(0, 2) || 'fr';
+  }
+
+  function getToggleLabels(on){
+    var lang = getActiveLang();
+    var mapOn = {
+      fr: 'Mode normal', en: 'Normal mode', es: 'Modo normal', ar: 'الوضع العادي',
+      de: 'Normalmodus', it: 'Modalità normale', id: 'Mode normal', ru: 'Обычный режим'
+    };
+    var mapOff = {
+      fr: 'Mode noir', en: 'Pure black', es: 'Modo negro', ar: 'وضع أسود',
+      de: 'Schwarz-Modus', it: 'Modalità nera', id: 'Mode hitam', ru: 'Чёрный режим'
+    };
+    return on ? (mapOn[lang] || mapOn.fr) : (mapOff[lang] || mapOff.fr);
+  }
+
+  function applyMinimalOledSky(){
+    if (_busyAstres) return;
+    _busyAstres = true;
+    try {
+      var black = isBlackMode();
+      var wrapper = document.querySelector('.cosmos-exterior-wrapper');
+      var canvas = document.getElementById('fullPageSkyCanvas');
+      var sunWrap = document.getElementById('flatEarthSun') || document.querySelector('.flat-earth-sun');
+      var moonWrap = document.getElementById('flatEarthMoon') || document.querySelector('.flat-earth-moon');
+
+      if (black) {
+        if (wrapper) {
+          wrapper.style.setProperty('background', '#000000', 'important');
+          wrapper.style.setProperty('background-image', 'none', 'important');
+        }
+        if (canvas) {
+          canvas.style.setProperty('display', 'block', 'important');
+          canvas.style.setProperty('z-index', '2', 'important');
+          canvas.style.setProperty('opacity', '0.85', 'important');
+          canvas.style.setProperty('filter', 'grayscale(100%) contrast(1.55) brightness(1.38)', 'important');
+          canvas.style.setProperty('mix-blend-mode', 'screen', 'important');
+        }
+        [sunWrap, moonWrap].forEach(function(el){
+          if (!el) return;
+          el.style.setProperty('display', 'none', 'important');
+          el.style.setProperty('opacity', '0', 'important');
+          el.style.setProperty('visibility', 'hidden', 'important');
+        });
+      } else {
+        var props = ['background', 'background-image', 'border', 'box-shadow', 'filter', 'animation', 'opacity', 'mix-blend-mode', 'z-index', 'visibility', 'display', 'border-radius'];
+        [wrapper, canvas, sunWrap, moonWrap].forEach(function(el){
+          if (!el) return;
+          props.forEach(function(p){ el.style.removeProperty(p); });
+        });
+      }
+    } finally {
+      _busyAstres = false;
+    }
+  }
+
+  function observeAstres(){
+    if (!window.MutationObserver) return;
+    var sunWrap = document.getElementById('flatEarthSun') || document.querySelector('.flat-earth-sun');
+    var moonWrap = document.getElementById('flatEarthMoon') || document.querySelector('.flat-earth-moon');
+    var obs = new MutationObserver(function(){
+      if (_busyAstres || !isBlackMode()) return;
+      var badSun = sunWrap && sunWrap.style.getPropertyValue('display') !== 'none';
+      var badMoon = moonWrap && moonWrap.style.getPropertyValue('display') !== 'none';
+      if (badSun || badMoon) applyMinimalOledSky();
+    });
+    [sunWrap, moonWrap].forEach(function(t){
+      if (t) obs.observe(t, { attributes: true, attributeFilter: ['style', 'class'] });
+    });
+  }
+
+  function sanitizeKhatmOrderUI(){
+    var w = document.getElementById('khatmPlannerWidgetV77');
+    if (!w) return;
+    var cleanText = function(txt){
+      return String(txt || '')
+        .replace(/➔|->|→/g, '–')
+        .replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, '')
+        .replace(/[\u2600-\u27BF\u2B00-\u2BFF\uFE0F]/g, '')
+        .replace(/\b(Ordre|Order|Orden|Reihenfolge|Ordine|Urutan|Порядок)\s*[:：]\s*/gi, '')
+        .replace(/\s{2,}/g, ' ')
+        .trim();
+    };
+    w.querySelectorAll('select[data-khatm-sel="order"] option').forEach(function(opt){
+      var next = cleanText(opt.textContent);
+      if (next && next !== opt.textContent) opt.textContent = next;
+    });
+    var sum = w.querySelector('.kv5-plan-sum');
+    if (sum) {
+      var nextSum = cleanText(sum.textContent);
+      if (nextSum && nextSum !== sum.textContent) sum.textContent = nextSum;
+    }
+  }
+
+  function paintArNode(el, isHover){
+    var black = isBlackMode();
+    var hex = black
+      ? (isHover ? '#ece0c2' : '#d6c49a')
+      : (isHover ? '#fde68a' : '#eab308');
+    el.style.setProperty('color', hex, 'important');
+    el.style.setProperty('-webkit-text-fill-color', hex, 'important');
+    el.style.setProperty('white-space', 'nowrap', 'important');
+    el.style.setProperty('flex-shrink', '0', 'important');
+    el.style.setProperty('filter', 'none', 'important');
+    el.style.setProperty('animation', 'none', 'important');
+    el.style.setProperty('mix-blend-mode', 'normal', 'important');
+    el.style.setProperty('-webkit-text-stroke', '0', 'important');
+    el.style.setProperty('background', 'transparent', 'important');
+    el.style.setProperty('background-image', 'none', 'important');
+    el.style.setProperty('-webkit-background-clip', 'border-box', 'important');
+    el.style.setProperty('text-shadow', black ? 'none' : (isHover ? '0 0 18px rgba(253, 230, 138, 0.65)' : '0 2px 12px rgba(234, 179, 8, 0.34)'), 'important');
+  }
+
+  function paintCardArabic(card, isHover){
+    var arEl = card.querySelector('.ar-name');
+    if (!arEl) return;
+    paintArNode(arEl, isHover);
+    arEl.querySelectorAll('*').forEach(function(ch){ paintArNode(ch, isHover); });
+  }
+
+  function enhanceSurahCards(){
+    document.querySelectorAll('#grid .miracle-pill').forEach(function(el){
+      var txt = (el.textContent || '').trim();
+      if (/MIRACLE\s*\(/i.test(txt)) {
+        el.textContent = txt.replace(/MIRACLE\s*\(([^)]+)\)/i, '$1').replace(/\s+/g, ' ').trim();
+      }
+    });
+
+    document.querySelectorAll('#grid a.card').forEach(function(card){
+      paintCardArabic(card, card.matches(':hover'));
+      if (!card.dataset.v510HoverBound) {
+        card.dataset.v510HoverBound = '1';
+        card.addEventListener('mouseenter', function(){ paintCardArabic(card, true); });
+        card.addEventListener('mouseleave', function(){ paintCardArabic(card, false); });
+      }
+    });
+  }
+
+  function updateToggleBtn(){
+    var btn = document.getElementById('ctNightToggleBtn');
+    if (!btn) return;
+    var on = isBlackMode();
+    var moonIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+    var sunIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>';
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.innerHTML = (on ? sunIcon : moonIcon) + '<span>' + getToggleLabels(on) + '</span>';
+  }
+
+  function mountToggleBtn(){
+    if (document.getElementById('ctNightToggleBtn') || !document.body) return;
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.id = 'ctNightToggleBtn';
+    btn.className = 'notranslate';
+    btn.setAttribute('translate', 'no');
+    btn.addEventListener('click', function(){
+      var nextOn = !isBlackMode();
+      document.documentElement.classList.toggle('ct-black-mode', nextOn);
+      try { localStorage.setItem(STORAGE_KEY, nextOn ? '1' : '0'); } catch(e){}
+      applyMinimalOledSky();
+      updateToggleBtn();
+      enhanceSurahCards();
+    });
+    document.body.appendChild(btn);
+    updateToggleBtn();
+  }
+
+  function boot(){
+    mountToggleBtn();
+    applyMinimalOledSky();
+    observeAstres();
+    enhanceSurahCards();
+    sanitizeKhatmOrderUI();
+    var gridEl = document.getElementById('grid');
+    if (gridEl && window.MutationObserver) {
+      new MutationObserver(enhanceSurahCards).observe(gridEl, { childList: true, subtree: true });
+    }
+    var khatmEl = document.getElementById('khatmPlannerWidgetV77');
+    if (khatmEl && window.MutationObserver) {
+      new MutationObserver(sanitizeKhatmOrderUI).observe(khatmEl, { childList: true, subtree: true });
+    }
+    document.querySelectorAll('[data-lang]').forEach(function(b){
+      b.addEventListener('click', function(){
+        setTimeout(function(){ updateToggleBtn(); enhanceSurahCards(); sanitizeKhatmOrderUI(); applyMinimalOledSky(); }, 80);
+      });
+    });
+    setTimeout(function(){ applyMinimalOledSky(); enhanceSurahCards(); sanitizeKhatmOrderUI(); updateToggleBtn(); }, 250);
+    setTimeout(function(){ applyMinimalOledSky(); enhanceSurahCards(); sanitizeKhatmOrderUI(); }, 950);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
+  }
+})();;
+
+(function(){
+  if (window.__ctAdGrantsI18nV3) return;
+  window.__ctAdGrantsI18nV3 = true;
+
+  var DICT = {
+    fr: {
+      brandShort: "Institut Numérique",
+      badge1901: "Loi 1901 · Sans pub",
+      navHome: "Accueil",
+      navSurahs: "114 Sourates",
+      navMission: "Notre mission",
+      navNews: "Actualités 2026",
+      navLegal: "Mentions",
+      navContact: "Contact",
+      heroSub: "Portail éducatif gratuit &amp; sans publicité · Édité par l'Institut Numérique Culture, Langues et Textes Fondamentaux (Loi 1901) <a href=\"/a-propos\">Découvrir notre mission →</a>",
+      stripKicker: "Association Loi 1901 à but non lucratif • 100 % gratuit & sans publicité",
+      assoFullName: "Institut Numérique Culture, Langues et Textes Fondamentaux",
+      missionDesc: "<strong>corantafsir.com</strong> est un portail éducatif, linguistique et culturel d'intérêt général édité par l'association <strong>Institut Numérique Culture, Langues et Textes Fondamentaux</strong> (siège social à Montpellier, France). Notre mission est de rendre l'étude des textes fondamentaux, de la langue arabe classique et de l'exégèse (Tafsir) accessible gratuitement au plus grand nombre, sans aucune publicité commerciale ni barrière financière.",
+      news1Date: "Novembre 2026 • Mise à jour",
+      news1Title: "Synchronisation audio mot-à-mot",
+      news1Desc: "Suivi visuel synchronisé à 60 images/seconde sur les 6 236 versets, accompagné des règles de Tajwid et du mode lecture nocturne OLED.",
+      news2Date: "Octobre 2026 • Ressources",
+      news2Title: "Tafsir et traductions en 8 langues",
+      news2Desc: "Fiches pédagogiques en français, anglais, espagnol, arabe, allemand, italien, indonésien et russe avec recherche directe par verset.",
+      news3Date: "Septembre 2026 • Accès libre",
+      news3Title: "Planificateur de lecture & PWA",
+      news3Desc: "Suivi de lecture personnalisé (ordre classique ou révélation) et installation rapide sur mobile sans création de compte.",
+      ctaStart: "Commencer l'étude (Sourate 1)",
+      ctaMission: "Découvrir notre mission",
+      ctaNews: "Actualités 2026",
+      ctaContact: "Contacter l'Institut",
+      footerSub: "Association déclarée Loi 1901 à but non lucratif • Portail éducatif gratuit, sans publicité commerciale (sans AdSense)",
+      footerAbout: "À propos & Mission",
+      footerContact: "Contact & Bénévolat",
+      footerLegal: "Mentions légales & Confidentialité",
+      footerMeta: "RNA : W343035331 • SIRET : 13288669800019 • Siège : Montpellier (34000), France (adresse postale complète communiquée sur demande) • Contact : <a href=\"mailto:contact@corantafsir.com\" style=\"color:inherit;text-decoration:underline;\">contact@corantafsir.com</a>"
+    },
+    en: {
+      brandShort: "Digital Institute",
+      badge1901: "Nonprofit · Ad-Free",
+      navHome: "Home",
+      navSurahs: "114 Surahs",
+      navMission: "Our Mission",
+      navNews: "2026 Updates",
+      navLegal: "Legal",
+      navContact: "Contact",
+      heroSub: "Free, ad-free educational portal · Published by Institut Numérique Culture, Langues et Textes Fondamentaux (French Nonprofit) <a href=\"/a-propos\">Our Mission →</a>",
+      stripKicker: "Nonprofit Association (French Law 1901) • 100% Free & Ad-Free",
+      assoFullName: "Institut Numérique Culture, Langues et Textes Fondamentaux",
+      missionDesc: "<strong>corantafsir.com</strong> is a free, ad-free educational, linguistic, and cultural portal published by the French nonprofit association <strong>Institut Numérique Culture, Langues et Textes Fondamentaux</strong> (Montpellier, France). Our mission is to make the study of foundational texts, Classical Arabic, and exegesis (Tafsir) freely accessible to everyone without commercial ads or paywalls.",
+      news1Date: "November 2026 • Release",
+      news1Title: "Word-by-Word Audio Sync",
+      news1Desc: "60fps synchronized recitation tracking across all 6,236 verses, paired with Tajweed color rules and pure black OLED night mode.",
+      news2Date: "October 2026 • Resources",
+      news2Title: "Tafsir & Translations in 8 Languages",
+      news2Desc: "Study sheets in French, English, Spanish, Arabic, German, Italian, Indonesian, and Russian with direct verse search.",
+      news3Date: "September 2026 • Open Access",
+      news3Title: "Reading Planner & Mobile PWA",
+      news3Desc: "Custom Khatm schedule (standard or revelation order) and quick mobile installation with no account required.",
+      ctaStart: "Start Studying (Surah 1)",
+      ctaMission: "Discover Our Mission",
+      ctaNews: "2026 Updates",
+      ctaContact: "Contact the Institute",
+      footerSub: "Registered French Nonprofit Association (Loi 1901) • Free educational portal, zero commercial advertising (no AdSense)",
+      footerAbout: "About & Mission",
+      footerContact: "Contact & Volunteering",
+      footerLegal: "Legal Notice & Privacy",
+      footerMeta: "RNA: W343035331 • SIRET: 13288669800019 • Headquarters: Montpellier (34000), France (full postal address available upon request) • Contact: <a href=\"mailto:contact@corantafsir.com\" style=\"color:inherit;text-decoration:underline;\">contact@corantafsir.com</a>"
+    },
+    es: {
+      brandShort: "Instituto Digital",
+      badge1901: "Sin lucro · Sin anuncios",
+      navHome: "Inicio",
+      navSurahs: "114 Suras",
+      navMission: "Misión",
+      navNews: "Noticias 2026",
+      navLegal: "Aviso legal",
+      navContact: "Contacto",
+      heroSub: "Portal educativo gratuito y sin anuncios · Editado por Institut Numérique Culture, Langues et Textes Fondamentaux (Ley 1901) <a href=\"/a-propos\">Nuestra misión →</a>",
+      stripKicker: "Asociación sin ánimo de lucro (Ley 1901) • 100 % gratuito y sin anuncios",
+      assoFullName: "Institut Numérique Culture, Langues et Textes Fondamentaux",
+      missionDesc: "<strong>corantafsir.com</strong> es un portal educativo, lingüístico y cultural gratuito y sin publicidad editado por la asociación francesa sin ánimo de lucro <strong>Institut Numérique Culture, Langues et Textes Fondamentaux</strong> (Montpellier, Francia). Nuestra misión es facilitar el acceso libre al estudio del Corán, el árabe clásico y el Tafsir.",
+      news1Date: "Noviembre 2026 • Novedad",
+      news1Title: "Audio sincronizado palabra por palabra",
+      news1Desc: "Seguimiento visual a 60 fps en las 6 236 aleyas, con reglas de Tajwid y modo nocturno OLED negro puro.",
+      news2Date: "Octubre 2026 • Recursos",
+      news2Title: "Tafsir y traducciones en 8 idiomas",
+      news2Desc: "Fichas pedagógicas en francés, inglés, español, árabe, alemán, italiano, indonesio y ruso con búsqueda directa.",
+      news3Date: "Septiembre 2026 • Acceso libre",
+      news3Title: "Planificador de lectura y PWA",
+      news3Desc: "Seguimiento personalizado e instalación rápida en móvil para el estudio diario sin registro.",
+      ctaStart: "Comenzar el estudio (Sura 1)",
+      ctaMission: "Descubrir nuestra misión",
+      ctaNews: "Noticias 2026",
+      ctaContact: "Contactar al Instituto",
+      footerSub: "Asociación francesa sin ánimo de lucro (Ley 1901) • Portal educativo gratuito, sin publicidad comercial (sin AdSense)",
+      footerAbout: "Acerca de y Misión",
+      footerContact: "Contacto y Voluntariado",
+      footerLegal: "Aviso legal y Privacidad",
+      footerMeta: "RNA: W343035331 • SIRET: 13288669800019 • Sede: Montpellier (34000), Francia (dirección postal completa bajo solicitud) • Contacto: <a href=\"mailto:contact@corantafsir.com\" style=\"color:inherit;text-decoration:underline;\">contact@corantafsir.com</a>"
+    },
+    ar: {
+      brandShort: "المعهد الرقمي",
+      badge1901: "غير ربحية · بدون إعلانات",
+      navHome: "الرئيسية",
+      navSurahs: "114 سورة",
+      navMission: "رسالتنا",
+      navNews: "مستجدات 2026",
+      navLegal: "قانوني",
+      navContact: "تواصل",
+      heroSub: "بوابة تعليمية مجانية وخالية من الإعلانات · تصدرها جمعية المعهد الرقمي للثقافة واللغات (قانون 1901) <a href=\"/a-propos\">اكتشف رسالتنا ←</a>",
+      stripKicker: "جمعية ثقافية غير ربحية (قانون 1901) • مجانية 100% وخالية من الإعلانات",
+      assoFullName: "المعهد الرقمي للثقافة واللغات والنصوص الأساسية",
+      missionDesc: "<strong>corantafsir.com</strong> بوابة تعليمية ولغوية وثقافية مجانية غير ربحية تصدرها جمعية <strong>Institut Numérique Culture, Langues et Textes Fondamentaux</strong> (مونبلييه، فرنسا). تهدف رسالتنا إلى إتاحة دراسة القرآن الكريم واللغة العربية والتفسير للجميع مجاناً دون إعلانات.",
+      news1Date: "نوفمبر 2026 • تحديث",
+      news1Title: "مزامنة صوتية دقيقة كلمة بكلمة",
+      news1Desc: "تتبع بصري متزامن بسرعة 60 إطاراً في الثانية على جميع الآيات مع ألوان التجويد والوضع الليلي الأسود OLED.",
+      news2Date: "أكتوبر 2026 • موارد",
+      news2Title: "التفسير والترجمات بـ 8 لغات",
+      news2Desc: "بطاقات تعليمية بـ 8 لغات مع البحث المباشر بالآية والتحليل اللغوي كلمة بكلمة.",
+      news3Date: "سبتمبر 2026 • وصول مفتوح",
+      news3Title: "مخطط الختمة وتطبيق الويب (PWA)",
+      news3Desc: "تنظيم ورد القراءة اليومي وتثبيت البوابة على الهاتف مجاناً دون الحاجة إلى حساب.",
+      ctaStart: "ابدأ الدراسة (سورة الفاتحة)",
+      ctaMission: "اكتشف رسالتنا",
+      ctaNews: "مستجدات 2026",
+      ctaContact: "تواصل مع المعهد",
+      footerSub: "جمعية فرنسية غير ربحية (قانون 1901) • بوابة تعليمية مجانية بدون إعلانات تجارية",
+      footerAbout: "من نحن والرسالة",
+      footerContact: "اتصل بنا والتطوع",
+      footerLegal: "الشروط القانونية والخصوصية",
+      footerMeta: "RNA: W343035331 • SIRET: 13288669800019 • المقر: مونبلييه (34000)، فرنسا (العنوان البريدي الكامل يُتاح عند الطلب) • البريد: <a href=\"mailto:contact@corantafsir.com\" style=\"color:inherit;text-decoration:underline;\">contact@corantafsir.com</a>"
+    }
+  };
+
+  function resolveLang(raw) {
+    var l = String(raw || '').toLowerCase().slice(0, 2);
+    if (DICT[l]) return l;
+    if (['de', 'it', 'id', 'ru'].indexOf(l) !== -1) return 'en';
+    return 'fr';
+  }
+
+  function detectLang() {
+    var activeBtn = document.querySelector('.lang-pill-btn.active[data-lang], [data-lang].active');
+    if (activeBtn) return resolveLang(activeBtn.getAttribute('data-lang'));
+    if (typeof window.currentLang === 'string' && window.currentLang) return resolveLang(window.currentLang);
+    try {
+      var saved = localStorage.getItem('coran_lang') || localStorage.getItem('ct_lang') || localStorage.getItem('lang');
+      if (saved) return resolveLang(saved);
+    } catch (e) {}
+    return resolveLang(document.documentElement.lang || 'fr');
+  }
+
+  function applyAssoLang(langCode) {
+    var lg = resolveLang(langCode);
+    var pack = DICT[lg] || DICT.fr;
+    try { localStorage.setItem('ct_asso_lang', lg); } catch (e) {}
+    var nodes = document.querySelectorAll('[data-ct-i18n]');
+    for (var i = 0; i < nodes.length; i++) {
+      var key = nodes[i].getAttribute('data-ct-i18n');
+      if (pack[key] != null) nodes[i].innerHTML = pack[key];
+    }
+    var rtl = (lg === 'ar');
+    ['ctAssoNav', 'ctHeroAssoSub', 'missionAssociation', 'ctAssoFooter'].forEach(function(id){
+      var el = document.getElementById(id);
+      if (el) el.setAttribute('dir', rtl ? 'rtl' : 'ltr');
+    });
+  }
+
+  if (typeof window.changerLangueAccueil === 'function' && !window.changerLangueAccueil.__ctWrappedV3) {
+    var origFn = window.changerLangueAccueil;
+    window.changerLangueAccueil = function(lang) {
+      var res = origFn.apply(this, arguments);
+      setTimeout(function(){ applyAssoLang(lang); }, 15);
+      return res;
+    };
+    window.changerLangueAccueil.__ctWrappedV3 = true;
+  }
+
+  document.addEventListener('click', function(e){
+    var b = e.target && e.target.closest ? e.target.closest('[data-lang]') : null;
+    if (b) {
+      var l = b.getAttribute('data-lang');
+      setTimeout(function(){ applyAssoLang(l); }, 25);
+    }
+  }, true);
+
+  function bootI18n() {
+    applyAssoLang(detectLang());
+    setTimeout(function(){ applyAssoLang(detectLang()); }, 180);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bootI18n);
+  } else {
+    bootI18n();
+  }
+})();

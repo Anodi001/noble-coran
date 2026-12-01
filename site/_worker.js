@@ -805,18 +805,21 @@ async function securiserReponse(response, pathname) {
 
   const p = String(pathname || "").toLowerCase();
   const ct = (headers.get("content-type") || "").toLowerCase();
-  const estRessourceDynamique =
-    ct.includes("text/html") ||
-    p === "/sw.js" ||
-    p.endsWith(".js") ||
-    p.endsWith(".css") ||
-    p.endsWith(".json") ||
-    p === "/manifest.json";
+  const estNoStore = p === "/sw.js" || p === "/manifest.json" || p.startsWith("/api/");
+  const estAssetStatique = p.endsWith(".js") || p.endsWith(".css") || p.endsWith(".json") || p.endsWith(".woff2") || p.endsWith(".svg") || p.endsWith(".png") || p.endsWith(".webp") || p.endsWith(".ico");
 
-  if (estRessourceDynamique && !p.startsWith("/api/")) {
+  if (estNoStore) {
     headers.set("Cache-Control", "no-cache, must-revalidate");
     headers.set("Cloudflare-CDN-Cache-Control", "no-store");
     headers.set("CDN-Cache-Control", "no-store");
+  } else if (estAssetStatique) {
+    headers.set("Cache-Control", "public, max-age=86400, stale-while-revalidate=604800");
+    headers.set("Cloudflare-CDN-Cache-Control", "public, max-age=86400");
+    headers.set("CDN-Cache-Control", "public, max-age=86400");
+  } else if (ct.includes("text/html")) {
+    headers.set("Cache-Control", "public, max-age=300, stale-while-revalidate=3600");
+    headers.set("Cloudflare-CDN-Cache-Control", "public, max-age=300");
+    headers.set("CDN-Cache-Control", "public, max-age=300");
   }
 
   // Cache-busting automatique sur le HTML pour casser l'ancien cache 1 mois des anciens visiteurs
@@ -848,6 +851,17 @@ async function securiserReponse(response, pathname) {
 
 const application = {
   async fetch(request, env, ctx) {
+    /* __CT_ADGRANTS_WORKER_V1__ */
+    try {
+      const __ctUrl = new URL(request.url);
+      if (__ctUrl.hostname === "www.corantafsir.com") {
+        __ctUrl.hostname = "corantafsir.com";
+        return Response.redirect(__ctUrl.toString(), 301);
+      }
+      if (__ctUrl.pathname === "/api/contact" && request.method === "POST") {
+        return await __ctHandleContactApi(request);
+      }
+    } catch (_ctErr) {}
     if (!["GET", "HEAD"].includes(request.method)) {
       return new Response("Method Not Allowed", { status: 405, headers: { Allow: "GET, HEAD" } });
     }
@@ -943,3 +957,72 @@ export default {
     return await securiserReponse(await application.fetch(request, env, ctx), new URL(request.url).pathname);
   }
 };
+
+
+/* __CT_ADGRANTS_CONTACT_API_V1__ */
+async function __ctHandleContactApi(request) {
+  const accept = (request.headers.get("accept") || "").toLowerCase();
+  const ct = (request.headers.get("content-type") || "").toLowerCase();
+  const wantsJson = accept.includes("application/json") || ct.includes("application/json");
+  let name = "", email = "", subject = "", message = "", website = "";
+  try {
+    if (ct.includes("application/json")) {
+      const d = await request.json();
+      name = String(d.name || "").trim();
+      email = String(d.email || "").trim();
+      subject = String(d.subject || "Contact").trim();
+      message = String(d.message || "").trim();
+      website = String(d.website || "").trim();
+    } else {
+      const fd = await request.formData();
+      name = String(fd.get("name") || "").trim();
+      email = String(fd.get("email") || "").trim();
+      subject = String(fd.get("subject") || "Contact").trim();
+      message = String(fd.get("message") || "").trim();
+      website = String(fd.get("website") || "").trim();
+    }
+  } catch (_) {
+    return new Response(JSON.stringify({ ok: false, error: "invalid_payload" }), { status: 400, headers: { "Content-Type": "application/json; charset=utf-8" } });
+  }
+  if (website) {
+    return new Response(JSON.stringify({ ok: true }), { status: 200, headers: { "Content-Type": "application/json; charset=utf-8" } });
+  }
+  if (name.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || message.length < 10) {
+    if (wantsJson) {
+      return new Response(JSON.stringify({ ok: false, error: "validation" }), { status: 400, headers: { "Content-Type": "application/json; charset=utf-8" } });
+    }
+    return Response.redirect("https://corantafsir.com/contact?status=error#formulaire-contact", 303);
+  }
+  let forwarded = false;
+  try {
+    const ac = new AbortController();
+    const timer = setTimeout(() => ac.abort(), 4500);
+    const r = await fetch("https://formsubmit.co/ajax/contact@corantafsir.com", {
+      method: "POST",
+      signal: ac.signal,
+      headers: {
+        "Content-Type": "application/json",
+        "Accept": "application/json",
+        "Origin": "https://corantafsir.com",
+        "Referer": "https://corantafsir.com/contact"
+      },
+      body: JSON.stringify({
+        name: name,
+        email: email,
+        _replyto: email,
+        _subject: "[CoranTafsir.com] " + subject,
+        subject: subject,
+        message: message
+      })
+    });
+    clearTimeout(timer);
+    forwarded = r.ok;
+  } catch (_) {}
+  if (wantsJson) {
+    return new Response(JSON.stringify({ ok: true, forwarded: forwarded }), {
+      status: 200,
+      headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" }
+    });
+  }
+  return Response.redirect("https://corantafsir.com/contact?status=sent#formulaire-contact", 303);
+}

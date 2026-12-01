@@ -628,6 +628,27 @@ html.ct-black-mode .miracle-tab-btn {
       main.inst-card { padding: 24px 18px; }
     }
   </style>
+<style id="ctContactFormStyle">
+.ct-form-card{margin:24px 0;padding:24px;border-radius:16px;background:rgba(15,23,42,.72);border:1px solid rgba(234,179,8,.28);box-shadow:0 12px 32px rgba(0,0,0,.22)}
+.ct-form-card h2{margin-top:0!important;margin-bottom:8px}
+.ct-form-sub{font-size:.92rem;color:#cbd5e1;margin-bottom:18px;line-height:1.55}
+.ct-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.ct-form-grid{grid-template-columns:1fr}}
+.ct-field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.ct-field label{font-size:.86rem;font-weight:600;color:#f1f5f9}
+.ct-field input,.ct-field select,.ct-field textarea{width:100%;box-sizing:border-box;padding:11px 13px;border-radius:10px;border:1px solid rgba(148,163,184,.32);background:rgba(2,6,23,.75);color:#f8fafc;font:inherit;font-size:.95rem;transition:border-color .18s,box-shadow .18s}
+.ct-field input:focus,.ct-field select:focus,.ct-field textarea:focus{outline:none;border-color:#eab308;box-shadow:0 0 0 3px rgba(234,179,8,.18)}
+.ct-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none}
+.ct-submit-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 24px;border:0;border-radius:999px;background:linear-gradient(135deg,#eab308,#ca8a04);color:#0f172a;font-weight:700;font-size:.96rem;cursor:pointer;transition:transform .15s,filter .15s}
+.ct-submit-btn:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.ct-submit-btn:disabled{opacity:.65;cursor:wait;transform:none}
+.ct-form-rgpd{font-size:.79rem;color:#94a3b8;margin-top:10px;line-height:1.5}
+.ct-form-status{margin-top:14px;font-size:.92rem;line-height:1.5;border-radius:10px}
+.ct-form-status.ok{padding:12px 14px;background:rgba(16,185,129,.14);border:1px solid rgba(16,185,129,.45);color:#a7f3d0}
+.ct-form-status.err{padding:12px 14px;background:rgba(239,68,68,.14);border:1px solid rgba(239,68,68,.45);color:#fecaca}
+.ct-faq-item{margin:12px 0;padding:14px 16px;border-radius:12px;background:rgba(15,23,42,.5);border:1px solid rgba(148,163,184,.18)}
+.ct-faq-item strong{display:block;margin-bottom:5px;color:#fde047}
+</style>
 </head>
 <body>
   <div class="page-wrap">
@@ -662,6 +683,41 @@ html.ct-black-mode .miracle-tab-btn {
         Notre équipe associative vous répond directement par courriel.
       </p>
 
+      <section class="ct-form-card" id="formulaire-contact" aria-labelledby="ctFormTitle">
+        <h2 id="ctFormTitle" data-ct-ext="fTitle">Écrire directement à l'association</h2>
+        <p class="ct-form-sub" data-ct-ext="fSub">Utilisez ce formulaire sécurisé pour nous transmettre une question pédagogique, proposer votre aide bénévole ou signaler une coquille sur un verset.</p>
+        <form id="ctContactForm" action="/api/contact" method="POST" novalidate>
+          <div class="ct-hp" aria-hidden="true"><label>Site web<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+          <div class="ct-form-grid">
+            <div class="ct-field">
+              <label for="ctName" data-ct-ext="fNameLbl">Nom ou prénom *</label>
+              <input id="ctName" name="name" type="text" required minlength="2" autocomplete="name" placeholder="Votre nom" data-ct-ext-ph="fNamePh">
+            </div>
+            <div class="ct-field">
+              <label for="ctEmail" data-ct-ext="fEmailLbl">Adresse e-mail *</label>
+              <input id="ctEmail" name="email" type="email" required autocomplete="email" placeholder="vous@exemple.fr" data-ct-ext-ph="fEmailPh">
+            </div>
+          </div>
+          <div class="ct-field">
+            <label for="ctSubject" data-ct-ext="fSubjLbl">Objet de votre demande *</label>
+            <select id="ctSubject" name="subject" required>
+              <option value="Question pedagogique" data-ct-ext="fOpt1">Question pédagogique ou linguistique</option>
+              <option value="Devenir benevole" data-ct-ext="fOpt2">Devenir bénévole / Contribuer au projet</option>
+              <option value="Signalement erreur" data-ct-ext="fOpt3">Signaler une erreur textuelle, audio ou technique</option>
+              <option value="Partenariat" data-ct-ext="fOpt4">Partenariat éducatif ou culturel</option>
+              <option value="Demande legale" data-ct-ext="fOpt5">Demande institutionnelle, presse ou RGPD</option>
+            </select>
+          </div>
+          <div class="ct-field">
+            <label for="ctMessage" data-ct-ext="fMsgLbl">Votre message *</label>
+            <textarea id="ctMessage" name="message" rows="5" required minlength="10" placeholder="Précisez votre demande (et le numéro de sourate/verset si besoin)..." data-ct-ext-ph="fMsgPh"></textarea>
+          </div>
+          <button type="submit" class="ct-submit-btn" data-ct-ext="fBtn">Envoyer mon message à l'Institut</button>
+          <div id="ctFormStatus" class="ct-form-status" role="status" aria-live="polite"></div>
+          <p class="ct-form-rgpd" data-ct-ext="fRgpd">Confidentialité : les informations saisies servent uniquement à répondre à votre demande. Elles ne sont ni revendues ni utilisées à des fins commerciales (RGPD).</p>
+        </form>
+      </section>
+
       <div class="info-box" style="text-align:center;">
         <div style="font-size:0.84rem;color:#94a3b8;margin-bottom:4px;" data-ct-i18n="pMailLabel">Courriel officiel de l'association :</div>
         <a href="mailto:contact@corantafsir.com" class="mail-highlight">contact@corantafsir.com</a>
@@ -681,6 +737,33 @@ html.ct-black-mode .miracle-tab-btn {
         Association Loi 1901 à but non lucratif • RNA : <strong>W343035331</strong> • SIRET : <strong>13288669800019</strong><br>
         Siège social : Montpellier (34000), France <em>(adresse postale complète communiquée sur demande par courriel)</em>
       </div>
+
+      
+      <section class="ct-extra-block" id="benevolat">
+        <h2 data-ct-ext="bH2">Comment contribuer bénévolement ?</h2>
+        <p data-ct-ext="bIntro">L'Institut Numérique repose sur l'engagement bénévole de passionnés de langues, d'éducation et de numérique libre. Même quelques heures par mois font progresser l'accès gratuit à la connaissance :</p>
+        <ul>
+          <li data-ct-ext="bLi1"><strong>Relecture linguistique et pédagogique :</strong> vérification des glossaires mot-à-mot, des notes contextuelles et de la clarté des traductions en français, anglais, espagnol ou arabe.</li>
+          <li data-ct-ext="bLi2"><strong>Accessibilité et tests utilisateurs :</strong> retours sur le confort de lecture sur smartphone, les contrastes nocturnes OLED et la navigation au clavier ou par lecteur d'écran.</li>
+          <li data-ct-ext="bLi3"><strong>Relais culturel et associatif :</strong> partage du portail auprès des étudiants, enseignants, bibliothèques et associations culturelles recherchant des ressources sans publicité.</li>
+        </ul>
+      </section>
+
+      <section class="ct-extra-block" id="faq-contact">
+        <h2 data-ct-ext="qH2">Questions fréquentes</h2>
+        <div class="ct-faq-item">
+          <strong data-ct-ext="q1T">Le portail corantafsir.com restera-t-il entièrement gratuit et sans publicité ?</strong>
+          <span data-ct-ext="q1A">Oui. Conformément aux statuts Loi 1901 de notre association, l'ensemble des 114 sourates, outils mot-à-mot, audio et exégèses sont accessibles librement, sans abonnement, sans mur payant et sans publicité commerciale.</span>
+        </div>
+        <div class="ct-faq-item">
+          <strong data-ct-ext="q2T">Puis-je utiliser le site dans un cadre scolaire, universitaire ou associatif ?</strong>
+          <span data-ct-ext="q2A">Tout à fait. Les enseignants, étudiants et associations peuvent librement projeter ou recommander les pages du portail en citant la source corantafsir.com et les traductions de référence affichées.</span>
+        </div>
+        <div class="ct-faq-item">
+          <strong data-ct-ext="q3T">Comment demander la suppression ou la modification de mes données ?</strong>
+          <span data-ct-ext="q3A">Le portail fonctionne sans création de compte et stocke vos préférences (taille du texte, thème sombre, dernière sourate lue) uniquement dans votre navigateur. Pour tout courriel échangé, une simple demande via le formulaire ci-dessus suffit pour exercer vos droits RGPD.</span>
+        </div>
+      </section>
 
       <div class="ct-asso-cta-row">
         <a href="mailto:contact@corantafsir.com?subject=Contact%20Institut%20-%20corantafsir.com" class="ct-btn-primary" data-ct-i18n="pCta1">Envoyer un e-mail à l'Institut</a>
@@ -831,5 +914,100 @@ html.ct-black-mode .miracle-tab-btn {
     applyLang(initLang);
   })();
   </script>
+<script id="ctAdGrantsExtraI18n">
+(function(){
+  var EXTRA = {"fr":{"fTitle":"Écrire directement à l'association","fSub":"Utilisez ce formulaire sécurisé pour nous transmettre une question pédagogique, proposer votre aide bénévole ou signaler une coquille sur un verset.","fNameLbl":"Nom ou prénom *","fNamePh":"Votre nom","fEmailLbl":"Adresse e-mail *","fEmailPh":"vous@exemple.fr","fSubjLbl":"Objet de votre demande *","fOpt1":"Question pédagogique ou linguistique","fOpt2":"Devenir bénévole / Contribuer au projet","fOpt3":"Signaler une erreur textuelle, audio ou technique","fOpt4":"Partenariat éducatif ou culturel","fOpt5":"Demande institutionnelle, presse ou RGPD","fMsgLbl":"Votre message *","fMsgPh":"Précisez votre demande (et le numéro de sourate/verset si besoin)...","fBtn":"Envoyer mon message à l'Institut","fSending":"Envoi en cours...","fOk":"Merci ! Votre message a bien été transmis à l'équipe de l'Institut. Nous vous répondrons sous 48 à 72 h ouvrées.","fErrVal":"Veuillez renseigner votre nom, une adresse e-mail valide et un message d'au moins 10 caractères.","fErrSrv":"L'envoi automatique a rencontré un souci temporaire. Vous pouvez nous écrire directement à contact@corantafsir.com.","fRgpd":"Confidentialité : les informations saisies servent uniquement à répondre à votre demande. Elles ne sont ni revendues ni utilisées à des fins commerciales (RGPD).","bH2":"Comment contribuer bénévolement ?","bIntro":"L'Institut Numérique repose sur l'engagement bénévole de passionnés de langues, d'éducation et de numérique libre. Même quelques heures par mois font progresser l'accès gratuit à la connaissance :","bLi1":"<strong>Relecture linguistique et pédagogique :</strong> vérification des glossaires mot-à-mot, des notes contextuelles et de la clarté des traductions en français, anglais, espagnol ou arabe.","bLi2":"<strong>Accessibilité et tests utilisateurs :</strong> retours sur le confort de lecture sur smartphone, les contrastes nocturnes OLED et la navigation au clavier ou par lecteur d'écran.","bLi3":"<strong>Relais culturel et associatif :</strong> partage du portail auprès des étudiants, enseignants, bibliothèques et associations culturelles recherchant des ressources sans publicité.","qH2":"Questions fréquentes","q1T":"Le portail corantafsir.com restera-t-il entièrement gratuit et sans publicité ?","q1A":"Oui. Conformément aux statuts Loi 1901 de notre association, l'ensemble des 114 sourates, outils mot-à-mot, audio et exégèses sont accessibles librement, sans abonnement, sans mur payant et sans publicité commerciale.","q2T":"Puis-je utiliser le site dans un cadre scolaire, universitaire ou associatif ?","q2A":"Tout à fait. Les enseignants, étudiants et associations peuvent librement projeter ou recommander les pages du portail en citant la source corantafsir.com et les traductions de référence affichées.","q3T":"Comment demander la suppression ou la modification de mes données ?","q3A":"Le portail fonctionne sans création de compte et stocke vos préférences (taille du texte, thème sombre, dernière sourate lue) uniquement dans votre navigateur. Pour tout courriel échangé, une simple demande via le formulaire ci-dessus suffit pour exercer vos droits RGPD."},"en":{"fTitle":"Write directly to the association","fSub":"Use this secure form to send an educational inquiry, offer volunteer support, or report a linguistic or technical issue on a verse.","fNameLbl":"Full name *","fNamePh":"Your name","fEmailLbl":"Email address *","fEmailPh":"you@example.org","fSubjLbl":"Subject *","fOpt1":"Educational or linguistic question","fOpt2":"Volunteer / Contribute to the project","fOpt3":"Report a textual, audio, or technical issue","fOpt4":"Educational or cultural partnership","fOpt5":"Institutional, press, or GDPR inquiry","fMsgLbl":"Your message *","fMsgPh":"Describe your request (and include the surah/verse number if relevant)...","fBtn":"Send message to the Institute","fSending":"Sending...","fOk":"Thank you! Your message has been sent to our nonprofit team. We typically reply within 48 to 72 business hours.","fErrVal":"Please enter your name, a valid email address, and a message of at least 10 characters.","fErrSrv":"Automatic delivery encountered a temporary issue. Please email us directly at contact@corantafsir.com.","fRgpd":"Privacy: your information is used solely to reply to your inquiry and is never sold or shared for commercial purposes (GDPR).","bH2":"How to volunteer with us","bIntro":"The Digital Institute relies on volunteers passionate about languages, education, and open access. Even a few hours a month help strengthen free educational resources:","bLi1":"<strong>Linguistic & educational proofreading:</strong> reviewing word-by-word glosses, contextual notes, and translation clarity in French, English, Spanish, or Arabic.","bLi2":"<strong>Accessibility & mobile testing:</strong> feedback on mobile readability, OLED night contrast, keyboard navigation, and screen-reader compatibility.","bLi3":"<strong>Community & academic outreach:</strong> sharing ad-free study tools with students, educators, libraries, and cultural nonprofits.","qH2":"Frequently asked questions","q1T":"Will corantafsir.com remain 100% free and ad-free?","q1A":"Yes. In accordance with our French Law 1901 nonprofit bylaws, all 114 surahs, word-by-word tools, audio synchronization, and commentary remain freely accessible without paywalls or commercial advertising.","q2T":"Can teachers or nonprofits use this portal in educational settings?","q2A":"Absolutely. Educators, students, and cultural organizations are welcome to use or reference the portal while crediting corantafsir.com and the cited reference translations.","q3T":"How can I manage or delete my personal data?","q3A":"No account is required; reading preferences stay strictly inside your browser. For any correspondence sent to us, simply submit a request via the form above under GDPR."},"es":{"fTitle":"Escribir directamente a la asociación","fSub":"Utilice este formulario seguro para consultas pedagógicas, voluntariado o para señalar un error lingüístico o técnico.","fNameLbl":"Nombre completo *","fNamePh":"Su nombre","fEmailLbl":"Correo electrónico *","fEmailPh":"usted@ejemplo.org","fSubjLbl":"Asunto *","fOpt1":"Consulta pedagógica o lingüística","fOpt2":"Voluntariado / Contribuir al proyecto","fOpt3":"Reportar un error textual, de audio o técnico","fOpt4":"Colaboración educativa o cultural","fOpt5":"Consulta institucional, prensa o RGPD","fMsgLbl":"Su mensaje *","fMsgPh":"Indique su consulta (y el número de sura/versículo si corresponde)...","fBtn":"Enviar mensaje al Instituto","fSending":"Enviando...","fOk":"¡Gracias! Su mensaje ha sido enviado al equipo de la asociación. Respondemos en un plazo de 48 a 72 horas laborables.","fErrVal":"Por favor introduzca su nombre, un correo válido y un mensaje de al menos 10 caracteres.","fErrSrv":"Hubo un problema temporal con el envío. Puede escribirnos directamente a contact@corantafsir.com.","fRgpd":"Privacidad: los datos se utilizan únicamente para responder a su consulta y nunca con fines comerciales (RGPD).","bH2":"¿Cómo colaborar como voluntario?","bIntro":"El Instituto Digital se apoya en voluntarios comprometidos con las lenguas, la educación y el acceso abierto:","bLi1":"<strong>Revisión lingüística y pedagógica:</strong> verificación de glosarios palabra por palabra y claridad de las traducciones.","bLi2":"<strong>Accesibilidad y pruebas móviles:</strong> mejoras de lectura en móvil, contraste nocturno OLED y navegación con teclado.","bLi3":"<strong>Difusión cultural y educativa:</strong> compartir recursos gratuitos y sin publicidad con estudiantes, docentes y asociaciones.","qH2":"Preguntas frecuentes","q1T":"¿Seguirá siendo corantafsir.com totalmente gratuito y sin publicidad?","q1A":"Sí. Conforme a nuestros estatutos de asociación sin ánimo de lucro (Ley 1901), todos los contenidos son gratuitos y libres de anuncios comerciales.","q2T":"¿Se puede utilizar el portal en clases o actividades culturales?","q2A":"Sí, docentes, estudiantes y asociaciones pueden utilizar libremente el portal citando corantafsir.com.","q3T":"¿Cómo ejercer mis derechos sobre mis datos (RGPD)?","q3A":"El portal no exige registro; sus preferencias se guardan solo en su navegador. Para cualquier correo enviado, puede solicitarnos su supresión mediante el formulario superior."},"ar":{"fTitle":"راسل الجمعية مباشرة","fSub":"استخدم هذا النموذج الآمن لإرسال استفسار تعليمي، أو التطوع معنا، أو الإبلاغ عن خطأ لغوي أو تقني.","fNameLbl":"الاسم الكامل *","fNamePh":"اسمك","fEmailLbl":"البريد الإلكتروني *","fEmailPh":"name@example.org","fSubjLbl":"موضوع الرسالة *","fOpt1":"استفسار تعليمي أو لغوي","fOpt2":"التطوع والمساهمة في المشروع","fOpt3":"الإبلاغ عن خطأ نصي أو صوتي أو تقني","fOpt4":"شراكة تعليمية أو ثقافية","fOpt5":"طلب مؤسسي أو قانوني","fMsgLbl":"رسالتك *","fMsgPh":"اكتب تفاصيل طلبك (ورقم السورة والآية عند الحاجة)...","fBtn":"إرسال الرسالة إلى المعهد","fSending":"جاري الإرسال...","fOk":"شكراً لك! تم إرسال رسالتك إلى فريق الجمعية بنجاح، وسنرد عليك خلال 48 إلى 72 ساعة عمل.","fErrVal":"يرجى إدخال اسمك وبريد إلكتروني صحيح ورسالة لا تقل عن 10 أحرف.","fErrSrv":"تعذر الإرسال التلقائي مؤقتاً، يمكنك مراسلتنا مباشرة عبر contact@corantafsir.com.","fRgpd":"الخصوصية: تُستخدم بياناتك للرد على رسالتك فقط ولا تُباع أو تُستغل لأي غرض تجاري.","bH2":"كيف يمكنك التطوع معنا؟","bIntro":"يعتمد المعهد الرقمي على جهود المتطوعين المهتمين باللغة العربية والتعليم المفتوح:","bLi1":"<strong>المراجعة اللغوية والتعليمية:</strong> تدقيق معاني الكلمات والملاحظات السياقية والترجمات.","bLi2":"<strong>إتاحة الوصول وتجربة الهاتف:</strong> تحسين القراءة الليلية وسهولة التصفح عبر الجوال وقارئات الشاشة.","bLi3":"<strong>النشر الثقافي والتعليمي:</strong> التعريف بالمنصة المجانية الخالية من الإعلانات لدى الطلبة والأساتذة والجمعيات.","qH2":"الأسئلة الشائعة","q1T":"هل ستبقى منصة corantafsir.com مجانية بالكامل وبدون إعلانات؟","q1A":"نعم، التزاماً بالقانون الأساسي للجمعية غير الربحية، تبقى السور الـ114 والأدوات التعليمية متاحة مجاناً بدون إعلانات تجارية.","q2T":"هل يمكن استخدام الموقع في الإطار الدراسي أو الجمعوي؟","q2A":"نعم، يمكن للأساتذة والطلبة والجمعيات الاستفادة من المنصة بحرية مع الإشارة إلى المصدر corantafsir.com.","q3T":"كيف تحمي المنصة بياناتي الشخصية؟","q3A":"لا يتطلب الموقع إنشاء حساب، وتُحفظ تفضيلات القراءة داخل متصفحك فقط، ويمكنك طلب حذف أي مراسلة في أي وقت."}};
+  function getLang(){
+    try {
+      var u = new URLSearchParams(window.location.search).get("lang");
+      if (u && EXTRA[u.toLowerCase()]) return u.toLowerCase();
+    } catch(_){}
+    var hl = (document.documentElement.getAttribute("lang") || "").slice(0,2).toLowerCase();
+    if (EXTRA[hl]) return hl;
+    try {
+      var ls = (localStorage.getItem("langueCoran") || localStorage.getItem("lang") || "fr").slice(0,2).toLowerCase();
+      if (EXTRA[ls]) return ls;
+    } catch(_){}
+    return "fr";
+  }
+  function applyExtra(lang){
+    var d = EXTRA[lang] || EXTRA.fr;
+    document.querySelectorAll("[data-ct-ext]").forEach(function(el){
+      var k = el.getAttribute("data-ct-ext");
+      if (d[k] !== undefined) el.innerHTML = d[k];
+    });
+    document.querySelectorAll("[data-ct-ext-ph]").forEach(function(el){
+      var k = el.getAttribute("data-ct-ext-ph");
+      if (d[k] !== undefined) el.setAttribute("placeholder", d[k]);
+    });
+  }
+  function sync(){ applyExtra(getLang()); }
+  document.addEventListener("DOMContentLoaded", function(){
+    sync();
+    setTimeout(sync, 120);
+    document.addEventListener("click", function(e){
+      if (e.target && e.target.closest && e.target.closest("button, a")) setTimeout(sync, 60);
+    });
+    try {
+      var obs = new MutationObserver(sync);
+      obs.observe(document.documentElement, { attributes: true, attributeFilter: ["lang", "dir"] });
+    } catch(_){}
+  });
+  document.addEventListener("DOMContentLoaded", function(){
+    var form = document.getElementById("ctContactForm");
+    var statusEl = document.getElementById("ctFormStatus");
+    if (!form || !statusEl) return;
+    try {
+      var qs = new URLSearchParams(window.location.search).get("status");
+      if (qs === "sent") {
+        var d0 = EXTRA[getLang()] || EXTRA.fr;
+        statusEl.className = "ct-form-status ok";
+        statusEl.textContent = d0.fOk;
+      }
+    } catch(_){}
+    form.addEventListener("submit", async function(ev){
+      ev.preventDefault();
+      var d = EXTRA[getLang()] || EXTRA.fr;
+      var btn = form.querySelector("button[type=submit]");
+      var payload = {
+        name: (form.elements.name.value || "").trim(),
+        email: (form.elements.email.value || "").trim(),
+        subject: (form.elements.subject.value || "").trim(),
+        message: (form.elements.message.value || "").trim(),
+        website: (form.elements.website ? form.elements.website.value : "").trim()
+      };
+      if (payload.name.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email) || payload.message.length < 10) {
+        statusEl.className = "ct-form-status err";
+        statusEl.textContent = d.fErrVal;
+        return;
+      }
+      if (btn) { btn.disabled = true; btn.textContent = d.fSending; }
+      statusEl.className = "ct-form-status";
+      statusEl.textContent = "";
+      try {
+        var r = await fetch("/api/contact", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        var res = await r.json().catch(function(){ return { ok: false }; });
+        if (r.ok && res.ok) {
+          statusEl.className = "ct-form-status ok";
+          statusEl.textContent = d.fOk;
+          form.reset();
+        } else {
+          statusEl.className = "ct-form-status err";
+          statusEl.textContent = d.fErrSrv;
+        }
+      } catch(_) {
+        statusEl.className = "ct-form-status err";
+        statusEl.textContent = d.fErrSrv;
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = d.fBtn; }
+      }
+    });
+  });
+})();
+</script>
 </body>
 </html>
