@@ -4903,6 +4903,7 @@ let modeMotAMotActif = localStorage.getItem('coran_wbw_mode') === '1';
     localStorage.removeItem('cache_wbw_exact_v120');
     localStorage.removeItem('wbw_tr_cache_v117');
     localStorage.removeItem('wbw_tr_cache_v120');
+    if(!localStorage.getItem('wbw_fr_static_v1')){localStorage.removeItem('cache_wbw_exact_v125');localStorage.removeItem('wbw_tr_cache_v125');localStorage.setItem('wbw_fr_static_v1','1');}
   } catch (e) {}
 
   // Chargement unique du lexique statique vérifié (/lexique-wbw-fr.json)
@@ -4922,6 +4923,10 @@ let modeMotAMotActif = localStorage.getItem('coran_wbw_mode') === '1';
     return promesseLexiqueFr;
   }
   chargerLexiqueStatiqueFr();
+  // __WBW_FR_STATIC_V1__
+  var cacheWbwFrSourate={},promesseWbwFrSourate={};
+  function chargerWbwFrSourate(n){if(!n)return Promise.resolve(null);if(Object.prototype.hasOwnProperty.call(cacheWbwFrSourate,n))return Promise.resolve(cacheWbwFrSourate[n]);if(!promesseWbwFrSourate[n]){promesseWbwFrSourate[n]=fetch('/assets/wbw-fr/'+encodeURIComponent(n)+'.json?v=1').then(function(r){return r.ok?r.json():null;}).then(function(d){cacheWbwFrSourate[n]=(d&&typeof d==='object')?d:null;return cacheWbwFrSourate[n];}).catch(function(){cacheWbwFrSourate[n]=null;return null;});}return promesseWbwFrSourate[n];}
+  try{var mS=(location&&location.pathname)?location.pathname.match(/sourate-(\d+)-verset-/i):null;if(mS&&mS[1])chargerWbwFrSourate(mS[1]);}catch(e){}
 
   function estMotArabePluriel(arNorm) {
     return /(تم|كم|وا|ون|ين|هم|هن|تن|نا)$/.test(arNorm);
@@ -5116,6 +5121,7 @@ let modeMotAMotActif = localStorage.getItem('coran_wbw_mode') === '1';
     var cleVerset = obtenirCleVersetActuelDom();
 
     // En français : attendre le chargement du lexique statique (/lexique-wbw-fr.json) avant tout appel externe
+    if(lang==='fr'&&cleVerset){var sN=String(cleVerset).split(':')[0];if(sN&&!Object.prototype.hasOwnProperty.call(cacheWbwFrSourate,sN)){chargerWbwFrSourate(sN).then(function(){if(elTrad&&elTrad.isConnected&&obtenirLanguePage()==='fr')nettoyerEtTraduireMotUneFois(elTrad,elAr,'fr',true);});return;}var dS=sN?cacheWbwFrSourate[sN]:null,arrF=dS&&dS[cleVerset];if(Array.isArray(arrF)){var ix=idxMot;if(ix<0&&carteParent&&carteParent.parentElement){var cs=carteParent.parentElement.querySelectorAll('.wbw-word-box,.wbw-card-v110,.wbw-card-unit');for(var ci=0;ci<cs.length;ci++){if(cs[ci]===carteParent){ix=ci;break;}}}var nbC=(Array.isArray(window.__wbwMotsCourants)&&window.__wbwCleVersetActuelle===cleVerset)?window.__wbwMotsCourants.length:(carteParent&&carteParent.parentElement?carteParent.parentElement.querySelectorAll('.wbw-word-box,.wbw-card-v110,.wbw-card-unit').length:0);if(ix>=0&&ix<arrF.length&&(!nbC?true:arrF.length===nbC)){var trS=String(arrF[ix]?arrF[ix]:'').trim();if(trS){figerTraduction(trS);return;}}}}
     if (lang === 'fr' && !lexiqueStatiqueFr) {
       chargerLexiqueStatiqueFr().then(function() {
         if (elTrad && elTrad.isConnected && obtenirLanguePage() === 'fr') {
