@@ -262,41 +262,104 @@
     return currentLang === 'ar' ? "▶ استمع للآية" : (currentLang === 'en' ? "▶ Listen to verse" : (currentLang === 'es' ? "▶ Escuchar aleya" : "▶ Écouter le verset"));
   }
 
-  function urlAudioVerset(code) {
-    return "https://everyayah.com/data/" + select.value + "/" + code + ".mp3";
-  }
-  function majAudio() {
-    const u = urlAudioVerset(codeAudio);
-    if (audio.src !== u) audio.src = u;
-    if (preloadAudio && window.SOURATE_DATA && window.SOURATE_DATA.versets[numVersetActuel]) {
-      preloadAudio.src = urlAudioVerset(window.SOURATE_DATA.versets[numVersetActuel].codeAudio);
-    }
-  }
-  majAudio();
-
-  function animerBarre() {
-    if (audio.paused) return;
-    if (audio.duration && isFinite(audio.duration)) progressBar.style.width = Math.min(100, (audio.currentTime / audio.duration) * 100) + "%";
-    animId = requestAnimationFrame(animerBarre);
-  }
-  function arreterVisuel() {
-    if (animId) cancelAnimationFrame(animId);
-    stage.classList.remove('playing'); progressBar.style.width = "0%";
-    playBtn.textContent = txtPlay(); playBtn.classList.remove('active');
-  }
-  function toggleAudioSync() {
-    if (audio.paused) {
-      stage.classList.add('playing'); playBtn.textContent = currentLang === 'ar' ? "⏸ إيقاف مؤقت" : "⏸ Pause"; playBtn.classList.add('active');
-      audio.play().then(() => { animId = requestAnimationFrame(animerBarre); }).catch(arreterVisuel);
-    } else { audio.pause(); arreterVisuel(); }
-  }
-  function rejouerAudioVerset() {
-    audio.pause(); audio.currentTime = 0; toggleAudioSync();
-  }
-  function changerRecitateur() {
-    try { localStorage.setItem('reciter', select.value); } catch(e){}
-    const enCours = !audio.paused; majAudio(); if (enCours) audio.play().catch(arreterVisuel);
-  }
+  /* __LUHAIDAN_CLIP_V1__ */
+window.__luhCache = window.__luhCache || {};
+window.__luhProm = window.__luhProm || {};
+window.__luhaidanClip = null;
+let __luhReq = 0, __luhMeta = null;
+function estLuhaidan() { return Boolean(select && select.value === 'Muhammad_Al-Luhaidan'); }
+function chargerChapitreLuhaidan(c) {
+const k = String(c);
+if (window.__luhCache[k]) return Promise.resolve(window.__luhCache[k]);
+if (window.__luhProm[k]) return window.__luhProm[k];
+const u = 'https://cdn.jsdelivr.net/gh/its3li/quran-word-timings@v1.0.0/data/muhammad-al-luhaidan/quran-com/' + k.padStart(3, '0') + '.json';
+return (window.__luhProm[k] = fetch(u).then(r => r.ok ? r.json() : null).then(d => {
+if (!d || !d.audio_url || !Array.isArray(d.verse_timings)) return null;
+const byKey = {};
+for (let i = 0; i < d.verse_timings.length; i++) { const v = d.verse_timings[i]; if (v && v.verse_key) byKey[v.verse_key] = v; }
+return (window.__luhCache[k] = { audio_url: d.audio_url, byKey });
+}).catch(() => null));
+}
+function preparerLuhaidan(autoPlay) {
+const req = ++__luhReq, vk = numSourateActuelle + ':' + numVersetActuel;
+return chargerChapitreLuhaidan(numSourateActuelle).then(ch => {
+if (req !== __luhReq || !estLuhaidan() || !ch || !ch.byKey[vk]) { if (autoPlay) arreterVisuel(); return false; }
+const vt = ch.byKey[vk], s0 = (Number(vt.timestamp_from) || 0) / 1000, e0 = (Number(vt.timestamp_to) || 0) / 1000;
+window.__luhaidanClip = { key: vk, url: ch.audio_url, start: s0, end: e0, segments: Array.isArray(vt.segments) ? vt.segments : [], endedSent: false };
+if (__luhMeta) { audio.removeEventListener('loadedmetadata', __luhMeta); __luhMeta = null; }
+const go = () => {
+if (req !== __luhReq || !estLuhaidan()) return;
+try { audio.currentTime = s0; } catch(e){}
+if (autoPlay) audio.play().then(() => { animId = requestAnimationFrame(animerBarre); }).catch(arreterVisuel);
+};
+if (audio.src !== ch.audio_url || audio.readyState < 1) {
+__luhMeta = () => { audio.removeEventListener('loadedmetadata', __luhMeta); __luhMeta = null; go(); };
+audio.addEventListener('loadedmetadata', __luhMeta);
+if (audio.src !== ch.audio_url) { audio.src = ch.audio_url; try { audio.load(); } catch(e){} }
+} else { go(); }
+return true;
+});
+}
+audio.addEventListener('timeupdate', () => {
+const w = window.__luhaidanClip;
+if (estLuhaidan() && w && !audio.paused && w.key === (numSourateActuelle + ':' + numVersetActuel) && !w.endedSent && w.end > w.start && audio.currentTime >= w.end - 0.04) {
+w.endedSent = true; audio.pause(); audio.dispatchEvent(new Event('ended'));
+}
+});
+function urlAudioVerset(code) {
+if (estLuhaidan()) return (window.__luhaidanClip && window.__luhaidanClip.url) || '';
+return 'https://everyayah.com/data/' + select.value + '/' + code + '.mp3';
+}
+function majAudio() {
+if (estLuhaidan()) { preparerLuhaidan(false); return; }
+window.__luhaidanClip = null;
+const u = urlAudioVerset(codeAudio);
+if (audio.src !== u) audio.src = u;
+if (preloadAudio && window.SOURATE_DATA && window.SOURATE_DATA.versets[numVersetActuel]) {
+preloadAudio.src = urlAudioVerset(window.SOURATE_DATA.versets[numVersetActuel].codeAudio);
+}
+}
+majAudio();
+function animerBarre() {
+if (audio.paused) return;
+const w = window.__luhaidanClip;
+if (estLuhaidan() && w && w.key === (numSourateActuelle + ':' + numVersetActuel) && w.end > w.start) {
+progressBar.style.width = Math.min(100, Math.max(0, ((audio.currentTime - w.start) / (w.end - w.start)) * 100)) + '%';
+if (!w.endedSent && audio.currentTime >= w.end - 0.04) { w.endedSent = true; audio.pause(); audio.dispatchEvent(new Event('ended')); return; }
+} else if (audio.duration && isFinite(audio.duration)) {
+progressBar.style.width = Math.min(100, (audio.currentTime / audio.duration) * 100) + '%';
+}
+animId = requestAnimationFrame(animerBarre);
+}
+function arreterVisuel() {
+if (animId) cancelAnimationFrame(animId);
+stage.classList.remove('playing'); progressBar.style.width = '0%';
+playBtn.textContent = txtPlay(); playBtn.classList.remove('active');
+}
+function toggleAudioSync() {
+if (audio.paused) {
+stage.classList.add('playing'); playBtn.textContent = currentLang === 'ar' ? '\u23F8 \u0625\u064A\u0642\u0627\u0641 \u0645\u0624\u0642\u062A' : '\u23F8 Pause'; playBtn.classList.add('active');
+if (estLuhaidan()) {
+const w = window.__luhaidanClip, vk = numSourateActuelle + ':' + numVersetActuel;
+if (w && w.key === vk && audio.src === w.url && audio.readyState >= 1) {
+w.endedSent = false;
+if (audio.currentTime < w.start - 0.1 || audio.currentTime >= w.end - 0.1) { try { audio.currentTime = w.start; } catch(e){} }
+audio.play().then(() => { animId = requestAnimationFrame(animerBarre); }).catch(arreterVisuel);
+} else { preparerLuhaidan(true); }
+} else { audio.play().then(() => { animId = requestAnimationFrame(animerBarre); }).catch(arreterVisuel); }
+} else { audio.pause(); arreterVisuel(); }
+}
+function rejouerAudioVerset() {
+audio.pause();
+if (estLuhaidan() && window.__luhaidanClip) { window.__luhaidanClip.endedSent = false; try { audio.currentTime = window.__luhaidanClip.start; } catch(e){} toggleAudioSync(); return; }
+audio.currentTime = 0; toggleAudioSync();
+}
+function changerRecitateur() {
+try { localStorage.setItem('reciter', select.value); } catch(e){}
+const enCours = !audio.paused;
+if (estLuhaidan()) { audio.pause(); if (enCours) toggleAudioSync(); else majAudio(); if (typeof majBoutonSuivi === 'function') majBoutonSuivi(); return; }
+majAudio(); if (enCours) audio.play().catch(arreterVisuel); if (typeof majBoutonSuivi === 'function') majBoutonSuivi();
+}
   function basculerDeveloppementMiracle() {
     const d = document.getElementById('miracleDeepDetails');
     const b = document.getElementById('miracleToggleBtn');
@@ -478,7 +541,7 @@ let modeMotAMotActif = localStorage.getItem('coran_wbw_mode') === '1';
     function suiviDisponible() {
       const sel = document.getElementById('reciterSelect');
       if (!sel || !sel.value) return false;
-      if (sel.value.includes('Husary')) return true;
+      if (sel.value.includes('Husary') || sel.value === 'Muhammad_Al-Luhaidan') return true;
       return Boolean(typeof QDC_RECITER_IDS !== 'undefined' && QDC_RECITER_IDS[sel.value]);
     }
     function majBoutonSuivi() {
@@ -1055,7 +1118,7 @@ let modeMotAMotActif = localStorage.getItem('coran_wbw_mode') === '1';
         vtCle = cleVt;
       }
       const vt = vtCache;
-      const ratioTemps = Math.min(0.999, Math.max(0, (mainAudioEl.currentTime + 0.12) / mainAudioEl.duration));
+      const ratioTemps = Math.min(0.999, Math.max(0, (mainAudioEl.currentTime + 0.03) / mainAudioEl.duration));
 
       if (vt && vt.segments && vt.segments.length > 0) {
         const audioDurMs = (mainAudioEl.duration && isFinite(mainAudioEl.duration)) ? mainAudioEl.duration * 1000 : 0;
@@ -1134,7 +1197,7 @@ let modeMotAMotActif = localStorage.getItem('coran_wbw_mode') === '1';
               const bb = wb.replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g, '');
               const isAMadd = (wa.indexOf('\u0653') !== -1) || /[اويى][أإآء]/.test(ba);
               if (isAMadd && da < 1050 && bb.length <= 4 && db > 2400 && db > da * 2.5) {
-                const shift = Math.min(1750, db - 1350);
+                const shift = Math.min(2100, db - 950);
                 if (shift > 200) {
                   a[2] += shift;
                   b[1] += shift;
@@ -3711,12 +3774,13 @@ let modeMotAMotActif = localStorage.getItem('coran_wbw_mode') === '1';
                     }
                   }
                 }
-                var baseFrom = (typeof vt.timestamp_from === "number" && vt.timestamp_from <= minMs) ? vt.timestamp_from : minMs;
-                var baseTo = (typeof vt.timestamp_to === "number" && vt.timestamp_to >= maxMs) ? vt.timestamp_to : maxMs;
-                var span = Math.max(1, baseTo - baseFrom);
-                cacheTimingVerset[cleRec + "_" + vt.verse_key] = valides.map(function (v) {
-                  return { wordIndex: v.wordIndex, rStart: (v.t1 - baseFrom) / span, rEnd: (v.t2 - baseFrom) / span };
-                });
+                /* __SYNC_PRECIS_V2__ */
+var baseFrom = (typeof vt.timestamp_from === 'number' && vt.timestamp_from <= minMs && (minMs - vt.timestamp_from) <= 300) ? vt.timestamp_from : minMs;
+var baseTo = (typeof vt.timestamp_to === 'number' && vt.timestamp_to >= maxMs && (vt.timestamp_to - maxMs) <= 300) ? vt.timestamp_to : maxMs;
+var span = Math.max(1, baseTo - baseFrom);
+cacheTimingVerset[cleRec + '_' + vt.verse_key] = valides.map(function (v) {
+return { wordIndex: v.wordIndex, t1: v.t1 - baseFrom, t2: v.t2 - baseFrom, spanMs: span, rStart: (v.t1 - baseFrom) / span, rEnd: (v.t2 - baseFrom) / span };
+});
               }
             }
           }
@@ -3833,9 +3897,12 @@ let modeMotAMotActif = localStorage.getItem('coran_wbw_mode') === '1';
     var origPlay = HTMLMediaElement.prototype.play;
     HTMLMediaElement.prototype.play = function () { if (this.id !== "ayahAudio") return origPlay.apply(this, arguments); var self = this;
       window.__lecteurAudioActuel = self;
-      if (self.currentTime < 0.25) {
-        reinitialiserMotsEnBlancTamise();
-      }
+      var __lc = window.__luhaidanClip, __selL = document.getElementById('reciterSelect');
+if (__lc && __selL && __selL.value === 'Muhammad_Al-Luhaidan' && self.src === __lc.url) {
+__lc.endedSent = false;
+if (self.readyState >= 1 && (self.currentTime < __lc.start - 0.15 || self.currentTime >= __lc.end - 0.15)) { try { self.currentTime = __lc.start; } catch(e){} }
+if (Math.abs(self.currentTime - __lc.start) < 0.25) reinitialiserMotsEnBlancTamise();
+} else if (self.currentTime < 0.25) { reinitialiserMotsEnBlancTamise(); }
       if (!self.__listenersV77) {
         self.__listenersV77 = true;
         self.addEventListener("playing", lancerBoucleSuivi);
@@ -3941,7 +4008,19 @@ let modeMotAMotActif = localStorage.getItem('coran_wbw_mode') === '1';
         var vk = obtenirCleVerset();
         var t = aud.currentTime;
         var d = aud.duration;
-        var ratioDirect = Math.max(0, Math.min(0.9999, (t + 0.12) / d));
+        var ratioDirect = Math.max(0, Math.min(0.9999, (t + 0.03) / d));
+var __lClip = window.__luhaidanClip, __selR2 = document.getElementById('reciterSelect');
+if (__lClip && __selR2 && __selR2.value === 'Muhammad_Al-Luhaidan' && __lClip.key === vk && __lClip.segments && __lClip.segments.length > 0) {
+var msL = t * 1000 + 30, lastL = -1;
+for (var li = 0; li < __lClip.segments.length; li++) {
+var lsg = __lClip.segments[li]; if (!lsg || lsg.length < 3) continue;
+var lw = Number(lsg[0]) - 1, lt1 = Number(lsg[1]), lt2 = Number(lsg[2]);
+if (lw < 0 || lw >= items.length) continue;
+if (msL >= lt1) lastL = lw;
+if (msL >= lt1 && msL <= lt2) { activeIndexFloat = lw + (lt2 > lt1 ? ((msL - lt1) / (lt2 - lt1)) * 0.35 : 0.15); break; }
+}
+if (activeIndexFloat === -1) activeIndexFloat = lastL >= 0 ? lastL : 0;
+}
         var debutVoix = Math.min(0.15, d * 0.03);
         var finVoix = Math.max(debutVoix + 0.25, d - Math.min(0.28, d * 0.05));
         var ratioEstime = Math.max(0, Math.min(0.999, (t - debutVoix) / (finVoix - debutVoix)));
@@ -3957,7 +4036,27 @@ let modeMotAMotActif = localStorage.getItem('coran_wbw_mode') === '1';
             segsNorm = segsRaw;
           }
         }
-        if (segsNorm && segsNorm.length > 0) {
+        if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 1 && !segsNorm._maddRepaired) {
+segsNorm._maddRepaired = true;
+for (var ri = 0; ri < segsNorm.length - 1; ri++) {
+var sa = segsNorm[ri], sb = segsNorm[ri + 1];
+if (sa && sb && typeof sa.t1 === 'number' && typeof sb.t1 === 'number' && sb.wordIndex === sa.wordIndex + 1 && Math.abs(sb.t1 - sa.t2) <= 150) {
+var da = sa.t2 - sa.t1, db = sb.t2 - sb.t1, elA = items[sa.wordIndex], elB = items[sb.wordIndex];
+var nA = elA && elA.querySelector ? (elA.querySelector('.wbw-ar') || elA) : elA;
+var nB = elB && elB.querySelector ? (elB.querySelector('.wbw-ar') || elB) : elB;
+var wa = nA ? (nA.textContent || '') : '', wb = nB ? (nB.textContent || '') : '';
+var ba = wa.replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640\s]/g, '');
+var bb = wb.replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640\s]/g, '');
+var isMaddA = (wa.indexOf('\u0653') !== -1) || /[\u0627\u0648\u064A\u0649][\u0623\u0625\u0622\u0621]/.test(ba);
+var crushedFirst = (sa.wordIndex === 0 && ba.length >= 4 && da < 600 && bb.length <= 4 && db > 2000);
+if ((isMaddA && da < 1100 && bb.length <= 4 && db > 2200 && db > da * 2.2) || crushedFirst) {
+var sh = Math.min(2100, db - 950);
+if (sh > 200 && sa.spanMs > 0) { sa.t2 += sh; sb.t1 += sh; sa.rEnd = sa.t2 / sa.spanMs; sb.rStart = sb.t1 / sa.spanMs; }
+}
+}
+}
+}
+if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
           for (var s = 0; s < segsNorm.length; s++) {
             var sg = segsNorm[s];
             if (ratioDirect >= sg.rStart && ratioDirect <= sg.rEnd) {

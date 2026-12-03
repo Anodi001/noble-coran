@@ -789,8 +789,8 @@ const CSP_COMPATIBLE = [
   "script-src 'self' 'unsafe-inline'",
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "font-src 'self' https://fonts.gstatic.com", "img-src 'self' data:",
-  "media-src 'self' blob: https://everyayah.com https://audio.qurancdn.com",
-  "connect-src 'self' https://api.quran.com https://api.qurancdn.com https://translate.googleapis.com https://everyayah.com https://audio.qurancdn.com",
+  "media-src 'self' blob: https://everyayah.com https://audio.qurancdn.com https://cdn.mp3quran.net",
+  "connect-src 'self' https://api.quran.com https://api.qurancdn.com https://translate.googleapis.com https://everyayah.com https://audio.qurancdn.com https://cdn.mp3quran.net https://cdn.jsdelivr.net",
   "worker-src 'self' blob:", "upgrade-insecure-requests"
 ].join("; ");
 
@@ -833,7 +833,11 @@ async function securiserReponse(response, pathname) {
         .replace(/(<(?:link|meta)[^>]+(?:href|content)="https:\/\/corantafsir\.com\/)index\.html/gi, '$1')
         .replace(/(<(?:link|meta)[^>]+(?:href|content)="https:\/\/corantafsir\.com\/[^"]+?)\.html/gi, '$1')
     );
-    const htmlFrais = htmlPropre.replace(/v=1795050050086/g, "v=1796005560591");
+    let htmlFrais = htmlPropre.replace(/v=1795050050086/g, "v=1796005560592");
+    if (htmlFrais.indexOf("reciterSelect") !== -1 && htmlFrais.indexOf("Muhammad_Al-Luhaidan") === -1) {
+      htmlFrais = htmlFrais.replace('<option value="Yasser_Ad-Dussary_128kbps">Yasser Al-Dosari</option>', '<option value="Yasser_Ad-Dussary_128kbps">Yasser Al-Dosari</option><option value="Muhammad_Al-Luhaidan">Muhammad Al-Luhaidan</option>');
+      htmlFrais = htmlFrais.replace("'Yasser_Ad-Dussary_128kbps':'yasser',", "'Yasser_Ad-Dussary_128kbps':'yasser', 'Muhammad_Al-Luhaidan':'luhaidan',");
+    }
     headers.delete("content-length");
     return new Response(htmlFrais, {
       status: response.status,
