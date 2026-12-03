@@ -897,7 +897,31 @@ let modeMotAMotActif = localStorage.getItem('coran_wbw_mode') === '1';
       window.__wbwMotsCourants = vraisMots;
       if (window.__wbwAudioClickPro) { window.__wbwAudioClickPro.stopper(); window.__wbwAudioClickPro.attacherArretAuto(); }
 
-      await traduireGlossaireVerset(vraisMots, langSite, cleVerset);
+      /* __WBW_FR_PRIMARY_V3__ */
+      vraisMots.forEach(w => { w.estManuelFr = false; });
+      let __wbwStaticOk = false;
+      if (langSite === 'fr') {
+        try {
+          window.__cacheWbwFrJson = window.__cacheWbwFrJson || {};
+          window.__promWbwFrJson = window.__promWbwFrJson || {};
+          const __sNum = String(numSourateActuelle);
+          const __dataS = Object.prototype.hasOwnProperty.call(window.__cacheWbwFrJson, __sNum)
+            ? window.__cacheWbwFrJson[__sNum]
+            : await (window.__promWbwFrJson[__sNum] || (window.__promWbwFrJson[__sNum] = fetch('/assets/wbw-fr/' + encodeURIComponent(__sNum) + '.json?v=3')
+                .then(r => r.ok ? r.json() : null)
+                .then(d => { window.__cacheWbwFrJson[__sNum] = (d && typeof d === 'object') ? d : null; return window.__cacheWbwFrJson[__sNum]; })
+                .catch(() => { window.__cacheWbwFrJson[__sNum] = null; return null; })));
+          const __arrFr = __dataS && __dataS[cleVerset];
+          if (Array.isArray(__arrFr) && __arrFr.length === vraisMots.length) {
+            vraisMots.forEach((w, i) => {
+              const t = String(__arrFr[i] || '').trim();
+              if (t) { w.tradLocalisee = t; w.estManuelFr = true; }
+            });
+            __wbwStaticOk = true;
+          }
+        } catch (e) {}
+      }
+      if (!__wbwStaticOk) await traduireGlossaireVerset(vraisMots, langSite, cleVerset);
       const signatureActuelle = cleVerset + '_' + langSite + '_' + (modeMotAMotActif ? '1' : '0') + '_' + (modeTajweedActif ? '1' : '0');
       if (signatureActuelle !== dernierVersetCharge) return;
 
