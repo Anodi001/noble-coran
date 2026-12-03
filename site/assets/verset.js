@@ -907,7 +907,7 @@ let modeMotAMotActif = localStorage.getItem('coran_wbw_mode') === '1';
           const __sNum = String(numSourateActuelle);
           const __dataS = Object.prototype.hasOwnProperty.call(window.__cacheWbwFrJson, __sNum)
             ? window.__cacheWbwFrJson[__sNum]
-            : await (window.__promWbwFrJson[__sNum] || (window.__promWbwFrJson[__sNum] = fetch('/assets/wbw-fr/' + encodeURIComponent(__sNum) + '.json?v=3')
+            : await (window.__promWbwFrJson[__sNum] || (window.__promWbwFrJson[__sNum] = fetch('/assets/wbw-fr/' + encodeURIComponent(__sNum) + '.json?v=4')
                 .then(r => r.ok ? r.json() : null)
                 .then(d => { window.__cacheWbwFrJson[__sNum] = (d && typeof d === 'object') ? d : null; return window.__cacheWbwFrJson[__sNum]; })
                 .catch(() => { window.__cacheWbwFrJson[__sNum] = null; return null; })));
@@ -3393,7 +3393,7 @@ let modeMotAMotActif = localStorage.getItem('coran_wbw_mode') === '1';
           window.__promWbwFrJson = window.__promWbwFrJson || {};
           var pSt = Object.prototype.hasOwnProperty.call(window.__cacheWbwFrJson, sN2)
             ? Promise.resolve(window.__cacheWbwFrJson[sN2])
-            : (window.__promWbwFrJson[sN2] || (window.__promWbwFrJson[sN2] = fetch('/assets/wbw-fr/' + encodeURIComponent(sN2) + '.json?v=2')
+            : (window.__promWbwFrJson[sN2] || (window.__promWbwFrJson[sN2] = fetch('/assets/wbw-fr/' + encodeURIComponent(sN2) + '.json?v=4')
                 .then(function(rs){ return rs.ok ? rs.json() : null; })
                 .then(function(df){ window.__cacheWbwFrJson[sN2] = (df && typeof df === 'object') ? df : null; return window.__cacheWbwFrJson[sN2]; })
                 .catch(function(){ window.__cacheWbwFrJson[sN2] = null; return null; })));
@@ -4977,7 +4977,7 @@ let modeMotAMotActif = localStorage.getItem('coran_wbw_mode') === '1';
   chargerLexiqueStatiqueFr();
   // __WBW_FR_STATIC_V1__
   var cacheWbwFrSourate={},promesseWbwFrSourate={};
-  function chargerWbwFrSourate(n){if(!n)return Promise.resolve(null);if(Object.prototype.hasOwnProperty.call(cacheWbwFrSourate,n))return Promise.resolve(cacheWbwFrSourate[n]);if(!promesseWbwFrSourate[n]){promesseWbwFrSourate[n]=fetch('/assets/wbw-fr/'+encodeURIComponent(n)+'.json?v=1').then(function(r){return r.ok?r.json():null;}).then(function(d){cacheWbwFrSourate[n]=(d&&typeof d==='object')?d:null;return cacheWbwFrSourate[n];}).catch(function(){cacheWbwFrSourate[n]=null;return null;});}return promesseWbwFrSourate[n];}
+  function chargerWbwFrSourate(n){if(!n)return Promise.resolve(null);if(Object.prototype.hasOwnProperty.call(cacheWbwFrSourate,n))return Promise.resolve(cacheWbwFrSourate[n]);if(!promesseWbwFrSourate[n]){promesseWbwFrSourate[n]=fetch('/assets/wbw-fr/'+encodeURIComponent(n)+'.json?v=4').then(function(r){return r.ok?r.json():null;}).then(function(d){cacheWbwFrSourate[n]=(d&&typeof d==='object')?d:null;return cacheWbwFrSourate[n];}).catch(function(){cacheWbwFrSourate[n]=null;return null;});}return promesseWbwFrSourate[n];}
   try{var mS=(location&&location.pathname)?location.pathname.match(/sourate-(\d+)-verset-/i):null;if(mS&&mS[1])chargerWbwFrSourate(mS[1]);}catch(e){}
 
   function estMotArabePluriel(arNorm) {
