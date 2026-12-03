@@ -536,30 +536,17 @@ majAudio(); if (enCours) audio.play().catch(arreterVisuel); if (typeof majBouton
 ;
 let modeMotAMotActif = localStorage.getItem('coran_wbw_mode') === '1';
     let modeTajweedActif = localStorage.getItem('coran_tajweed_mode') === '1';
-    let modeSuiviActif = localStorage.getItem('coran_suivi_mode') !== '0';
+    let modeSuiviActif = true; try { localStorage.removeItem('coran_suivi_mode'); } catch(e){}
     // Karaoké réservé exclusivement à Mahmoud Khalil Al-Hussary
-    function suiviDisponible() {
-      const sel = document.getElementById('reciterSelect');
-      if (!sel || !sel.value) return false;
-      if (sel.value.includes('Husary') || sel.value === 'Muhammad_Al-Luhaidan') return true;
-      return Boolean(typeof QDC_RECITER_IDS !== 'undefined' && QDC_RECITER_IDS[sel.value]);
-    }
-    function majBoutonSuivi() {
-      const b = document.getElementById('btnToggleSuivi');
-      if (!b) return;
-      const lg = (typeof currentLang !== 'undefined' && UI_WBW_I18N[currentLang]) ? currentLang : 'fr';
-      b.textContent = UI_WBW_I18N[lg].btnSuivi;
-      const dispo = suiviDisponible();
-      b.style.display = dispo ? 'inline-block' : 'none';
-      b.classList.toggle('active', dispo && modeSuiviActif);
-      if (!dispo) eteindreSurlignageKaraoke();
-    }
-    function basculerSuivi() {
-      modeSuiviActif = !modeSuiviActif;
-      try { localStorage.setItem('coran_suivi_mode', modeSuiviActif ? '1' : '0'); } catch(e){}
-      majBoutonSuivi();
-      if (!modeSuiviActif) eteindreSurlignageKaraoke();
-    }
+    /* __SUIVI_AUTO_TOUJOURS_V1__ */
+function suiviDisponible() { return true; }
+function majBoutonSuivi() {
+modeSuiviActif = true;
+try { localStorage.removeItem('coran_suivi_mode'); } catch(e){}
+const b = document.getElementById('btnToggleSuivi'); if (b) b.remove();
+const b2 = document.getElementById('btnSuiviUniverselV77'); if (b2) b2.remove();
+}
+function basculerSuivi() { modeSuiviActif = true; majBoutonSuivi(); }
     let cacheWbwData = {};
     let cacheTajweedVerset = {};
     let cacheTradMot = {};
@@ -3048,48 +3035,20 @@ let modeMotAMotActif = localStorage.getItem('coran_wbw_mode') === '1';
   var suiviEstActif = true;
 
   function assurerBoutonSuiviVisible() {
-    if (!obtenirCleVerset()) return;
-    var tousBtns = document.querySelectorAll("button, .btn, span[role='button']");
-    var btnSuivi = null;
-    var btnTajwid = null;
-    for (var i = 0; i < tousBtns.length; i++) {
-      var b = tousBtns[i];
-      var t = (b.textContent || "").trim();
-      if (t.indexOf("Suivi") !== -1 || t.indexOf("Follow") !== -1 || t.indexOf("Seguimiento") !== -1 || t.indexOf("Verfolgung") !== -1 || t.indexOf("Seguito") !== -1 || t.indexOf("Ikuti") !== -1 || t.indexOf("Слежение") !== -1 || t.indexOf("تتبع") !== -1) {
-        btnSuivi = b;
-      } else if (t.indexOf("Tajw") !== -1 || t.indexOf("تجويد") !== -1) {
-        btnTajwid = b;
-      }
-    }
-
-    var mapLabelsSuivi = { de: "✨ Verfolgung", it: "✨ Seguito", id: "✨ Ikuti Bacaan", ru: "✨ Слежение" };
-    var labelSuivi = mapLabelsSuivi[langExtActive] || "✨ Suivi";
-
-    if (btnSuivi) {
-      btnSuivi.style.setProperty("display", "inline-flex", "important");
-      btnSuivi.style.setProperty("visibility", "visible", "important");
-      btnSuivi.style.setProperty("opacity", "1", "important");
-      if (btnSuivi.id === "btnSuiviUniverselV77" && btnSuivi.textContent !== labelSuivi) {
-        btnSuivi.textContent = labelSuivi;
-      }
-      if (suiviEstActif) {
-        btnSuivi.style.setProperty("background", "linear-gradient(135deg, #0ea5e9, #38bdf8)", "important");
-        btnSuivi.style.setProperty("color", "#ffffff", "important");
-      } else {
-        btnSuivi.style.removeProperty("background");
-      }
-    } else if (btnTajwid && btnTajwid.parentElement && !document.getElementById("btnSuiviUniverselV77")) {
-      var nv = document.createElement("button");
-      nv.id = "btnSuiviUniverselV77";
-      nv.type = "button";
-      nv.className = btnTajwid.className;
-      nv.textContent = labelSuivi;
-      nv.style.setProperty("background", "linear-gradient(135deg, #0ea5e9, #38bdf8)", "important");
-      nv.style.setProperty("color", "#ffffff", "important");
-      nv.style.setProperty("margin-left", "6px", "important");
-      btnTajwid.parentElement.insertBefore(nv, btnTajwid.nextSibling);
-    }
-  }
+suiviEstActif = true;
+window.__wbwSuiviBoutonActif = true;
+var ids = ['btnToggleSuivi', 'btnSuiviUniverselV77'];
+for (var i = 0; i < ids.length; i++) { var el = document.getElementById(ids[i]); if (el) el.remove(); }
+var rx = /^(?:\u2728\s*)?(?:Suivi|Follow|Seguimiento|Verfolgung|Seguito|Ikuti(?:\s+Bacaan)?|\u0421\u043B\u0435\u0436\u0435\u043D\u0438\u0435|\u0627\u0644\u0645\u062A\u0627\u0628\u0639\u0629|\u062A\u062A\u0628\u0639)$/i;
+var btns = document.querySelectorAll('button, .btn, span[role="button"]');
+for (var j = 0; j < btns.length; j++) {
+var b = btns[j], t = (b.textContent || '').trim();
+if (b.id === 'btnToggleSuivi' || b.id === 'btnSuiviUniverselV77' || rx.test(t)) {
+b.style.setProperty('display', 'none', 'important');
+b.remove();
+}
+}
+}
 
   var astresDejaVerrouilles = false;
   function reparerSoleilEtLuneEnOrbite() { /* NO_ASTRE_SCAN */ return;
@@ -4338,7 +4297,7 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
       } else if (t.indexOf("Rejouer") !== -1 || t.indexOf("Replay") !== -1 || t.indexOf("Repetir") !== -1 || t.indexOf("Wiederholen") !== -1 || t.indexOf("Riascolta") !== -1 || t.indexOf("Ulangi") !== -1 || t.indexOf("Повторить") !== -1) {
         reinitialiserMotsEnBlancTamise();
       } else if (t.indexOf("Suivi") !== -1 || t.indexOf("Follow") !== -1 || t.indexOf("Seguimiento") !== -1 || t.indexOf("Verfolgung") !== -1 || t.indexOf("Seguito") !== -1 || t.indexOf("Ikuti") !== -1 || t.indexOf("Слежение") !== -1 || t.indexOf("تتبع") !== -1) {
-        suiviEstActif = !suiviEstActif;
+        suiviEstActif = true;
         window.__wbwSuiviBoutonActif = Boolean(suiviEstActif);
         etapeSuiviAudioAfterEffects();
         lancerBoucleSuivi();
@@ -6466,7 +6425,7 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
 
     if (fsWbw) { fsWbw.textContent = t.wbw; fsWbw.classList.toggle('active', estActif(origWbw)); }
     if (fsSuivi) {
-      var suiviOn = origSuivi ? estActif(origSuivi) : Boolean(window.__wbwSuiviBoutonActif);
+      var suiviOn = true;
       fsSuivi.textContent = t.suivi;
       fsSuivi.classList.toggle('active', suiviOn);
     }
@@ -6966,7 +6925,7 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
   }
 
   function isSuiviDisabledByUser(){
-    try { return localStorage.getItem('coran_suivi_mode') === '0'; } catch(e){ return false; }
+    return false;
   }
 
   function wrapWordsPreservingTajweed(ar){

@@ -833,7 +833,9 @@ async function securiserReponse(response, pathname) {
         .replace(/(<(?:link|meta)[^>]+(?:href|content)="https:\/\/corantafsir\.com\/)index\.html/gi, '$1')
         .replace(/(<(?:link|meta)[^>]+(?:href|content)="https:\/\/corantafsir\.com\/[^"]+?)\.html/gi, '$1')
     );
-    let htmlFrais = htmlPropre.replace(/v=1795050050086/g, "v=1796005560592");
+    let htmlFrais = htmlPropre.replace(/v=1795050050086/g, "v=1796005560593");
+    /* __HIDE_BTN_SUIVI_V1__ */
+    htmlFrais = htmlFrais.replace(/<button[^>]*id="btnToggleSuivi"[^>]*>[\s\S]*?<\/button>/i, '');
     if (htmlFrais.indexOf("reciterSelect") !== -1 && htmlFrais.indexOf("Muhammad_Al-Luhaidan") === -1) {
       htmlFrais = htmlFrais.replace('<option value="Yasser_Ad-Dussary_128kbps">Yasser Al-Dosari</option>', '<option value="Yasser_Ad-Dussary_128kbps">Yasser Al-Dosari</option><option value="Muhammad_Al-Luhaidan">Muhammad Al-Luhaidan</option>');
       htmlFrais = htmlFrais.replace("'Yasser_Ad-Dussary_128kbps':'yasser',", "'Yasser_Ad-Dussary_128kbps':'yasser', 'Muhammad_Al-Luhaidan':'luhaidan',");
