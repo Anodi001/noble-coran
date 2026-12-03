@@ -3298,6 +3298,7 @@ let modeMotAMotActif = localStorage.getItem('coran_wbw_mode') === '1';
           return;
         }
 
+        function lancerFallbackAncienWbw() {
         var aTraduireIdx = [];
         var aTraduireTextes = [];
         for (var j = 0; j < motsQdc.length; j++) {
@@ -3360,6 +3361,33 @@ let modeMotAMotActif = localStorage.getItem('coran_wbw_mode') === '1';
             try { localStorage.setItem("cache_wbw_exact_v125", JSON.stringify(cacheVersetMotsExact)); } catch (e) {}
             appliquerVraiMotAMotSurDOM();
           });
+        }
+        /* __WBW_FR_ENGINE1_V2__ */
+        if (lang === 'fr') {
+          var sN2 = String(vk).split(':')[0];
+          window.__cacheWbwFrJson = window.__cacheWbwFrJson || {};
+          window.__promWbwFrJson = window.__promWbwFrJson || {};
+          var pSt = Object.prototype.hasOwnProperty.call(window.__cacheWbwFrJson, sN2)
+            ? Promise.resolve(window.__cacheWbwFrJson[sN2])
+            : (window.__promWbwFrJson[sN2] || (window.__promWbwFrJson[sN2] = fetch('/assets/wbw-fr/' + encodeURIComponent(sN2) + '.json?v=2')
+                .then(function(rs){ return rs.ok ? rs.json() : null; })
+                .then(function(df){ window.__cacheWbwFrJson[sN2] = (df && typeof df === 'object') ? df : null; return window.__cacheWbwFrJson[sN2]; })
+                .catch(function(){ window.__cacheWbwFrJson[sN2] = null; return null; })));
+          return pSt.then(function(dataFr){
+            var arrFr = dataFr && dataFr[vk];
+            if (Array.isArray(arrFr) && arrFr.length === motsQdc.length) {
+              for (var fi = 0; fi < motsQdc.length; fi++) {
+                var tf = String(arrFr[fi] || '').trim();
+                if (tf) motsQdc[fi].tr = tf;
+              }
+              cacheVersetMotsExact[cleCache] = motsQdc;
+              appliquerVraiMotAMotSurDOM();
+              return;
+            }
+            return lancerFallbackAncienWbw();
+          });
+        }
+        return lancerFallbackAncienWbw();
       })
       .catch(function () {})
       .finally(function () {
