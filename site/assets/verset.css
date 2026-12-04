@@ -2559,8 +2559,8 @@ html.ct-black-mode body #verseStage {
 }
 html.ct-black-mode body section.verse-stage.playing,
 html.ct-black-mode body #verseStage.playing {
-  background: #09090c !important;
-  background-color: #09090c !important;
+  background: transparent !important;
+  background-color: transparent !important;
   background-image: none !important;
   border: 1px solid rgba(203, 182, 134, 0.22) !important;
 }
@@ -2830,10 +2830,10 @@ html.ct-black-mode body [data-ct-widx].active {
 /* 6) APPLE MUSIC LYRICS OLED — MODE MOT-A-MOT (.wbw-ar & .wbw-tr SANS CYAN) */
 html.ct-black-mode body #wbwStageContainer .wbw-word-box,
 html.ct-black-mode body .wbw-word-box {
-  background: #09090c !important;
-  background-color: #09090c !important;
+  background: transparent !important;
+  background-color: transparent !important;
   background-image: none !important;
-  border: 1px solid rgba(255, 255, 255, 0.06) !important;
+  border: none !important;
   box-shadow: none !important;
   filter: none !important;
 }
@@ -2852,9 +2852,9 @@ html.ct-black-mode body .wbw-tr {
 }
 html.ct-black-mode body #wbwStageContainer .wbw-word-box:hover,
 html.ct-black-mode body .wbw-word-box:hover {
-  background: #111116 !important;
+  background: transparent !important;
   background-image: none !important;
-  border-color: rgba(203, 182, 134, 0.24) !important;
+  border-color: transparent !important;
   box-shadow: none !important;
 }
 html.ct-black-mode body #wbwStageContainer.ct-wbw-lyrics-active .wbw-word-box.ct-w-next {
@@ -2956,3 +2956,116 @@ html.ct-black-mode body a:not(.home-btn):not(.btn-blue-nav) {
 }
 /* CT_NIGHT_OLED_V1_END */
 
+
+/* FIX_NO_BOX_AND_RANGE */
+html body #wbwStageContainer .wbw-word-box, html body .wbw-word-box { background: transparent !important; border: none !important; box-shadow: none !important; }
+html body #wbwAudioRangeBtnV110 { display: inline-flex !important; align-items: center !important; }
+
+/* FIX_FULLSCREEN_CENTER */
+html body.wbw-fullscreen-mode .verse-stage, html.ct-black-mode body.wbw-fullscreen-mode .verse-stage {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  min-height: 100dvh !important;
+  max-height: 100dvh !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  justify-content: safe center !important;
+  overflow-y: auto !important;
+  padding: calc(76px + env(safe-area-inset-top)) 20px calc(110px + env(safe-area-inset-bottom)) 20px !important;
+  box-sizing: border-box !important;
+}
+html body.wbw-fullscreen-mode .verse-stage::before, html body.wbw-fullscreen-mode .verse-stage::after {
+  content: none !important;
+  display: none !important;
+}
+html body.wbw-fullscreen-mode .verse-stage > *:not(.stage-blue-nav):not(.sync-progress-track) {
+  flex: 0 0 auto !important;
+}
+
+
+/* FIX_TAJWID_AND_STARS */
+html.ct-black-mode body #fullPageSkyCanvas{opacity:.72!important}
+html body.wbw-fullscreen-mode #fullPageSkyCanvas,html.ct-black-mode body.wbw-fullscreen-mode #fullPageSkyCanvas{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;z-index:100005!important;pointer-events:none!important;display:block!important;visibility:visible!important;opacity:.75!important;mix-blend-mode:screen!important}
+html body #verseStage :is(#arabicVerseEl,#wbwStageContainer) tajweed:is([class*=ghunnah],[class*=ikhf],[class*=iqlab]){color:#4ade80!important;-webkit-text-fill-color:#4ade80!important}
+html body #verseStage :is(#arabicVerseEl,#wbwStageContainer) tajweed:is([class*=qalq],[class*=qalaq]){color:#38bdf8!important;-webkit-text-fill-color:#38bdf8!important}
+html body #verseStage :is(#arabicVerseEl,#wbwStageContainer) tajweed[class*=madd]{color:#f87171!important;-webkit-text-fill-color:#f87171!important}
+html body #verseStage :is(#arabicVerseEl,#wbwStageContainer) tajweed:is([class*=idgham],[class*=laam_shams],[class*=tafkh]){color:#fbbf24!important;-webkit-text-fill-color:#fbbf24!important}
+html body #verseStage :is(#arabicVerseEl,#wbwStageContainer) tajweed:is([class*=ham_wasl],[class*=slnt]){color:#64748b!important;-webkit-text-fill-color:#64748b!important}
+
+/* FIX_COSMOS_FS */
+html.ct-black-mode body.wbw-fullscreen-mode .cosmos-exterior-wrapper{position:fixed!important;inset:0!important;z-index:100004!important;background:transparent!important;pointer-events:none!important}
+
+/* CONSENSUS_NOTE_DESIGN_V1 */
+html body .tafsir-box .consensus-note,
+html.ct-black-mode body .tafsir-box .consensus-note,
+html.ct-black-mode body #extraNotesContainer .consensus-note {
+  position: relative !important;
+  margin: 18px 0 20px 0 !important;
+  padding: 18px 22px 18px 24px !important;
+  border-radius: 14px !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.034) 0%, rgba(255, 255, 255, 0.012) 100%) !important;
+  background-color: transparent !important;
+  border: 1px solid rgba(216, 195, 148, 0.16) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+  color: #e5dfd1 !important;
+  -webkit-text-fill-color: #e5dfd1 !important;
+  font-size: clamp(0.96rem, 1.04vw, 1.04rem) !important;
+  line-height: 1.74 !important;
+  letter-spacing: 0.005em !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+  backdrop-filter: blur(8px) !important;
+}
+
+/* Filet dore flottant a gauche (ne casse plus les coins arrondis) */
+html body .tafsir-box .consensus-note::before,
+html.ct-black-mode body #extraNotesContainer .consensus-note::before {
+  content: "" !important;
+  position: absolute !important;
+  left: 0 !important;
+  top: 14px !important;
+  bottom: 14px !important;
+  width: 3px !important;
+  border-radius: 0 99px 99px 0 !important;
+  background: linear-gradient(180deg, rgba(216, 195, 148, 0.85), rgba(216, 195, 148, 0.22)) !important;
+  pointer-events: none !important;
+}
+
+/* Support Arabe (RTL) */
+html body .tafsir-box[dir="rtl"] .consensus-note,
+html.ct-black-mode body .tafsir-box[dir="rtl"] #extraNotesContainer .consensus-note {
+  padding: 18px 24px 18px 22px !important;
+  border-left: 1px solid rgba(216, 195, 148, 0.16) !important;
+  border-right: 1px solid rgba(216, 195, 148, 0.16) !important;
+  border-radius: 14px !important;
+}
+
+html body .tafsir-box[dir="rtl"] .consensus-note::before,
+html.ct-black-mode body .tafsir-box[dir="rtl"] #extraNotesContainer .consensus-note::before {
+  left: auto !important;
+  right: 0 !important;
+  border-radius: 99px 0 0 99px !important;
+}
+
+html body .tafsir-box .consensus-note strong,
+html body .tafsir-box .consensus-note b,
+html.ct-black-mode body #extraNotesContainer .consensus-note strong,
+html.ct-black-mode body #extraNotesContainer .consensus-note b {
+  color: #fffaf0 !important;
+  -webkit-text-fill-color: #fffaf0 !important;
+  font-weight: 700 !important;
+}
+
+/* END_CONSENSUS_NOTE_DESIGN */
+
+/* WBW_INLINE_TAFSIR_V14 */
+#verseStage.wbw-has-inline-tafsir #frenchVerseEl { display: none !important; }
+body.wbw-inline-hide-tafsir-box .tafsir-box { display: none !important; }
+body.wbw-inline-hide-dup #mainExplanationEl,
+body.wbw-inline-hide-dup #extraNotesContainer { display: none !important; }
+/* END_WBW_INLINE_TAFSIR */

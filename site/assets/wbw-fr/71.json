@@ -1,1 +1,284 @@
-{"71:5":["Il dit","Seigneur","j'ai certes","appelé","mon peuple","de nuit","et de jour"],"71:1":["Certes, Nous","avons envoyé","Noé","vers","son peuple","Avertis","Avertis","ton peuple","de","avant","que","ne leur vienne","un châtiment","douloureux"],"71:2":["Il dit","Ô mon peuple","je suis certes","pour vous","un avertisseur","clair"],"71:3":["Adorez","Adorez","Allah","craignez-Le","et obéissez-moi"],"71:4":["Il vous pardonnera","pour vous","de","vos péchés","et vous accordera un répit","jusqu'à","un terme","fixé","Certes","le terme","d'Allah","lorsqu'il","vient","ne","saurait être différé","si","vous","saviez"],"71:6":["Et mon appel","n'a fait qu'accroître","mon appel","qu'","en fuite"],"71:7":["Et chaque fois que","chaque fois que","je les ai appelés","pour que Tu pardonnes","à eux","ils ont mis","leurs doigts","dans","leurs oreilles","se sont enveloppés","de leurs vêtements","se sont entêtés","et se sont montrés orgueilleux","avec orgueil"],"71:8":["Ensuite","certes, je","les ai appelés","publiquement"],"71:9":["Puis","certes, moi","j'ai proclamé","pour eux","et j'ai confidé","à eux","en secret"],"71:10":["Alors j'ai dit","Implorez le pardon","de votre Seigneur","Certes, Lui","Il est","Très Pardonneur"],"71:11":["Il enverra","le ciel","sur vous","en abondance"],"71:12":["Et il vous secourra","par des biens","et des enfants","et il établira","pour vous","des jardins","et il établira","pour vous","des rivières"],"71:13":["Qu'avez-vous","pour vous","ne","vous aspirez","envers Allah","à la grandeur"],"71:14":["Alors que certes","Il vous a créés","par phases"],"71:15":["N'avez-vous pas","vu","comment","a créé","Allah","sept","cieux","superposés"],"71:16":["Et Il a fait","la lune","en eux","une lumière","et Il a fait","le soleil","une lampe"]}
+{
+  "71:5": [
+    "Il dit",
+    "Seigneur",
+    "j'ai certes",
+    "appelé",
+    "mon peuple",
+    "de nuit",
+    "et de jour"
+  ],
+  "71:1": [
+    "Certes, Nous",
+    "avons envoyé",
+    "Noé",
+    "vers",
+    "son peuple",
+    "Avertis",
+    "Avertis",
+    "ton peuple",
+    "de",
+    "avant",
+    "que",
+    "ne leur vienne",
+    "un châtiment",
+    "douloureux"
+  ],
+  "71:2": [
+    "Il dit",
+    "Ô mon peuple",
+    "je suis certes",
+    "pour vous",
+    "un avertisseur",
+    "clair"
+  ],
+  "71:3": [
+    "Adorez",
+    "Adorez",
+    "Allah",
+    "craignez-Le",
+    "et obéissez-moi"
+  ],
+  "71:4": [
+    "Il vous pardonnera",
+    "pour vous",
+    "de",
+    "vos péchés",
+    "et vous accordera un répit",
+    "jusqu'à",
+    "un terme",
+    "fixé",
+    "Certes",
+    "le terme",
+    "d'Allah",
+    "lorsqu'il",
+    "vient",
+    "ne",
+    "saurait être différé",
+    "si",
+    "vous",
+    "saviez"
+  ],
+  "71:6": [
+    "Et mon appel",
+    "n'a fait qu'accroître",
+    "mon appel",
+    "qu'",
+    "en fuite"
+  ],
+  "71:7": [
+    "Et chaque fois que",
+    "chaque fois que",
+    "je les ai appelés",
+    "pour que Tu pardonnes",
+    "à eux",
+    "ils ont mis",
+    "leurs doigts",
+    "dans",
+    "leurs oreilles",
+    "se sont enveloppés",
+    "de leurs vêtements",
+    "se sont entêtés",
+    "et se sont montrés orgueilleux",
+    "avec orgueil"
+  ],
+  "71:8": [
+    "Ensuite",
+    "certes, je",
+    "les ai appelés",
+    "publiquement"
+  ],
+  "71:9": [
+    "Puis",
+    "certes, moi",
+    "j'ai proclamé",
+    "pour eux",
+    "et j'ai confidé",
+    "à eux",
+    "en secret"
+  ],
+  "71:10": [
+    "Alors j'ai dit",
+    "Implorez le pardon",
+    "de votre Seigneur",
+    "Certes, Lui",
+    "Il est",
+    "Très Pardonneur"
+  ],
+  "71:11": [
+    "Il enverra",
+    "le ciel",
+    "sur vous",
+    "en abondance"
+  ],
+  "71:12": [
+    "Et il vous secourra",
+    "par des biens",
+    "et des enfants",
+    "et il établira",
+    "pour vous",
+    "des jardins",
+    "et il établira",
+    "pour vous",
+    "des rivières"
+  ],
+  "71:13": [
+    "Qu'avez-vous",
+    "pour vous",
+    "ne",
+    "vous aspirez",
+    "envers Allah",
+    "à la grandeur"
+  ],
+  "71:14": [
+    "Alors que certes",
+    "Il vous a créés",
+    "par phases"
+  ],
+  "71:15": [
+    "N'avez-vous pas",
+    "vu",
+    "comment",
+    "a créé",
+    "Allah",
+    "sept",
+    "cieux",
+    "superposés"
+  ],
+  "71:16": [
+    "Et Il a fait",
+    "la lune",
+    "en eux",
+    "une lumière",
+    "et Il a fait",
+    "le soleil",
+    "une lampe"
+  ],
+  "71:17": [
+    "Et Allah",
+    "vous a fait croître",
+    "de",
+    "la terre",
+    "comme des plantes"
+  ],
+  "71:18": [
+    "Puis",
+    "Il vous y fera retourner",
+    "en elle",
+    "et vous en fera sortir",
+    "véritablement"
+  ],
+  "71:19": [
+    "Et Allah",
+    "a fait",
+    "pour vous",
+    "la terre",
+    "un tapis"
+  ],
+  "71:20": [
+    "Pour que vous vous acheminiez",
+    "par ses voies",
+    "en chemins",
+    "spacieuses"
+  ],
+  "71:21": [
+    "Dit",
+    "Noé",
+    "Seigneur",
+    "certes ils",
+    "m'ont désobéi",
+    "et ont suivi",
+    "celui",
+    "qui ne",
+    "lui a fait accroître",
+    "sa richesse",
+    "et ses enfants",
+    "que",
+    "perte"
+  ],
+  "71:22": [
+    "Et ils ont ourdi",
+    "un stratagème",
+    "immense"
+  ],
+  "71:23": [
+    "Et ils dirent",
+    "Ne",
+    "abandonnez jamais",
+    "vos divinités",
+    "et ne",
+    "abandonnez jamais",
+    "Wadd",
+    "et ni",
+    "Suwâ'",
+    "et ni",
+    "Yaghûth",
+    "et Ya'ûq",
+    "et Nasr"
+  ],
+  "71:24": [
+    "Et certes",
+    "ils ont égaré",
+    "un grand nombre",
+    "Et ne",
+    "fais croître",
+    "les injustes",
+    "qu'",
+    "en égarement"
+  ],
+  "71:25": [
+    "À cause",
+    "de leurs fautes",
+    "ils furent noyés",
+    "puis introduits",
+    "au Feu",
+    "et ils ne",
+    "trouvèrent",
+    "pour eux",
+    "en dehors",
+    "d'",
+    "Allah",
+    "de secoureurs"
+  ],
+  "71:26": [
+    "Et dit",
+    "Noé",
+    "Seigneur",
+    "ne",
+    "laisse",
+    "sur",
+    "la terre",
+    "parmi",
+    "les infidèles",
+    "aucun habitant"
+  ],
+  "71:27": [
+    "Certes Toi",
+    "si",
+    "Tu les laisses",
+    "ils égareront",
+    "Tes serviteurs",
+    "et ils n'",
+    "engendreront",
+    "que",
+    "pécheur",
+    "grand infidèle"
+  ],
+  "71:28": [
+    "Seigneur",
+    "Pardonne",
+    "moi",
+    "ainsi qu'à mes père et mère",
+    "et à quiconque",
+    "entre",
+    "dans ma demeure",
+    "croyant",
+    "et aux croyants",
+    "et aux croyantes",
+    "et ne",
+    "fais croître",
+    "les injustes",
+    "qu'",
+    "en perdition"
+  ]
+}

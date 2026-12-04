@@ -5,3 +5,13 @@ cache-*.json
 rapport-*.json
 rapport-*.txt
 audit-*.js
+backup-adgrants/ 
+backup-*.bak 
+*.bak-ui 
+mon-site.txt 
+rapport-wbw.txt 
+audit-wbw.js 
+patch*.js 
+collecter.js 
+corriger.js 
+gen-wbw-fr.js

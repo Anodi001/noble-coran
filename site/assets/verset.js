@@ -1,3 +1,5 @@
+/* __INJECT_LUHAIDAN_OPT__ */
+(function(){function add(){var s=Array.from(document.querySelectorAll('select')).find(function(e){return e.querySelector('option[value=Yasser_Ad-Dussary_128kbps]');});if(s&&!s.querySelector('option[value=Muhammad_Al-Luhaidan]')){var o=document.createElement('option');o.value='Muhammad_Al-Luhaidan';o.textContent='Muhammad Al-Luhaidan';s.insertBefore(o,s.children[1]||null);}}add();document.addEventListener('DOMContentLoaded',add);})();
 
 (function initVerseJumperDynamique() {
   var j = document.getElementById('verseJumperSelect');
@@ -150,7 +152,7 @@
   function renderFullSky(now) {
   requestAnimationFrame(renderFullSky);
   /* SKY_THROTTLE_24FPS */
-  if (document.hidden || (document.body && document.body.classList.contains('wbw-fullscreen-mode'))) return;
+  if (document.hidden) return;
   if (now && renderFullSky._t && (now - renderFullSky._t) < 42) return;
   renderFullSky._t = now || performance.now();
     if (document.hidden) return;
@@ -4933,7 +4935,7 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
       document.body.appendChild(ov);
     }
     if (!document.getElementById('wbwAudioRangeBtnV110')) {
-      var cible = trouverBoutonParTexte(['Suivi', 'Follow', 'Слежение', 'Seguimiento', 'Verfolgen', 'Segui', 'Ikuti', 'تتبع']) || trouverBoutonTajwid() || document.getElementById('replaySyncBtn');
+      var cible = trouverBoutonParTexte(['Bruit','Brown']) || trouverBoutonTajwid() || document.getElementById('replaySyncBtn');
       if (cible && cible.parentElement) {
         var btn = document.createElement('button'); btn.type = 'button'; btn.id = 'wbwAudioRangeBtnV110';
         btn.addEventListener('click', ouvrirModaleAudioRange);
@@ -4951,7 +4953,7 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
     if (!estPageSourate) return;
     var btnWbw = trouverBoutonMotAMot(), btnTajwid = trouverBoutonTajwid();
     var btnSuivi = trouverBoutonParTexte(['Suivi', 'Follow', 'Слежение', 'Seguimiento', 'Verfolgen', 'Segui', 'Ikuti', 'تتبع']);
-    if (!btnSuivi || !btnTajwid) return;
+    if (!btnTajwid) return;
     initDefautFait = true;
 
     function forcerEtatInitial() {
@@ -6392,10 +6394,10 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
     return findBtnByTxt(['Suivi', 'Follow', 'Seguimiento', 'Verfolgung', 'Seguito', 'Ikuti', 'Слежение', 'تتبع']);
   }
   function getOrigTajwid() {
-    return findBtnByTxt(['Tajw', 'Таджвид', 'تجويد']);
+    var _t=document.getElementById('btnToggleTajweed');if(_t)return _t;return findBtnByTxt(['Tajw', 'Таджвид', 'تجويد']);
   }
   function getAutoCheckbox() {
-    return document.getElementById('autoPlayToggle') || document.getElementById('autoCheck') || document.querySelector('input[type="checkbox"]');
+    return document.getElementById('autoNextCheck') || document.getElementById('autoPlayToggle') || document.getElementById('autoCheck') || document.querySelector('input[type="checkbox"]');
   }
 
   function syncFsBar() {
@@ -6884,7 +6886,7 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
   if (window.__ctOledVersetMountedV518) return;
   window.__ctOledVersetMountedV518 = true;
   var STORAGE_KEY = 'corantafsir_oled_night';
-  var MASTER_CSS = "\n/* CT_NIGHT_OLED_V1_START */\nhtml, body {\n  max-width: 100% !important;\n  overflow-x: hidden !important;\n}\n\n#ctNightToggleBtn {\n  position: fixed !important;\n  top: 12px !important;\n  right: 14px !important;\n  left: auto !important;\n  z-index: 999999 !important;\n  display: inline-flex !important;\n  align-items: center !important;\n  justify-content: center !important;\n  gap: 6px !important;\n  height: 32px !important;\n  padding: 0 11px !important;\n  border-radius: 999px !important;\n  background: rgba(7, 16, 30, 0.88) !important;\n  border: 1px solid rgba(234, 179, 8, 0.38) !important;\n  color: #e2e8f0 !important;\n  -webkit-text-fill-color: #e2e8f0 !important;\n  font-family: inherit !important;\n  font-size: 0.72rem !important;\n  font-weight: 700 !important;\n  line-height: 1 !important;\n  white-space: nowrap !important;\n  cursor: pointer !important;\n  backdrop-filter: blur(10px) !important;\n  -webkit-backdrop-filter: blur(10px) !important;\n  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.42) !important;\n  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease !important;\n  user-select: none !important;\n  -webkit-tap-highlight-color: transparent !important;\n  box-sizing: border-box !important;\n  max-width: calc(100vw - 20px) !important;\n}\n#ctNightToggleBtn svg {\n  width: 13px !important;\n  height: 13px !important;\n  flex-shrink: 0 !important;\n  color: #eab308 !important;\n}\n\na, button, select, input, label {\n  -webkit-tap-highlight-color: transparent !important;\n}\na:focus:not(:focus-visible),\nbutton:focus:not(:focus-visible) {\n  outline: none !important;\n}\n\n/* Lien Retour aux 114 Sourates UNIQUEMENT (ne touche PAS a #prevVerseLink) */\nhtml body a.home-btn {\n  display: inline-flex !important;\n  align-items: center !important;\n  gap: 8px !important;\n  width: fit-content !important;\n  max-width: max-content !important;\n  background: transparent !important;\n  background-color: transparent !important;\n  background-image: none !important;\n  border: none !important;\n  outline: none !important;\n  box-shadow: none !important;\n  padding: 4px 2px !important;\n}\n\n/* Espacement genereux des gloses mot-a-mot (meme a grand zoom A+) */\nhtml body .wbw-stage-grid,\nhtml body #wbwStageContainer {\n  gap: 16px 18px !important;\n  padding: 12px 8px !important;\n}\nhtml body .wbw-word-box {\n  padding: 10px 14px !important;\n  margin: 0 2px !important;\n  min-width: 98px !important;\n  border-radius: 14px !important;\n  transition:\n    opacity 0.18s cubic-bezier(0.22, 1, 0.36, 1),\n    transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),\n    background-color 0.18s ease,\n    border-color 0.18s ease !important;\n}\nhtml body .wbw-tr {\n  padding: 5px 6px 0 !important;\n}\n\n/* =====================================================================\n   ANIMATIONS APPLE MUSIC LYRICS V5.18 (FLASH CHAMPAGNE CHAUD, 0% BLEU)\n   ===================================================================== */\n@keyframes ctOledAppleFlash {\n  0% {\n    transform: translateY(0) scale(1);\n    text-shadow: 0 0 0 rgba(255, 248, 230, 0);\n  }\n  24% {\n    transform: translateY(-3px) scale(1.06);\n    text-shadow:\n      0 0 12px rgba(255, 248, 228, 0.85),\n      0 0 26px rgba(234, 179, 8, 0.42),\n      0 0 42px rgba(203, 182, 134, 0.18);\n  }\n  100% {\n    transform: translateY(-1.5px) scale(1.03);\n    text-shadow:\n      0 0 8px rgba(255, 246, 220, 0.50),\n      0 0 18px rgba(234, 179, 8, 0.26);\n  }\n}\n\n@keyframes ctNormalAppleFlash {\n  0% {\n    transform: translateY(0) scale(1);\n    text-shadow: 0 0 0 rgba(255, 255, 255, 0);\n  }\n  26% {\n    transform: translateY(-3px) scale(1.06);\n    text-shadow:\n      0 0 12px rgba(255, 255, 255, 0.88),\n      0 0 24px rgba(56, 189, 248, 0.68),\n      0 0 40px rgba(234, 179, 8, 0.22);\n  }\n  100% {\n    transform: translateY(-1.5px) scale(1.03);\n    text-shadow:\n      0 0 8px rgba(255, 255, 255, 0.68),\n      0 0 18px rgba(56, 189, 248, 0.48);\n  }\n}\n\n/* PRESERVATION TOTALE DES COULEURS TAJWEED */\nhtml body #arabicVerseEl,\nhtml body #arabicVerseEl *,\nhtml body .arabic-glow-verse,\nhtml body .arabic-glow-verse *,\nhtml body #wbwStageContainer .wbw-word-box,\nhtml body #wbwStageContainer .wbw-word-box * {\n  -webkit-text-fill-color: currentColor !important;\n}\n\n/* Base des mots en mode Apple Music Lyrics (Mode Normal & Mode Noir) */\n#arabicVerseEl.ct-lyrics-active .ar-word-follow,\n#arabicVerseEl.ct-lyrics-active .inline-clickable-word,\n#arabicVerseEl.follow-active .ar-word-follow,\n#arabicVerseEl.follow-active .inline-clickable-word {\n  display: inline-block !important;\n  background: transparent !important;\n  background-color: transparent !important;\n  background-image: none !important;\n  border: none !important;\n  box-shadow: none !important;\n  outline: none !important;\n  padding: 0 3px !important;\n  will-change: opacity, transform, text-shadow;\n  transition:\n    opacity 0.18s cubic-bezier(0.22, 1, 0.36, 1),\n    color 0.18s cubic-bezier(0.22, 1, 0.36, 1),\n    transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),\n    text-shadow 0.18s cubic-bezier(0.22, 1, 0.36, 1) !important;\n}\n\n/* Mode Normal : vague fluide Apple Music */\nhtml:not(.ct-black-mode) #arabicVerseEl.ct-lyrics-active .ct-w-next,\nhtml:not(.ct-black-mode) #wbwStageContainer.ct-wbw-lyrics-active .wbw-word-box.ct-w-next {\n  opacity: 0.38 !important;\n  transform: translateY(0) scale(1) !important;\n  animation: none !important;\n}\nhtml:not(.ct-black-mode) #arabicVerseEl.ct-lyrics-active .ct-w-soon,\nhtml:not(.ct-black-mode) #wbwStageContainer.ct-wbw-lyrics-active .wbw-word-box.ct-w-soon {\n  opacity: 0.54 !important;\n  transform: translateY(0) scale(1) !important;\n  animation: none !important;\n}\nhtml:not(.ct-black-mode) #arabicVerseEl.ct-lyrics-active .ct-w-done,\nhtml:not(.ct-black-mode) #wbwStageContainer.ct-wbw-lyrics-active .wbw-word-box.ct-w-done {\n  opacity: 0.84 !important;\n  transform: translateY(0) scale(1) !important;\n  animation: none !important;\n}\nhtml:not(.ct-black-mode) #arabicVerseEl.ct-lyrics-active .ct-w-now {\n  opacity: 1 !important;\n  color: #ffffff !important;\n  filter: none !important;\n  animation: ctNormalAppleFlash 0.44s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;\n}\n\n/* =====================================================================\n   MODE NOIR PUR OLED (#000000) — ZERO BLEU, ZERO CYAN, ZERO RGB\n   ===================================================================== */\nhtml.ct-black-mode,\n:root.ct-black-mode {\n  --bg-main: #000000 !important;\n  --bg-card: #08080a !important;\n  --bg-elevated: #0e0e12 !important;\n  --sky-accent: #52525b !important;\n  --sky-bright: #a1a1aa !important;\n  --sky-light: #d4d4d8 !important;\n  --sky-dim: rgba(255, 255, 255, 0.06) !important;\n  --accent: #a1a1aa !important;\n  --accent-color: #a1a1aa !important;\n  --primary: #cbb686 !important;\n  --primary-color: #cbb686 !important;\n  --cyan: #a1a1aa !important;\n  --gold: #cbb686 !important;\n  --gold-soft: #cbb686 !important;\n  --gold-dim: rgba(203, 182, 134, 0.08) !important;\n  --text-main: #e4e4e7 !important;\n  --text-muted: #9a9aa4 !important;\n  --border-color: rgba(255, 255, 255, 0.08) !important;\n}\n\nhtml.ct-black-mode,\nhtml.ct-black-mode body {\n  background: #000000 !important;\n  background-color: #000000 !important;\n  background-image: none !important;\n  color: #d4d4d8 !important;\n}\n\n/* Ciel noir pur + etoiles blanches discretes (sans lune ni soleil) */\nhtml.ct-black-mode body .cosmos-exterior-wrapper {\n  display: block !important;\n  visibility: visible !important;\n  background: #000000 !important;\n  background-color: #000000 !important;\n  background-image: none !important;\n}\nhtml.ct-black-mode body #fullPageSkyCanvas {\n  display: block !important;\n  visibility: visible !important;\n  z-index: 2 !important;\n  opacity: 0.40 !important;\n  filter: grayscale(100%) contrast(1.50) brightness(1.30) !important;\n  mix-blend-mode: screen !important;\n}\nhtml.ct-black-mode body #flatEarthSun,\nhtml.ct-black-mode body .flat-earth-sun,\nhtml.ct-black-mode body #flatEarthMoon,\nhtml.ct-black-mode body .flat-earth-moon {\n  display: none !important;\n  opacity: 0 !important;\n  visibility: hidden !important;\n  animation: none !important;\n}\n\nhtml.ct-black-mode body #ctNightToggleBtn {\n  background: #0d0d10 !important;\n  background-color: #0d0d10 !important;\n  background-image: none !important;\n  border: 1px solid rgba(255, 255, 255, 0.14) !important;\n  color: #b4b4bc !important;\n  -webkit-text-fill-color: #b4b4bc !important;\n  box-shadow: none !important;\n  backdrop-filter: none !important;\n  -webkit-backdrop-filter: none !important;\n}\nhtml.ct-black-mode body #ctNightToggleBtn svg {\n  color: #cbb686 !important;\n}\n\n/* Neutralisation globale des halos/ombres neon/cyan en Mode Noir */\nhtml.ct-black-mode body *,\nhtml.ct-black-mode body *::before,\nhtml.ct-black-mode body *::after {\n  box-shadow: none !important;\n  border-image: none !important;\n}\nhtml.ct-black-mode body *:not(.ct-w-now):not(.active):not(.speaking):not(.playing):not(.current):not(.highlight),\nhtml.ct-black-mode body *::before,\nhtml.ct-black-mode body *::after {\n  text-shadow: none !important;\n}\n\n/* Coupure des pseudo-elements RGB uniquement sur les cartes/blocs principaux */\nhtml.ct-black-mode body .panel::before,\nhtml.ct-black-mode body .panel::after,\nhtml.ct-black-mode body .verse-stage::before,\nhtml.ct-black-mode body .verse-stage::after,\nhtml.ct-black-mode body [class*=\"tafsir\"]::before,\nhtml.ct-black-mode body [class*=\"tafsir\"]::after,\nhtml.ct-black-mode body [class*=\"card\"]::before,\nhtml.ct-black-mode body [class*=\"card\"]::after,\nhtml.ct-black-mode body [class*=\"glow\"]::before,\nhtml.ct-black-mode body [class*=\"glow\"]::after {\n  display: none !important;\n  content: none !important;\n  background: none !important;\n  animation: none !important;\n}\n\n/* 1) SURFACES PRINCIPALES */\nhtml.ct-black-mode body header.top-nav {\n  background: transparent !important;\n  background-image: none !important;\n  border: none !important;\n  border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;\n  backdrop-filter: none !important;\n  -webkit-backdrop-filter: none !important;\n}\nhtml.ct-black-mode body main.panel {\n  background: #060608 !important;\n  background-color: #060608 !important;\n  background-image: none !important;\n  border: 1px solid rgba(255, 255, 255, 0.07) !important;\n  backdrop-filter: none !important;\n  -webkit-backdrop-filter: none !important;\n}\nhtml.ct-black-mode body .audio-control-strip {\n  background: #0a0a0d !important;\n  background-color: #0a0a0d !important;\n  background-image: none !important;\n  border: 1px solid rgba(255, 255, 255, 0.07) !important;\n  backdrop-filter: none !important;\n  -webkit-backdrop-filter: none !important;\n}\nhtml.ct-black-mode body section.verse-stage,\nhtml.ct-black-mode body #verseStage {\n  background: #070709 !important;\n  background-color: #070709 !important;\n  background-image: none !important;\n  border: 1px solid rgba(255, 255, 255, 0.08) !important;\n  animation: none !important;\n}\nhtml.ct-black-mode body section.verse-stage.playing,\nhtml.ct-black-mode body #verseStage.playing {\n  background: #09090c !important;\n  background-color: #09090c !important;\n  background-image: none !important;\n  border: 1px solid rgba(203, 182, 134, 0.22) !important;\n}\n/* Ligne d'aide/info au-dessus du bloc verset */\nhtml.ct-black-mode body #verseStage > div:not(#arabicVerseEl):not(#wbwStageContainer):not(#frenchVerseEl):not(.stage-blue-nav):not([class*=\"progress\"]),\nhtml.ct-black-mode body #verseStage > p:not(#frenchVerseEl),\nhtml.ct-black-mode body [class*=\"wbw-info\"],\nhtml.ct-black-mode body [class*=\"wbw-hint\"],\nhtml.ct-black-mode body [class*=\"wbw-tip\"],\nhtml.ct-black-mode body [class*=\"stage-hint\"],\nhtml.ct-black-mode body [class*=\"follow-hint\"] {\n  color: #8e8e98 !important;\n  -webkit-text-fill-color: #8e8e98 !important;\n  text-shadow: none !important;\n}\nhtml.ct-black-mode body [class*=\"tafsir\"]:not(h1):not(h2):not(h3):not(p):not(span):not(a),\nhtml.ct-black-mode body [class*=\"asbab\"]:not(h1):not(h2):not(h3):not(p):not(span):not(a),\nhtml.ct-black-mode body [class*=\"context\"]:not(h1):not(h2):not(h3):not(p):not(span):not(a),\nhtml.ct-black-mode body [class*=\"hadith\"]:not(h1):not(h2):not(h3):not(p):not(span):not(a),\nhtml.ct-black-mode body [class*=\"exegese\"]:not(h1):not(h2):not(h3):not(p):not(span):not(a),\nhtml.ct-black-mode body [class*=\"miracle\"]:not(button):not(span):not(a),\nhtml.ct-black-mode body .guide-box {\n  background: #08080a !important;\n  background-color: #08080a !important;\n  background-image: none !important;\n  border-color: rgba(255, 255, 255, 0.07) !important;\n}\n\n/* Barre de progression audio : sable champagne discret */\nhtml.ct-black-mode body [class*=\"progress-track\"],\nhtml.ct-black-mode body [class*=\"progress-bg\"],\nhtml.ct-black-mode body .audio-progress-wrap {\n  background: #18181d !important;\n  background-image: none !important;\n}\nhtml.ct-black-mode body [class*=\"progress-bar\"],\nhtml.ct-black-mode body [id*=\"progressBar\"],\nhtml.ct-black-mode body [id*=\"ProgressBar\"] {\n  background: linear-gradient(90deg, #8a7852 0%, #e6d5a8 100%) !important;\n  box-shadow: none !important;\n}\n\n/* 2) SUPPRESSION TOTALE DES DOUBLE-BORDURES */\nhtml.ct-black-mode body .interface-layer,\nhtml.ct-black-mode body .centered-container,\nhtml.ct-black-mode body .main-header,\nhtml.ct-black-mode body .title-group,\nhtml.ct-black-mode body .title-top-row,\nhtml.ct-black-mode body .header-right-badges,\nhtml.ct-black-mode body .meta-badges,\nhtml.ct-black-mode body .lang-switcher-group,\nhtml.ct-black-mode body .audio-left,\nhtml.ct-black-mode body .rp,\nhtml.ct-black-mode body #reciterPicker,\nhtml.ct-black-mode body .zoom-btn-group,\nhtml.ct-black-mode body .brown-noise-group,\nhtml.ct-black-mode body #brownNoiseGroup,\nhtml.ct-black-mode body .brown-vol-box,\nhtml.ct-black-mode body .auto-scroll-toggle,\nhtml.ct-black-mode body .stage-blue-nav,\nhtml.ct-black-mode body .stage-blue-nav > div,\nhtml.ct-black-mode body .wbw-stage-grid,\nhtml.ct-black-mode body .tajweed-legend-bar {\n  background: transparent !important;\n  background-color: transparent !important;\n  background-image: none !important;\n  border: none !important;\n  outline: none !important;\n  box-shadow: none !important;\n  backdrop-filter: none !important;\n  -webkit-backdrop-filter: none !important;\n}\n\nhtml.ct-black-mode body .lang-switcher-group {\n  padding: 2px 0 !important;\n}\n\n/* Lien Retour aux 114 Sourates */\nhtml.ct-black-mode body a.home-btn {\n  background: transparent !important;\n  border: none !important;\n  color: #a1a1aa !important;\n  -webkit-text-fill-color: #a1a1aa !important;\n}\nhtml.ct-black-mode body a.home-btn .nav-logo-svg {\n  filter: grayscale(100%) brightness(0.88) !important;\n  opacity: 0.90 !important;\n}\nhtml.ct-black-mode body a.home-btn span {\n  color: #a1a1aa !important;\n  -webkit-text-fill-color: #a1a1aa !important;\n}\n\n/* Badges d'en-tete & Bouton PDF Book (desature en sable mat OLED) */\nhtml.ct-black-mode body .revelation-pill,\nhtml.ct-black-mode body #typeSouratePillEl,\nhtml.ct-black-mode body .badge-num,\nhtml.ct-black-mode body #badgeNumEl {\n  background: #121216 !important;\n  background-color: #121216 !important;\n  background-image: none !important;\n  border: 1px solid rgba(255, 255, 255, 0.11) !important;\n  color: #b4b4bc !important;\n  -webkit-text-fill-color: #b4b4bc !important;\n}\nhtml.ct-black-mode body #revOrderTagEl,\nhtml.ct-black-mode body .meta-badges .tag,\nhtml.ct-black-mode body a[href*=\".pdf\"],\nhtml.ct-black-mode body a[class*=\"pdf\"],\nhtml.ct-black-mode body button[class*=\"pdf\"] {\n  background: #13110d !important;\n  background-color: #13110d !important;\n  background-image: none !important;\n  border: 1px solid rgba(203, 182, 134, 0.28) !important;\n  color: #cbb686 !important;\n  -webkit-text-fill-color: #cbb686 !important;\n}\n\n/* 3) SWITCH \"ENCHAINER AUTOMATIQUEMENT\" */\nhtml.ct-black-mode body .auto-scroll-toggle .switch-slider {\n  filter: grayscale(100%) sepia(32%) brightness(0.82) contrast(0.95) !important;\n  box-shadow: none !important;\n}\nhtml.ct-black-mode body .auto-scroll-toggle .switch-text {\n  color: #b8b8c2 !important;\n  -webkit-text-fill-color: #b8b8c2 !important;\n}\n\n/* 4) BOUTONS INTERACTIFS */\nhtml.ct-black-mode body button:not(#ctNightToggleBtn),\nhtml.ct-black-mode body a.btn-blue-nav,\nhtml.ct-black-mode body #prevVerseLink,\nhtml.ct-black-mode body #nextVerseLink,\nhtml.ct-black-mode body select.verse-jumper-select,\nhtml.ct-black-mode body select.reciter-mini {\n  background: #111115 !important;\n  background-color: #111115 !important;\n  background-image: none !important;\n  border: 1px solid rgba(255, 255, 255, 0.11) !important;\n  color: #d4d4d8 !important;\n  -webkit-text-fill-color: #d4d4d8 !important;\n  outline: none !important;\n  box-shadow: none !important;\n  animation: none !important;\n}\nhtml.ct-black-mode body button:not(#ctNightToggleBtn).active,\nhtml.ct-black-mode body button:not(#ctNightToggleBtn)[aria-pressed=\"true\"],\nhtml.ct-black-mode body .lang-pill-btn.active {\n  background: #1a1813 !important;\n  background-color: #1a1813 !important;\n  border-color: rgba(203, 182, 134, 0.38) !important;\n  color: #ebd8a7 !important;\n  -webkit-text-fill-color: #ebd8a7 !important;\n}\nhtml.ct-black-mode body button:not(#ctNightToggleBtn):hover,\nhtml.ct-black-mode body a.btn-blue-nav:hover {\n  background: #19191f !important;\n  border-color: rgba(203, 182, 134, 0.34) !important;\n  color: #f0e2c2 !important;\n  -webkit-text-fill-color: #f0e2c2 !important;\n}\nhtml.ct-black-mode body .rp > div,\nhtml.ct-black-mode body #reciterPicker > div {\n  background: #0c0c10 !important;\n  border: 1px solid rgba(255, 255, 255, 0.12) !important;\n}\n\n/* Mode Plein Ecran */\nhtml.ct-black-mode body [class*=\"fullscreen\"],\nhtml.ct-black-mode body [id*=\"fullscreen\"],\nhtml.ct-black-mode body [class*=\"zen-mode\"],\nhtml.ct-black-mode body [id*=\"zenMode\"],\nhtml.ct-black-mode body :fullscreen {\n  background: #000000 !important;\n  background-color: #000000 !important;\n  background-image: none !important;\n}\n\n/* Typographie douce nocturne */\nhtml.ct-black-mode body h1,\nhtml.ct-black-mode body h2,\nhtml.ct-black-mode body h3,\nhtml.ct-black-mode body h4 {\n  color: #e4e4e7 !important;\n  -webkit-text-fill-color: #e4e4e7 !important;\n  filter: none !important;\n}\nhtml.ct-black-mode body p,\nhtml.ct-black-mode body li,\nhtml.ct-black-mode body .french-glow-verse,\nhtml.ct-black-mode body #frenchVerseEl {\n  color: #c8c8d0 !important;\n  -webkit-text-fill-color: #c8c8d0 !important;\n}\nhtml.ct-black-mode body .arabic-surah {\n  color: #cbb686 !important;\n  -webkit-text-fill-color: #cbb686 !important;\n}\nhtml.ct-black-mode body .arabic-glow-verse,\nhtml.ct-black-mode body #arabicVerseEl {\n  color: #e2d5b8 !important;\n}\n\n/* 5) APPLE MUSIC LYRICS OLED — LECTURE NORMALE */\nhtml.ct-black-mode body #arabicVerseEl.ct-lyrics-active .ct-w-next,\nhtml.ct-black-mode body #arabicVerseEl.follow-active .ar-word-follow:not(.active):not(.speaking):not(.playing):not(.ct-w-now):not(.ct-w-done):not(.ct-w-soon),\nhtml.ct-black-mode body #arabicVerseEl.follow-active .inline-clickable-word:not(.active):not(.speaking):not(.playing):not(.ct-w-now):not(.ct-w-done):not(.ct-w-soon) {\n  opacity: 0.32 !important;\n  color: #b5a789 !important;\n  filter: none !important;\n  text-shadow: none !important;\n  transform: translateY(0) scale(1) !important;\n  animation: none !important;\n}\nhtml.ct-black-mode body #arabicVerseEl.ct-lyrics-active .ct-w-soon {\n  opacity: 0.50 !important;\n  color: #cbbda0 !important;\n  filter: none !important;\n  text-shadow: none !important;\n  transform: translateY(0) scale(1) !important;\n  animation: none !important;\n}\nhtml.ct-black-mode body #arabicVerseEl.ct-lyrics-active .ct-w-done {\n  opacity: 0.80 !important;\n  color: #dfd1b0 !important;\n  filter: none !important;\n  text-shadow: none !important;\n  transform: translateY(0) scale(1) !important;\n  animation: none !important;\n}\nhtml.ct-black-mode body #arabicVerseEl.ct-lyrics-active .ct-w-now,\nhtml.ct-black-mode body #arabicVerseEl span.active,\nhtml.ct-black-mode body #arabicVerseEl span.speaking,\nhtml.ct-black-mode body #arabicVerseEl span.playing,\nhtml.ct-black-mode body #arabicVerseEl span.current,\nhtml.ct-black-mode body #arabicVerseEl span.highlight,\nhtml.ct-black-mode body .arabic-glow-verse span.active,\nhtml.ct-black-mode body .arabic-glow-verse span.speaking,\nhtml.ct-black-mode body .arabic-glow-verse span.playing,\nhtml.ct-black-mode body .arabic-glow-verse span.current,\nhtml.ct-black-mode body .arabic-glow-verse span.highlight,\nhtml.ct-black-mode body #arabicVerseEl .inline-clickable-word.playing,\nhtml.ct-black-mode body .inline-clickable-word.playing,\nhtml.ct-black-mode body .inline-clickable-word.active,\nhtml.ct-black-mode body .ar-word-follow.active,\nhtml.ct-black-mode body .ar-word.active,\nhtml.ct-black-mode body .follow-word.active,\nhtml.ct-black-mode body .karaoke-word.active,\nhtml.ct-black-mode body [data-word-index].active,\nhtml.ct-black-mode body [data-widx].active,\nhtml.ct-black-mode body [data-ct-widx].active {\n  opacity: 1 !important;\n  background: transparent !important;\n  background-color: transparent !important;\n  background-image: none !important;\n  border: none !important;\n  box-shadow: none !important;\n  outline: none !important;\n  color: #fff8e6 !important;\n  filter: none !important;\n  text-shadow:\n    0 0 8px rgba(255, 246, 220, 0.50),\n    0 0 18px rgba(234, 179, 8, 0.26) !important;\n  animation: ctOledAppleFlash 0.44s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;\n}\n\n/* 6) APPLE MUSIC LYRICS OLED — MODE MOT-A-MOT (.wbw-ar & .wbw-tr SANS CYAN) */\nhtml.ct-black-mode body #wbwStageContainer .wbw-word-box,\nhtml.ct-black-mode body .wbw-word-box {\n  background: #09090c !important;\n  background-color: #09090c !important;\n  background-image: none !important;\n  border: 1px solid rgba(255, 255, 255, 0.06) !important;\n  box-shadow: none !important;\n  filter: none !important;\n}\nhtml.ct-black-mode body #wbwStageContainer .wbw-word-box .wbw-ar,\nhtml.ct-black-mode body .wbw-ar {\n  color: #e2d5b8 !important;\n  text-shadow: none !important;\n  filter: none !important;\n}\nhtml.ct-black-mode body #wbwStageContainer .wbw-word-box .wbw-tr,\nhtml.ct-black-mode body .wbw-tr {\n  color: #9e9ea9 !important;\n  border-top-color: rgba(255, 255, 255, 0.08) !important;\n  text-shadow: none !important;\n  filter: none !important;\n}\nhtml.ct-black-mode body #wbwStageContainer .wbw-word-box:hover,\nhtml.ct-black-mode body .wbw-word-box:hover {\n  background: #111116 !important;\n  background-image: none !important;\n  border-color: rgba(203, 182, 134, 0.24) !important;\n  box-shadow: none !important;\n}\nhtml.ct-black-mode body #wbwStageContainer.ct-wbw-lyrics-active .wbw-word-box.ct-w-next {\n  opacity: 0.34 !important;\n  transform: translateY(0) scale(1) !important;\n}\nhtml.ct-black-mode body #wbwStageContainer.ct-wbw-lyrics-active .wbw-word-box.ct-w-soon {\n  opacity: 0.52 !important;\n  transform: translateY(0) scale(1) !important;\n}\nhtml.ct-black-mode body #wbwStageContainer.ct-wbw-lyrics-active .wbw-word-box.ct-w-done {\n  opacity: 0.80 !important;\n  transform: translateY(0) scale(1) !important;\n}\nhtml.ct-black-mode body #wbwStageContainer .wbw-word-box.playing,\nhtml.ct-black-mode body #wbwStageContainer .wbw-word-box.ct-w-now,\nhtml.ct-black-mode body .wbw-word-box.playing {\n  opacity: 1 !important;\n  background: #15130e !important;\n  background-color: #15130e !important;\n  background-image: none !important;\n  border: 1px solid rgba(203, 182, 134, 0.34) !important;\n  border-color: rgba(203, 182, 134, 0.34) !important;\n  box-shadow: none !important;\n  filter: none !important;\n  transform: translateY(-2.5px) scale(1.035) !important;\n}\nhtml.ct-black-mode body #wbwStageContainer .wbw-word-box.playing .wbw-ar,\nhtml.ct-black-mode body #wbwStageContainer .wbw-word-box.ct-w-now .wbw-ar,\nhtml.ct-black-mode body .wbw-word-box.playing .wbw-ar {\n  color: #fff8e6 !important;\n  filter: none !important;\n  text-shadow:\n    0 0 8px rgba(255, 246, 220, 0.54),\n    0 0 20px rgba(234, 179, 8, 0.30) !important;\n  animation: ctOledAppleFlash 0.44s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;\n}\nhtml.ct-black-mode body #wbwStageContainer .wbw-word-box.playing .wbw-tr,\nhtml.ct-black-mode body #wbwStageContainer .wbw-word-box.ct-w-now .wbw-tr,\nhtml.ct-black-mode body .wbw-word-box.playing .wbw-tr {\n  color: #e6d5a8 !important;\n  border-top-color: rgba(203, 182, 134, 0.28) !important;\n  text-shadow: none !important;\n  filter: none !important;\n  animation: none !important;\n}\n\n/* Compatibilite Tajwid + Karaoke */\nhtml.ct-black-mode body #arabicVerseEl tajweed,\nhtml.ct-black-mode body #arabicVerseEl [class*=\"taj\"],\nhtml.ct-black-mode body #arabicVerseEl [class*=\"tj-\"],\nhtml.ct-black-mode body #arabicVerseEl [class*=\"ghunnah\"],\nhtml.ct-black-mode body #arabicVerseEl [class*=\"qalqalah\"],\nhtml.ct-black-mode body #arabicVerseEl [class*=\"madd\"],\nhtml.ct-black-mode body #arabicVerseEl [class*=\"idgham\"],\nhtml.ct-black-mode body #arabicVerseEl [class*=\"ikhfa\"],\nhtml.ct-black-mode body #arabicVerseEl [class*=\"iqlab\"],\nhtml.ct-black-mode body #arabicVerseEl [class*=\"silent\"],\nhtml.ct-black-mode body #arabicVerseEl [class*=\"ham_wasl\"],\nhtml.ct-black-mode body #arabicVerseEl [class*=\"slnt\"],\nhtml.ct-black-mode body #wbwStageContainer tajweed,\nhtml.ct-black-mode body #wbwStageContainer [class*=\"taj\"],\nhtml.ct-black-mode body #wbwStageContainer [class*=\"tj-\"] {\n  -webkit-text-fill-color: currentColor !important;\n  background: transparent !important;\n  border: none !important;\n  animation: none !important;\n  filter: none !important;\n}\n\nhtml.ct-black-mode body a:not(.home-btn):not(.btn-blue-nav) {\n  color: #cbb686 !important;\n}\n\n/* 7) CADRAGE IPHONE SAFARI */\n@media (max-width: 768px) {\n  body {\n    padding-top: 38px !important;\n  }\n  #mainTitleEl,\n  .title-top-row h1 {\n    padding-right: 72px !important;\n    box-sizing: border-box !important;\n  }\n  #ctNightToggleBtn {\n    top: max(8px, env(safe-area-inset-top)) !important;\n    right: 10px !important;\n    left: auto !important;\n    height: 26px !important;\n    padding: 0 9px !important;\n    font-size: 0.66rem !important;\n    gap: 4px !important;\n    max-width: calc(100vw - 20px) !important;\n  }\n  #ctNightToggleBtn svg {\n    width: 12px !important;\n    height: 12px !important;\n  }\n}\n/* CT_NIGHT_OLED_V1_END */\n";
+  var MASTER_CSS = "\n/* CT_NIGHT_OLED_V1_START */\nhtml, body {\n  max-width: 100% !important;\n  overflow-x: hidden !important;\n}\n\n#ctNightToggleBtn {\n  position: fixed !important;\n  top: 12px !important;\n  right: 14px !important;\n  left: auto !important;\n  z-index: 999999 !important;\n  display: inline-flex !important;\n  align-items: center !important;\n  justify-content: center !important;\n  gap: 6px !important;\n  height: 32px !important;\n  padding: 0 11px !important;\n  border-radius: 999px !important;\n  background: rgba(7, 16, 30, 0.88) !important;\n  border: 1px solid rgba(234, 179, 8, 0.38) !important;\n  color: #e2e8f0 !important;\n  -webkit-text-fill-color: #e2e8f0 !important;\n  font-family: inherit !important;\n  font-size: 0.72rem !important;\n  font-weight: 700 !important;\n  line-height: 1 !important;\n  white-space: nowrap !important;\n  cursor: pointer !important;\n  backdrop-filter: blur(10px) !important;\n  -webkit-backdrop-filter: blur(10px) !important;\n  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.42) !important;\n  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease !important;\n  user-select: none !important;\n  -webkit-tap-highlight-color: transparent !important;\n  box-sizing: border-box !important;\n  max-width: calc(100vw - 20px) !important;\n}\n#ctNightToggleBtn svg {\n  width: 13px !important;\n  height: 13px !important;\n  flex-shrink: 0 !important;\n  color: #eab308 !important;\n}\n\na, button, select, input, label {\n  -webkit-tap-highlight-color: transparent !important;\n}\na:focus:not(:focus-visible),\nbutton:focus:not(:focus-visible) {\n  outline: none !important;\n}\n\n/* Lien Retour aux 114 Sourates UNIQUEMENT (ne touche PAS a #prevVerseLink) */\nhtml body a.home-btn {\n  display: inline-flex !important;\n  align-items: center !important;\n  gap: 8px !important;\n  width: fit-content !important;\n  max-width: max-content !important;\n  background: transparent !important;\n  background-color: transparent !important;\n  background-image: none !important;\n  border: none !important;\n  outline: none !important;\n  box-shadow: none !important;\n  padding: 4px 2px !important;\n}\n\n/* Espacement genereux des gloses mot-a-mot (meme a grand zoom A+) */\nhtml body .wbw-stage-grid,\nhtml body #wbwStageContainer {\n  gap: 16px 18px !important;\n  padding: 12px 8px !important;\n}\nhtml body .wbw-word-box {\n  padding: 10px 14px !important;\n  margin: 0 2px !important;\n  min-width: 98px !important;\n  border-radius: 14px !important;\n  transition:\n    opacity 0.18s cubic-bezier(0.22, 1, 0.36, 1),\n    transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),\n    background-color 0.18s ease,\n    border-color 0.18s ease !important;\n}\nhtml body .wbw-tr {\n  padding: 5px 6px 0 !important;\n}\n\n/* =====================================================================\n   ANIMATIONS APPLE MUSIC LYRICS V5.18 (FLASH CHAMPAGNE CHAUD, 0% BLEU)\n   ===================================================================== */\n@keyframes ctOledAppleFlash {\n  0% {\n    transform: translateY(0) scale(1);\n    text-shadow: 0 0 0 rgba(255, 248, 230, 0);\n  }\n  24% {\n    transform: translateY(-3px) scale(1.06);\n    text-shadow:\n      0 0 12px rgba(255, 248, 228, 0.85),\n      0 0 26px rgba(234, 179, 8, 0.42),\n      0 0 42px rgba(203, 182, 134, 0.18);\n  }\n  100% {\n    transform: translateY(-1.5px) scale(1.03);\n    text-shadow:\n      0 0 8px rgba(255, 246, 220, 0.50),\n      0 0 18px rgba(234, 179, 8, 0.26);\n  }\n}\n\n@keyframes ctNormalAppleFlash {\n  0% {\n    transform: translateY(0) scale(1);\n    text-shadow: 0 0 0 rgba(255, 255, 255, 0);\n  }\n  26% {\n    transform: translateY(-3px) scale(1.06);\n    text-shadow:\n      0 0 12px rgba(255, 255, 255, 0.88),\n      0 0 24px rgba(56, 189, 248, 0.68),\n      0 0 40px rgba(234, 179, 8, 0.22);\n  }\n  100% {\n    transform: translateY(-1.5px) scale(1.03);\n    text-shadow:\n      0 0 8px rgba(255, 255, 255, 0.68),\n      0 0 18px rgba(56, 189, 248, 0.48);\n  }\n}\n\n/* PRESERVATION TOTALE DES COULEURS TAJWEED */\nhtml body #arabicVerseEl,\nhtml body #arabicVerseEl *,\nhtml body .arabic-glow-verse,\nhtml body .arabic-glow-verse *,\nhtml body #wbwStageContainer .wbw-word-box,\nhtml body #wbwStageContainer .wbw-word-box * {\n  -webkit-text-fill-color: currentColor !important;\n}\n\n/* Base des mots en mode Apple Music Lyrics (Mode Normal & Mode Noir) */\n#arabicVerseEl.ct-lyrics-active .ar-word-follow,\n#arabicVerseEl.ct-lyrics-active .inline-clickable-word,\n#arabicVerseEl.follow-active .ar-word-follow,\n#arabicVerseEl.follow-active .inline-clickable-word {\n  display: inline-block !important;\n  background: transparent !important;\n  background-color: transparent !important;\n  background-image: none !important;\n  border: none !important;\n  box-shadow: none !important;\n  outline: none !important;\n  padding: 0 3px !important;\n  will-change: opacity, transform, text-shadow;\n  transition:\n    opacity 0.18s cubic-bezier(0.22, 1, 0.36, 1),\n    color 0.18s cubic-bezier(0.22, 1, 0.36, 1),\n    transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),\n    text-shadow 0.18s cubic-bezier(0.22, 1, 0.36, 1) !important;\n}\n\n/* Mode Normal : vague fluide Apple Music */\nhtml:not(.ct-black-mode) #arabicVerseEl.ct-lyrics-active .ct-w-next,\nhtml:not(.ct-black-mode) #wbwStageContainer.ct-wbw-lyrics-active .wbw-word-box.ct-w-next {\n  opacity: 0.38 !important;\n  transform: translateY(0) scale(1) !important;\n  animation: none !important;\n}\nhtml:not(.ct-black-mode) #arabicVerseEl.ct-lyrics-active .ct-w-soon,\nhtml:not(.ct-black-mode) #wbwStageContainer.ct-wbw-lyrics-active .wbw-word-box.ct-w-soon {\n  opacity: 0.54 !important;\n  transform: translateY(0) scale(1) !important;\n  animation: none !important;\n}\nhtml:not(.ct-black-mode) #arabicVerseEl.ct-lyrics-active .ct-w-done,\nhtml:not(.ct-black-mode) #wbwStageContainer.ct-wbw-lyrics-active .wbw-word-box.ct-w-done {\n  opacity: 0.84 !important;\n  transform: translateY(0) scale(1) !important;\n  animation: none !important;\n}\nhtml:not(.ct-black-mode) #arabicVerseEl.ct-lyrics-active .ct-w-now {\n  opacity: 1 !important;\n  color: #ffffff !important;\n  filter: none !important;\n  animation: ctNormalAppleFlash 0.44s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;\n}\n\n/* =====================================================================\n   MODE NOIR PUR OLED (#000000) — ZERO BLEU, ZERO CYAN, ZERO RGB\n   ===================================================================== */\nhtml.ct-black-mode,\n:root.ct-black-mode {\n  --bg-main: #000000 !important;\n  --bg-card: #08080a !important;\n  --bg-elevated: #0e0e12 !important;\n  --sky-accent: #52525b !important;\n  --sky-bright: #a1a1aa !important;\n  --sky-light: #d4d4d8 !important;\n  --sky-dim: rgba(255, 255, 255, 0.06) !important;\n  --accent: #a1a1aa !important;\n  --accent-color: #a1a1aa !important;\n  --primary: #cbb686 !important;\n  --primary-color: #cbb686 !important;\n  --cyan: #a1a1aa !important;\n  --gold: #cbb686 !important;\n  --gold-soft: #cbb686 !important;\n  --gold-dim: rgba(203, 182, 134, 0.08) !important;\n  --text-main: #e4e4e7 !important;\n  --text-muted: #9a9aa4 !important;\n  --border-color: rgba(255, 255, 255, 0.08) !important;\n}\n\nhtml.ct-black-mode,\nhtml.ct-black-mode body {\n  background: #000000 !important;\n  background-color: #000000 !important;\n  background-image: none !important;\n  color: #d4d4d8 !important;\n}\n\n/* Ciel noir pur + etoiles blanches discretes (sans lune ni soleil) */\nhtml.ct-black-mode body .cosmos-exterior-wrapper {\n  display: block !important;\n  visibility: visible !important;\n  background: #000000 !important;\n  background-color: #000000 !important;\n  background-image: none !important;\n}\nhtml.ct-black-mode body #fullPageSkyCanvas {\n  display: block !important;\n  visibility: visible !important;\n  z-index: 2 !important;\n  opacity: 0.40 !important;\n  filter: grayscale(100%) contrast(1.50) brightness(1.30) !important;\n  mix-blend-mode: screen !important;\n}\nhtml.ct-black-mode body #flatEarthSun,\nhtml.ct-black-mode body .flat-earth-sun,\nhtml.ct-black-mode body #flatEarthMoon,\nhtml.ct-black-mode body .flat-earth-moon {\n  display: none !important;\n  opacity: 0 !important;\n  visibility: hidden !important;\n  animation: none !important;\n}\n\nhtml.ct-black-mode body #ctNightToggleBtn {\n  background: #0d0d10 !important;\n  background-color: #0d0d10 !important;\n  background-image: none !important;\n  border: 1px solid rgba(255, 255, 255, 0.14) !important;\n  color: #b4b4bc !important;\n  -webkit-text-fill-color: #b4b4bc !important;\n  box-shadow: none !important;\n  backdrop-filter: none !important;\n  -webkit-backdrop-filter: none !important;\n}\nhtml.ct-black-mode body #ctNightToggleBtn svg {\n  color: #cbb686 !important;\n}\n\n/* Neutralisation globale des halos/ombres neon/cyan en Mode Noir */\nhtml.ct-black-mode body *,\nhtml.ct-black-mode body *::before,\nhtml.ct-black-mode body *::after {\n  box-shadow: none !important;\n  border-image: none !important;\n}\nhtml.ct-black-mode body *:not(.ct-w-now):not(.active):not(.speaking):not(.playing):not(.current):not(.highlight),\nhtml.ct-black-mode body *::before,\nhtml.ct-black-mode body *::after {\n  text-shadow: none !important;\n}\n\n/* Coupure des pseudo-elements RGB uniquement sur les cartes/blocs principaux */\nhtml.ct-black-mode body .panel::before,\nhtml.ct-black-mode body .panel::after,\nhtml.ct-black-mode body .verse-stage::before,\nhtml.ct-black-mode body .verse-stage::after,\nhtml.ct-black-mode body [class*=\"tafsir\"]::before,\nhtml.ct-black-mode body [class*=\"tafsir\"]::after,\nhtml.ct-black-mode body [class*=\"card\"]::before,\nhtml.ct-black-mode body [class*=\"card\"]::after,\nhtml.ct-black-mode body [class*=\"glow\"]::before,\nhtml.ct-black-mode body [class*=\"glow\"]::after {\n  display: none !important;\n  content: none !important;\n  background: none !important;\n  animation: none !important;\n}\n\n/* 1) SURFACES PRINCIPALES */\nhtml.ct-black-mode body header.top-nav {\n  background: transparent !important;\n  background-image: none !important;\n  border: none !important;\n  border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;\n  backdrop-filter: none !important;\n  -webkit-backdrop-filter: none !important;\n}\nhtml.ct-black-mode body main.panel {\n  background: #060608 !important;\n  background-color: #060608 !important;\n  background-image: none !important;\n  border: 1px solid rgba(255, 255, 255, 0.07) !important;\n  backdrop-filter: none !important;\n  -webkit-backdrop-filter: none !important;\n}\nhtml.ct-black-mode body .audio-control-strip {\n  background: #0a0a0d !important;\n  background-color: #0a0a0d !important;\n  background-image: none !important;\n  border: 1px solid rgba(255, 255, 255, 0.07) !important;\n  backdrop-filter: none !important;\n  -webkit-backdrop-filter: none !important;\n}\nhtml.ct-black-mode body section.verse-stage,\nhtml.ct-black-mode body #verseStage {\n  background: #070709 !important;\n  background-color: #070709 !important;\n  background-image: none !important;\n  border: 1px solid rgba(255, 255, 255, 0.08) !important;\n  animation: none !important;\n}\nhtml.ct-black-mode body section.verse-stage.playing,\nhtml.ct-black-mode body #verseStage.playing {\n  background: transparent !important;\n  background-color: transparent !important;\n  background-image: none !important;\n  border: 1px solid rgba(203, 182, 134, 0.22) !important;\n}\n/* Ligne d'aide/info au-dessus du bloc verset */\nhtml.ct-black-mode body #verseStage > div:not(#arabicVerseEl):not(#wbwStageContainer):not(#frenchVerseEl):not(.stage-blue-nav):not([class*=\"progress\"]),\nhtml.ct-black-mode body #verseStage > p:not(#frenchVerseEl),\nhtml.ct-black-mode body [class*=\"wbw-info\"],\nhtml.ct-black-mode body [class*=\"wbw-hint\"],\nhtml.ct-black-mode body [class*=\"wbw-tip\"],\nhtml.ct-black-mode body [class*=\"stage-hint\"],\nhtml.ct-black-mode body [class*=\"follow-hint\"] {\n  color: #8e8e98 !important;\n  -webkit-text-fill-color: #8e8e98 !important;\n  text-shadow: none !important;\n}\nhtml.ct-black-mode body [class*=\"tafsir\"]:not(h1):not(h2):not(h3):not(p):not(span):not(a),\nhtml.ct-black-mode body [class*=\"asbab\"]:not(h1):not(h2):not(h3):not(p):not(span):not(a),\nhtml.ct-black-mode body [class*=\"context\"]:not(h1):not(h2):not(h3):not(p):not(span):not(a),\nhtml.ct-black-mode body [class*=\"hadith\"]:not(h1):not(h2):not(h3):not(p):not(span):not(a),\nhtml.ct-black-mode body [class*=\"exegese\"]:not(h1):not(h2):not(h3):not(p):not(span):not(a),\nhtml.ct-black-mode body [class*=\"miracle\"]:not(button):not(span):not(a),\nhtml.ct-black-mode body .guide-box {\n  background: #08080a !important;\n  background-color: #08080a !important;\n  background-image: none !important;\n  border-color: rgba(255, 255, 255, 0.07) !important;\n}\n\n/* Barre de progression audio : sable champagne discret */\nhtml.ct-black-mode body [class*=\"progress-track\"],\nhtml.ct-black-mode body [class*=\"progress-bg\"],\nhtml.ct-black-mode body .audio-progress-wrap {\n  background: #18181d !important;\n  background-image: none !important;\n}\nhtml.ct-black-mode body [class*=\"progress-bar\"],\nhtml.ct-black-mode body [id*=\"progressBar\"],\nhtml.ct-black-mode body [id*=\"ProgressBar\"] {\n  background: linear-gradient(90deg, #8a7852 0%, #e6d5a8 100%) !important;\n  box-shadow: none !important;\n}\n\n/* 2) SUPPRESSION TOTALE DES DOUBLE-BORDURES */\nhtml.ct-black-mode body .interface-layer,\nhtml.ct-black-mode body .centered-container,\nhtml.ct-black-mode body .main-header,\nhtml.ct-black-mode body .title-group,\nhtml.ct-black-mode body .title-top-row,\nhtml.ct-black-mode body .header-right-badges,\nhtml.ct-black-mode body .meta-badges,\nhtml.ct-black-mode body .lang-switcher-group,\nhtml.ct-black-mode body .audio-left,\nhtml.ct-black-mode body .rp,\nhtml.ct-black-mode body #reciterPicker,\nhtml.ct-black-mode body .zoom-btn-group,\nhtml.ct-black-mode body .brown-noise-group,\nhtml.ct-black-mode body #brownNoiseGroup,\nhtml.ct-black-mode body .brown-vol-box,\nhtml.ct-black-mode body .auto-scroll-toggle,\nhtml.ct-black-mode body .stage-blue-nav,\nhtml.ct-black-mode body .stage-blue-nav > div,\nhtml.ct-black-mode body .wbw-stage-grid,\nhtml.ct-black-mode body .tajweed-legend-bar {\n  background: transparent !important;\n  background-color: transparent !important;\n  background-image: none !important;\n  border: none !important;\n  outline: none !important;\n  box-shadow: none !important;\n  backdrop-filter: none !important;\n  -webkit-backdrop-filter: none !important;\n}\n\nhtml.ct-black-mode body .lang-switcher-group {\n  padding: 2px 0 !important;\n}\n\n/* Lien Retour aux 114 Sourates */\nhtml.ct-black-mode body a.home-btn {\n  background: transparent !important;\n  border: none !important;\n  color: #a1a1aa !important;\n  -webkit-text-fill-color: #a1a1aa !important;\n}\nhtml.ct-black-mode body a.home-btn .nav-logo-svg {\n  filter: grayscale(100%) brightness(0.88) !important;\n  opacity: 0.90 !important;\n}\nhtml.ct-black-mode body a.home-btn span {\n  color: #a1a1aa !important;\n  -webkit-text-fill-color: #a1a1aa !important;\n}\n\n/* Badges d'en-tete & Bouton PDF Book (desature en sable mat OLED) */\nhtml.ct-black-mode body .revelation-pill,\nhtml.ct-black-mode body #typeSouratePillEl,\nhtml.ct-black-mode body .badge-num,\nhtml.ct-black-mode body #badgeNumEl {\n  background: #121216 !important;\n  background-color: #121216 !important;\n  background-image: none !important;\n  border: 1px solid rgba(255, 255, 255, 0.11) !important;\n  color: #b4b4bc !important;\n  -webkit-text-fill-color: #b4b4bc !important;\n}\nhtml.ct-black-mode body #revOrderTagEl,\nhtml.ct-black-mode body .meta-badges .tag,\nhtml.ct-black-mode body a[href*=\".pdf\"],\nhtml.ct-black-mode body a[class*=\"pdf\"],\nhtml.ct-black-mode body button[class*=\"pdf\"] {\n  background: #13110d !important;\n  background-color: #13110d !important;\n  background-image: none !important;\n  border: 1px solid rgba(203, 182, 134, 0.28) !important;\n  color: #cbb686 !important;\n  -webkit-text-fill-color: #cbb686 !important;\n}\n\n/* 3) SWITCH \"ENCHAINER AUTOMATIQUEMENT\" */\nhtml.ct-black-mode body .auto-scroll-toggle .switch-slider {\n  filter: grayscale(100%) sepia(32%) brightness(0.82) contrast(0.95) !important;\n  box-shadow: none !important;\n}\nhtml.ct-black-mode body .auto-scroll-toggle .switch-text {\n  color: #b8b8c2 !important;\n  -webkit-text-fill-color: #b8b8c2 !important;\n}\n\n/* 4) BOUTONS INTERACTIFS */\nhtml.ct-black-mode body button:not(#ctNightToggleBtn),\nhtml.ct-black-mode body a.btn-blue-nav,\nhtml.ct-black-mode body #prevVerseLink,\nhtml.ct-black-mode body #nextVerseLink,\nhtml.ct-black-mode body select.verse-jumper-select,\nhtml.ct-black-mode body select.reciter-mini {\n  background: #111115 !important;\n  background-color: #111115 !important;\n  background-image: none !important;\n  border: 1px solid rgba(255, 255, 255, 0.11) !important;\n  color: #d4d4d8 !important;\n  -webkit-text-fill-color: #d4d4d8 !important;\n  outline: none !important;\n  box-shadow: none !important;\n  animation: none !important;\n}\nhtml.ct-black-mode body button:not(#ctNightToggleBtn).active,\nhtml.ct-black-mode body button:not(#ctNightToggleBtn)[aria-pressed=\"true\"],\nhtml.ct-black-mode body .lang-pill-btn.active {\n  background: #1a1813 !important;\n  background-color: #1a1813 !important;\n  border-color: rgba(203, 182, 134, 0.38) !important;\n  color: #ebd8a7 !important;\n  -webkit-text-fill-color: #ebd8a7 !important;\n}\nhtml.ct-black-mode body button:not(#ctNightToggleBtn):hover,\nhtml.ct-black-mode body a.btn-blue-nav:hover {\n  background: #19191f !important;\n  border-color: rgba(203, 182, 134, 0.34) !important;\n  color: #f0e2c2 !important;\n  -webkit-text-fill-color: #f0e2c2 !important;\n}\nhtml.ct-black-mode body .rp > div,\nhtml.ct-black-mode body #reciterPicker > div {\n  background: #0c0c10 !important;\n  border: 1px solid rgba(255, 255, 255, 0.12) !important;\n}\n\n/* Mode Plein Ecran */\nhtml.ct-black-mode body [class*=\"fullscreen\"],\nhtml.ct-black-mode body [id*=\"fullscreen\"],\nhtml.ct-black-mode body [class*=\"zen-mode\"],\nhtml.ct-black-mode body [id*=\"zenMode\"],\nhtml.ct-black-mode body :fullscreen {\n  background: #000000 !important;\n  background-color: #000000 !important;\n  background-image: none !important;\n}\n\n/* Typographie douce nocturne */\nhtml.ct-black-mode body h1,\nhtml.ct-black-mode body h2,\nhtml.ct-black-mode body h3,\nhtml.ct-black-mode body h4 {\n  color: #e4e4e7 !important;\n  -webkit-text-fill-color: #e4e4e7 !important;\n  filter: none !important;\n}\nhtml.ct-black-mode body p,\nhtml.ct-black-mode body li,\nhtml.ct-black-mode body .french-glow-verse,\nhtml.ct-black-mode body #frenchVerseEl {\n  color: #c8c8d0 !important;\n  -webkit-text-fill-color: #c8c8d0 !important;\n}\nhtml.ct-black-mode body .arabic-surah {\n  color: #cbb686 !important;\n  -webkit-text-fill-color: #cbb686 !important;\n}\nhtml.ct-black-mode body .arabic-glow-verse,\nhtml.ct-black-mode body #arabicVerseEl {\n  color: #e2d5b8 !important;\n}\n\n/* 5) APPLE MUSIC LYRICS OLED — LECTURE NORMALE */\nhtml.ct-black-mode body #arabicVerseEl.ct-lyrics-active .ct-w-next,\nhtml.ct-black-mode body #arabicVerseEl.follow-active .ar-word-follow:not(.active):not(.speaking):not(.playing):not(.ct-w-now):not(.ct-w-done):not(.ct-w-soon),\nhtml.ct-black-mode body #arabicVerseEl.follow-active .inline-clickable-word:not(.active):not(.speaking):not(.playing):not(.ct-w-now):not(.ct-w-done):not(.ct-w-soon) {\n  opacity: 0.32 !important;\n  color: #b5a789 !important;\n  filter: none !important;\n  text-shadow: none !important;\n  transform: translateY(0) scale(1) !important;\n  animation: none !important;\n}\nhtml.ct-black-mode body #arabicVerseEl.ct-lyrics-active .ct-w-soon {\n  opacity: 0.50 !important;\n  color: #cbbda0 !important;\n  filter: none !important;\n  text-shadow: none !important;\n  transform: translateY(0) scale(1) !important;\n  animation: none !important;\n}\nhtml.ct-black-mode body #arabicVerseEl.ct-lyrics-active .ct-w-done {\n  opacity: 0.80 !important;\n  color: #dfd1b0 !important;\n  filter: none !important;\n  text-shadow: none !important;\n  transform: translateY(0) scale(1) !important;\n  animation: none !important;\n}\nhtml.ct-black-mode body #arabicVerseEl.ct-lyrics-active .ct-w-now,\nhtml.ct-black-mode body #arabicVerseEl span.active,\nhtml.ct-black-mode body #arabicVerseEl span.speaking,\nhtml.ct-black-mode body #arabicVerseEl span.playing,\nhtml.ct-black-mode body #arabicVerseEl span.current,\nhtml.ct-black-mode body #arabicVerseEl span.highlight,\nhtml.ct-black-mode body .arabic-glow-verse span.active,\nhtml.ct-black-mode body .arabic-glow-verse span.speaking,\nhtml.ct-black-mode body .arabic-glow-verse span.playing,\nhtml.ct-black-mode body .arabic-glow-verse span.current,\nhtml.ct-black-mode body .arabic-glow-verse span.highlight,\nhtml.ct-black-mode body #arabicVerseEl .inline-clickable-word.playing,\nhtml.ct-black-mode body .inline-clickable-word.playing,\nhtml.ct-black-mode body .inline-clickable-word.active,\nhtml.ct-black-mode body .ar-word-follow.active,\nhtml.ct-black-mode body .ar-word.active,\nhtml.ct-black-mode body .follow-word.active,\nhtml.ct-black-mode body .karaoke-word.active,\nhtml.ct-black-mode body [data-word-index].active,\nhtml.ct-black-mode body [data-widx].active,\nhtml.ct-black-mode body [data-ct-widx].active {\n  opacity: 1 !important;\n  background: transparent !important;\n  background-color: transparent !important;\n  background-image: none !important;\n  border: none !important;\n  box-shadow: none !important;\n  outline: none !important;\n  color: #fff8e6 !important;\n  filter: none !important;\n  text-shadow:\n    0 0 8px rgba(255, 246, 220, 0.50),\n    0 0 18px rgba(234, 179, 8, 0.26) !important;\n  animation: ctOledAppleFlash 0.44s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;\n}\n\n/* 6) APPLE MUSIC LYRICS OLED — MODE MOT-A-MOT (.wbw-ar & .wbw-tr SANS CYAN) */\nhtml.ct-black-mode body #wbwStageContainer .wbw-word-box,\nhtml.ct-black-mode body .wbw-word-box {\n  background: transparent !important;\n  background-color: transparent !important;\n  background-image: none !important;\n  border: none !important;\n  box-shadow: none !important;\n  filter: none !important;\n}\nhtml.ct-black-mode body #wbwStageContainer .wbw-word-box .wbw-ar,\nhtml.ct-black-mode body .wbw-ar {\n  color: #e2d5b8 !important;\n  text-shadow: none !important;\n  filter: none !important;\n}\nhtml.ct-black-mode body #wbwStageContainer .wbw-word-box .wbw-tr,\nhtml.ct-black-mode body .wbw-tr {\n  color: #9e9ea9 !important;\n  border-top-color: rgba(255, 255, 255, 0.08) !important;\n  text-shadow: none !important;\n  filter: none !important;\n}\nhtml.ct-black-mode body #wbwStageContainer .wbw-word-box:hover,\nhtml.ct-black-mode body .wbw-word-box:hover {\n  background: transparent !important;\n  background-image: none !important;\n  border-color: transparent !important;\n  box-shadow: none !important;\n}\nhtml.ct-black-mode body #wbwStageContainer.ct-wbw-lyrics-active .wbw-word-box.ct-w-next {\n  opacity: 0.34 !important;\n  transform: translateY(0) scale(1) !important;\n}\nhtml.ct-black-mode body #wbwStageContainer.ct-wbw-lyrics-active .wbw-word-box.ct-w-soon {\n  opacity: 0.52 !important;\n  transform: translateY(0) scale(1) !important;\n}\nhtml.ct-black-mode body #wbwStageContainer.ct-wbw-lyrics-active .wbw-word-box.ct-w-done {\n  opacity: 0.80 !important;\n  transform: translateY(0) scale(1) !important;\n}\nhtml.ct-black-mode body #wbwStageContainer .wbw-word-box.playing,\nhtml.ct-black-mode body #wbwStageContainer .wbw-word-box.ct-w-now,\nhtml.ct-black-mode body .wbw-word-box.playing {\n  opacity: 1 !important;\n  background: #15130e !important;\n  background-color: #15130e !important;\n  background-image: none !important;\n  border: 1px solid rgba(203, 182, 134, 0.34) !important;\n  border-color: rgba(203, 182, 134, 0.34) !important;\n  box-shadow: none !important;\n  filter: none !important;\n  transform: translateY(-2.5px) scale(1.035) !important;\n}\nhtml.ct-black-mode body #wbwStageContainer .wbw-word-box.playing .wbw-ar,\nhtml.ct-black-mode body #wbwStageContainer .wbw-word-box.ct-w-now .wbw-ar,\nhtml.ct-black-mode body .wbw-word-box.playing .wbw-ar {\n  color: #fff8e6 !important;\n  filter: none !important;\n  text-shadow:\n    0 0 8px rgba(255, 246, 220, 0.54),\n    0 0 20px rgba(234, 179, 8, 0.30) !important;\n  animation: ctOledAppleFlash 0.44s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;\n}\nhtml.ct-black-mode body #wbwStageContainer .wbw-word-box.playing .wbw-tr,\nhtml.ct-black-mode body #wbwStageContainer .wbw-word-box.ct-w-now .wbw-tr,\nhtml.ct-black-mode body .wbw-word-box.playing .wbw-tr {\n  color: #e6d5a8 !important;\n  border-top-color: rgba(203, 182, 134, 0.28) !important;\n  text-shadow: none !important;\n  filter: none !important;\n  animation: none !important;\n}\n\n/* Compatibilite Tajwid + Karaoke */\nhtml.ct-black-mode body #arabicVerseEl tajweed,\nhtml.ct-black-mode body #arabicVerseEl [class*=\"taj\"],\nhtml.ct-black-mode body #arabicVerseEl [class*=\"tj-\"],\nhtml.ct-black-mode body #arabicVerseEl [class*=\"ghunnah\"],\nhtml.ct-black-mode body #arabicVerseEl [class*=\"qalqalah\"],\nhtml.ct-black-mode body #arabicVerseEl [class*=\"madd\"],\nhtml.ct-black-mode body #arabicVerseEl [class*=\"idgham\"],\nhtml.ct-black-mode body #arabicVerseEl [class*=\"ikhfa\"],\nhtml.ct-black-mode body #arabicVerseEl [class*=\"iqlab\"],\nhtml.ct-black-mode body #arabicVerseEl [class*=\"silent\"],\nhtml.ct-black-mode body #arabicVerseEl [class*=\"ham_wasl\"],\nhtml.ct-black-mode body #arabicVerseEl [class*=\"slnt\"],\nhtml.ct-black-mode body #wbwStageContainer tajweed,\nhtml.ct-black-mode body #wbwStageContainer [class*=\"taj\"],\nhtml.ct-black-mode body #wbwStageContainer [class*=\"tj-\"] {\n  -webkit-text-fill-color: currentColor !important;\n  background: transparent !important;\n  border: none !important;\n  animation: none !important;\n  filter: none !important;\n}\n\nhtml.ct-black-mode body a:not(.home-btn):not(.btn-blue-nav) {\n  color: #cbb686 !important;\n}\n\n/* 7) CADRAGE IPHONE SAFARI */\n@media (max-width: 768px) {\n  body {\n    padding-top: 38px !important;\n  }\n  #mainTitleEl,\n  .title-top-row h1 {\n    padding-right: 72px !important;\n    box-sizing: border-box !important;\n  }\n  #ctNightToggleBtn {\n    top: max(8px, env(safe-area-inset-top)) !important;\n    right: 10px !important;\n    left: auto !important;\n    height: 26px !important;\n    padding: 0 9px !important;\n    font-size: 0.66rem !important;\n    gap: 4px !important;\n    max-width: calc(100vw - 20px) !important;\n  }\n  #ctNightToggleBtn svg {\n    width: 12px !important;\n    height: 12px !important;\n  }\n}\n/* CT_NIGHT_OLED_V1_END */\n";
   var _busyV = false;
 
   try {
@@ -7297,8 +7299,8 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
       if (black) {
         if (canvas) {
           canvas.style.setProperty('display', 'block', 'important');
-          canvas.style.setProperty('z-index', '2', 'important');
-          canvas.style.setProperty('opacity', '0.40', 'important');
+          
+          
           canvas.style.setProperty('filter', 'grayscale(100%) contrast(1.50) brightness(1.30)', 'important');
           canvas.style.setProperty('mix-blend-mode', 'screen', 'important');
         }
@@ -7385,3 +7387,456 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
 })();
 /* CT_NIGHT_OLED_JS_V1_END */
 
+/* CONSENSUS_NOTE_DESIGN_V1 */
+(function () {
+  var cssText = "\n/* CONSENSUS_NOTE_DESIGN_V1 */\nhtml body .tafsir-box .consensus-note,\nhtml.ct-black-mode body .tafsir-box .consensus-note,\nhtml.ct-black-mode body #extraNotesContainer .consensus-note {\n  position: relative !important;\n  margin: 18px 0 20px 0 !important;\n  padding: 18px 22px 18px 24px !important;\n  border-radius: 14px !important;\n  background: linear-gradient(180deg, rgba(255, 255, 255, 0.034) 0%, rgba(255, 255, 255, 0.012) 100%) !important;\n  background-color: transparent !important;\n  border: 1px solid rgba(216, 195, 148, 0.16) !important;\n  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;\n  color: #e5dfd1 !important;\n  -webkit-text-fill-color: #e5dfd1 !important;\n  font-size: clamp(0.96rem, 1.04vw, 1.04rem) !important;\n  line-height: 1.74 !important;\n  letter-spacing: 0.005em !important;\n  overflow: hidden !important;\n  box-sizing: border-box !important;\n  backdrop-filter: blur(8px) !important;\n}\n\n/* Filet dore flottant a gauche (ne casse plus les coins arrondis) */\nhtml body .tafsir-box .consensus-note::before,\nhtml.ct-black-mode body #extraNotesContainer .consensus-note::before {\n  content: \"\" !important;\n  position: absolute !important;\n  left: 0 !important;\n  top: 14px !important;\n  bottom: 14px !important;\n  width: 3px !important;\n  border-radius: 0 99px 99px 0 !important;\n  background: linear-gradient(180deg, rgba(216, 195, 148, 0.85), rgba(216, 195, 148, 0.22)) !important;\n  pointer-events: none !important;\n}\n\n/* Support Arabe (RTL) */\nhtml body .tafsir-box[dir=\"rtl\"] .consensus-note,\nhtml.ct-black-mode body .tafsir-box[dir=\"rtl\"] #extraNotesContainer .consensus-note {\n  padding: 18px 24px 18px 22px !important;\n  border-left: 1px solid rgba(216, 195, 148, 0.16) !important;\n  border-right: 1px solid rgba(216, 195, 148, 0.16) !important;\n  border-radius: 14px !important;\n}\n\nhtml body .tafsir-box[dir=\"rtl\"] .consensus-note::before,\nhtml.ct-black-mode body .tafsir-box[dir=\"rtl\"] #extraNotesContainer .consensus-note::before {\n  left: auto !important;\n  right: 0 !important;\n  border-radius: 99px 0 0 99px !important;\n}\n\nhtml body .tafsir-box .consensus-note strong,\nhtml body .tafsir-box .consensus-note b,\nhtml.ct-black-mode body #extraNotesContainer .consensus-note strong,\nhtml.ct-black-mode body #extraNotesContainer .consensus-note b {\n  color: #fffaf0 !important;\n  -webkit-text-fill-color: #fffaf0 !important;\n  font-weight: 700 !important;\n}\n";
+  function injectNoteStyle() {
+    if (!document.body) return;
+    var el = document.getElementById('consensusNoteDesignV1');
+    if (!el) {
+      el = document.createElement('style');
+      el.id = 'consensusNoteDesignV1';
+      el.textContent = cssText;
+      document.body.appendChild(el);
+    } else if (document.body.lastElementChild !== el) {
+      document.body.appendChild(el);
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', injectNoteStyle);
+  else injectNoteStyle();
+  setTimeout(injectNoteStyle, 400);
+})();
+/* END_CONSENSUS_NOTE_DESIGN */
+
+/* WBW_INLINE_TAFSIR_V14 */
+(function () {
+  var col = false;
+  var lastKey = '';
+  var lastVis = null;
+  var lastFs = null;
+  var obsAttached = false;
+  var rafId = 0;
+
+  var SHADOW_CSS = [
+    ':host {',
+    '  all: initial;',
+    '  display: block;',
+    '  width: 100%;',
+    '  box-sizing: border-box;',
+    '  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;',
+    '  -webkit-font-smoothing: antialiased;',
+    '}',
+    '.card {',
+    '  position: relative;',
+    '  width: 100%;',
+    '  box-sizing: border-box;',
+    '  padding: 20px 26px;',
+    '  border-radius: 18px;',
+    '  background: linear-gradient(180deg, rgba(18,20,24,0.78) 0%, rgba(10,11,14,0.86) 100%);',
+    '  border: 1px solid rgba(216,195,148,0.17);',
+    '  box-shadow: 0 16px 40px rgba(0,0,0,0.48), inset 0 1px 0 rgba(255,255,255,0.05);',
+    '  backdrop-filter: blur(14px);',
+    '  overflow: hidden;',
+    '  color: #dcd5c6;',
+    '  transition: border-color 0.2s ease;',
+    '}',
+    '.card:hover { border-color: rgba(216,195,148,0.28); }',
+    '.card::before {',
+    '  content: "";',
+    '  position: absolute;',
+    '  top: 0; left: 14%; right: 14%; height: 1px;',
+    '  background: linear-gradient(90deg, transparent, rgba(216,195,148,0.52), transparent);',
+    '  pointer-events: none;',
+    '}',
+    '.card[dir="rtl"] { text-align: right; }',
+    '.card[dir="ltr"] { text-align: left; }',
+
+    '.trad-wrap {',
+    '  position: relative;',
+    '  display: block;',
+    '  padding-bottom: 16px;',
+    '  margin-bottom: 15px;',
+    '}',
+    '.trad-wrap::after {',
+    '  content: "";',
+    '  position: absolute;',
+    '  bottom: 0; left: 0; right: 0; height: 1px;',
+    '  background: linear-gradient(90deg, rgba(216,195,148,0.22), rgba(255,255,255,0.06) 65%, transparent);',
+    '}',
+    '.card[dir="rtl"] .trad-wrap::after {',
+    '  background: linear-gradient(270deg, rgba(216,195,148,0.22), rgba(255,255,255,0.06) 65%, transparent);',
+    '}',
+    '.trad-wrap.only-trad { padding-bottom: 0; margin-bottom: 0; }',
+    '.trad-wrap.only-trad::after { display: none; }',
+    '.trad-wrap.is-empty { display: none; }',
+    '.trad-label {',
+    '  display: inline-flex;',
+    '  align-items: center;',
+    '  gap: 7px;',
+    '  font-size: 10.5px;',
+    '  font-weight: 700;',
+    '  letter-spacing: 0.12em;',
+    '  text-transform: uppercase;',
+    '  color: #a9a08f;',
+    '  margin-bottom: 8px;',
+    '}',
+    '.trad-label::before {',
+    '  content: "";',
+    '  width: 5px; height: 5px;',
+    '  border-radius: 50%;',
+    '  background: rgba(216,195,148,0.75);',
+    '  flex-shrink: 0;',
+    '}',
+    '.trad-text {',
+    '  margin: 0;',
+    '  font-size: clamp(16.5px, 1.2vw, 18.5px);',
+    '  font-weight: 500;',
+    '  line-height: 1.62;',
+    '  letter-spacing: -0.005em;',
+    '  color: #fffbf2;',
+    '}',
+
+    '.taf-wrap { display: block; }',
+    '.taf-wrap.is-empty { display: none; }',
+    '.taf-head {',
+    '  display: flex;',
+    '  align-items: center;',
+    '  justify-content: space-between;',
+    '  gap: 12px;',
+    '  cursor: pointer;',
+    '  user-select: none;',
+    '  padding: 2px 0;',
+    '}',
+    '.taf-title-wrap { display: inline-flex; align-items: center; gap: 8px; }',
+    '.taf-dot { color: #d8c394; font-size: 12px; }',
+    '.taf-title {',
+    '  font-size: 11px;',
+    '  font-weight: 700;',
+    '  letter-spacing: 0.13em;',
+    '  text-transform: uppercase;',
+    '  color: #d8c394;',
+    '}',
+    '.taf-toggle {',
+    '  font-size: 11px;',
+    '  font-weight: 600;',
+    '  letter-spacing: 0.02em;',
+    '  padding: 5px 13px;',
+    '  border-radius: 999px;',
+    '  border: 1px solid rgba(216,195,148,0.24);',
+    '  background: rgba(216,195,148,0.07);',
+    '  color: #ead9b4;',
+    '  white-space: nowrap;',
+    '  flex-shrink: 0;',
+    '  transition: background 0.16s ease, border-color 0.16s ease, transform 0.12s ease;',
+    '}',
+    '.taf-head:hover .taf-toggle {',
+    '  background: rgba(216,195,148,0.16);',
+    '  border-color: rgba(216,195,148,0.46);',
+    '}',
+    '.taf-head:active .taf-toggle { transform: scale(0.97); }',
+    '.taf-body-outer {',
+    '  display: grid;',
+    '  grid-template-rows: 1fr;',
+    '  opacity: 1;',
+    '  transition: grid-template-rows 0.22s ease, opacity 0.18s ease;',
+    '}',
+    '.card.collapsed .taf-body-outer { grid-template-rows: 0fr; opacity: 0; }',
+    '.taf-body-inner { overflow: hidden; }',
+    '.taf-body {',
+    '  padding-top: 12px;',
+    '  font-size: clamp(14.5px, 1.02vw, 15.8px);',
+    '  font-weight: 400;',
+    '  line-height: 1.76;',
+    '  color: #cfc7b7;',
+    '}',
+    '.card[dir="rtl"] .taf-body {',
+    '  font-family: "Scheherazade New", "Amiri", serif;',
+    '  font-size: 20px;',
+    '  line-height: 1.9;',
+    '}',
+    '.taf-main { margin: 0; color: #cfc7b7; font-weight: 400; }',
+    '.taf-main strong, .taf-main b {',
+    '  color: #ebe4d5;',
+    '  font-weight: 600;',
+    '}',
+    '.taf-note {',
+    '  margin: 12px 0 0 0;',
+    '  padding: 8px 14px;',
+    '  border-left: 2px solid rgba(216,195,148,0.42);',
+    '  border-radius: 0 8px 8px 0;',
+    '  background: rgba(216,195,148,0.035);',
+    '  font-size: 0.94em;',
+    '  line-height: 1.68;',
+    '  color: #bfb6a5;',
+    '}',
+    '.card[dir="rtl"] .taf-note {',
+    '  border-left: none;',
+    '  border-right: 2px solid rgba(216,195,148,0.42);',
+    '  border-radius: 8px 0 0 8px;',
+    '}',
+    ':host([data-fullscreen="1"]) .card { padding: 18px 24px; }',
+    ':host([data-fullscreen="1"]) .taf-body {',
+    '  max-height: 26vh;',
+    '  overflow-y: auto;',
+    '  padding-right: 6px;',
+    '  scrollbar-width: thin;',
+    '  scrollbar-color: rgba(216,195,148,0.35) transparent;',
+    '}'
+  ].join('\n');
+
+  function setClass(el, cls, on) {
+    if (!el) return;
+    var has = el.classList.contains(cls);
+    if (on && !has) el.classList.add(cls);
+    else if (!on && has) el.classList.remove(cls);
+  }
+
+  function getLang() {
+    var l = (document.documentElement.lang || '').toLowerCase().slice(0, 2);
+    if (!l) {
+      var m = (window.location.pathname || '').match(/^\/(en|es|ar|de|it|id|ru)\//i);
+      l = m ? m[1].toLowerCase() : 'fr';
+    }
+    return l || 'fr';
+  }
+
+  function lblToggle(isCol) {
+    var l = getLang();
+    if (l === 'en') return isCol ? 'Show ▾' : 'Hide ▴';
+    if (l === 'es') return isCol ? 'Mostrar ▾' : 'Ocultar ▴';
+    if (l === 'ar') return isCol ? 'إظهار ▾' : 'إخفاء ▴';
+    return isCol ? 'Afficher ▾' : 'Masquer ▴';
+  }
+
+  function lblTrad() {
+    var l = getLang();
+    if (l === 'en') return 'Translation — Saheeh International';
+    if (l === 'es') return 'Traducción — Sheikh Isa García';
+    if (l === 'ar') return '';
+    return 'Traduction — Muhammad Hamidullah';
+  }
+
+  function getTradText() {
+    if (getLang() === 'ar') return '';
+    var fr = document.getElementById('frenchVerseEl');
+    if (!fr) return '';
+    return (fr.textContent || '').trim().replace(/^\d+\.\s*/, '');
+  }
+
+  function buildTafsirHtml() {
+    var ex = document.getElementById('mainExplanationEl');
+    var extra = document.getElementById('extraNotesContainer');
+    var mainHtml = ex ? ex.innerHTML.trim() : '';
+    var noteEl = extra ? extra.querySelector('.consensus-note') : null;
+    var noteHtml = noteEl ? noteEl.innerHTML.trim() : '';
+    var out = '';
+    if (mainHtml) out += '<div class="taf-main">' + mainHtml + '</div>';
+    if (noteHtml) out += '<div class="taf-note">' + noteHtml + '</div>';
+    return out;
+  }
+
+  function hasExtraBottomBox() {
+    var mir = document.getElementById('miracleContainer');
+    if (mir && (mir.textContent || '').trim().length > 0) return true;
+    var extra = document.getElementById('extraNotesContainer');
+    if (extra) {
+      var clone = extra.cloneNode(true);
+      clone.querySelectorAll('.consensus-note').forEach(function (n) { n.remove(); });
+      if ((clone.textContent || '').trim().length > 0) return true;
+    }
+    return false;
+  }
+
+  function ensureHost() {
+    var oldStyle = document.getElementById('wbwInlineTafsirStyleV9');
+    if (oldStyle) oldStyle.remove();
+
+    var host = document.getElementById('wbwInlineTafsirV1');
+    if (host && (host.tagName.toLowerCase() !== 'wbw-tafsir-card' || !host.shadowRoot || host.getAttribute('data-v') !== '14')) {
+      host.remove();
+      host = null;
+    }
+    if (!host) {
+      host = document.createElement('wbw-tafsir-card');
+      host.id = 'wbwInlineTafsirV1';
+      host.setAttribute('data-v', '14');
+      var sr = host.attachShadow({ mode: 'open' });
+      var styleEl = document.createElement('style');
+      styleEl.textContent = SHADOW_CSS;
+      var card = document.createElement('div');
+      card.className = 'card';
+      card.innerHTML =
+        '<div class="trad-wrap">' +
+          '<span class="trad-label"></span>' +
+          '<p class="trad-text"></p>' +
+        '</div>' +
+        '<div class="taf-wrap">' +
+          '<div class="taf-head">' +
+            '<span class="taf-title-wrap"><span class="taf-dot">✦</span><span class="taf-title"></span></span>' +
+            '<span class="taf-toggle"></span>' +
+          '</div>' +
+          '<div class="taf-body-outer"><div class="taf-body-inner"><div class="taf-body"></div></div></div>' +
+        '</div>';
+      sr.appendChild(styleEl);
+      sr.appendChild(card);
+
+      card.addEventListener('click', function (e) { e.stopPropagation(); });
+      card.querySelector('.taf-head').addEventListener('click', function (e) {
+        e.stopPropagation();
+        col = !col;
+        card.classList.toggle('collapsed', col);
+        card.querySelector('.taf-toggle').textContent = lblToggle(col);
+      });
+      lastKey = '';
+      lastVis = null;
+      lastFs = null;
+    }
+    return host;
+  }
+
+  function applyHostStyles(host, visible, isFs) {
+    if (lastVis === visible && lastFs === isFs) return;
+    lastVis = visible;
+    lastFs = isFs;
+    if (!visible) {
+      host.style.setProperty('display', 'none', 'important');
+      return;
+    }
+    host.style.setProperty('display', 'block', 'important');
+    host.style.setProperty('opacity', '1', 'important');
+    host.style.setProperty('visibility', 'visible', 'important');
+    host.style.setProperty('height', 'auto', 'important');
+    host.style.setProperty('max-height', 'none', 'important');
+    host.style.setProperty('transform', 'none', 'important');
+    host.style.setProperty('pointer-events', 'auto', 'important');
+    host.style.setProperty('box-sizing', 'border-box', 'important');
+    host.style.setProperty('z-index', '8', 'important');
+    if (isFs) {
+      host.setAttribute('data-fullscreen', '1');
+      host.style.setProperty('width', 'min(880px, 90vw)', 'important');
+      host.style.setProperty('max-width', '90vw', 'important');
+      host.style.setProperty('margin', '18px auto 10px auto', 'important');
+    } else {
+      host.removeAttribute('data-fullscreen');
+      host.style.setProperty('width', '100%', 'important');
+      host.style.setProperty('max-width', '100%', 'important');
+      host.style.setProperty('margin', '22px auto 14px auto', 'important');
+    }
+  }
+
+  function scheduleSync() {
+    if (rafId) return;
+    rafId = requestAnimationFrame(function () {
+      rafId = 0;
+      sync();
+    });
+  }
+
+  function attachObservers() {
+    if (obsAttached || typeof MutationObserver === 'undefined') return;
+    var textTargets = [
+      document.getElementById('frenchVerseEl'),
+      document.getElementById('mainExplanationEl'),
+      document.getElementById('extraNotesContainer')
+    ].filter(Boolean);
+    var wbw = document.getElementById('wbwStageContainer');
+    if (textTargets.length === 0 && !wbw) return;
+
+    var mo = new MutationObserver(scheduleSync);
+    textTargets.forEach(function (t) { mo.observe(t, { childList: true }); });
+    if (wbw) {
+      mo.observe(wbw, { childList: true, attributes: true, attributeFilter: ['style', 'class'] });
+    }
+    obsAttached = true;
+  }
+
+  function sync() {
+    attachObservers();
+    var st = document.getElementById('verseStage');
+    var wbw = document.getElementById('wbwStageContainer');
+    if (!st || !wbw) return;
+
+    var isFs = document.body.classList.contains('wbw-fullscreen-mode');
+    var wbwVis = getComputedStyle(wbw).display !== 'none' && wbw.children.length > 0;
+    var anchor = wbwVis ? wbw : (document.getElementById('frenchVerseEl') || wbw);
+
+    var host = ensureHost();
+    if (host.previousElementSibling !== anchor) {
+      anchor.insertAdjacentElement('afterend', host);
+      lastVis = null;
+    }
+
+    var tradTxt = getTradText();
+    var tafHtml = buildTafsirHtml();
+    var tmp = document.createElement('span');
+    tmp.innerHTML = tafHtml;
+    var tafTxt = (tmp.textContent || '').trim();
+
+    var showTrad = wbwVis && tradTxt.length > 0;
+    var showTaf = tafTxt.length > 0;
+    var showCard = (wbwVis && (showTrad || showTaf)) || (isFs && showTaf);
+
+    if (showCard) {
+      var tag = document.getElementById('tafsirSectionTagEl');
+      var tBox = document.querySelector('.tafsir-box');
+      var isRtl = (tBox && tBox.getAttribute('dir') === 'rtl') || getLang() === 'ar';
+      var titleTxt = (tag && tag.textContent.trim()) ? tag.textContent.trim() : 'Tafsir & Explication du verset';
+      var tradLabel = lblTrad();
+      var togTxt = lblToggle(col);
+      var key = [showTrad, tradLabel, tradTxt, titleTxt, tafHtml, isRtl, col].join('||');
+
+      if (key !== lastKey) {
+        lastKey = key;
+        var card = host.shadowRoot.querySelector('.card');
+        card.setAttribute('dir', isRtl ? 'rtl' : 'ltr');
+        card.classList.toggle('collapsed', col);
+
+        var tradWrap = card.querySelector('.trad-wrap');
+        if (showTrad) {
+          tradWrap.classList.remove('is-empty');
+          tradWrap.classList.toggle('only-trad', !showTaf);
+          card.querySelector('.trad-label').textContent = tradLabel;
+          card.querySelector('.trad-text').textContent = tradTxt;
+        } else {
+          tradWrap.classList.add('is-empty');
+        }
+
+        var tafWrap = card.querySelector('.taf-wrap');
+        if (showTaf) {
+          tafWrap.classList.remove('is-empty');
+          card.querySelector('.taf-title').textContent = titleTxt;
+          card.querySelector('.taf-toggle').textContent = togTxt;
+          card.querySelector('.taf-body').innerHTML = tafHtml;
+        } else {
+          tafWrap.classList.add('is-empty');
+        }
+      }
+
+      applyHostStyles(host, true, isFs);
+      setClass(st, 'wbw-has-inline-tafsir', wbwVis);
+
+      if (wbwVis && showTaf) {
+        var extraB = hasExtraBottomBox();
+        setClass(document.body, 'wbw-inline-hide-tafsir-box', !extraB);
+        setClass(document.body, 'wbw-inline-hide-dup', extraB);
+      } else {
+        setClass(document.body, 'wbw-inline-hide-tafsir-box', false);
+        setClass(document.body, 'wbw-inline-hide-dup', false);
+      }
+    } else {
+      applyHostStyles(host, false, isFs);
+      setClass(st, 'wbw-has-inline-tafsir', false);
+      setClass(document.body, 'wbw-inline-hide-tafsir-box', false);
+      setClass(document.body, 'wbw-inline-hide-dup', false);
+    }
+  }
+
+  document.addEventListener('play', scheduleSync, true);
+  document.addEventListener('pause', scheduleSync, true);
+  document.addEventListener('ended', scheduleSync, true);
+  document.addEventListener('fullscreenchange', scheduleSync, true);
+  setInterval(scheduleSync, 300);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', scheduleSync);
+  else sync();
+})();
+/* END_WBW_INLINE_TAFSIR */
