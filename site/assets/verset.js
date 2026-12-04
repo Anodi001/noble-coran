@@ -454,8 +454,10 @@ majAudio(); if (enCours) audio.play().catch(arreterVisuel); if (typeof majBouton
 
     const tBox = document.querySelector('.tafsir-box'), mExpl = document.getElementById('mainExplanationEl');
     tBox.setAttribute('dir', isAr ? 'rtl' : 'ltr'); tBox.style.textAlign = isAr ? 'right' : 'left';
-    document.getElementById('tafsirSectionTagEl').textContent = isAr ? "التفسير المختصر وبيان المعنى" : (isEn ? "Tafsir & Verse Explanation" : (isEs ? "Tafsir y Explicación de la Aleya" : "Tafsir & Explication du verset"));
-    mExpl.innerHTML = isAr ? (vData.explicationAr || vData.explicationUnanime) : (isEn ? (vData.explicationEn || vData.explicationUnanime) : (isEs ? (vData.explicationEs || vData.explicationUnanime) : vData.explicationUnanime));
+    const _tafsirTags = { ar: "التفسير المختصر وبيان المعنى", en: "Tafsir & Verse Explanation", es: "Tafsir y Explicación de la Aleya", de: "Tafsir & Verserklärung", it: "Tafsir e Spiegazione del Versetto", id: "Tafsir & Penjelasan Ayat", ru: "Тафсир и толкование аята", fr: "Tafsir & Explication du verset" };
+    document.getElementById('tafsirSectionTagEl').textContent = _tafsirTags[currentLang] || _tafsirTags.fr;
+    const _explMap = { ar: vData.explicationAr, en: vData.explicationEn, es: vData.explicationEs, de: vData.explicationDe, it: vData.explicationIt, id: vData.explicationId, ru: vData.explicationRu, fr: vData.explicationUnanime };
+    mExpl.innerHTML = _explMap[currentLang] || vData.explicationEn || vData.explicationUnanime;
     mExpl.style.fontFamily = isAr ? "'Scheherazade New','Amiri',serif" : "";
 
     appliquerTailleTexte();
