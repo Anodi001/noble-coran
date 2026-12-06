@@ -7846,8 +7846,8 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
 
 /* CT_UX_SYNC_PATCH_V1 */
 (function () {
-  if (window.__ctUxSyncV7) return;
-  window.__ctUxSyncV7 = true;
+  if (window.__ctUxSyncV9) return;
+  window.__ctUxSyncV9 = true;
 
   function shortenPlayLabel(txt) {
     var t = (txt || '').trim();
@@ -7868,7 +7868,18 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
       .trim();
   }
 
-  // === V7 : AURORE BOREALE GLOBALE + INTERNE ===
+  // Détecte Mode Nuit (Aurore active) vs Mode Normal/Matin (Aurore désactivée)
+  function syncNightThemeFlag() {
+    var isNight = true;
+    var btns = document.querySelectorAll('button, a');
+    for (var i = 0; i < btns.length; i++) {
+      var t = (btns[i].textContent || '').trim();
+      if (/modes*normal/i.test(t)) { isNight = true; break; }
+      if (/modes*(nuit|oled|sombre)/i.test(t)) { isNight = false; break; }
+    }
+    document.documentElement.setAttribute('data-ct-night', isNight ? '1' : '0');
+  }
+
   function initAuroraLayers() {
     if (!document.getElementById('ctAuroraGlobal') && document.body) {
       var g = document.createElement('div');
@@ -7887,48 +7898,34 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
     }
   }
 
-  // === V7 : CIEL ETOILE DYNAMIQUE AVEC ECLATS EN CROIX ===
-  function initStageStars() {
-    var stage = document.getElementById('verseStage');
-    if (!stage) return;
-    var oldCanvas = document.getElementById('ctStageStarsCanvas');
-    if (oldCanvas) oldCanvas.remove();
-
-    var canvas = document.createElement('canvas');
-    canvas.id = 'ctStageStarsCanvas';
-    canvas.setAttribute('aria-hidden', 'true');
-    var stageAurora = document.getElementById('ctStageAurora');
-    if (stageAurora && stageAurora.nextSibling) {
-      stage.insertBefore(canvas, stageAurora.nextSibling);
-    } else {
-      stage.insertBefore(canvas, stage.firstChild);
-    }
-
+  function createStarfield(canvas, container, isGlobal) {
     var ctx = canvas.getContext('2d');
     if (!ctx) return;
-
     var stars = [];
     var shooting = null;
     var w = 0, h = 0;
     var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     function buildStars() {
-      var count = Math.max(75, Math.min(175, Math.floor((w * h) / 2900)));
+      var area = w * h;
+      var count = isGlobal
+        ? Math.max(95, Math.min(220, Math.floor(area / 7500)))
+        : Math.max(60, Math.min(130, Math.floor(area / 3200)));
       stars = [];
       for (var i = 0; i < count; i++) {
         var tier = Math.random();
-        var paletteRoll = Math.random();
-        var color = paletteRoll < 0.28 ? '248, 218, 146' : (paletteRoll < 0.48 ? '154, 240, 224' : '232, 242, 255');
-        var r = tier < 0.62 ? (Math.random() * 0.75 + 0.4) : (tier < 0.90 ? (Math.random() * 0.85 + 1.0) : (Math.random() * 0.65 + 1.65));
+        var p = Math.random();
+        var color = p < 0.28 ? '250, 218, 146' : (p < 0.48 ? '150, 244, 224' : '234, 242, 255');
+        var r = tier < 0.65 ? (Math.random() * 0.75 + 0.35) : (tier < 0.91 ? (Math.random() * 0.85 + 0.95) : (Math.random() * 0.7 + 1.6));
         stars.push({
           x: Math.random() * w,
           y: Math.random() * h,
           r: r,
-          sparkle: tier >= 0.92,
-          vx: (Math.random() - 0.5) * 0.12,
-          vy: -(Math.random() * 0.14 + 0.03),
+          sparkle: tier >= 0.93,
+          vx: (Math.random() - 0.5) * 0.1,
+          vy: -(Math.random() * 0.12 + 0.02),
           phase: Math.random() * Math.PI * 2,
-          speed: Math.random() * 0.04 + 0.014,
+          speed: Math.random() * 0.036 + 0.012,
           minA: Math.random() * 0.18 + 0.18,
           maxA: Math.random() * 0.34 + 0.58,
           color: color
@@ -7937,9 +7934,8 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
     }
 
     function resize() {
-      var rect = stage.getBoundingClientRect();
-      var nw = Math.max(1, Math.floor(rect.width));
-      var nh = Math.max(1, Math.floor(rect.height));
+      var nw = isGlobal ? window.innerWidth : Math.max(1, Math.floor(container.getBoundingClientRect().width));
+      var nh = isGlobal ? window.innerHeight : Math.max(1, Math.floor(container.getBoundingClientRect().height));
       if (nw === w && nh === h) return;
       w = nw; h = nh;
       var dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -7950,8 +7946,10 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
     }
 
     resize();
-    if (typeof ResizeObserver !== 'undefined') {
-      new ResizeObserver(resize).observe(stage);
+    if (isGlobal) {
+      window.addEventListener('resize', resize);
+    } else if (typeof ResizeObserver !== 'undefined') {
+      new ResizeObserver(resize).observe(container);
     } else {
       window.addEventListener('resize', resize);
     }
@@ -7959,8 +7957,8 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
     var lastFrame = 0;
     function draw(now) {
       requestAnimationFrame(draw);
-      if (document.hidden || w < 2 || h < 2) return;
-      if (now - lastFrame < 33) return;
+      if (document.hidden || document.documentElement.getAttribute('data-ct-night') === '0' || w < 2 || h < 2) return;
+      if (now - lastFrame < 40) return; // 25 FPS fluide & très économe
       lastFrame = now;
 
       ctx.clearRect(0, 0, w, h);
@@ -7981,16 +7979,16 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
         ctx.fillStyle = 'rgba(' + s.color + ',' + alpha.toFixed(3) + ')';
         ctx.fill();
 
-        if (s.r > 1.15 && alpha > 0.45) {
+        if (s.r > 1.15 && alpha > 0.46) {
           ctx.beginPath();
           ctx.arc(s.x, s.y, s.r * 3.0, 0, Math.PI * 2);
           ctx.fillStyle = 'rgba(' + s.color + ',' + (alpha * 0.18).toFixed(3) + ')';
           ctx.fill();
         }
         if (s.sparkle && alpha > 0.52) {
-          var arm = s.r * 4.2;
-          ctx.strokeStyle = 'rgba(' + s.color + ',' + (alpha * 0.45).toFixed(3) + ')';
-          ctx.lineWidth = 0.8;
+          var arm = s.r * 4.5;
+          ctx.strokeStyle = 'rgba(' + s.color + ',' + (alpha * 0.52).toFixed(3) + ')';
+          ctx.lineWidth = 0.85;
           ctx.beginPath();
           ctx.moveTo(s.x - arm, s.y);
           ctx.lineTo(s.x + arm, s.y);
@@ -8000,15 +7998,15 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
         }
       }
 
-      if (!reducedMotion) {
-        if (!shooting && Math.random() < 0.007) {
+      if (!reducedMotion && !isGlobal) {
+        if (!shooting && Math.random() < 0.006) {
           shooting = {
             x: Math.random() * w * 0.8 + w * 0.1,
             y: Math.random() * h * 0.4,
             vx: (Math.random() < 0.5 ? -1 : 1) * (3.6 + Math.random() * 2.2),
             vy: 1.3 + Math.random() * 1.2,
             life: 0,
-            maxLife: 24 + Math.floor(Math.random() * 14)
+            maxLife: 22 + Math.floor(Math.random() * 12)
           };
         }
         if (shooting) {
@@ -8016,11 +8014,8 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
           shooting.x += shooting.vx;
           shooting.y += shooting.vy;
           var p = 1 - (shooting.life / shooting.maxLife);
-          var grad = ctx.createLinearGradient(
-            shooting.x, shooting.y,
-            shooting.x - shooting.vx * 9, shooting.y - shooting.vy * 9
-          );
-          grad.addColorStop(0, 'rgba(252, 232, 180, ' + (0.82 * p).toFixed(3) + ')');
+          var grad = ctx.createLinearGradient(shooting.x, shooting.y, shooting.x - shooting.vx * 9, shooting.y - shooting.vy * 9);
+          grad.addColorStop(0, 'rgba(252, 232, 180, ' + (0.8 * p).toFixed(3) + ')');
           grad.addColorStop(1, 'rgba(154, 240, 224, 0)');
           ctx.strokeStyle = grad;
           ctx.lineWidth = 1.4;
@@ -8035,8 +8030,31 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
     requestAnimationFrame(draw);
   }
 
-  function initTopControls() {
+  function initAllStars() {
+    if (!document.getElementById('ctGlobalStarsCanvas') && document.body) {
+      var gc = document.createElement('canvas');
+      gc.id = 'ctGlobalStarsCanvas';
+      gc.setAttribute('aria-hidden', 'true');
+      var ag = document.getElementById('ctAuroraGlobal');
+      if (ag && ag.nextSibling) document.body.insertBefore(gc, ag.nextSibling);
+      else document.body.insertBefore(gc, document.body.firstChild);
+      createStarfield(gc, document.body, true);
+    }
     var stage = document.getElementById('verseStage');
+    if (stage && !document.getElementById('ctStageStarsCanvas')) {
+      var sc = document.createElement('canvas');
+      sc.id = 'ctStageStarsCanvas';
+      sc.setAttribute('aria-hidden', 'true');
+      var sa = document.getElementById('ctStageAurora');
+      if (sa && sa.nextSibling) stage.insertBefore(sc, sa.nextSibling);
+      else stage.insertBefore(sc, stage.firstChild);
+      createStarfield(sc, stage, false);
+    }
+  }
+
+  function initNavigationControls() {
+    var stage = document.getElementById('verseStage');
+    var tafsirBox = document.querySelector('.tafsir-box');
     var prevOrig = document.getElementById('prevVerseLink');
     var nextOrig = document.getElementById('nextVerseLink');
     var playOrig = document.getElementById('playSyncBtn');
@@ -8044,8 +8062,9 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
     var audio = document.getElementById('ayahAudio');
     if (!stage || !prevOrig || !nextOrig || !playOrig || !replayOrig) return;
 
-    var existing = document.getElementById('ctTopControls');
-    if (existing) existing.remove();
+    // 1. Barre du haut dans #verseStage
+    var existingTop = document.getElementById('ctTopControls');
+    if (existingTop) existingTop.remove();
 
     var bar = document.createElement('div');
     bar.id = 'ctTopControls';
@@ -8082,35 +8101,55 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
     bar.appendChild(nextTop);
 
     var starsCanvas = document.getElementById('ctStageStarsCanvas');
-    if (starsCanvas && starsCanvas.nextSibling) {
-      stage.insertBefore(bar, starsCanvas.nextSibling);
-    } else {
-      stage.insertBefore(bar, stage.firstChild);
+    if (starsCanvas && starsCanvas.nextSibling) stage.insertBefore(bar, starsCanvas.nextSibling);
+    else stage.insertBefore(bar, stage.firstChild);
+
+    // 2. Barre Précédent / Suivant tout en bas du Tafsir
+    var existingBot = document.getElementById('ctBottomTafsirNav');
+    if (existingBot) existingBot.remove();
+
+    var prevBot = null, nextBot = null;
+    if (tafsirBox) {
+      var botBar = document.createElement('div');
+      botBar.id = 'ctBottomTafsirNav';
+
+      prevBot = document.createElement('a');
+      prevBot.id = 'ctBotPrev';
+      prevBot.className = 'ct-nav-btn';
+      prevBot.innerHTML = '<span class="ct-nav-ico" aria-hidden="true">‹</span><span class="ct-nav-lbl"></span>';
+
+      nextBot = document.createElement('a');
+      nextBot.id = 'ctBotNext';
+      nextBot.className = 'ct-nav-btn';
+      nextBot.innerHTML = '<span class="ct-nav-lbl"></span><span class="ct-nav-ico" aria-hidden="true">›</span>';
+
+      botBar.appendChild(prevBot);
+      botBar.appendChild(nextBot);
+      tafsirBox.appendChild(botBar);
+
+      prevBot.addEventListener('click', function (e) { e.preventDefault(); prevOrig.click(); });
+      nextBot.addEventListener('click', function (e) { e.preventDefault(); nextOrig.click(); });
     }
 
-    var prevLblEl = prevTop.querySelector('.ct-nav-lbl');
-    var nextLblEl = nextTop.querySelector('.ct-nav-lbl');
-
-    function syncTopState() {
-      var prevLbl = cleanNavLabel(prevOrig.textContent) || 'Précédent';
-      var nextLbl = cleanNavLabel(nextOrig.textContent) || 'Suivant';
-      if (prevLblEl.textContent !== prevLbl) {
-        prevLblEl.textContent = prevLbl;
-        prevTop.setAttribute('aria-label', prevLbl);
+    function applyNavSync(target, orig, fallback) {
+      if (!target) return;
+      var lbl = cleanNavLabel(orig.textContent) || fallback;
+      var lblEl = target.querySelector('.ct-nav-lbl');
+      if (lblEl && lblEl.textContent !== lbl) {
+        lblEl.textContent = lbl;
+        target.setAttribute('aria-label', lbl);
       }
-      var prevHref = prevOrig.getAttribute('href') || '#';
-      if (prevTop.getAttribute('href') !== prevHref) prevTop.setAttribute('href', prevHref);
-      prevTop.style.visibility = prevOrig.style.visibility || '';
-      prevTop.style.display = prevOrig.style.display || '';
+      var href = orig.getAttribute('href') || '#';
+      if (target.getAttribute('href') !== href) target.setAttribute('href', href);
+      target.style.visibility = orig.style.visibility || '';
+      target.style.display = orig.style.display || '';
+    }
 
-      if (nextLblEl.textContent !== nextLbl) {
-        nextLblEl.textContent = nextLbl;
-        nextTop.setAttribute('aria-label', nextLbl);
-      }
-      var nextHref = nextOrig.getAttribute('href') || '#';
-      if (nextTop.getAttribute('href') !== nextHref) nextTop.setAttribute('href', nextHref);
-      nextTop.style.visibility = nextOrig.style.visibility || '';
-      nextTop.style.display = nextOrig.style.display || '';
+    function syncAll() {
+      applyNavSync(prevTop, prevOrig, 'Précédent');
+      applyNavSync(nextTop, nextOrig, 'Suivant');
+      applyNavSync(prevBot, prevOrig, 'Précédent');
+      applyNavSync(nextBot, nextOrig, 'Suivant');
 
       var pTxt = playOrig.textContent || '';
       var shortP = shortenPlayLabel(pTxt);
@@ -8129,23 +8168,22 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
 
     prevTop.addEventListener('click', function (e) { e.preventDefault(); prevOrig.click(); });
     nextTop.addEventListener('click', function (e) { e.preventDefault(); nextOrig.click(); });
-    playTop.addEventListener('click', function () { playOrig.click(); setTimeout(syncTopState, 25); });
-    replayTop.addEventListener('click', function () { replayOrig.click(); setTimeout(syncTopState, 25); });
+    playTop.addEventListener('click', function () { playOrig.click(); setTimeout(syncAll, 25); });
+    replayTop.addEventListener('click', function () { replayOrig.click(); setTimeout(syncAll, 25); });
 
     if (audio) {
-      audio.addEventListener('play', syncTopState);
-      audio.addEventListener('pause', syncTopState);
-      audio.addEventListener('ended', syncTopState);
+      audio.addEventListener('play', syncAll);
+      audio.addEventListener('pause', syncAll);
+      audio.addEventListener('ended', syncAll);
     }
 
-    syncTopState();
+    syncAll();
 
-    var obsOrig = new MutationObserver(syncTopState);
+    var obsOrig = new MutationObserver(syncAll);
     [prevOrig, nextOrig, playOrig, replayOrig].forEach(function (el) {
       obsOrig.observe(el, { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ['class', 'style', 'href'] });
     });
-    var obsStage = new MutationObserver(syncTopState);
-    obsStage.observe(stage, { attributes: true, attributeFilter: ['class'] });
+    new MutationObserver(syncAll).observe(stage, { attributes: true, attributeFilter: ['class'] });
   }
 
   function removeTafsirHideBtn() {
@@ -8153,7 +8191,7 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
     for (var i = 0; i < nodes.length; i++) {
       var el = nodes[i];
       if (el.getAttribute('data-ct-hidden') === '1') continue;
-      if (el.id && /^ctTop|^verseStage|^wbw|^mainExplanation|^tafsirSectionTag|^ctAurora|^ctStage/.test(el.id)) continue;
+      if (el.id && /^ctTop|^ctBot|^verseStage|^wbw|^mainExplanation|^tafsirSectionTag|^ctAurora|^ctStage|^ctGlobal/.test(el.id)) continue;
       if (el.children && el.children.length > 2) continue;
       var raw = (el.textContent || '').trim();
       if (!raw || raw.length > 24) continue;
@@ -8213,18 +8251,22 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
   }
 
   function boot() {
+    syncNightThemeFlag();
     initAuroraLayers();
-    initStageStars();
-    initTopControls();
+    initAllStars();
+    initNavigationControls();
     removeTafsirHideBtn();
     fixAlaWordGloss();
     initSync60Fps();
+
+    document.addEventListener('click', function () { setTimeout(syncNightThemeFlag, 60); });
 
     var timer = null;
     new MutationObserver(function () {
       if (timer) return;
       timer = setTimeout(function () {
         timer = null;
+        syncNightThemeFlag();
         removeTafsirHideBtn();
         fixAlaWordGloss();
       }, 90);
@@ -8237,7 +8279,6 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
     boot();
   }
   setTimeout(removeTafsirHideBtn, 350);
-  setTimeout(removeTafsirHideBtn, 1200);
   setTimeout(fixAlaWordGloss, 600);
 })();
 /* END_CT_UX_SYNC_PATCH_V1 */

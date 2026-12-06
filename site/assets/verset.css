@@ -3072,24 +3072,30 @@ body.wbw-inline-hide-dup #extraNotesContainer { display: none !important; }
 
 
 /* CT_UX_SYNC_PATCH_V1 */
-/* === V8 : AURORE BOREALE HAUTE PERF (SANS BLUR LOURD) === */
+/* === V9 : AURORE BOREALE & NEBULEUSE (MODE NUIT UNIQUEMENT) === */
 @keyframes ctRibbonLeft {
-  0%   { transform: translate3d(-4%, -3%, 0) rotate(-18deg) scale(1); opacity: 0.78; }
-  50%  { transform: translate3d(5%, 4%, 0) rotate(-13deg) scale(1.09); opacity: 0.96; }
-  100% { transform: translate3d(-4%, -3%, 0) rotate(-18deg) scale(1); opacity: 0.78; }
+  0%   { transform: translate3d(-4%, -3%, 0) rotate(-19deg) scale(1); opacity: 0.85; }
+  50%  { transform: translate3d(5%, 4%, 0) rotate(-14deg) scale(1.1); opacity: 1; }
+  100% { transform: translate3d(-4%, -3%, 0) rotate(-19deg) scale(1); opacity: 0.85; }
 }
 @keyframes ctRibbonRight {
-  0%   { transform: translate3d(4%, -2%, 0) rotate(16deg) scale(1.04); opacity: 0.72; }
-  50%  { transform: translate3d(-5%, 5%, 0) rotate(21deg) scale(0.96); opacity: 0.92; }
-  100% { transform: translate3d(4%, -2%, 0) rotate(16deg) scale(1.04); opacity: 0.72; }
+  0%   { transform: translate3d(4%, -2%, 0) rotate(17deg) scale(1.04); opacity: 0.82; }
+  50%  { transform: translate3d(-5%, 5%, 0) rotate(22deg) scale(0.96); opacity: 1; }
+  100% { transform: translate3d(4%, -2%, 0) rotate(17deg) scale(1.04); opacity: 0.82; }
 }
 @keyframes ctNebulaPulse {
-  0%   { transform: translate3d(0%, 2%, 0) scale(1); opacity: 0.55; }
-  50%  { transform: translate3d(-3%, -3%, 0) scale(1.1); opacity: 0.82; }
-  100% { transform: translate3d(0%, 2%, 0) scale(1); opacity: 0.55; }
+  0%   { transform: translate3d(0%, 2%, 0) scale(1); opacity: 0.65; }
+  50%  { transform: translate3d(-3%, -3%, 0) scale(1.12); opacity: 0.92; }
+  100% { transform: translate3d(0%, 2%, 0) scale(1); opacity: 0.65; }
 }
 
-/* Couche globale visible au-dessus du fond noir (mix-blend-mode: screen = transparent sur le texte) */
+html[data-ct-night="0"] #ctAuroraGlobal,
+html[data-ct-night="0"] #ctGlobalStarsCanvas,
+html[data-ct-night="0"] #ctStageAurora,
+html[data-ct-night="0"] #ctStageStarsCanvas {
+  display: none !important;
+}
+
 html body #ctAuroraGlobal {
   position: fixed !important;
   inset: 0 !important;
@@ -3098,53 +3104,52 @@ html body #ctAuroraGlobal {
   overflow: hidden !important;
   mix-blend-mode: screen !important;
 }
+html body #ctGlobalStarsCanvas {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  pointer-events: none !important;
+  z-index: 1 !important;
+  display: block !important;
+}
 html body #ctAuroraGlobal .ct-au-wave {
   position: absolute !important;
   will-change: transform, opacity !important;
 }
-/* Ruban gauche : Aurore Émeraude & Cyan */
+/* Rubans gauches : Aurore Émeraude & Cyan lumineux */
 html body #ctAuroraGlobal .ct-au-1 {
-  top: -15% !important;
+  top: -16% !important;
   left: -18% !important;
-  width: 68vw !important;
-  height: 75vh !important;
+  width: 72vw !important;
+  height: 82vh !important;
   background:
-    radial-gradient(60% 35% at 45% 45%, rgba(28, 245, 168, 0.42) 0%, rgba(16, 198, 178, 0.24) 38%, rgba(12, 118, 168, 0.08) 65%, rgba(0, 0, 0, 0) 100%),
-    radial-gradient(50% 25% at 62% 58%, rgba(86, 255, 204, 0.28) 0%, rgba(24, 176, 214, 0.12) 48%, rgba(0, 0, 0, 0) 80%) !important;
+    radial-gradient(58% 26% at 44% 42%, rgba(42, 255, 172, 0.58) 0%, rgba(18, 214, 184, 0.34) 36%, rgba(12, 134, 182, 0.14) 64%, rgba(0, 0, 0, 0) 96%),
+    radial-gradient(48% 18% at 62% 58%, rgba(110, 255, 214, 0.42) 0%, rgba(28, 188, 228, 0.18) 46%, rgba(0, 0, 0, 0) 82%) !important;
   animation: ctRibbonLeft 18s ease-in-out infinite !important;
 }
-/* Ruban droit : Nébuleuse Violette & Magenta */
+/* Rubans droits : Nébuleuse Violet, Magenta & Rouge cosmique */
 html body #ctAuroraGlobal .ct-au-2 {
   top: -10% !important;
   right: -18% !important;
-  width: 66vw !important;
-  height: 78vh !important;
+  width: 70vw !important;
+  height: 84vh !important;
   background:
-    radial-gradient(55% 38% at 52% 42%, rgba(158, 72, 248, 0.42) 0%, rgba(218, 56, 142, 0.24) 42%, rgba(116, 32, 148, 0.08) 68%, rgba(0, 0, 0, 0) 100%),
-    radial-gradient(45% 28% at 45% 65%, rgba(235, 76, 112, 0.26) 0%, rgba(140, 48, 186, 0.1) 52%, rgba(0, 0, 0, 0) 82%) !important;
+    radial-gradient(52% 32% at 54% 40%, rgba(172, 82, 255, 0.54) 0%, rgba(226, 62, 152, 0.32) 40%, rgba(120, 32, 158, 0.12) 68%, rgba(0, 0, 0, 0) 96%),
+    radial-gradient(44% 24% at 46% 68%, rgba(242, 68, 98, 0.38) 0%, rgba(154, 46, 186, 0.16) 50%, rgba(0, 0, 0, 0) 82%) !important;
   animation: ctRibbonRight 22s ease-in-out infinite !important;
 }
-/* Voile bas / centre : Transition Turquoise & Pourpre */
+/* Voile central bas : Turquoise & Pourpre */
 html body #ctAuroraGlobal .ct-au-3 {
   bottom: -22% !important;
-  left: 16% !important;
-  width: 68vw !important;
-  height: 55vh !important;
-  background: radial-gradient(60% 50% at 50% 50%, rgba(28, 188, 218, 0.22) 0%, rgba(132, 68, 224, 0.16) 45%, rgba(0, 0, 0, 0) 78%) !important;
+  left: 14% !important;
+  width: 72vw !important;
+  height: 56vh !important;
+  background: radial-gradient(60% 48% at 50% 50%, rgba(28, 206, 224, 0.28) 0%, rgba(144, 72, 232, 0.22) 45%, rgba(0, 0, 0, 0) 78%) !important;
   animation: ctNebulaPulse 24s ease-in-out infinite !important;
 }
 
-/* Mode OLED actif -> coupe l'aurore pour noir pur + économie batterie */
-html.oled-mode body #ctAuroraGlobal,
-body.oled-mode #ctAuroraGlobal,
-html[data-theme="oled"] body #ctAuroraGlobal,
-html.oled-mode body #ctStageAurora,
-body.oled-mode #ctStageAurora,
-html[data-theme="oled"] body #ctStageAurora {
-  display: none !important;
-}
-
-/* S'assure que le contenu principal reste au-dessus de l'aurore globale */
+/* Contenu principal au-dessus de l'aurore globale */
 html body main,
 html body .container,
 html body .page-wrapper,
@@ -3154,16 +3159,16 @@ html body .tafsir-box {
   z-index: 2;
 }
 
-/* === V8 : CARTE VERSET VERRE FUME TRANSLUCIDE === */
-html body #verseStage {
+/* === V9 : CARTE VERSET VERRE FUME TRANSLUCIDE === */
+html[data-ct-night="1"] body #verseStage {
   position: relative !important;
   overflow: hidden !important;
   border-radius: 24px !important;
-  background: linear-gradient(180deg, rgba(8, 12, 22, 0.62) 0%, rgba(6, 9, 16, 0.74) 55%, rgba(4, 6, 12, 0.82) 100%) !important;
-  border: 1px solid rgba(238, 206, 134, 0.28) !important;
-  box-shadow: 0 26px 70px rgba(0, 0, 0, 0.65), 0 0 46px rgba(24, 218, 162, 0.08), inset 0 1px 0 rgba(255, 246, 220, 0.16) !important;
-  backdrop-filter: blur(12px) saturate(130%) !important;
-  -webkit-backdrop-filter: blur(12px) saturate(130%) !important;
+  background: linear-gradient(180deg, rgba(8, 12, 22, 0.56) 0%, rgba(6, 9, 16, 0.70) 55%, rgba(4, 6, 12, 0.78) 100%) !important;
+  border: 1px solid rgba(238, 206, 134, 0.30) !important;
+  box-shadow: 0 26px 70px rgba(0, 0, 0, 0.65), 0 0 46px rgba(24, 218, 162, 0.10), inset 0 1px 0 rgba(255, 246, 220, 0.18) !important;
+  backdrop-filter: blur(12px) saturate(135%) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(135%) !important;
   padding: 22px 20px 26px 20px !important;
 }
 html body #ctStageAurora {
@@ -3182,17 +3187,17 @@ html body #ctStageAurora .ct-st-au {
 html body #ctStageAurora .ct-st-au-1 {
   top: -20% !important;
   left: -18% !important;
-  width: 78% !important;
-  height: 76% !important;
-  background: radial-gradient(60% 42% at 45% 45%, rgba(28, 236, 164, 0.24) 0%, rgba(20, 168, 204, 0.12) 48%, rgba(0, 0, 0, 0) 80%) !important;
+  width: 80% !important;
+  height: 78% !important;
+  background: radial-gradient(60% 40% at 45% 45%, rgba(34, 245, 170, 0.28) 0%, rgba(20, 174, 210, 0.14) 48%, rgba(0, 0, 0, 0) 80%) !important;
   animation: ctRibbonLeft 17s ease-in-out infinite !important;
 }
 html body #ctStageAurora .ct-st-au-2 {
   top: -12% !important;
   right: -18% !important;
-  width: 74% !important;
-  height: 78% !important;
-  background: radial-gradient(58% 42% at 52% 45%, rgba(162, 74, 244, 0.22) 0%, rgba(224, 68, 134, 0.12) 48%, rgba(0, 0, 0, 0) 80%) !important;
+  width: 76% !important;
+  height: 80% !important;
+  background: radial-gradient(58% 40% at 52% 45%, rgba(168, 78, 250, 0.26) 0%, rgba(232, 70, 138, 0.14) 48%, rgba(0, 0, 0, 0) 80%) !important;
   animation: ctRibbonRight 21s ease-in-out infinite !important;
 }
 html body #ctStageAurora .ct-st-au-3 {
@@ -3200,7 +3205,7 @@ html body #ctStageAurora .ct-st-au-3 {
   left: 15% !important;
   width: 70% !important;
   height: 55% !important;
-  background: radial-gradient(60% 50% at 50% 50%, rgba(242, 198, 108, 0.12) 0%, rgba(36, 184, 208, 0.1) 50%, rgba(0, 0, 0, 0) 80%) !important;
+  background: radial-gradient(60% 50% at 50% 50%, rgba(242, 198, 108, 0.14) 0%, rgba(36, 184, 208, 0.12) 50%, rgba(0, 0, 0, 0) 80%) !important;
   animation: ctNebulaPulse 23s ease-in-out infinite !important;
 }
 html body #ctStageStarsCanvas {
@@ -3222,7 +3227,7 @@ html body #verseStage #arabicVerseEl {
   background: transparent !important;
 }
 
-/* === V8 : BARRE DE CONTROLE PREMIUM (VERRE + OR) === */
+/* === V9 : BARRE DE CONTROLE SUPERIEURE === */
 html body #ctTopControls.ct-top-controls {
   display: flex !important;
   align-items: center !important;
@@ -3233,7 +3238,7 @@ html body #ctTopControls.ct-top-controls {
   max-width: 560px !important;
   border-radius: 999px !important;
   background: linear-gradient(180deg, rgba(20, 26, 40, 0.78) 0%, rgba(10, 14, 22, 0.86) 100%) !important;
-  border: 1px solid rgba(238, 206, 134, 0.26) !important;
+  border: 1px solid rgba(238, 206, 134, 0.28) !important;
   box-shadow: 0 12px 34px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 248, 228, 0.14) !important;
   backdrop-filter: blur(14px) !important;
   -webkit-backdrop-filter: blur(14px) !important;
@@ -3247,9 +3252,9 @@ html body #ctTopControls .ct-top-mid {
   border: none !important;
 }
 
-/* Boutons Navigation Précédent / Suivant */
+/* Boutons Navigation Précédent / Suivant (Haut + Bas du Tafsir) */
 html body #ctTopControls .ct-nav-btn,
-html body .stage-blue-nav .btn-blue-nav {
+html body #ctBottomTafsirNav .ct-nav-btn {
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -3270,21 +3275,36 @@ html body .stage-blue-nav .btn-blue-nav {
   transition: all 0.18s ease !important;
 }
 html body #ctTopControls .ct-nav-btn:hover,
-html body .stage-blue-nav .btn-blue-nav:hover {
+html body #ctBottomTafsirNav .ct-nav-btn:hover {
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.08) 100%) !important;
-  border-color: rgba(238, 206, 134, 0.58) !important;
+  border-color: rgba(238, 206, 134, 0.6) !important;
   color: #ffffff !important;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35), 0 0 14px rgba(235, 202, 130, 0.18) !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35), 0 0 14px rgba(235, 202, 130, 0.2) !important;
   transform: translateY(-1px) !important;
 }
 html body #ctTopControls .ct-nav-btn:active,
-html body .stage-blue-nav .btn-blue-nav:active {
+html body #ctBottomTafsirNav .ct-nav-btn:active {
   transform: scale(0.95) !important;
 }
-html body #ctTopControls .ct-nav-ico {
+html body .ct-nav-ico {
   font-size: 1.2rem !important;
   line-height: 1 !important;
   color: #edd08c !important;
+}
+
+/* Barre Précédent / Suivant tout en bas du Tafsir */
+html body #ctBottomTafsirNav {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  margin-top: 20px !important;
+  padding-top: 16px !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+/* Masque l'ancienne barre Précédent / Suivant à l'intérieur de #verseStage */
+html body #verseStage .stage-blue-nav {
+  display: none !important;
 }
 
 /* Bouton Principal Ecouter / Pause : Pilule Or/Ambre */
@@ -3359,7 +3379,7 @@ html body #syncProgressBar {
   border-radius: 999px !important;
 }
 
-/* Mobile (iPhone) : 1 ligne compacte */
+/* Mobile (iPhone) */
 @media (max-width: 560px) {
   html body #verseStage {
     padding: 14px 12px 18px 12px !important;
@@ -3392,7 +3412,7 @@ html body #syncProgressBar {
   }
 }
 
-/* === V8 : FOCALISATION MOT A MOT === */
+/* === V9 : FOCALISATION MOT A MOT === */
 html body #wbwStageContainer {
   row-gap: 16px !important;
   column-gap: 10px !important;
@@ -3409,8 +3429,8 @@ html body #wbwStageContainer .active,
 html body #wbwStageContainer .wbw-active,
 html body #wbwStageContainer .is-active,
 html body #wbwStageContainer .current-word {
-  background: linear-gradient(180deg, rgba(240, 198, 108, 0.24) 0%, rgba(196, 146, 54, 0.14) 100%) !important;
-  box-shadow: 0 0 26px rgba(240, 198, 108, 0.32), inset 0 0 0 1px rgba(248, 218, 148, 0.54) !important;
+  background: linear-gradient(180deg, rgba(240, 198, 108, 0.26) 0%, rgba(196, 146, 54, 0.15) 100%) !important;
+  box-shadow: 0 0 26px rgba(240, 198, 108, 0.34), inset 0 0 0 1px rgba(248, 218, 148, 0.56) !important;
   transform: translateY(-2px) !important;
 }
 html body #wbwStageContainer *,
@@ -3418,22 +3438,14 @@ html body #arabicVerseEl * {
   transition-duration: 0.07s !important;
 }
 
-/* Carte Tafsir & Traduction verre fumé */
-html body .tafsir-box {
-  background: linear-gradient(180deg, rgba(10, 14, 24, 0.68) 0%, rgba(7, 9, 16, 0.8) 100%) !important;
+/* Carte Tafsir verre fumé en Mode Nuit */
+html[data-ct-night="1"] body .tafsir-box {
+  background: linear-gradient(180deg, rgba(10, 14, 24, 0.68) 0%, rgba(7, 9, 16, 0.80) 100%) !important;
   border: 1px solid rgba(235, 202, 130, 0.18) !important;
   border-radius: 18px !important;
   box-shadow: 0 14px 36px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 248, 228, 0.08) !important;
   backdrop-filter: blur(12px) !important;
   -webkit-backdrop-filter: blur(12px) !important;
-}
-
-/* Garde uniquement Précédent et Suivant en bas */
-.stage-blue-nav > div:has(#playSyncBtn) {
-  display: none !important;
-}
-html body .stage-blue-nav {
-  margin-top: 16px !important;
 }
 
 /* Tafsir toujours ouvert + bouton Masquer retiré */
