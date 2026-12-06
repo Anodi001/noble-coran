@@ -3110,7 +3110,7 @@ html body #ctTopControls {
   z-index: 2;
 }
 
-/* ETAPE 3 : Transparence des conteneurs parents pour ne plus couper l'aurore au centre */
+/* Transparence des conteneurs parents en Mode normal */
 html[data-ct-aurora="1"] body main,
 html[data-ct-aurora="1"] body .container,
 html[data-ct-aurora="1"] body .page-wrapper,
@@ -3121,7 +3121,7 @@ html[data-ct-aurora="1"] body .main-card {
   box-shadow: none !important;
 }
 
-/* En-tete & panneau outils en verre fume leger + lisere or subtil (raccord maquette) */
+/* En-tete & panneau outils en verre fume leger + lisere or subtil */
 html[data-ct-aurora="1"] body .surah-header-card,
 html[data-ct-aurora="1"] body .verse-header-card,
 html[data-ct-aurora="1"] body .controls-panel,
@@ -3131,6 +3131,37 @@ html[data-ct-aurora="1"] body .toolbar-card {
   border: 1px solid rgba(235, 202, 130, 0.22) !important;
   backdrop-filter: blur(12px) saturate(125%) !important;
   -webkit-backdrop-filter: blur(12px) saturate(125%) !important;
+}
+
+/* === V18 : FIX MODE PLEIN ECRAN (ZERO FLOU SUR L AURORE + ZERO LIGNE EN HAUT) === */
+html[data-ct-fs="1"] body #verseStage,
+html[data-ct-fs="1"] body .fullscreen-overlay,
+html[data-ct-fs="1"] body .fullscreen-mode,
+html[data-ct-fs="1"] body [class*="fullscreen" i],
+html[data-ct-fs="1"] body [id*="fullscreen" i],
+:fullscreen #verseStage,
+:-webkit-full-screen #verseStage {
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+html[data-ct-fs="1"] body [data-ct-fs-topbar="1"] {
+  background: linear-gradient(180deg, rgba(4, 6, 12, 0.62) 0%, rgba(4, 6, 12, 0) 100%) !important;
+  border: none !important;
+  border-bottom: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+html[data-ct-fs="1"] body [data-ct-fs-bg="1"] {
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: none !important;
+  box-shadow: none !important;
 }
 
 /* Suppression totale de la barre de progression en haut du verset */
@@ -3155,7 +3186,7 @@ html body [data-ct-killbar="1"] {
 }
 
 /* Carte verset : verre fume translucide + fin lisere or */
-html[data-ct-aurora="1"] body #verseStage {
+html[data-ct-aurora="1"]:not([data-ct-fs="1"]) body #verseStage {
   position: relative !important;
   overflow: hidden !important;
   border-radius: 22px !important;
@@ -3221,7 +3252,7 @@ html body #ctTopControls #ctTopNext {
   justify-self: end !important;
 }
 
-/* Boutons Navigation Précédent / Suivant : bordures transparentes, verre doux */
+/* Boutons Navigation Précédent / Suivant */
 html body #ctTopControls .ct-nav-btn,
 html body #ctBottomTafsirNav .ct-nav-btn {
   display: inline-flex !important;
@@ -3282,7 +3313,7 @@ html body #verseStage .stage-blue-nav {
   display: none !important;
 }
 
-/* Bouton Principal Ecouter / Pause : pilule or/ambre sans bordure dure */
+/* Bouton Principal Ecouter / Pause */
 html body #ctTopControls #ctTopPlay.ct-play-btn {
   display: inline-flex !important;
   align-items: center !important;
@@ -3319,7 +3350,7 @@ html body #ctTopControls #ctTopPlay.ct-play-btn:active {
   transform: scale(0.96) !important;
 }
 
-/* Bouton Rejouer : cercle verre sans bordure dure */
+/* Bouton Rejouer */
 html body #ctTopControls #ctTopReplay.ct-replay-btn {
   display: inline-flex !important;
   align-items: center !important;
