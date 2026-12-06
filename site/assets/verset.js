@@ -7846,8 +7846,8 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
 
 /* CT_UX_SYNC_PATCH_V1 */
 (function () {
-  if (window.__ctUxSyncV12) return;
-  window.__ctUxSyncV12 = true;
+  if (window.__ctUxSyncV13) return;
+  window.__ctUxSyncV13 = true;
 
   var oldMorning = document.getElementById('ctMorningBodies');
   if (oldMorning) oldMorning.remove();
@@ -7866,7 +7866,7 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
 
   function normalizeAr(s) {
     return (s || '')
-      .replace(/[ؐ-ًؚ-ٰٟۖ-ۭـ]/g, '')
+      .replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g, '')
       .replace(/[آأإٱ]/g, 'ا')
       .trim();
   }
@@ -7889,7 +7889,9 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
     if (oldDiv) oldDiv.remove();
     var oldStageAu = document.getElementById('ctStageAurora');
     if (oldStageAu) oldStageAu.remove();
-    if (document.getElementById('ctAuroraCanvas') || !document.body) return;
+    var oldCanvas = document.getElementById('ctAuroraCanvas');
+    if (oldCanvas) oldCanvas.remove();
+    if (!document.body) return;
 
     var canvas = document.createElement('canvas');
     canvas.id = 'ctAuroraCanvas';
@@ -7899,86 +7901,112 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
     var ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    // Basse résolution interne étirée par le GPU = voiles ultra doux & 0 lag iPhone
-    var W = 360;
-    var H = 200;
+    // Basse résolution + blur CSS léger = voiles fluides sans aucun trait vertical
+    var W = 280;
+    var H = 160;
     canvas.width = W;
     canvas.height = H;
 
     var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var curtains = [
-      // Rideau 1 : grand arc émeraude -> cyan -> indigo (gauche vers centre)
+    var ribbons = [
+      // Voile 1 : arc émeraude -> turquoise (gauche vers centre)
       {
-        baseY: 0.44, amp1: 0.11, amp2: 0.05, f1: 0.014, f2: 0.029, s1: 0.45, s2: -0.7,
-        height: 0.48, startX: 0.0, endX: 0.78,
-        cBot: [34, 255, 178], cMid: [16, 198, 212], cTop: [88, 72, 220], alpha: 0.22
+        startX: -0.08, endX: 0.72, baseY: 0.34, slopeY: 0.14,
+        amp1: 0.09, amp2: 0.045, f1: 3.1, f2: 6.2, s1: 0.36, s2: -0.52,
+        rx: 46, ry: 34, c1: [30, 248, 174], c2: [18, 186, 212], alpha: 0.19
       },
-      // Rideau 2 : voile améthyste -> magenta -> cyan (centre vers droite)
+      // Voile 2 : nébuleuse améthyste -> magenta -> rubis (centre vers droite)
       {
-        baseY: 0.48, amp1: 0.12, amp2: 0.06, f1: 0.012, f2: 0.025, s1: -0.38, s2: 0.62,
-        height: 0.50, startX: 0.22, endX: 1.0,
-        cBot: [162, 82, 255], cMid: [226, 62, 152], cTop: [54, 154, 224], alpha: 0.20
+        startX: 0.28, endX: 1.08, baseY: 0.42, slopeY: -0.10,
+        amp1: 0.10, amp2: 0.05, f1: 2.8, f2: 5.5, s1: -0.32, s2: 0.48,
+        rx: 50, ry: 38, c1: [164, 78, 252], c2: [226, 62, 146], alpha: 0.18
       },
-      // Rideau 3 : ruban supérieur turquoise lumineux fin
+      // Voile 3 : ruban supérieur cyan lumineux
       {
-        baseY: 0.30, amp1: 0.07, amp2: 0.04, f1: 0.018, f2: 0.036, s1: 0.58, s2: 0.34,
-        height: 0.34, startX: 0.05, endX: 0.95,
-        cBot: [94, 255, 214], cMid: [42, 210, 232], cTop: [148, 76, 238], alpha: 0.15
+        startX: 0.02, endX: 0.96, baseY: 0.22, slopeY: 0.04,
+        amp1: 0.06, amp2: 0.03, f1: 3.8, f2: 7.4, s1: 0.44, s2: 0.26,
+        rx: 42, ry: 22, c1: [94, 255, 222], c2: [62, 162, 244], alpha: 0.13
       }
     ];
 
     var lastFrame = 0;
-    var t = 1.8;
+    var t = 1.4;
 
     function drawAurora(now) {
       requestAnimationFrame(drawAurora);
       if (document.hidden || document.documentElement.getAttribute('data-ct-aurora') === '0') return;
-      if (now - lastFrame < 42) return; // ~24 FPS soyeux
+      if (now - lastFrame < 42) return;
       lastFrame = now;
-      if (!reducedMotion) t += 0.014;
+      if (!reducedMotion) t += 0.012;
 
       ctx.globalCompositeOperation = 'source-over';
       ctx.clearRect(0, 0, W, H);
       ctx.globalCompositeOperation = 'lighter';
 
-      var strips = 46;
-      var stripW = (W / strips) + 2.5;
+      var nodes = 16;
+      for (var r = 0; r < ribbons.length; r++) {
+        var rb = ribbons[r];
+        for (var i = 0; i <= nodes; i++) {
+          var u = i / nodes;
+          var edge = Math.sin(u * Math.PI);
+          if (edge <= 0.04) continue;
 
-      for (var c = 0; c < curtains.length; c++) {
-        var cur = curtains[c];
-        for (var i = 0; i <= strips; i++) {
-          var nx = i / strips;
-          if (nx < cur.startX || nx > cur.endX) continue;
-
-          // Enveloppe douce sur les bords du rideau
-          var localN = (nx - cur.startX) / (cur.endX - cur.startX);
-          var edgeFade = Math.sin(localN * Math.PI);
-          if (edgeFade <= 0.02) continue;
+          var nx = rb.startX + (rb.endX - rb.startX) * u;
+          var wave = Math.sin(u * rb.f1 + t * rb.s1) * rb.amp1 +
+                     Math.sin(u * rb.f2 + t * rb.s2) * rb.amp2;
+          var ny = rb.baseY + rb.slopeY * u + wave;
 
           var x = nx * W;
-          var wave = Math.sin(x * cur.f1 + t * cur.s1) * cur.amp1 +
-                     Math.sin(x * cur.f2 + t * cur.s2) * cur.amp2;
-          var rayShimmer = 0.58 + 0.42 * Math.sin(x * 0.075 - t * (cur.s1 * 1.9) + c * 2.1);
+          var y = ny * H;
+          var pulse = 0.72 + 0.28 * Math.sin(u * 5.0 - t * 1.1 + r * 2.0);
+          var a = rb.alpha * edge * pulse;
+          var rad = rb.rx * (0.85 + 0.25 * edge);
 
-          var botY = (cur.baseY + wave) * H;
-          var topY = botY - (cur.height * H * (0.72 + 0.28 * rayShimmer));
-          var a = cur.alpha * edgeFade * rayShimmer;
-
-          var grad = ctx.createLinearGradient(x, botY, x, topY);
-          grad.addColorStop(0, 'rgba(' + cur.cBot[0] + ',' + cur.cBot[1] + ',' + cur.cBot[2] + ',0)');
-          grad.addColorStop(0.16, 'rgba(' + cur.cBot[0] + ',' + cur.cBot[1] + ',' + cur.cBot[2] + ',' + a.toFixed(3) + ')');
-          grad.addColorStop(0.52, 'rgba(' + cur.cMid[0] + ',' + cur.cMid[1] + ',' + cur.cMid[2] + ',' + (a * 0.62).toFixed(3) + ')');
-          grad.addColorStop(0.84, 'rgba(' + cur.cTop[0] + ',' + cur.cTop[1] + ',' + cur.cTop[2] + ',' + (a * 0.22).toFixed(3) + ')');
-          grad.addColorStop(1, 'rgba(' + cur.cTop[0] + ',' + cur.cTop[1] + ',' + cur.cTop[2] + ',0)');
-
+          ctx.save();
+          ctx.translate(x, y);
+          ctx.scale(1.15, rb.ry / rb.rx);
+          var grad = ctx.createRadialGradient(0, 0, 0, 0, 0, rad);
+          grad.addColorStop(0, 'rgba(' + rb.c1[0] + ',' + rb.c1[1] + ',' + rb.c1[2] + ',' + a.toFixed(3) + ')');
+          grad.addColorStop(0.45, 'rgba(' + rb.c2[0] + ',' + rb.c2[1] + ',' + rb.c2[2] + ',' + (a * 0.55).toFixed(3) + ')');
+          grad.addColorStop(1, 'rgba(' + rb.c2[0] + ',' + rb.c2[1] + ',' + rb.c2[2] + ',0)');
           ctx.fillStyle = grad;
-          ctx.fillRect(x - stripW * 0.5, topY, stripW, botY - topY);
+          ctx.beginPath();
+          ctx.arc(0, 0, rad, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
         }
       }
     }
     requestAnimationFrame(drawAurora);
   }
 
+
+  // Supprime la fine barre de progression en haut de #verseStage quel que soit son nom
+  function killVerseProgressBar() {
+    var stage = document.getElementById('verseStage');
+    if (!stage) return;
+    var stageRect = stage.getBoundingClientRect();
+    var els = stage.querySelectorAll('div, span');
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      if (el.getAttribute('data-ct-killbar') === '1') continue;
+      if (el.id && /^ctTop|^ctBot|^wbw|^arabicVerse|^verseStage/.test(el.id)) continue;
+      var idCls = ((el.id || '') + ' ' + (typeof el.className === 'string' ? el.className : '')).toLowerCase();
+      if (/progress|seek|bar-fill|timeline/.test(idCls)) {
+        el.setAttribute('data-ct-killbar', '1');
+        el.style.setProperty('display', 'none', 'important');
+        continue;
+      }
+      // Détecte aussi toute ligne vide très fine collée tout en haut de #verseStage
+      if (el.children.length <= 1 && !(el.textContent || '').trim()) {
+        var r = el.getBoundingClientRect();
+        if (r.height > 0 && r.height <= 8 && Math.abs(r.top - stageRect.top) <= 6) {
+          el.setAttribute('data-ct-killbar', '1');
+          el.style.setProperty('display', 'none', 'important');
+        }
+      }
+    }
+  }
 
   function createStarfield(canvas, container, isGlobal) {
     var ctx = canvas.getContext('2d');
@@ -7991,8 +8019,8 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
     function buildStars() {
       var area = w * h;
       var count = isGlobal
-        ? Math.max(85, Math.min(185, Math.floor(area / 8500)))
-        : Math.max(50, Math.min(115, Math.floor(area / 3600)));
+        ? Math.max(85, Math.min(180, Math.floor(area / 8500)))
+        : Math.max(50, Math.min(110, Math.floor(area / 3600)));
       stars = [];
       for (var i = 0; i < count; i++) {
         var tier = Math.random();
@@ -8140,7 +8168,7 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
     var playOrig = document.getElementById('playSyncBtn');
     var replayOrig = document.getElementById('replaySyncBtn');
     var audio = document.getElementById('ayahAudio');
-    if (!stage || !prevOrig || !nextOrig || !playOrig || !replayOrig) return;
+    if (!stage || !stage.parentNode || !prevOrig || !nextOrig || !playOrig || !replayOrig) return;
 
     var existingTop = document.getElementById('ctTopControls');
     if (existingTop) existingTop.remove();
@@ -8179,9 +8207,8 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
     bar.appendChild(mid);
     bar.appendChild(nextTop);
 
-    var starsCanvas = document.getElementById('ctStageStarsCanvas');
-    if (starsCanvas && starsCanvas.nextSibling) stage.insertBefore(bar, starsCanvas.nextSibling);
-    else stage.insertBefore(bar, stage.firstChild);
+    // Place la barre EN HAUT, HORS de #verseStage (juste avant la carte du verset)
+    stage.parentNode.insertBefore(bar, stage);
 
     var existingBot = document.getElementById('ctBottomTafsirNav');
     if (existingBot) existingBot.remove();
@@ -8273,7 +8300,7 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
       if (el.children && el.children.length > 2) continue;
       var raw = (el.textContent || '').trim();
       if (!raw || raw.length > 24) continue;
-      var cleaned = raw.replace(/[^a-zA-ZÀ-ÿ؀-ۿЀ-ӿ]/g, '');
+      var cleaned = raw.replace(/[^a-zA-ZÀ-ÿ\u0600-\u06FF\u0400-\u04FF]/g, '');
       if (/^(masquer|afficher|hide|show|إخفاء|إظهار|ocultar|mostrar|ausblenden|nascondi|sembunyikan|скрыть)$/i.test(cleaned)) {
         el.setAttribute('data-ct-hidden', '1');
         el.style.setProperty('display', 'none', 'important');
@@ -8293,7 +8320,7 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
       if (norm.indexOf('الا') !== -1 && /Attention/i.test(c.textContent || '')) {
         var leaves = c.querySelectorAll('*');
         for (var j = 0; j < leaves.length; j++) {
-          if (leaves[j].children.length === 0 && /^Attentions*!?$/i.test((leaves[j].textContent || '').trim())) {
+          if (leaves[j].children.length === 0 && /^Attention\s*!?$/i.test((leaves[j].textContent || '').trim())) {
             leaves[j].textContent = 'Certes';
           }
         }
@@ -8333,6 +8360,7 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
     initProceduralAurora();
     initAllStars();
     initNavigationControls();
+    killVerseProgressBar();
     removeTafsirHideBtn();
     fixAlaWordGloss();
     initSync60Fps();
@@ -8345,6 +8373,7 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
       timer = setTimeout(function () {
         timer = null;
         syncAuroraThemeFlag();
+        killVerseProgressBar();
         removeTafsirHideBtn();
         fixAlaWordGloss();
       }, 80);
@@ -8357,7 +8386,8 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
     boot();
   }
   setTimeout(syncAuroraThemeFlag, 250);
-  setTimeout(removeTafsirHideBtn, 350);
+  setTimeout(killVerseProgressBar, 350);
+  setTimeout(removeTafsirHideBtn, 400);
   setTimeout(fixAlaWordGloss, 600);
 })();
 /* END_CT_UX_SYNC_PATCH_V1 */

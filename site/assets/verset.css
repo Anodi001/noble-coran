@@ -3080,14 +3080,16 @@ html[data-ct-aurora="0"] #ctStageStarsCanvas {
 }
 html body #ctAuroraCanvas {
   position: fixed !important;
-  inset: 0 !important;
-  width: 100vw !important;
-  height: 100vh !important;
+  inset: -4% !important;
+  width: 108vw !important;
+  height: 108vh !important;
   pointer-events: none !important;
   z-index: 1 !important;
   mix-blend-mode: screen !important;
+  filter: blur(18px) saturate(128%) !important;
   opacity: 0.92 !important;
   display: block !important;
+  will-change: opacity !important;
 }
 
 
@@ -3105,37 +3107,44 @@ html body main,
 html body .container,
 html body .page-wrapper,
 html body #verseStage,
-html body .tafsir-box {
+html body .tafsir-box,
+html body #ctTopControls {
   position: relative;
   z-index: 2;
 }
 
-/* Suppression complète de toute barre/ligne de progression audio */
+/* Suppression totale de la barre de progression en haut du verset */
 html body #syncProgressBar,
+html body #verseStage [id*="progress" i],
+html body #verseStage [class*="progress" i],
+html body #verseStage [id*="seek" i],
+html body #verseStage [class*="seek" i],
 html body .sync-progress-wrap,
 html body .progress-bar-container,
 html body .verse-progress-track,
 html body #verseStage::before,
-html body #verseStage::after {
+html body #verseStage::after,
+html body [data-ct-killbar="1"] {
   display: none !important;
   content: none !important;
   opacity: 0 !important;
   height: 0 !important;
+  width: 0 !important;
   visibility: hidden !important;
   pointer-events: none !important;
 }
 
-/* Carte verset : verre fumé propre (laisse passer l'aurore fluide derrière) */
+/* Carte verset : 100% épurée, verre fumé translucide en Mode normal */
 html[data-ct-aurora="1"] body #verseStage {
   position: relative !important;
   overflow: hidden !important;
   border-radius: 22px !important;
-  background: linear-gradient(180deg, rgba(8, 12, 22, 0.54) 0%, rgba(6, 9, 16, 0.68) 60%, rgba(4, 6, 12, 0.78) 100%) !important;
+  background: linear-gradient(180deg, rgba(8, 12, 22, 0.52) 0%, rgba(6, 9, 16, 0.66) 60%, rgba(4, 6, 12, 0.76) 100%) !important;
   border: 1px solid rgba(255, 255, 255, 0.12) !important;
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
   backdrop-filter: blur(10px) saturate(125%) !important;
   -webkit-backdrop-filter: blur(10px) saturate(125%) !important;
-  padding: 22px 20px 26px 20px !important;
+  padding: 24px 20px 26px 20px !important;
 }
 html body #ctStageStarsCanvas {
   position: absolute !important;
@@ -3156,32 +3165,34 @@ html body #verseStage #arabicVerseEl {
   background: transparent !important;
 }
 
-/* Barre supérieure : design minimaliste verre & or satiné */
+/* === BARRE DE CONTROLE PLACEE AU-DESSUS (HORS DE #verseStage) === */
 html body #ctTopControls.ct-top-controls {
   display: flex !important;
   align-items: center !important;
   justify-content: space-between !important;
   gap: 8px !important;
-  margin: 0 auto 20px auto !important;
-  padding: 5px 6px !important;
-  max-width: 520px !important;
-  border-radius: 999px !important;
+  margin: 12px auto 14px auto !important;
+  padding: 6px 8px !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  border-radius: 16px !important;
   background: rgba(12, 16, 26, 0.72) !important;
-  border: 1px solid rgba(255, 255, 255, 0.12) !important;
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
-  backdrop-filter: blur(14px) !important;
-  -webkit-backdrop-filter: blur(14px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.11) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.07) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
 }
 html body #ctTopControls .ct-top-mid {
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
-  gap: 6px !important;
+  gap: 7px !important;
   background: transparent !important;
   border: none !important;
 }
 
-/* Boutons Navigation Précédent / Suivant (Haut + Bas du Tafsir) */
+/* Boutons Navigation Précédent / Suivant (Barre haute + Bas du Tafsir) */
 html body #ctTopControls .ct-nav-btn,
 html body #ctBottomTafsirNav .ct-nav-btn {
   display: inline-flex !important;
@@ -3232,14 +3243,14 @@ html body #verseStage .stage-blue-nav {
   display: none !important;
 }
 
-/* Bouton Principal Ecouter / Pause : Or satiné élégant */
+/* Bouton Principal Ecouter / Pause */
 html body #ctTopControls #ctTopPlay.ct-play-btn {
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
   gap: 7px !important;
   height: 36px !important;
-  padding: 0 20px !important;
+  padding: 0 22px !important;
   border-radius: 999px !important;
   border: 1px solid rgba(244, 214, 146, 0.72) !important;
   background: linear-gradient(180deg, rgba(232, 192, 108, 0.92) 0%, rgba(186, 138, 52, 0.92) 100%) !important;
@@ -3268,7 +3279,7 @@ html body #ctTopControls #ctTopPlay.ct-play-btn:active {
   transform: scale(0.95) !important;
 }
 
-/* Bouton Rejouer : cercle fin */
+/* Bouton Rejouer */
 html body #ctTopControls #ctTopReplay.ct-replay-btn {
   display: inline-flex !important;
   align-items: center !important;
@@ -3293,16 +3304,17 @@ html body #ctTopControls #ctTopReplay.ct-replay-btn:active {
   transform: rotate(-60deg) scale(0.92) !important;
 }
 
-/* Mobile (iPhone) : 1 ligne compacte */
+/* Mobile (iPhone) */
 @media (max-width: 560px) {
   html body #verseStage {
-    padding: 14px 12px 18px 12px !important;
+    padding: 16px 12px 18px 12px !important;
     border-radius: 18px !important;
   }
   html body #ctTopControls.ct-top-controls {
-    padding: 5px !important;
+    padding: 5px 6px !important;
     gap: 6px !important;
-    margin-bottom: 14px !important;
+    margin: 10px auto 12px auto !important;
+    border-radius: 14px !important;
   }
   html body #ctTopControls .ct-nav-btn {
     width: 38px !important;
