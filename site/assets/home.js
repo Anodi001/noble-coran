@@ -820,8 +820,8 @@ const sourates = [{"id":1,"nom":"Al-Fatihah","nomFr":"L'ouverture","nomEn":"The 
 
 /* CT_HOME_AURORA_V1 */
 (function () {
-  if (window.__ctHomeAuroraV13) return;
-  window.__ctHomeAuroraV13 = true;
+  if (window.__ctHomeAuroraV14) return;
+  window.__ctHomeAuroraV14 = true;
 
 
   function syncAuroraThemeFlag() {
@@ -853,81 +853,132 @@ const sourates = [{"id":1,"nom":"Al-Fatihah","nomFr":"L'ouverture","nomEn":"The 
     var ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    // Basse résolution + blur CSS léger = voiles fluides sans aucun trait vertical
-    var W = 280;
-    var H = 160;
+    // Résolution nette + léger flou GPU = rubans précis sans effet nuage/code-barres
+    var W = 420;
+    var H = 236;
     canvas.width = W;
     canvas.height = H;
 
     var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var ribbons = [
-      // Voile 1 : arc émeraude -> turquoise (gauche vers centre)
-      {
-        startX: -0.08, endX: 0.72, baseY: 0.34, slopeY: 0.14,
-        amp1: 0.09, amp2: 0.045, f1: 3.1, f2: 6.2, s1: 0.36, s2: -0.52,
-        rx: 46, ry: 34, c1: [30, 248, 174], c2: [18, 186, 212], alpha: 0.19
-      },
-      // Voile 2 : nébuleuse améthyste -> magenta -> rubis (centre vers droite)
-      {
-        startX: 0.28, endX: 1.08, baseY: 0.42, slopeY: -0.10,
-        amp1: 0.10, amp2: 0.05, f1: 2.8, f2: 5.5, s1: -0.32, s2: 0.48,
-        rx: 50, ry: 38, c1: [164, 78, 252], c2: [226, 62, 146], alpha: 0.18
-      },
-      // Voile 3 : ruban supérieur cyan lumineux
-      {
-        startX: 0.02, endX: 0.96, baseY: 0.22, slopeY: 0.04,
-        amp1: 0.06, amp2: 0.03, f1: 3.8, f2: 7.4, s1: 0.44, s2: 0.26,
-        rx: 42, ry: 22, c1: [94, 255, 222], c2: [62, 162, 244], alpha: 0.13
+
+    function drawRibbonStroke(pts, lineW, colorStops, alpha) {
+      if (pts.length < 2) return;
+      var grad = ctx.createLinearGradient(pts[0].x, pts[0].y, pts[pts.length - 1].x, pts[pts.length - 1].y);
+      for (var s = 0; s < colorStops.length; s++) {
+        grad.addColorStop(colorStops[s][0], 'rgba(' + colorStops[s][1] + ',' + (colorStops[s][2] * alpha).toFixed(3) + ')');
       }
-    ];
+      ctx.save();
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.strokeStyle = grad;
+      ctx.lineWidth = lineW;
+      ctx.beginPath();
+      ctx.moveTo(pts[0].x, pts[0].y);
+      for (var i = 1; i < pts.length - 1; i++) {
+        var xc = (pts[i].x + pts[i + 1].x) * 0.5;
+        var yc = (pts[i].y + pts[i + 1].y) * 0.5;
+        ctx.quadraticCurveTo(pts[i].x, pts[i].y, xc, yc);
+      }
+      ctx.lineTo(pts[pts.length - 1].x, pts[pts.length - 1].y);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function sampleCurve(startX, endX, baseY, slopeY, amp1, amp2, f1, f2, s1, s2, t, steps) {
+      var pts = [];
+      for (var i = 0; i <= steps; i++) {
+        var u = i / steps;
+        var x = (startX + (endX - startX) * u) * W;
+        var wave = Math.sin(u * f1 + t * s1) * amp1 + Math.sin(u * f2 + t * s2) * amp2;
+        var y = (baseY + slopeY * u + wave) * H;
+        pts.push({ x: x, y: y });
+      }
+      return pts;
+    }
+
+    function drawNebulaBlob(cx, cy, rx, ry, rot, cCore, cEdge, alpha) {
+      ctx.save();
+      ctx.translate(cx * W, cy * H);
+      ctx.rotate(rot);
+      ctx.scale(1, ry / rx);
+      var grad = ctx.createRadialGradient(0, 0, 0, 0, 0, rx * W);
+      grad.addColorStop(0, 'rgba(' + cCore + ',' + alpha.toFixed(3) + ')');
+      grad.addColorStop(0.45, 'rgba(' + cEdge + ',' + (alpha * 0.48).toFixed(3) + ')');
+      grad.addColorStop(1, 'rgba(' + cEdge + ',0)');
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(0, 0, rx * W, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
 
     var lastFrame = 0;
-    var t = 1.4;
+    var t = 1.6;
 
     function drawAurora(now) {
       requestAnimationFrame(drawAurora);
       if (document.hidden || document.documentElement.getAttribute('data-ct-aurora') === '0') return;
       if (now - lastFrame < 42) return;
       lastFrame = now;
-      if (!reducedMotion) t += 0.012;
+      if (!reducedMotion) t += 0.011;
 
       ctx.globalCompositeOperation = 'source-over';
       ctx.clearRect(0, 0, W, H);
       ctx.globalCompositeOperation = 'lighter';
 
-      var nodes = 16;
-      for (var r = 0; r < ribbons.length; r++) {
-        var rb = ribbons[r];
-        for (var i = 0; i <= nodes; i++) {
-          var u = i / nodes;
-          var edge = Math.sin(u * Math.PI);
-          if (edge <= 0.04) continue;
+      // 1. Nébuleuse de fond droite (violet profond + magenta + rubis subtil)
+      var driftR = Math.sin(t * 0.35) * 0.025;
+      drawNebulaBlob(0.82 + driftR, 0.34, 0.24, 0.16, 0.35, '142,64,238', '92,28,158', 0.34);
+      drawNebulaBlob(0.78 - driftR, 0.56, 0.20, 0.13, -0.25, '218,52,118', '132,26,96', 0.28);
+      drawNebulaBlob(0.18 + driftR, 0.44, 0.22, 0.13, -0.22, '18,176,148', '12,92,138', 0.24);
 
-          var nx = rb.startX + (rb.endX - rb.startX) * u;
-          var wave = Math.sin(u * rb.f1 + t * rb.s1) * rb.amp1 +
-                     Math.sin(u * rb.f2 + t * rb.s2) * rb.amp2;
-          var ny = rb.baseY + rb.slopeY * u + wave;
+      // 2. Ruban principal GAUCHE : Aurore Émeraude -> Menthe -> Turquoise (2 couches : halo + cœur net)
+      var leftPts = sampleCurve(-0.06, 0.46, 0.30, 0.26, 0.085, 0.035, 3.6, 7.2, 0.42, -0.62, t, 14);
+      drawRibbonStroke(leftPts, 34, [
+        [0, '24,238,156', 0.0],
+        [0.25, '36,248,172', 0.34],
+        [0.65, '20,204,218', 0.28],
+        [1, '28,136,210', 0.0]
+      ], 1.0);
+      drawRibbonStroke(leftPts, 11, [
+        [0, '120,255,204', 0.0],
+        [0.32, '94,255,196', 0.52],
+        [0.72, '58,236,232', 0.38],
+        [1, '42,190,235', 0.0]
+      ], 1.0);
 
-          var x = nx * W;
-          var y = ny * H;
-          var pulse = 0.72 + 0.28 * Math.sin(u * 5.0 - t * 1.1 + r * 2.0);
-          var a = rb.alpha * edge * pulse;
-          var rad = rb.rx * (0.85 + 0.25 * edge);
+      // 3. Ruban secondaire GAUCHE HAUT : voile cyan fin
+      var leftTopPts = sampleCurve(0.02, 0.42, 0.14, 0.14, 0.055, 0.025, 4.1, 8.0, -0.34, 0.52, t + 1.2, 12);
+      drawRibbonStroke(leftTopPts, 20, [
+        [0, '26,216,228', 0.0],
+        [0.4, '54,236,220', 0.24],
+        [0.8, '104,154,248', 0.16],
+        [1, '126,86,238', 0.0]
+      ], 1.0);
 
-          ctx.save();
-          ctx.translate(x, y);
-          ctx.scale(1.15, rb.ry / rb.rx);
-          var grad = ctx.createRadialGradient(0, 0, 0, 0, 0, rad);
-          grad.addColorStop(0, 'rgba(' + rb.c1[0] + ',' + rb.c1[1] + ',' + rb.c1[2] + ',' + a.toFixed(3) + ')');
-          grad.addColorStop(0.45, 'rgba(' + rb.c2[0] + ',' + rb.c2[1] + ',' + rb.c2[2] + ',' + (a * 0.55).toFixed(3) + ')');
-          grad.addColorStop(1, 'rgba(' + rb.c2[0] + ',' + rb.c2[1] + ',' + rb.c2[2] + ',0)');
-          ctx.fillStyle = grad;
-          ctx.beginPath();
-          ctx.arc(0, 0, rad, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.restore();
-        }
-      }
+      // 4. Arc lumineux DROIT : Cyan -> Améthyste -> Magenta (comme la maquette)
+      var rightPts = sampleCurve(0.56, 1.06, 0.46, -0.22, 0.08, 0.035, 3.4, 6.8, -0.38, 0.56, t + 0.7, 14);
+      drawRibbonStroke(rightPts, 32, [
+        [0, '166,78,248', 0.0],
+        [0.35, '54,224,238', 0.32],
+        [0.72, '158,92,252', 0.26],
+        [1, '218,62,148', 0.0]
+      ], 1.0);
+      drawRibbonStroke(rightPts, 10, [
+        [0, '132,248,255', 0.0],
+        [0.42, '118,246,242', 0.46],
+        [0.78, '196,132,255', 0.30],
+        [1, '242,96,164', 0.0]
+      ], 1.0);
+
+      // 5. Filament bas droit rose/rubis discret
+      var rightLowPts = sampleCurve(0.60, 1.02, 0.64, -0.06, 0.05, 0.025, 3.8, 7.0, 0.32, -0.45, t + 2.1, 10);
+      drawRibbonStroke(rightLowPts, 18, [
+        [0, '232,68,128', 0.0],
+        [0.45, '236,84,136', 0.22],
+        [0.85, '166,64,222', 0.16],
+        [1, '124,42,186', 0.0]
+      ], 1.0);
     }
     requestAnimationFrame(drawAurora);
   }

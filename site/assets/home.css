@@ -2504,14 +2504,14 @@ html[data-ct-aurora="0"] #ctStageStarsCanvas {
 }
 html body #ctAuroraCanvas {
   position: fixed !important;
-  inset: -4% !important;
-  width: 108vw !important;
-  height: 108vh !important;
+  inset: -2% !important;
+  width: 104vw !important;
+  height: 104vh !important;
   pointer-events: none !important;
   z-index: 1 !important;
   mix-blend-mode: screen !important;
-  filter: blur(18px) saturate(128%) !important;
-  opacity: 0.92 !important;
+  filter: blur(5px) contrast(116%) saturate(126%) !important;
+  opacity: 0.96 !important;
   display: block !important;
   will-change: opacity !important;
 }

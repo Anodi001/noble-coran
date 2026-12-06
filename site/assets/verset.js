@@ -7846,8 +7846,8 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
 
 /* CT_UX_SYNC_PATCH_V1 */
 (function () {
-  if (window.__ctUxSyncV13) return;
-  window.__ctUxSyncV13 = true;
+  if (window.__ctUxSyncV14) return;
+  window.__ctUxSyncV14 = true;
 
   var oldMorning = document.getElementById('ctMorningBodies');
   if (oldMorning) oldMorning.remove();
@@ -7901,87 +7901,137 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
     var ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    // Basse résolution + blur CSS léger = voiles fluides sans aucun trait vertical
-    var W = 280;
-    var H = 160;
+    // Résolution nette + léger flou GPU = rubans précis sans effet nuage/code-barres
+    var W = 420;
+    var H = 236;
     canvas.width = W;
     canvas.height = H;
 
     var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var ribbons = [
-      // Voile 1 : arc émeraude -> turquoise (gauche vers centre)
-      {
-        startX: -0.08, endX: 0.72, baseY: 0.34, slopeY: 0.14,
-        amp1: 0.09, amp2: 0.045, f1: 3.1, f2: 6.2, s1: 0.36, s2: -0.52,
-        rx: 46, ry: 34, c1: [30, 248, 174], c2: [18, 186, 212], alpha: 0.19
-      },
-      // Voile 2 : nébuleuse améthyste -> magenta -> rubis (centre vers droite)
-      {
-        startX: 0.28, endX: 1.08, baseY: 0.42, slopeY: -0.10,
-        amp1: 0.10, amp2: 0.05, f1: 2.8, f2: 5.5, s1: -0.32, s2: 0.48,
-        rx: 50, ry: 38, c1: [164, 78, 252], c2: [226, 62, 146], alpha: 0.18
-      },
-      // Voile 3 : ruban supérieur cyan lumineux
-      {
-        startX: 0.02, endX: 0.96, baseY: 0.22, slopeY: 0.04,
-        amp1: 0.06, amp2: 0.03, f1: 3.8, f2: 7.4, s1: 0.44, s2: 0.26,
-        rx: 42, ry: 22, c1: [94, 255, 222], c2: [62, 162, 244], alpha: 0.13
+
+    function drawRibbonStroke(pts, lineW, colorStops, alpha) {
+      if (pts.length < 2) return;
+      var grad = ctx.createLinearGradient(pts[0].x, pts[0].y, pts[pts.length - 1].x, pts[pts.length - 1].y);
+      for (var s = 0; s < colorStops.length; s++) {
+        grad.addColorStop(colorStops[s][0], 'rgba(' + colorStops[s][1] + ',' + (colorStops[s][2] * alpha).toFixed(3) + ')');
       }
-    ];
+      ctx.save();
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.strokeStyle = grad;
+      ctx.lineWidth = lineW;
+      ctx.beginPath();
+      ctx.moveTo(pts[0].x, pts[0].y);
+      for (var i = 1; i < pts.length - 1; i++) {
+        var xc = (pts[i].x + pts[i + 1].x) * 0.5;
+        var yc = (pts[i].y + pts[i + 1].y) * 0.5;
+        ctx.quadraticCurveTo(pts[i].x, pts[i].y, xc, yc);
+      }
+      ctx.lineTo(pts[pts.length - 1].x, pts[pts.length - 1].y);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function sampleCurve(startX, endX, baseY, slopeY, amp1, amp2, f1, f2, s1, s2, t, steps) {
+      var pts = [];
+      for (var i = 0; i <= steps; i++) {
+        var u = i / steps;
+        var x = (startX + (endX - startX) * u) * W;
+        var wave = Math.sin(u * f1 + t * s1) * amp1 + Math.sin(u * f2 + t * s2) * amp2;
+        var y = (baseY + slopeY * u + wave) * H;
+        pts.push({ x: x, y: y });
+      }
+      return pts;
+    }
+
+    function drawNebulaBlob(cx, cy, rx, ry, rot, cCore, cEdge, alpha) {
+      ctx.save();
+      ctx.translate(cx * W, cy * H);
+      ctx.rotate(rot);
+      ctx.scale(1, ry / rx);
+      var grad = ctx.createRadialGradient(0, 0, 0, 0, 0, rx * W);
+      grad.addColorStop(0, 'rgba(' + cCore + ',' + alpha.toFixed(3) + ')');
+      grad.addColorStop(0.45, 'rgba(' + cEdge + ',' + (alpha * 0.48).toFixed(3) + ')');
+      grad.addColorStop(1, 'rgba(' + cEdge + ',0)');
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(0, 0, rx * W, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
 
     var lastFrame = 0;
-    var t = 1.4;
+    var t = 1.6;
 
     function drawAurora(now) {
       requestAnimationFrame(drawAurora);
       if (document.hidden || document.documentElement.getAttribute('data-ct-aurora') === '0') return;
       if (now - lastFrame < 42) return;
       lastFrame = now;
-      if (!reducedMotion) t += 0.012;
+      if (!reducedMotion) t += 0.011;
 
       ctx.globalCompositeOperation = 'source-over';
       ctx.clearRect(0, 0, W, H);
       ctx.globalCompositeOperation = 'lighter';
 
-      var nodes = 16;
-      for (var r = 0; r < ribbons.length; r++) {
-        var rb = ribbons[r];
-        for (var i = 0; i <= nodes; i++) {
-          var u = i / nodes;
-          var edge = Math.sin(u * Math.PI);
-          if (edge <= 0.04) continue;
+      // 1. Nébuleuse de fond droite (violet profond + magenta + rubis subtil)
+      var driftR = Math.sin(t * 0.35) * 0.025;
+      drawNebulaBlob(0.82 + driftR, 0.34, 0.24, 0.16, 0.35, '142,64,238', '92,28,158', 0.34);
+      drawNebulaBlob(0.78 - driftR, 0.56, 0.20, 0.13, -0.25, '218,52,118', '132,26,96', 0.28);
+      drawNebulaBlob(0.18 + driftR, 0.44, 0.22, 0.13, -0.22, '18,176,148', '12,92,138', 0.24);
 
-          var nx = rb.startX + (rb.endX - rb.startX) * u;
-          var wave = Math.sin(u * rb.f1 + t * rb.s1) * rb.amp1 +
-                     Math.sin(u * rb.f2 + t * rb.s2) * rb.amp2;
-          var ny = rb.baseY + rb.slopeY * u + wave;
+      // 2. Ruban principal GAUCHE : Aurore Émeraude -> Menthe -> Turquoise (2 couches : halo + cœur net)
+      var leftPts = sampleCurve(-0.06, 0.46, 0.30, 0.26, 0.085, 0.035, 3.6, 7.2, 0.42, -0.62, t, 14);
+      drawRibbonStroke(leftPts, 34, [
+        [0, '24,238,156', 0.0],
+        [0.25, '36,248,172', 0.34],
+        [0.65, '20,204,218', 0.28],
+        [1, '28,136,210', 0.0]
+      ], 1.0);
+      drawRibbonStroke(leftPts, 11, [
+        [0, '120,255,204', 0.0],
+        [0.32, '94,255,196', 0.52],
+        [0.72, '58,236,232', 0.38],
+        [1, '42,190,235', 0.0]
+      ], 1.0);
 
-          var x = nx * W;
-          var y = ny * H;
-          var pulse = 0.72 + 0.28 * Math.sin(u * 5.0 - t * 1.1 + r * 2.0);
-          var a = rb.alpha * edge * pulse;
-          var rad = rb.rx * (0.85 + 0.25 * edge);
+      // 3. Ruban secondaire GAUCHE HAUT : voile cyan fin
+      var leftTopPts = sampleCurve(0.02, 0.42, 0.14, 0.14, 0.055, 0.025, 4.1, 8.0, -0.34, 0.52, t + 1.2, 12);
+      drawRibbonStroke(leftTopPts, 20, [
+        [0, '26,216,228', 0.0],
+        [0.4, '54,236,220', 0.24],
+        [0.8, '104,154,248', 0.16],
+        [1, '126,86,238', 0.0]
+      ], 1.0);
 
-          ctx.save();
-          ctx.translate(x, y);
-          ctx.scale(1.15, rb.ry / rb.rx);
-          var grad = ctx.createRadialGradient(0, 0, 0, 0, 0, rad);
-          grad.addColorStop(0, 'rgba(' + rb.c1[0] + ',' + rb.c1[1] + ',' + rb.c1[2] + ',' + a.toFixed(3) + ')');
-          grad.addColorStop(0.45, 'rgba(' + rb.c2[0] + ',' + rb.c2[1] + ',' + rb.c2[2] + ',' + (a * 0.55).toFixed(3) + ')');
-          grad.addColorStop(1, 'rgba(' + rb.c2[0] + ',' + rb.c2[1] + ',' + rb.c2[2] + ',0)');
-          ctx.fillStyle = grad;
-          ctx.beginPath();
-          ctx.arc(0, 0, rad, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.restore();
-        }
-      }
+      // 4. Arc lumineux DROIT : Cyan -> Améthyste -> Magenta (comme la maquette)
+      var rightPts = sampleCurve(0.56, 1.06, 0.46, -0.22, 0.08, 0.035, 3.4, 6.8, -0.38, 0.56, t + 0.7, 14);
+      drawRibbonStroke(rightPts, 32, [
+        [0, '166,78,248', 0.0],
+        [0.35, '54,224,238', 0.32],
+        [0.72, '158,92,252', 0.26],
+        [1, '218,62,148', 0.0]
+      ], 1.0);
+      drawRibbonStroke(rightPts, 10, [
+        [0, '132,248,255', 0.0],
+        [0.42, '118,246,242', 0.46],
+        [0.78, '196,132,255', 0.30],
+        [1, '242,96,164', 0.0]
+      ], 1.0);
+
+      // 5. Filament bas droit rose/rubis discret
+      var rightLowPts = sampleCurve(0.60, 1.02, 0.64, -0.06, 0.05, 0.025, 3.8, 7.0, 0.32, -0.45, t + 2.1, 10);
+      drawRibbonStroke(rightLowPts, 18, [
+        [0, '232,68,128', 0.0],
+        [0.45, '236,84,136', 0.22],
+        [0.85, '166,64,222', 0.16],
+        [1, '124,42,186', 0.0]
+      ], 1.0);
     }
     requestAnimationFrame(drawAurora);
   }
 
 
-  // Supprime la fine barre de progression en haut de #verseStage quel que soit son nom
   function killVerseProgressBar() {
     var stage = document.getElementById('verseStage');
     if (!stage) return;
@@ -7997,7 +8047,6 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
         el.style.setProperty('display', 'none', 'important');
         continue;
       }
-      // Détecte aussi toute ligne vide très fine collée tout en haut de #verseStage
       if (el.children.length <= 1 && !(el.textContent || '').trim()) {
         var r = el.getBoundingClientRect();
         if (r.height > 0 && r.height <= 8 && Math.abs(r.top - stageRect.top) <= 6) {
@@ -8008,6 +8057,7 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
     }
   }
 
+  // Champ d'étoiles V14 plus net avec éclats en croix façon maquette
   function createStarfield(canvas, container, isGlobal) {
     var ctx = canvas.getContext('2d');
     if (!ctx) return;
@@ -8019,25 +8069,25 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
     function buildStars() {
       var area = w * h;
       var count = isGlobal
-        ? Math.max(85, Math.min(180, Math.floor(area / 8500)))
-        : Math.max(50, Math.min(110, Math.floor(area / 3600)));
+        ? Math.max(120, Math.min(260, Math.floor(area / 6200)))
+        : Math.max(55, Math.min(125, Math.floor(area / 3200)));
       stars = [];
       for (var i = 0; i < count; i++) {
         var tier = Math.random();
         var p = Math.random();
-        var color = p < 0.28 ? '250, 218, 146' : (p < 0.48 ? '150, 244, 224' : '234, 242, 255');
-        var r = tier < 0.66 ? (Math.random() * 0.7 + 0.35) : (tier < 0.92 ? (Math.random() * 0.8 + 0.9) : (Math.random() * 0.65 + 1.55));
+        var color = p < 0.26 ? '252, 222, 152' : (p < 0.46 ? '168, 248, 232' : '238, 245, 255');
+        var r = tier < 0.68 ? (Math.random() * 0.65 + 0.35) : (tier < 0.92 ? (Math.random() * 0.8 + 0.9) : (Math.random() * 0.7 + 1.55));
         stars.push({
           x: Math.random() * w,
           y: Math.random() * h,
           r: r,
-          sparkle: tier >= 0.94,
-          vx: (Math.random() - 0.5) * 0.09,
-          vy: -(Math.random() * 0.11 + 0.02),
+          sparkle: tier >= 0.93,
+          vx: (Math.random() - 0.5) * 0.08,
+          vy: -(Math.random() * 0.10 + 0.02),
           phase: Math.random() * Math.PI * 2,
-          speed: Math.random() * 0.034 + 0.012,
-          minA: Math.random() * 0.16 + 0.16,
-          maxA: Math.random() * 0.32 + 0.56,
+          speed: Math.random() * 0.036 + 0.012,
+          minA: Math.random() * 0.18 + 0.18,
+          maxA: Math.random() * 0.30 + 0.65,
           color: color
         });
       }
@@ -8089,16 +8139,16 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
         ctx.fillStyle = 'rgba(' + s.color + ',' + alpha.toFixed(3) + ')';
         ctx.fill();
 
-        if (s.r > 1.15 && alpha > 0.46) {
+        if (s.r > 1.15 && alpha > 0.45) {
           ctx.beginPath();
-          ctx.arc(s.x, s.y, s.r * 2.8, 0, Math.PI * 2);
-          ctx.fillStyle = 'rgba(' + s.color + ',' + (alpha * 0.16).toFixed(3) + ')';
+          ctx.arc(s.x, s.y, s.r * 3.0, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(' + s.color + ',' + (alpha * 0.18).toFixed(3) + ')';
           ctx.fill();
         }
-        if (s.sparkle && alpha > 0.54) {
-          var arm = s.r * 4.2;
-          ctx.strokeStyle = 'rgba(' + s.color + ',' + (alpha * 0.48).toFixed(3) + ')';
-          ctx.lineWidth = 0.8;
+        if (s.sparkle && alpha > 0.50) {
+          var arm = s.r * 4.8;
+          ctx.strokeStyle = 'rgba(' + s.color + ',' + (alpha * 0.58).toFixed(3) + ')';
+          ctx.lineWidth = 0.85;
           ctx.beginPath();
           ctx.moveTo(s.x - arm, s.y);
           ctx.lineTo(s.x + arm, s.y);
@@ -8125,7 +8175,7 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
           shooting.y += shooting.vy;
           var p = 1 - (shooting.life / shooting.maxLife);
           var grad = ctx.createLinearGradient(shooting.x, shooting.y, shooting.x - shooting.vx * 9, shooting.y - shooting.vy * 9);
-          grad.addColorStop(0, 'rgba(252, 232, 180, ' + (0.78 * p).toFixed(3) + ')');
+          grad.addColorStop(0, 'rgba(252, 232, 180, ' + (0.80 * p).toFixed(3) + ')');
           grad.addColorStop(1, 'rgba(154, 240, 224, 0)');
           ctx.strokeStyle = grad;
           ctx.lineWidth = 1.3;
@@ -8207,7 +8257,7 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
     bar.appendChild(mid);
     bar.appendChild(nextTop);
 
-    // Place la barre EN HAUT, HORS de #verseStage (juste avant la carte du verset)
+    // Barre placée EN HAUT, HORS de #verseStage
     stage.parentNode.insertBefore(bar, stage);
 
     var existingBot = document.getElementById('ctBottomTafsirNav');
@@ -8246,8 +8296,10 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
       }
       var href = orig.getAttribute('href') || '#';
       if (target.getAttribute('href') !== href) target.setAttribute('href', href);
-      target.style.visibility = orig.style.visibility || '';
-      target.style.display = orig.style.display || '';
+      // En grille 3 colonnes, on garde visibility:hidden plutôt que display:none pour préserver le centrage
+      var isHidden = orig.style.display === 'none' || orig.style.visibility === 'hidden';
+      target.style.visibility = isHidden ? 'hidden' : 'visible';
+      target.style.pointerEvents = isHidden ? 'none' : '';
     }
 
     function syncAll() {

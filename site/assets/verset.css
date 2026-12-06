@@ -3080,14 +3080,14 @@ html[data-ct-aurora="0"] #ctStageStarsCanvas {
 }
 html body #ctAuroraCanvas {
   position: fixed !important;
-  inset: -4% !important;
-  width: 108vw !important;
-  height: 108vh !important;
+  inset: -2% !important;
+  width: 104vw !important;
+  height: 104vh !important;
   pointer-events: none !important;
   z-index: 1 !important;
   mix-blend-mode: screen !important;
-  filter: blur(18px) saturate(128%) !important;
-  opacity: 0.92 !important;
+  filter: blur(5px) contrast(116%) saturate(126%) !important;
+  opacity: 0.96 !important;
   display: block !important;
   will-change: opacity !important;
 }
@@ -3134,17 +3134,17 @@ html body [data-ct-killbar="1"] {
   pointer-events: none !important;
 }
 
-/* Carte verset : 100% épurée, verre fumé translucide en Mode normal */
+/* Carte verset : verre fumé profond + liseré or fin (identique maquette) */
 html[data-ct-aurora="1"] body #verseStage {
   position: relative !important;
   overflow: hidden !important;
   border-radius: 22px !important;
-  background: linear-gradient(180deg, rgba(8, 12, 22, 0.52) 0%, rgba(6, 9, 16, 0.66) 60%, rgba(4, 6, 12, 0.76) 100%) !important;
-  border: 1px solid rgba(255, 255, 255, 0.12) !important;
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
-  backdrop-filter: blur(10px) saturate(125%) !important;
-  -webkit-backdrop-filter: blur(10px) saturate(125%) !important;
-  padding: 24px 20px 26px 20px !important;
+  background: linear-gradient(180deg, rgba(7, 10, 18, 0.60) 0%, rgba(5, 8, 15, 0.74) 60%, rgba(4, 6, 11, 0.84) 100%) !important;
+  border: 1px solid rgba(235, 202, 130, 0.30) !important;
+  box-shadow: 0 26px 70px rgba(0, 0, 0, 0.68), 0 0 36px rgba(32, 218, 172, 0.07), inset 0 1px 0 rgba(255, 245, 218, 0.16) !important;
+  backdrop-filter: blur(12px) saturate(128%) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(128%) !important;
+  padding: 26px 22px 28px 22px !important;
 }
 html body #ctStageStarsCanvas {
   position: absolute !important;
@@ -3165,68 +3165,85 @@ html body #verseStage #arabicVerseEl {
   background: transparent !important;
 }
 
-/* === BARRE DE CONTROLE PLACEE AU-DESSUS (HORS DE #verseStage) === */
+/* === V14 : BARRE DE CONTROLE HAUTE PARFAITEMENT ALIGNEE (CSS GRID 3 COLONNES) === */
 html body #ctTopControls.ct-top-controls {
-  display: flex !important;
+  display: grid !important;
+  grid-template-columns: 1fr auto 1fr !important;
   align-items: center !important;
-  justify-content: space-between !important;
-  gap: 8px !important;
-  margin: 12px auto 14px auto !important;
+  column-gap: 10px !important;
+  margin: 14px auto 16px auto !important;
   padding: 6px 8px !important;
   width: 100% !important;
   max-width: 100% !important;
   box-sizing: border-box !important;
-  border-radius: 16px !important;
-  background: rgba(12, 16, 26, 0.72) !important;
-  border: 1px solid rgba(255, 255, 255, 0.11) !important;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.07) !important;
-  backdrop-filter: blur(12px) !important;
-  -webkit-backdrop-filter: blur(12px) !important;
+  border-radius: 999px !important;
+  background: linear-gradient(180deg, rgba(16, 21, 34, 0.78) 0%, rgba(9, 12, 20, 0.88) 100%) !important;
+  border: 1px solid rgba(235, 202, 130, 0.30) !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 246, 222, 0.14) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+}
+html body #ctTopControls #ctTopPrev {
+  justify-self: start !important;
 }
 html body #ctTopControls .ct-top-mid {
-  display: flex !important;
+  justify-self: center !important;
+  display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
-  gap: 7px !important;
+  gap: 8px !important;
+  margin: 0 !important;
+  padding: 0 !important;
   background: transparent !important;
   border: none !important;
 }
+html body #ctTopControls #ctTopNext {
+  justify-self: end !important;
+}
 
-/* Boutons Navigation Précédent / Suivant (Barre haute + Bas du Tafsir) */
+/* Boutons Navigation Précédent / Suivant (Haut + Bas du Tafsir) */
 html body #ctTopControls .ct-nav-btn,
 html body #ctBottomTafsirNav .ct-nav-btn {
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
-  gap: 6px !important;
+  gap: 7px !important;
   height: 36px !important;
-  padding: 0 15px !important;
+  min-width: 112px !important;
+  padding: 0 16px !important;
+  box-sizing: border-box !important;
   border-radius: 999px !important;
-  border: 1px solid rgba(255, 255, 255, 0.11) !important;
-  background: rgba(255, 255, 255, 0.05) !important;
-  color: rgba(242, 246, 255, 0.9) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.03) 100%) !important;
+  color: rgba(244, 247, 255, 0.92) !important;
   font-size: 0.83rem !important;
   font-weight: 500 !important;
-  letter-spacing: 0.01em !important;
+  letter-spacing: 0.015em !important;
+  line-height: 1 !important;
   text-decoration: none !important;
   cursor: pointer !important;
   white-space: nowrap !important;
-  transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.12s ease !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10) !important;
+  transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease, transform 0.12s ease !important;
 }
 html body #ctTopControls .ct-nav-btn:hover,
 html body #ctBottomTafsirNav .ct-nav-btn:hover {
-  background: rgba(255, 255, 255, 0.13) !important;
-  border-color: rgba(235, 202, 130, 0.5) !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.07) 100%) !important;
+  border-color: rgba(238, 206, 134, 0.60) !important;
   color: #ffffff !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35), 0 0 14px rgba(235, 202, 130, 0.18) !important;
 }
 html body #ctTopControls .ct-nav-btn:active,
 html body #ctBottomTafsirNav .ct-nav-btn:active {
-  transform: scale(0.95) !important;
+  transform: scale(0.96) !important;
 }
 html body .ct-nav-ico {
+  display: inline-flex !important;
+  align-items: center !important;
   font-size: 1.15rem !important;
   line-height: 1 !important;
-  color: #e8c982 !important;
+  color: #edd08a !important;
+  transform: translateY(-0.5px) !important;
 }
 
 /* Barre Précédent / Suivant tout en bas du Tafsir */
@@ -3235,51 +3252,54 @@ html body #ctBottomTafsirNav {
   align-items: center !important;
   justify-content: space-between !important;
   gap: 12px !important;
-  margin-top: 20px !important;
+  margin-top: 22px !important;
   padding-top: 16px !important;
-  border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-top: 1px solid rgba(235, 202, 130, 0.14) !important;
 }
 html body #verseStage .stage-blue-nav {
   display: none !important;
 }
 
-/* Bouton Principal Ecouter / Pause */
+/* Bouton Principal Ecouter / Pause : Pilule Or/Ambre lumineuse */
 html body #ctTopControls #ctTopPlay.ct-play-btn {
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
   gap: 7px !important;
   height: 36px !important;
+  min-width: 120px !important;
   padding: 0 22px !important;
+  box-sizing: border-box !important;
   border-radius: 999px !important;
-  border: 1px solid rgba(244, 214, 146, 0.72) !important;
-  background: linear-gradient(180deg, rgba(232, 192, 108, 0.92) 0%, rgba(186, 138, 52, 0.92) 100%) !important;
-  color: #0b0c10 !important;
-  font-size: 0.86rem !important;
+  border: 1px solid rgba(250, 224, 158, 0.85) !important;
+  background: linear-gradient(180deg, #e6bb62 0%, #b58228 100%) !important;
+  color: #090a0e !important;
+  font-size: 0.87rem !important;
   font-weight: 700 !important;
-  letter-spacing: 0.015em !important;
+  letter-spacing: 0.02em !important;
+  line-height: 1 !important;
   cursor: pointer !important;
   white-space: nowrap !important;
-  box-shadow: 0 4px 16px rgba(212, 162, 68, 0.3), inset 0 1px 0 rgba(255, 250, 234, 0.55) !important;
+  box-shadow: 0 4px 18px rgba(220, 170, 72, 0.42), inset 0 1px 0 rgba(255, 251, 236, 0.65) !important;
   transition: all 0.16s ease !important;
 }
 html body #ctTopControls #ctTopPlay.ct-play-btn:hover {
-  background: linear-gradient(180deg, #f2ce80 0%, #c89438 100%) !important;
-  border-color: #fff2cc !important;
-  box-shadow: 0 6px 22px rgba(235, 190, 96, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.65) !important;
+  background: linear-gradient(180deg, #f4ce7c 0%, #c89436 100%) !important;
+  border-color: #fff4d2 !important;
+  box-shadow: 0 6px 24px rgba(238, 192, 98, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.75) !important;
 }
 html body #ctTopControls #ctTopPlay.ct-play-btn.is-playing,
 html body #ctTopControls #ctTopPlay.ct-play-btn[data-playing="1"] {
-  background: linear-gradient(180deg, #fae5aa 0%, #d4a03e 100%) !important;
-  border-color: #fff8e2 !important;
+  background: linear-gradient(180deg, #fce7ae 0%, #d49f3c 100%) !important;
+  border-color: #fff9e6 !important;
   color: #08090d !important;
-  box-shadow: 0 0 26px rgba(246, 212, 134, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.8) !important;
+  box-shadow: 0 0 28px rgba(246, 212, 134, 0.68), inset 0 1px 0 rgba(255, 255, 255, 0.85) !important;
 }
 html body #ctTopControls #ctTopPlay.ct-play-btn:active {
-  transform: scale(0.95) !important;
+  transform: scale(0.96) !important;
 }
 
-/* Bouton Rejouer */
+/* Bouton Rejouer : Cercle verre fumé aligné */
 html body #ctTopControls #ctTopReplay.ct-replay-btn {
   display: inline-flex !important;
   align-items: center !important;
@@ -3287,24 +3307,28 @@ html body #ctTopControls #ctTopReplay.ct-replay-btn {
   width: 36px !important;
   height: 36px !important;
   padding: 0 !important;
+  box-sizing: border-box !important;
   border-radius: 50% !important;
-  border: 1px solid rgba(255, 255, 255, 0.13) !important;
-  background: rgba(255, 255, 255, 0.06) !important;
-  color: rgba(244, 248, 255, 0.9) !important;
-  font-size: 1rem !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.10) 0%, rgba(255, 255, 255, 0.03) 100%) !important;
+  color: rgba(246, 248, 255, 0.94) !important;
+  font-size: 1.02rem !important;
+  line-height: 1 !important;
   cursor: pointer !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
   transition: all 0.16s ease !important;
 }
 html body #ctTopControls #ctTopReplay.ct-replay-btn:hover {
-  background: rgba(235, 202, 130, 0.16) !important;
-  border-color: rgba(242, 212, 145, 0.55) !important;
-  color: #fff4d6 !important;
+  background: rgba(235, 202, 130, 0.18) !important;
+  border-color: rgba(242, 212, 145, 0.65) !important;
+  color: #fff5d8 !important;
+  box-shadow: 0 0 14px rgba(235, 202, 130, 0.25) !important;
 }
 html body #ctTopControls #ctTopReplay.ct-replay-btn:active {
   transform: rotate(-60deg) scale(0.92) !important;
 }
 
-/* Mobile (iPhone) */
+/* Mobile (iPhone) : 1 seule ligne parfaitement symétrique */
 @media (max-width: 560px) {
   html body #verseStage {
     padding: 16px 12px 18px 12px !important;
@@ -3312,11 +3336,11 @@ html body #ctTopControls #ctTopReplay.ct-replay-btn:active {
   }
   html body #ctTopControls.ct-top-controls {
     padding: 5px 6px !important;
-    gap: 6px !important;
+    column-gap: 6px !important;
     margin: 10px auto 12px auto !important;
-    border-radius: 14px !important;
   }
   html body #ctTopControls .ct-nav-btn {
+    min-width: 38px !important;
     width: 38px !important;
     height: 38px !important;
     padding: 0 !important;
@@ -3329,16 +3353,21 @@ html body #ctTopControls #ctTopReplay.ct-replay-btn:active {
   }
   html body #ctTopControls #ctTopPlay.ct-play-btn {
     height: 38px !important;
-    padding: 0 20px !important;
+    min-width: 112px !important;
+    padding: 0 18px !important;
     font-size: 0.88rem !important;
   }
   html body #ctTopControls #ctTopReplay.ct-replay-btn {
     width: 38px !important;
     height: 38px !important;
   }
+  html body #ctBottomTafsirNav .ct-nav-btn {
+    min-width: auto !important;
+    padding: 0 14px !important;
+  }
 }
 
-/* Mot à mot & halo actif */
+/* Mot à mot & halo doré chaleureux */
 html body #wbwStageContainer {
   row-gap: 16px !important;
   column-gap: 10px !important;
@@ -3355,8 +3384,8 @@ html body #wbwStageContainer .active,
 html body #wbwStageContainer .wbw-active,
 html body #wbwStageContainer .is-active,
 html body #wbwStageContainer .current-word {
-  background: linear-gradient(180deg, rgba(242, 200, 110, 0.24) 0%, rgba(196, 146, 54, 0.13) 100%) !important;
-  box-shadow: 0 0 24px rgba(242, 200, 110, 0.3), inset 0 0 0 1px rgba(250, 222, 152, 0.52) !important;
+  background: linear-gradient(180deg, rgba(242, 200, 110, 0.26) 0%, rgba(196, 146, 54, 0.14) 100%) !important;
+  box-shadow: 0 0 26px rgba(242, 200, 110, 0.34), inset 0 0 0 1px rgba(250, 222, 152, 0.56) !important;
   transform: translateY(-2px) !important;
 }
 html body #wbwStageContainer *,
@@ -3364,14 +3393,14 @@ html body #arabicVerseEl * {
   transition-duration: 0.07s !important;
 }
 
-/* Carte Tafsir verre fumé en Mode normal */
+/* Carte Tafsir verre fumé + liseré or fin en Mode normal */
 html[data-ct-aurora="1"] body .tafsir-box {
-  background: linear-gradient(180deg, rgba(9, 13, 22, 0.64) 0%, rgba(6, 9, 16, 0.78) 100%) !important;
-  border: 1px solid rgba(255, 255, 255, 0.11) !important;
-  border-radius: 18px !important;
-  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
-  backdrop-filter: blur(10px) !important;
-  -webkit-backdrop-filter: blur(10px) !important;
+  background: linear-gradient(180deg, rgba(8, 11, 20, 0.66) 0%, rgba(5, 8, 15, 0.80) 100%) !important;
+  border: 1px solid rgba(235, 202, 130, 0.22) !important;
+  border-radius: 20px !important;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.50), inset 0 1px 0 rgba(255, 246, 222, 0.08) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
 }
 
 /* Tafsir toujours ouvert + bouton Masquer retiré */
