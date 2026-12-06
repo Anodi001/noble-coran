@@ -958,7 +958,7 @@ const application = {
   }
 };
 
-export default {
+const __ctOrigWorker = {
   async fetch(request, env, ctx) {
     return await securiserReponse(await application.fetch(request, env, ctx), new URL(request.url).pathname);
   }
@@ -1032,3 +1032,27 @@ async function __ctHandleContactApi(request) {
   }
   return Response.redirect("https://corantafsir.com/contact?status=sent#formulaire-contact", 303);
 }
+
+
+/* CT_NOCACHE_ASSETS_V1 */
+export default {
+  async fetch(request, env, ctx) {
+    const res = await __ctOrigWorker.fetch(request, env, ctx);
+    try {
+      const pathname = new URL(request.url).pathname;
+      if (/^\/assets\/.*\.(js|css)$/i.test(pathname) || pathname === '/sw.js') {
+        const headers = new Headers(res.headers);
+        headers.set('Cache-Control', 'no-cache, must-revalidate');
+        headers.set('CDN-Cache-Control', 'no-store');
+        headers.set('Cloudflare-CDN-Cache-Control', 'no-store');
+        return new Response(res.body, {
+          status: res.status,
+          statusText: res.statusText,
+          headers
+        });
+      }
+    } catch (e) {}
+    return res;
+  }
+};
+/* END_CT_NOCACHE_ASSETS_V1 */
