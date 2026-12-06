@@ -3086,7 +3086,7 @@ html body #ctAuroraCanvas {
   pointer-events: none !important;
   z-index: 1 !important;
   mix-blend-mode: screen !important;
-  opacity: 0.98 !important;
+  opacity: 0.96 !important;
   display: block !important;
 }
 html body #ctGlobalStarsCanvas {
@@ -3110,6 +3110,29 @@ html body #ctTopControls {
   z-index: 2;
 }
 
+/* ETAPE 3 : Transparence des conteneurs parents pour ne plus couper l'aurore au centre */
+html[data-ct-aurora="1"] body main,
+html[data-ct-aurora="1"] body .container,
+html[data-ct-aurora="1"] body .page-wrapper,
+html[data-ct-aurora="1"] body .verse-shell,
+html[data-ct-aurora="1"] body .verse-card,
+html[data-ct-aurora="1"] body .main-card {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* En-tete & panneau outils en verre fume leger + lisere or subtil (raccord maquette) */
+html[data-ct-aurora="1"] body .surah-header-card,
+html[data-ct-aurora="1"] body .verse-header-card,
+html[data-ct-aurora="1"] body .controls-panel,
+html[data-ct-aurora="1"] body .audio-controls-card,
+html[data-ct-aurora="1"] body .toolbar-card {
+  background: linear-gradient(180deg, rgba(10, 13, 22, 0.56) 0%, rgba(7, 9, 16, 0.68) 100%) !important;
+  border: 1px solid rgba(235, 202, 130, 0.22) !important;
+  backdrop-filter: blur(12px) saturate(125%) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(125%) !important;
+}
+
 /* Suppression totale de la barre de progression en haut du verset */
 html body #syncProgressBar,
 html body #verseStage [id*="progress" i],
@@ -3131,16 +3154,16 @@ html body [data-ct-killbar="1"] {
   pointer-events: none !important;
 }
 
-/* Carte verset : verre fume translucide qui laisse respirer l'aurore */
+/* Carte verset : verre fume translucide + fin lisere or */
 html[data-ct-aurora="1"] body #verseStage {
   position: relative !important;
   overflow: hidden !important;
   border-radius: 22px !important;
-  background: linear-gradient(180deg, rgba(6, 10, 18, 0.50) 0%, rgba(5, 8, 15, 0.64) 60%, rgba(4, 6, 11, 0.74) 100%) !important;
-  border: 1px solid rgba(235, 202, 130, 0.26) !important;
+  background: linear-gradient(180deg, rgba(6, 10, 18, 0.52) 0%, rgba(5, 8, 15, 0.66) 60%, rgba(4, 6, 11, 0.76) 100%) !important;
+  border: 1px solid rgba(235, 202, 130, 0.28) !important;
   box-shadow: 0 26px 70px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 245, 218, 0.14) !important;
-  backdrop-filter: blur(10px) saturate(130%) !important;
-  -webkit-backdrop-filter: blur(10px) saturate(130%) !important;
+  backdrop-filter: blur(12px) saturate(130%) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(130%) !important;
   padding: 26px 22px 28px 22px !important;
 }
 html body #ctStageStarsCanvas {
@@ -3394,12 +3417,12 @@ html body #arabicVerseEl * {
 
 /* Carte Tafsir verre fumé en Mode normal */
 html[data-ct-aurora="1"] body .tafsir-box {
-  background: linear-gradient(180deg, rgba(8, 11, 20, 0.58) 0%, rgba(5, 8, 15, 0.74) 100%) !important;
-  border: 1px solid rgba(235, 202, 130, 0.22) !important;
+  background: linear-gradient(180deg, rgba(8, 11, 20, 0.56) 0%, rgba(5, 8, 15, 0.72) 100%) !important;
+  border: 1px solid rgba(235, 202, 130, 0.24) !important;
   border-radius: 20px !important;
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.50), inset 0 1px 0 rgba(255, 246, 222, 0.08) !important;
-  backdrop-filter: blur(10px) !important;
-  -webkit-backdrop-filter: blur(10px) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
 }
 
 /* Tafsir toujours ouvert + bouton Masquer retiré */

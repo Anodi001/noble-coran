@@ -2510,7 +2510,7 @@ html body #ctAuroraCanvas {
   pointer-events: none !important;
   z-index: 1 !important;
   mix-blend-mode: screen !important;
-  opacity: 0.98 !important;
+  opacity: 0.96 !important;
   display: block !important;
 }
 html body #ctGlobalStarsCanvas {

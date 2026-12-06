@@ -7846,8 +7846,8 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
 
 /* CT_UX_SYNC_PATCH_V1 */
 (function () {
-  if (window.__ctUxSyncV16) return;
-  window.__ctUxSyncV16 = true;
+  if (window.__ctUxSyncV17) return;
+  window.__ctUxSyncV17 = true;
 
   var oldMorning = document.getElementById('ctMorningBodies');
   if (oldMorning) oldMorning.remove();
@@ -7963,59 +7963,68 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
       '  vec2 uv = v_uv;',
       '  float aspect = u_res.x / max(u_res.y, 1.0);',
       '  vec2 p = vec2((uv.x - 0.5) * aspect, uv.y - 0.5);',
-      '  float t = u_time * 0.13;',
+      '  float t = u_time * 0.12;',
       '',
-      '  // Domain warping fluide pour des voiles soyeux',
-      '  vec2 q = vec2(fbm(p * 1.85 + vec2(t * 0.55, -t * 0.25)), fbm(p * 1.85 + vec2(-t * 0.35, t * 0.45) + 4.1));',
-      '  vec2 r = vec2(fbm(p * 2.55 + 1.75 * q + vec2(1.7, 9.2) + t * 0.32), fbm(p * 2.55 + 1.75 * q + vec2(8.3, 2.8) - t * 0.26));',
-      '  float wisps = fbm(p * 2.3 + 2.0 * r);',
-      '  float silk  = ridged(p * 2.6 + 1.6 * q + vec2(t * 0.2, -t * 0.15));',
+      '  // Domain warping organique',
+      '  vec2 q = vec2(fbm(p * 2.0 + vec2(t * 0.5, -t * 0.2)), fbm(p * 2.0 + vec2(-t * 0.3, t * 0.4) + 4.1));',
+      '  vec2 r = vec2(fbm(p * 2.8 + 1.6 * q + vec2(1.7, 9.2) + t * 0.25), fbm(p * 2.8 + 1.6 * q + vec2(8.3, 2.8) - t * 0.22));',
+      '  float wisps = fbm(p * 2.5 + 1.9 * r);',
+      '  float silk  = ridged(p * 2.9 + 1.4 * q + vec2(t * 0.18, -t * 0.12));',
       '',
-      '  // 1. GAUCHE : Ruban Aurore Emeraude/Menthe brillant + voile vertical',
-      '  float leftMask = smoothstep(0.60, 0.03, uv.x);',
-      '  float leftCurve = 0.66 - uv.x * 0.54 + sin(uv.x * 5.6 + t * 1.4) * 0.07 + (q.x - 0.5) * 0.20;',
-      '  float dLeft = abs(uv.y - leftCurve);',
-      '  float leftCore = exp(-dLeft * 11.0) * (0.55 + 0.85 * silk) * leftMask;',
-      '  float leftHalo = exp(-dLeft * 4.4) * (0.35 + 0.85 * wisps) * leftMask;',
-      '  float leftRays = ridged(vec2(uv.x * 8.5 + q.y * 1.3, uv.y * 2.1 - t * 0.9)) * exp(-max(0.0, uv.y - leftCurve) * 4.5) * leftMask;',
+      '  // Masque vertical qui preserve du noir pur en bas et tout en haut',
+      '  float ySafe = smoothstep(0.10, 0.32, uv.y) * smoothstep(0.98, 0.78, uv.y);',
       '',
-      '  // Arc cyan superieur gauche (comme sur la maquette)',
-      '  float topLeftCurve = 0.82 - uv.x * 0.28 + cos(uv.x * 4.2 - t * 1.1) * 0.05 + (r.x - 0.5) * 0.15;',
-      '  float topCyan = exp(-abs(uv.y - topLeftCurve) * 7.2) * (0.4 + 0.8 * silk) * smoothstep(0.62, 0.12, uv.x);',
+      '  // === 1. GAUCHE : RUBAN AURORE FIN & BIEN DECOUPE (SANS INONDER L ECRAN) ===',
+      '  float leftXMask = smoothstep(0.46, 0.12, uv.x) * smoothstep(-0.04, 0.10, uv.x);',
+      '  float leftCurve = 0.68 - uv.x * 0.62 + sin(uv.x * 6.5 + t * 1.3) * 0.055 + (q.x - 0.5) * 0.13;',
+      '  float dLeft = uv.y - leftCurve;',
+      '  // Bord inferieur tres net, panache doux uniquement vers le haut',
+      '  float leftRibbon = (dLeft < 0.0 ? exp(dLeft * 18.0) : exp(-dLeft * 7.5));',
+      '  float leftCore   = exp(-abs(dLeft) * 20.0) * (0.45 + 0.85 * silk) * leftXMask * ySafe;',
+      '  float leftBody   = leftRibbon * smoothstep(0.32, 0.84, wisps) * leftXMask * ySafe;',
       '',
-      '  // 2. DROITE : Panache Cyan/Glace + Nebuleuse Violet/Magenta/Rubis',
-      '  float rightMask = smoothstep(0.40, 0.97, uv.x);',
-      '  float rightCurve = 0.42 + (uv.x - 0.52) * 0.68 + sin(uv.x * 4.8 - t * 1.3) * 0.075 + (q.y - 0.5) * 0.22;',
+      '  // Petit arc cyan fin au-dessus du ruban gauche (comme sur la maquette)',
+      '  float leftTopCurve = 0.84 - uv.x * 0.34 + cos(uv.x * 5.0 - t * 1.0) * 0.04 + (r.x - 0.5) * 0.10;',
+      '  float leftTopArc = exp(-abs(uv.y - leftTopCurve) * 14.0) * smoothstep(0.36, 0.82, silk) * smoothstep(0.44, 0.16, uv.x) * smoothstep(0.98, 0.82, uv.y);',
+      '',
+      '  // === 2. DROITE : NEBULEUSE COMPACTE (PAS DE BROUILLARD PARTOUT) ===',
+      '  float rightXMask = smoothstep(0.54, 0.74, uv.x) * smoothstep(1.02, 0.84, uv.x);',
+      '  float rightCurve = 0.44 + (uv.x - 0.56) * 0.72 + sin(uv.x * 5.4 - t * 1.2) * 0.05 + (q.y - 0.5) * 0.14;',
       '  float dRight = abs(uv.y - rightCurve);',
-      '  float rightPlumeCore = exp(-dRight * 9.5) * (0.5 + 0.9 * silk) * rightMask;',
-      '  float rightPlumeHalo = exp(-dRight * 4.0) * smoothstep(0.24, 0.86, wisps) * rightMask;',
-      '  float nebulaMist = smoothstep(0.38, 0.86, fbm(p * 2.3 + 1.9 * r + vec2(3.1, -1.4))) * rightMask * smoothstep(0.06, 0.34, uv.y) * smoothstep(0.96, 0.60, uv.y);',
+      '  // Slash cyan/glace net qui traverse la nebuleuse droite',
+      '  float rightSlashCore = exp(-dRight * 16.5) * (0.4 + 0.9 * silk) * rightXMask * ySafe;',
+      '  float rightSlashGlow = exp(-dRight * 7.5) * smoothstep(0.38, 0.86, wisps) * rightXMask * ySafe;',
       '',
-      '  // Poche rubis/magenta chaude en bas a droite',
-      '  float rubySpot = exp(-length((uv - vec2(0.75, 0.30)) * vec2(1.15, 1.55)) * 4.6) * smoothstep(0.28, 0.84, fbm(p * 3.2 - r * 1.7)) * rightMask;',
+      '  // Nuage violet/amethyste localise autour du slash (laisse le coin bas-droit noir)',
+      '  float violetEnv = exp(-length((uv - vec2(0.76, 0.62)) * vec2(3.6, 3.2)));',
+      '  float violetCloud = violetEnv * smoothstep(0.42, 0.86, fbm(p * 2.6 + 1.8 * r)) * rightXMask;',
       '',
-      '  vec3 colMint    = vec3(0.48, 1.00, 0.80);',
-      '  vec3 colEmerald = vec3(0.08, 0.95, 0.56);',
-      '  vec3 colCyan    = vec3(0.16, 0.84, 1.00);',
-      '  vec3 colIce     = vec3(0.72, 0.95, 1.00);',
-      '  vec3 colViolet  = vec3(0.56, 0.24, 0.96);',
-      '  vec3 colMagenta = vec3(0.86, 0.22, 0.58);',
-      '  vec3 colRuby    = vec3(0.96, 0.25, 0.36);',
+      '  // Poche rubis/magenta discrete en bas-milieu droit (comme sur la maquette)',
+      '  float rubyEnv = exp(-length((uv - vec2(0.75, 0.33)) * vec2(4.4, 5.2)));',
+      '  float rubyCloud = rubyEnv * smoothstep(0.40, 0.84, fbm(p * 3.2 - r * 1.6)) * rightXMask;',
+      '',
+      '  // Palette calibree sur la maquette',
+      '  vec3 colMint    = vec3(0.45, 1.00, 0.78);',
+      '  vec3 colEmerald = vec3(0.08, 0.92, 0.54);',
+      '  vec3 colCyan    = vec3(0.14, 0.82, 0.98);',
+      '  vec3 colIce     = vec3(0.78, 0.96, 1.00);',
+      '  vec3 colViolet  = vec3(0.54, 0.24, 0.94);',
+      '  vec3 colMagenta = vec3(0.84, 0.22, 0.56);',
+      '  vec3 colRuby    = vec3(0.94, 0.24, 0.36);',
       '',
       '  vec3 color = vec3(0.0);',
-      '  color += mix(colEmerald, colCyan, smoothstep(0.10, 0.44, uv.x)) * leftHalo * 0.78;',
-      '  color += mix(colMint, colCyan, smoothstep(0.16, 0.48, uv.x)) * leftCore * 0.88;',
-      '  color += colEmerald * leftRays * 0.24;',
-      '  color += colCyan * topCyan * 0.58;',
-      '  color += mix(colViolet, colCyan, smoothstep(0.56, 0.86, uv.x)) * rightPlumeHalo * 0.82;',
-      '  color += mix(colCyan, colIce, 0.45) * rightPlumeCore * 0.86;',
-      '  color += mix(colViolet, colMagenta, r.y) * nebulaMist * 0.56;',
-      '  color += colRuby * rubySpot * 0.88;',
+      '  color += mix(colEmerald, colCyan, smoothstep(0.14, 0.40, uv.x)) * leftBody * 0.90;',
+      '  color += mix(colMint, colCyan, smoothstep(0.20, 0.42, uv.x)) * leftCore * 0.95;',
+      '  color += colCyan * leftTopArc * 0.55;',
+      '  color += mix(colViolet, colCyan, smoothstep(0.62, 0.82, uv.x)) * rightSlashGlow * 0.82;',
+      '  color += mix(colCyan, colIce, 0.55) * rightSlashCore * 0.92;',
+      '  color += mix(colViolet, colMagenta, r.y) * violetCloud * 0.95;',
+      '  color += colRuby * rubyCloud * 1.15;',
       '',
-      '  // Noir profond entre les nuages + eclat photographique',
-      '  color = max(color - vec3(0.03), vec3(0.0));',
-      '  color = pow(color, vec3(1.12)) * 1.18;',
-      '  float alpha = clamp(max(color.r, max(color.g, color.b)) * 1.18, 0.0, 1.0);',
+      '  // Contraste profond : coupe tout residu de brouillard pour un vrai noir spatial',
+      '  color = max(color - vec3(0.045), vec3(0.0));',
+      '  color = pow(color, vec3(1.32)) * 1.38;',
+      '  float alpha = clamp(max(color.r, max(color.g, color.b)) * 1.15, 0.0, 1.0);',
       '  gl_FragColor = vec4(color, alpha);',
       '}'
     ].join('\n');
@@ -8050,7 +8059,7 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
     var uRes = gl.getUniformLocation(prog, 'u_res');
 
     function resize() {
-      var targetW = Math.min(window.innerWidth, 820);
+      var targetW = Math.min(window.innerWidth, 860);
       var scale = targetW / Math.max(window.innerWidth, 1);
       var targetH = Math.max(1, Math.floor(window.innerHeight * scale));
       if (canvas.width === targetW && canvas.height === targetH) return;
@@ -8078,7 +8087,7 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
     requestAnimationFrame(render);
   }
 
-  // === ETAPE 2 : CIEL ETOILE CINEMATOGRAPHIQUE (VOIE LACTEE + ETOILES PHARES A AIGRETTES) ===
+  // === CIEL ETOILE CINEMATOGRAPHIQUE V17 (VOIE LACTEE FINE + ETOILES PHARES CISELEES) ===
   function initCinematicGlobalStars() {
     var oldGc = document.getElementById('ctGlobalStarsCanvas');
     if (oldGc) oldGc.remove();
@@ -8106,70 +8115,67 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
     }
 
     function buildSky() {
-      // 1. Poussiere stellaire Voie lactee (pre-rendue 1 seule fois = 0% CPU par frame)
       dustCtx.clearRect(0, 0, w, h);
-      var dustCount = Math.max(260, Math.min(540, Math.floor((w * h) / 3600)));
+      var dustCount = Math.max(300, Math.min(620, Math.floor((w * h) / 3100)));
       for (var i = 0; i < dustCount; i++) {
-        var inCluster = Math.random() < 0.68;
+        var inCluster = Math.random() < 0.72;
         var x, y;
         if (inCluster) {
-          if (Math.random() < 0.58) {
-            // Amas bas-gauche (bande diagonale comme sur la maquette)
+          if (Math.random() < 0.62) {
+            // Amas poussiere stellaire bas-gauche (sous le ruban vert, comme la maquette)
             var u = Math.random();
-            x = (0.02 + u * 0.34 + gaussRand() * 0.08) * w;
-            y = (0.76 - u * 0.30 + gaussRand() * 0.14) * h;
+            x = (0.04 + u * 0.30 + gaussRand() * 0.065) * w;
+            y = (0.76 - u * 0.24 + gaussRand() * 0.11) * h;
           } else {
             // Amas droit au coeur de la nebuleuse
             var v = Math.random();
-            x = (0.64 + v * 0.34 + gaussRand() * 0.09) * w;
-            y = (0.64 - v * 0.36 + gaussRand() * 0.15) * h;
+            x = (0.66 + v * 0.28 + gaussRand() * 0.075) * w;
+            y = (0.62 - v * 0.30 + gaussRand() * 0.12) * h;
           }
         } else {
           x = Math.random() * w;
           y = Math.random() * h;
         }
-        var r = Math.random() < 0.8 ? (Math.random() * 0.65 + 0.3) : (Math.random() * 0.55 + 0.85);
+        var r = Math.random() < 0.84 ? (Math.random() * 0.6 + 0.28) : (Math.random() * 0.5 + 0.8);
         var cRoll = Math.random();
-        var col = cRoll < 0.22 ? '255,226,162' : (cRoll < 0.45 ? '176,244,255' : '236,244,255');
-        var a = Math.random() * 0.52 + 0.18;
+        var col = cRoll < 0.22 ? '255,226,162' : (cRoll < 0.44 ? '176,244,255' : '236,244,255');
+        var a = Math.random() * 0.58 + 0.20;
         dustCtx.beginPath();
         dustCtx.arc(x, y, r, 0, Math.PI * 2);
         dustCtx.fillStyle = 'rgba(' + col + ',' + a.toFixed(3) + ')';
         dustCtx.fill();
       }
 
-      // 2. Etoiles moyennes scintillantes
-      var twCount = Math.max(65, Math.min(130, Math.floor((w * h) / 14000)));
+      var twCount = Math.max(60, Math.min(125, Math.floor((w * h) / 14500)));
       twinklers = [];
       for (var j = 0; j < twCount; j++) {
         var p = Math.random();
         twinklers.push({
           x: Math.random() * w,
           y: Math.random() * h,
-          r: Math.random() * 0.9 + 0.65,
+          r: Math.random() * 0.85 + 0.6,
           phase: Math.random() * Math.PI * 2,
-          speed: Math.random() * 0.045 + 0.015,
+          speed: Math.random() * 0.042 + 0.014,
           minA: 0.22,
-          maxA: 0.92,
+          maxA: 0.94,
           color: p < 0.28 ? '255,222,148' : (p < 0.52 ? '168,244,255' : '244,248,255')
         });
       }
 
-      // 3. Etoiles phares avec aigrettes en croix (reparties a gauche et a droite comme la maquette)
       var preset = [
-        { x: 0.15, y: 0.18, s: 1.15, col: '235,248,255' },
-        { x: 0.23, y: 0.28, s: 0.85, col: '175,248,255' },
-        { x: 0.09, y: 0.56, s: 0.90, col: '245,250,255' },
+        { x: 0.15, y: 0.17, s: 1.15, col: '235,248,255' },
+        { x: 0.23, y: 0.28, s: 0.82, col: '175,248,255' },
+        { x: 0.09, y: 0.56, s: 0.85, col: '245,250,255' },
         { x: 0.22, y: 0.62, s: 1.25, col: '255,214,132' },
-        { x: 0.31, y: 0.36, s: 1.05, col: '165,245,255' },
-        { x: 0.18, y: 0.82, s: 0.80, col: '220,242,255' },
-        { x: 0.69, y: 0.23, s: 1.00, col: '255,224,158' },
+        { x: 0.31, y: 0.32, s: 0.98, col: '165,245,255' },
+        { x: 0.18, y: 0.82, s: 0.78, col: '220,242,255' },
+        { x: 0.70, y: 0.23, s: 1.02, col: '255,224,158' },
         { x: 0.78, y: 0.16, s: 0.85, col: '225,242,255' },
-        { x: 0.86, y: 0.32, s: 1.20, col: '185,246,255' },
+        { x: 0.86, y: 0.32, s: 1.15, col: '185,246,255' },
         { x: 0.74, y: 0.48, s: 0.95, col: '255,232,188' },
-        { x: 0.89, y: 0.58, s: 0.90, col: '240,224,255' },
-        { x: 0.67, y: 0.78, s: 0.85, col: '185,238,255' },
-        { x: 0.82, y: 0.74, s: 1.05, col: '255,204,148' }
+        { x: 0.89, y: 0.58, s: 0.88, col: '240,224,255' },
+        { x: 0.67, y: 0.78, s: 0.82, col: '185,238,255' },
+        { x: 0.82, y: 0.74, s: 1.02, col: '255,204,148' }
       ];
       heroes = [];
       for (var k = 0; k < preset.length; k++) {
@@ -8187,26 +8193,24 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
     function drawHeroStar(hStar, alpha) {
       var x = hStar.x;
       var y = hStar.y;
-      var arm = 14 * hStar.s * (0.88 + 0.18 * alpha);
-      var glowR = 11 * hStar.s;
+      var arm = 15 * hStar.s * (0.88 + 0.18 * alpha);
+      var glowR = 10 * hStar.s;
 
-      // Halo radial doux
       var g = ctx.createRadialGradient(x, y, 0, x, y, glowR);
-      g.addColorStop(0, 'rgba(255,255,255,' + (0.95 * alpha).toFixed(3) + ')');
-      g.addColorStop(0.25, 'rgba(' + hStar.color + ',' + (0.55 * alpha).toFixed(3) + ')');
+      g.addColorStop(0, 'rgba(255,255,255,' + (0.96 * alpha).toFixed(3) + ')');
+      g.addColorStop(0.24, 'rgba(' + hStar.color + ',' + (0.55 * alpha).toFixed(3) + ')');
       g.addColorStop(1, 'rgba(' + hStar.color + ',0)');
       ctx.fillStyle = g;
       ctx.beginPath();
       ctx.arc(x, y, glowR, 0, Math.PI * 2);
       ctx.fill();
 
-      // Aigrettes en croix effilees (horizontale + verticale)
       var gh = ctx.createLinearGradient(x - arm, y, x + arm, y);
       gh.addColorStop(0, 'rgba(' + hStar.color + ',0)');
-      gh.addColorStop(0.5, 'rgba(255,255,255,' + (0.92 * alpha).toFixed(3) + ')');
+      gh.addColorStop(0.5, 'rgba(255,255,255,' + (0.94 * alpha).toFixed(3) + ')');
       gh.addColorStop(1, 'rgba(' + hStar.color + ',0)');
       ctx.strokeStyle = gh;
-      ctx.lineWidth = 1.15;
+      ctx.lineWidth = 1.05;
       ctx.beginPath();
       ctx.moveTo(x - arm, y);
       ctx.lineTo(x + arm, y);
@@ -8214,7 +8218,7 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
 
       var gv = ctx.createLinearGradient(x, y - arm, x, y + arm);
       gv.addColorStop(0, 'rgba(' + hStar.color + ',0)');
-      gv.addColorStop(0.5, 'rgba(255,255,255,' + (0.92 * alpha).toFixed(3) + ')');
+      gv.addColorStop(0.5, 'rgba(255,255,255,' + (0.94 * alpha).toFixed(3) + ')');
       gv.addColorStop(1, 'rgba(' + hStar.color + ',0)');
       ctx.strokeStyle = gv;
       ctx.beginPath();
@@ -8272,6 +8276,25 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
   }
 
 
+  // Rend transparent le conteneur parent opaque autour de #verseStage en Mode normal
+  function makeCenterColumnGlass() {
+    var stage = document.getElementById('verseStage');
+    if (!stage) return;
+    var p = stage.parentElement;
+    var depth = 0;
+    while (p && p !== document.body && depth < 3) {
+      if (document.documentElement.getAttribute('data-ct-aurora') === '1') {
+        p.style.setProperty('background', 'transparent', 'important');
+        p.style.setProperty('box-shadow', 'none', 'important');
+      } else {
+        p.style.removeProperty('background');
+        p.style.removeProperty('box-shadow');
+      }
+      p = p.parentElement;
+      depth++;
+    }
+  }
+
   function killVerseProgressBar() {
     var stage = document.getElementById('verseStage');
     if (!stage) return;
@@ -8297,7 +8320,6 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
     }
   }
 
-  // Etoiles internes dans #verseStage (plus fines + etoile filante discrete)
   function initStageStars() {
     var stage = document.getElementById('verseStage');
     if (!stage) return;
@@ -8624,6 +8646,7 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
 
   function boot() {
     syncAuroraThemeFlag();
+    makeCenterColumnGlass();
     initProceduralAurora();
     initCinematicGlobalStars();
     initStageStars();
@@ -8633,7 +8656,12 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
     fixAlaWordGloss();
     initSync60Fps();
 
-    document.addEventListener('click', function () { setTimeout(syncAuroraThemeFlag, 40); });
+    document.addEventListener('click', function () {
+      setTimeout(function () {
+        syncAuroraThemeFlag();
+        makeCenterColumnGlass();
+      }, 40);
+    });
 
     var timer = null;
     new MutationObserver(function () {
@@ -8641,6 +8669,7 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
       timer = setTimeout(function () {
         timer = null;
         syncAuroraThemeFlag();
+        makeCenterColumnGlass();
         killVerseProgressBar();
         removeTafsirHideBtn();
         fixAlaWordGloss();
@@ -8653,7 +8682,7 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
   } else {
     boot();
   }
-  setTimeout(syncAuroraThemeFlag, 250);
+  setTimeout(function () { syncAuroraThemeFlag(); makeCenterColumnGlass(); }, 250);
   setTimeout(killVerseProgressBar, 350);
   setTimeout(removeTafsirHideBtn, 400);
   setTimeout(fixAlaWordGloss, 600);
