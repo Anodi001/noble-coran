@@ -3133,7 +3133,10 @@ html[data-ct-aurora="1"] body .toolbar-card {
   -webkit-backdrop-filter: blur(12px) saturate(125%) !important;
 }
 
-/* === V18 : FIX MODE PLEIN ECRAN (ZERO FLOU SUR L AURORE + ZERO LIGNE EN HAUT) === */
+/* === V19 : PLEIN ECRAN 100% PROPRE (MASQUE #ctTopControls QUI DEPASSAIT + BOUTON QUITTER) === */
+html[data-ct-fs="1"] body #ctTopControls {
+  display: none !important;
+}
 html[data-ct-fs="1"] body #verseStage,
 html[data-ct-fs="1"] body .fullscreen-overlay,
 html[data-ct-fs="1"] body .fullscreen-mode,
@@ -3149,7 +3152,7 @@ html[data-ct-fs="1"] body [id*="fullscreen" i],
   border-radius: 0 !important;
 }
 html[data-ct-fs="1"] body [data-ct-fs-topbar="1"] {
-  background: linear-gradient(180deg, rgba(4, 6, 12, 0.62) 0%, rgba(4, 6, 12, 0) 100%) !important;
+  background: linear-gradient(180deg, rgba(4, 6, 12, 0.52) 0%, rgba(4, 6, 12, 0) 100%) !important;
   border: none !important;
   border-bottom: none !important;
   box-shadow: none !important;
@@ -3162,6 +3165,49 @@ html[data-ct-fs="1"] body [data-ct-fs-bg="1"] {
   -webkit-backdrop-filter: none !important;
   border: none !important;
   box-shadow: none !important;
+}
+
+/* Bouton Quitter plein ecran (visible uniquement en mode plein ecran) */
+html body #ctFsExitBtn {
+  display: none !important;
+  position: fixed !important;
+  top: 12px !important;
+  right: 126px !important;
+  z-index: 99999 !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  height: 32px !important;
+  padding: 0 14px !important;
+  border-radius: 999px !important;
+  border: 1px solid rgba(235, 202, 130, 0.34) !important;
+  background: rgba(10, 14, 24, 0.72) !important;
+  color: #f6f8ff !important;
+  font-size: 0.8rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.02em !important;
+  cursor: pointer !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4) !important;
+  transition: all 0.16s ease !important;
+}
+html[data-ct-fs="1"] body #ctFsExitBtn {
+  display: inline-flex !important;
+}
+html body #ctFsExitBtn:hover {
+  background: rgba(235, 202, 130, 0.22) !important;
+  border-color: rgba(248, 220, 152, 0.75) !important;
+  color: #ffffff !important;
+}
+@media (max-width: 560px) {
+  html body #ctFsExitBtn {
+    top: 10px !important;
+    right: 106px !important;
+    height: 30px !important;
+    padding: 0 11px !important;
+    font-size: 0.76rem !important;
+  }
 }
 
 /* Suppression totale de la barre de progression en haut du verset */
@@ -3234,9 +3280,7 @@ html body #ctTopControls.ct-top-controls {
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
 }
-html body #ctTopControls #ctTopPrev {
-  justify-self: start !important;
-}
+html body #ctTopControls #ctTopPrev { justify-self: start !important; }
 html body #ctTopControls .ct-top-mid {
   justify-self: center !important;
   display: inline-flex !important;
@@ -3248,9 +3292,7 @@ html body #ctTopControls .ct-top-mid {
   background: transparent !important;
   border: none !important;
 }
-html body #ctTopControls #ctTopNext {
-  justify-self: end !important;
-}
+html body #ctTopControls #ctTopNext { justify-self: end !important; }
 
 /* Boutons Navigation Précédent / Suivant */
 html body #ctTopControls .ct-nav-btn,
@@ -3287,9 +3329,7 @@ html body #ctBottomTafsirNav .ct-nav-btn:hover {
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.36), 0 0 14px rgba(235, 202, 130, 0.16) !important;
 }
 html body #ctTopControls .ct-nav-btn:active,
-html body #ctBottomTafsirNav .ct-nav-btn:active {
-  transform: scale(0.96) !important;
-}
+html body #ctBottomTafsirNav .ct-nav-btn:active { transform: scale(0.96) !important; }
 html body .ct-nav-ico {
   display: inline-flex !important;
   align-items: center !important;
@@ -3309,9 +3349,7 @@ html body #ctBottomTafsirNav {
   padding-top: 16px !important;
   border-top: 1px solid rgba(255, 255, 255, 0.07) !important;
 }
-html body #verseStage .stage-blue-nav {
-  display: none !important;
-}
+html body #verseStage .stage-blue-nav { display: none !important; }
 
 /* Bouton Principal Ecouter / Pause */
 html body #ctTopControls #ctTopPlay.ct-play-btn {
@@ -3346,9 +3384,7 @@ html body #ctTopControls #ctTopPlay.ct-play-btn[data-playing="1"] {
   color: #08090d !important;
   box-shadow: 0 0 28px rgba(246, 212, 134, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.8) !important;
 }
-html body #ctTopControls #ctTopPlay.ct-play-btn:active {
-  transform: scale(0.96) !important;
-}
+html body #ctTopControls #ctTopPlay.ct-play-btn:active { transform: scale(0.96) !important; }
 
 /* Bouton Rejouer */
 html body #ctTopControls #ctTopReplay.ct-replay-btn {
@@ -3377,9 +3413,7 @@ html body #ctTopControls #ctTopReplay.ct-replay-btn:hover {
   color: #fff5d8 !important;
   box-shadow: 0 0 16px rgba(235, 202, 130, 0.24) !important;
 }
-html body #ctTopControls #ctTopReplay.ct-replay-btn:active {
-  transform: rotate(-60deg) scale(0.92) !important;
-}
+html body #ctTopControls #ctTopReplay.ct-replay-btn:active { transform: rotate(-60deg) scale(0.92) !important; }
 
 /* Mobile (iPhone) */
 @media (max-width: 560px) {
@@ -3398,12 +3432,8 @@ html body #ctTopControls #ctTopReplay.ct-replay-btn:active {
     height: 38px !important;
     padding: 0 !important;
   }
-  html body #ctTopControls .ct-nav-lbl {
-    display: none !important;
-  }
-  html body #ctTopControls .ct-nav-ico {
-    font-size: 1.35rem !important;
-  }
+  html body #ctTopControls .ct-nav-lbl { display: none !important; }
+  html body #ctTopControls .ct-nav-ico { font-size: 1.35rem !important; }
   html body #ctTopControls #ctTopPlay.ct-play-btn {
     height: 38px !important;
     min-width: 112px !important;
@@ -3430,9 +3460,7 @@ html body #wbwStageContainer > * {
   padding: 6px 9px !important;
   transition: transform 0.08s ease, background-color 0.08s ease, box-shadow 0.08s ease, opacity 0.12s ease !important;
 }
-html body #wbwStageContainer > *:hover {
-  background: rgba(255, 255, 255, 0.06) !important;
-}
+html body #wbwStageContainer > *:hover { background: rgba(255, 255, 255, 0.06) !important; }
 html body #wbwStageContainer .active,
 html body #wbwStageContainer .wbw-active,
 html body #wbwStageContainer .is-active,
@@ -3442,22 +3470,49 @@ html body #wbwStageContainer .current-word {
   transform: translateY(-2px) !important;
 }
 html body #wbwStageContainer *,
-html body #arabicVerseEl * {
-  transition-duration: 0.07s !important;
-}
+html body #arabicVerseEl * { transition-duration: 0.07s !important; }
 
-/* Carte Tafsir verre fumé en Mode normal */
-html[data-ct-aurora="1"] body .tafsir-box {
-  background: linear-gradient(180deg, rgba(8, 11, 20, 0.56) 0%, rgba(5, 8, 15, 0.72) 100%) !important;
-  border: 1px solid rgba(235, 202, 130, 0.24) !important;
-  border-radius: 20px !important;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.50), inset 0 1px 0 rgba(255, 246, 222, 0.08) !important;
+/* === V19 : INTERFACE TAFSIR UNIFIEE (MEME STYLE VERRE & OR QUE LE MODE MOT A MOT) === */
+html body .tafsir-box,
+html body [class*="tafsir-card" i],
+html body [id*="tafsirBox" i] {
+  background: linear-gradient(180deg, rgba(10, 13, 22, 0.64) 0%, rgba(6, 8, 15, 0.78) 100%) !important;
+  border: 1px solid rgba(235, 202, 130, 0.26) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 246, 222, 0.10) !important;
   backdrop-filter: blur(12px) !important;
   -webkit-backdrop-filter: blur(12px) !important;
+  padding: 22px 24px !important;
+}
+html body #tafsirSectionTag,
+html body .tafsir-box .tafsir-label,
+html body .tafsir-box .section-tag,
+html body .tafsir-box h2,
+html body .tafsir-box h3,
+html body .tafsir-box [data-ct-tafsir-title="1"] {
+  color: #e6c67c !important;
+  font-size: 0.78rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+}
+html body #tafsirSectionTag::before,
+html body .tafsir-box [data-ct-tafsir-title="1"]::before {
+  content: "✦ " !important;
+  color: #edd08a !important;
+}
+html body .tafsir-box #mainExplanationEl,
+html body .tafsir-box p {
+  color: rgba(232, 237, 248, 0.90) !important;
+  line-height: 1.72 !important;
 }
 
-/* Tafsir toujours ouvert + bouton Masquer retiré */
-[data-ct-hidden="1"] {
+/* Tafsir toujours ouvert + bouton Masquer retiré PARTOUT */
+[data-ct-hidden="1"],
+#toggleTafsirBtn,
+.tafsir-toggle-btn,
+button[aria-controls*="tafsir" i],
+button[aria-controls*="Explanation" i] {
   display: none !important;
   visibility: hidden !important;
   pointer-events: none !important;

@@ -820,8 +820,8 @@ const sourates = [{"id":1,"nom":"Al-Fatihah","nomFr":"L'ouverture","nomEn":"The 
 
 /* CT_HOME_AURORA_V1 */
 (function () {
-  if (window.__ctHomeAuroraV18) return;
-  window.__ctHomeAuroraV18 = true;
+  if (window.__ctHomeAuroraV19) return;
+  window.__ctHomeAuroraV19 = true;
 
 
   function syncAuroraThemeFlag() {
@@ -854,7 +854,6 @@ const sourates = [{"id":1,"nom":"Al-Fatihah","nomFr":"L'ouverture","nomEn":"The 
              canvas.getContext('experimental-webgl', { alpha: true, antialias: false, depth: false });
     if (!gl) return;
 
-    // Graine aleatoire par visite + evolution lente continue = centaines de choregraphies uniques
     var seedA = Math.random() * 100.0;
     var seedB = Math.random() * 100.0;
     var styleOffset = Math.floor(Math.random() * 6);
@@ -920,54 +919,20 @@ const sourates = [{"id":1,"nom":"Al-Fatihah","nomFr":"L'ouverture","nomEn":"The 
       'void main() {',
       '  vec2 uv = v_uv;',
       '  float aspect = u_res.x / max(u_res.y, 1.0);',
-      '  vec2 p = vec2((uv.x - 0.5) * aspect, uv.y - 0.5);',
+      '  float isPortrait = smoothstep(0.95, 0.68, aspect);',
+      '  vec2 p = vec2((uv.x - 0.5) * max(aspect, 0.72), uv.y - 0.5);',
       '  float t = u_time * 0.12;',
       '  float cycle = u_time * 0.022 + u_seed.z;',
       '  float m1 = sin(cycle) * 0.5 + 0.5;',
       '  float m2 = sin(cycle * 0.63 + 2.1) * 0.5 + 0.5;',
       '  float m3 = cos(cycle * 0.41 + 1.0) * 0.5 + 0.5;',
       '',
-      '  // Domain warping vivant qui evolue continuellement selon la graine',
       '  vec2 sOff = vec2(u_seed.x * 0.17, u_seed.y * 0.13);',
-      '  vec2 q = vec2(fbm(p * (1.85 + m1 * 0.35) + sOff + vec2(t * 0.5, -t * 0.2)), fbm(p * 2.05 - sOff + vec2(-t * 0.3, t * 0.4) + 4.1));',
-      '  vec2 r = vec2(fbm(p * (2.6 + m2 * 0.4) + 1.65 * q + vec2(1.7, 9.2) + t * 0.26), fbm(p * 2.8 + 1.6 * q + vec2(8.3, 2.8) - t * 0.22));',
-      '  float wisps = fbm(p * 2.5 + 1.9 * r);',
-      '  float silk  = ridged(p * (2.8 + m3 * 0.5) + 1.45 * q + vec2(t * 0.19, -t * 0.13));',
+      '  vec2 q = vec2(fbm(p * (1.8 + m1 * 0.3) + sOff + vec2(t * 0.48, -t * 0.2)), fbm(p * 2.0 - sOff + vec2(-t * 0.28, t * 0.38) + 4.1));',
+      '  vec2 r = vec2(fbm(p * (2.5 + m2 * 0.35) + 1.6 * q + vec2(1.7, 9.2) + t * 0.24), fbm(p * 2.7 + 1.55 * q + vec2(8.3, 2.8) - t * 0.2));',
+      '  float wisps = fbm(p * 2.4 + 1.85 * r);',
+      '  float silk  = ridged(p * (2.7 + m3 * 0.45) + 1.4 * q + vec2(t * 0.18, -t * 0.12));',
       '',
-      '  // Masque vertical preservant le noir profond en bas et tout en haut',
-      '  float ySafe = smoothstep(0.08, 0.30, uv.y) * smoothstep(0.99, 0.78, uv.y);',
-      '',
-      '  // === 1. GAUCHE : RUBAN AURORE DYNAMIQUE (INCLINAISON & ONDULATION VARIABLE) ===',
-      '  float leftXMask = smoothstep(0.47, 0.10, uv.x) * smoothstep(-0.04, 0.09, uv.x);',
-      '  float slopeL = 0.54 + 0.18 * sin(cycle * 0.7);',
-      '  float baseL  = 0.66 + 0.06 * cos(cycle * 0.5);',
-      '  float leftCurve = baseL - uv.x * slopeL + sin(uv.x * (5.8 + m2 * 2.2) + t * 1.35 + u_seed.x) * 0.058 + (q.x - 0.5) * 0.135;',
-      '  float dLeft = uv.y - leftCurve;',
-      '  float leftRibbon = (dLeft < 0.0 ? exp(dLeft * 18.0) : exp(-dLeft * (6.8 + m1 * 1.8)));',
-      '  float leftCore   = exp(-abs(dLeft) * 20.0) * (0.45 + 0.88 * silk) * leftXMask * ySafe;',
-      '  float leftBody   = leftRibbon * smoothstep(0.32, 0.84, wisps) * leftXMask * ySafe;',
-      '',
-      '  // Arc superieur gauche',
-      '  float leftTopCurve = 0.83 - uv.x * (0.30 + m3 * 0.12) + cos(uv.x * 5.2 - t * 1.05 + u_seed.y) * 0.045 + (r.x - 0.5) * 0.10;',
-      '  float leftTopArc = exp(-abs(uv.y - leftTopCurve) * 14.0) * smoothstep(0.35, 0.82, silk) * smoothstep(0.45, 0.15, uv.x) * smoothstep(0.98, 0.80, uv.y);',
-      '',
-      '  // === 2. DROITE : NEBULEUSE & SLASH LUMINEUX COMPACTS ===',
-      '  float rightXMask = smoothstep(0.53, 0.73, uv.x) * smoothstep(1.02, 0.84, uv.x);',
-      '  float slopeR = 0.64 + 0.18 * cos(cycle * 0.65);',
-      '  float rightCurve = 0.43 + (uv.x - 0.56) * slopeR + sin(uv.x * (4.9 + m1 * 1.8) - t * 1.25 + u_seed.y) * 0.055 + (q.y - 0.5) * 0.145;',
-      '  float dRight = abs(uv.y - rightCurve);',
-      '  float rightSlashCore = exp(-dRight * 16.5) * (0.42 + 0.90 * silk) * rightXMask * ySafe;',
-      '  float rightSlashGlow = exp(-dRight * 7.5) * smoothstep(0.38, 0.86, wisps) * rightXMask * ySafe;',
-      '',
-      '  vec2 vCenter = vec2(0.76 + 0.03 * sin(cycle * 0.8), 0.61 + 0.04 * cos(cycle * 0.6));',
-      '  float violetEnv = exp(-length((uv - vCenter) * vec2(3.6, 3.2)));',
-      '  float violetCloud = violetEnv * smoothstep(0.42, 0.86, fbm(p * 2.6 + 1.8 * r)) * rightXMask;',
-      '',
-      '  vec2 rCenter = vec2(0.75 + 0.03 * cos(cycle * 0.7), 0.33 + 0.04 * sin(cycle * 0.9));',
-      '  float rubyEnv = exp(-length((uv - rCenter) * vec2(4.4, 5.2)));',
-      '  float rubyCloud = rubyEnv * smoothstep(0.40, 0.84, fbm(p * 3.2 - r * 1.6)) * rightXMask;',
-      '',
-      '  // Harmonies de couleurs qui glissent subtilement sans jamais perdre le style maquette',
       '  vec3 colMint    = mix(vec3(0.45, 1.00, 0.78), vec3(0.68, 0.98, 0.88), m1);',
       '  vec3 colEmerald = mix(vec3(0.08, 0.92, 0.54), vec3(0.12, 0.88, 0.76), m2);',
       '  vec3 colCyan    = mix(vec3(0.14, 0.82, 0.98), vec3(0.24, 0.68, 1.00), m3);',
@@ -976,17 +941,64 @@ const sourates = [{"id":1,"nom":"Al-Fatihah","nomFr":"L'ouverture","nomEn":"The 
       '  vec3 colMagenta = mix(vec3(0.84, 0.22, 0.56), vec3(0.74, 0.24, 0.84), m3);',
       '  vec3 colRuby    = mix(vec3(0.94, 0.24, 0.36), vec3(0.96, 0.42, 0.34), m2 * 0.55);',
       '',
-      '  vec3 color = vec3(0.0);',
-      '  color += mix(colEmerald, colCyan, smoothstep(0.14, 0.40, uv.x)) * leftBody * 0.90;',
-      '  color += mix(colMint, colCyan, smoothstep(0.20, 0.42, uv.x)) * leftCore * 0.95;',
-      '  color += colCyan * leftTopArc * 0.55;',
-      '  color += mix(colViolet, colCyan, smoothstep(0.62, 0.82, uv.x)) * rightSlashGlow * 0.82;',
-      '  color += mix(colCyan, colIce, 0.55) * rightSlashCore * 0.92;',
-      '  color += mix(colViolet, colMagenta, r.y) * violetCloud * 0.95;',
-      '  color += colRuby * rubyCloud * 1.15;',
+      '  // === BRANCHE DESKTOP (16:9) ===',
+      '  vec3 colDesk = vec3(0.0);',
+      '  if (isPortrait < 0.99) {',
+      '    float ySafe = smoothstep(0.08, 0.30, uv.y) * smoothstep(0.99, 0.78, uv.y);',
+      '    float leftXMask = smoothstep(0.47, 0.10, uv.x) * smoothstep(-0.04, 0.09, uv.x);',
+      '    float slopeL = 0.54 + 0.18 * sin(cycle * 0.7);',
+      '    float baseL  = 0.66 + 0.06 * cos(cycle * 0.5);',
+      '    float leftCurve = baseL - uv.x * slopeL + sin(uv.x * (5.8 + m2 * 2.2) + t * 1.35 + u_seed.x) * 0.058 + (q.x - 0.5) * 0.135;',
+      '    float dLeft = uv.y - leftCurve;',
+      '    float leftRibbon = (dLeft < 0.0 ? exp(dLeft * 18.0) : exp(-dLeft * (6.8 + m1 * 1.8)));',
+      '    float leftCore   = exp(-abs(dLeft) * 20.0) * (0.45 + 0.88 * silk) * leftXMask * ySafe;',
+      '    float leftBody   = leftRibbon * smoothstep(0.32, 0.84, wisps) * leftXMask * ySafe;',
+      '    float leftTopCurve = 0.83 - uv.x * (0.30 + m3 * 0.12) + cos(uv.x * 5.2 - t * 1.05 + u_seed.y) * 0.045 + (r.x - 0.5) * 0.10;',
+      '    float leftTopArc = exp(-abs(uv.y - leftTopCurve) * 14.0) * smoothstep(0.35, 0.82, silk) * smoothstep(0.45, 0.15, uv.x) * smoothstep(0.98, 0.80, uv.y);',
+      '    float rightXMask = smoothstep(0.53, 0.73, uv.x) * smoothstep(1.02, 0.84, uv.x);',
+      '    float slopeR = 0.64 + 0.18 * cos(cycle * 0.65);',
+      '    float rightCurve = 0.43 + (uv.x - 0.56) * slopeR + sin(uv.x * (4.9 + m1 * 1.8) - t * 1.25 + u_seed.y) * 0.055 + (q.y - 0.5) * 0.145;',
+      '    float dRight = abs(uv.y - rightCurve);',
+      '    float rightSlashCore = exp(-dRight * 16.5) * (0.42 + 0.90 * silk) * rightXMask * ySafe;',
+      '    float rightSlashGlow = exp(-dRight * 7.5) * smoothstep(0.38, 0.86, wisps) * rightXMask * ySafe;',
+      '    vec2 vCenter = vec2(0.76 + 0.03 * sin(cycle * 0.8), 0.61 + 0.04 * cos(cycle * 0.6));',
+      '    float violetCloud = exp(-length((uv - vCenter) * vec2(3.6, 3.2))) * smoothstep(0.42, 0.86, fbm(p * 2.6 + 1.8 * r)) * rightXMask;',
+      '    vec2 rCenter = vec2(0.75 + 0.03 * cos(cycle * 0.7), 0.33 + 0.04 * sin(cycle * 0.9));',
+      '    float rubyCloud = exp(-length((uv - rCenter) * vec2(4.4, 5.2))) * smoothstep(0.40, 0.84, fbm(p * 3.2 - r * 1.6)) * rightXMask;',
+      '    colDesk += mix(colEmerald, colCyan, smoothstep(0.14, 0.40, uv.x)) * leftBody * 0.90;',
+      '    colDesk += mix(colMint, colCyan, smoothstep(0.20, 0.42, uv.x)) * leftCore * 0.95;',
+      '    colDesk += colCyan * leftTopArc * 0.55;',
+      '    colDesk += mix(colViolet, colCyan, smoothstep(0.62, 0.82, uv.x)) * rightSlashGlow * 0.82;',
+      '    colDesk += mix(colCyan, colIce, 0.55) * rightSlashCore * 0.92;',
+      '    colDesk += mix(colViolet, colMagenta, r.y) * violetCloud * 0.95;',
+      '    colDesk += colRuby * rubyCloud * 1.15;',
+      '  }',
       '',
-      '  color = max(color - vec3(0.045), vec3(0.0));',
-      '  color = pow(color, vec3(1.32)) * 1.38;',
+      '  // === BRANCHE IPHONE / PORTRAIT (VOILES DOUX SANS LIGNES LASER) ===',
+      '  vec3 colMob = vec3(0.0);',
+      '  if (isPortrait > 0.01) {',
+      '    // Rideau aurore doux dans le haut du ciel (ondulation organique large, zero trait dur)',
+      '    float topWave = 0.78 + sin(uv.x * 2.8 + t * 0.9 + u_seed.x) * 0.065 + (q.x - 0.5) * 0.16;',
+      '    float dTop = uv.y - topWave;',
+      '    float topVeil = exp(-abs(dTop) * 4.2) * smoothstep(0.28, 0.86, wisps);',
+      '    float topSilk = exp(-abs(dTop) * 7.2) * smoothstep(0.32, 0.88, silk) * 0.58;',
+      '    // Brume emeraude/turquoise sur le bord gauche superieur',
+      '    float mobLeftGlow = exp(-length((uv - vec2(0.14, 0.62 + 0.05 * sin(cycle))) * vec2(1.9, 2.4))) * smoothstep(0.30, 0.86, wisps);',
+      '    // Nebuleuse amethyste & rubis vaporeuse en bas-droite',
+      '    float mobViolet = exp(-length((uv - vec2(0.82, 0.34 + 0.05 * cos(cycle * 0.8))) * vec2(2.0, 2.3))) * smoothstep(0.34, 0.86, fbm(p * 2.3 + 1.7 * r));',
+      '    float mobRuby   = exp(-length((uv - vec2(0.74, 0.18 + 0.04 * sin(cycle * 0.9))) * vec2(2.3, 2.8))) * smoothstep(0.36, 0.84, fbm(p * 2.8 - r * 1.5));',
+      '    colMob += mix(colEmerald, colCyan, uv.x * 0.8 + 0.15) * (topVeil * 0.78 + topSilk * 0.62);',
+      '    colMob += mix(colMint, colEmerald, 0.6) * mobLeftGlow * 0.65;',
+      '    colMob += mix(colViolet, colMagenta, r.y) * mobViolet * 0.82;',
+      '    colMob += colRuby * mobRuby * 0.85;',
+      '    // Attenuation legere au centre pour une lisibilite royale des mots arabes sur iPhone',
+      '    float centerDim = 1.0 - 0.32 * exp(-length((uv - vec2(0.5, 0.52)) * vec2(2.4, 2.2)));',
+      '    colMob *= centerDim;',
+      '  }',
+      '',
+      '  vec3 color = mix(colDesk, colMob, isPortrait);',
+      '  color = max(color - vec3(0.04), vec3(0.0));',
+      '  color = pow(color, vec3(mix(1.30, 1.18, isPortrait))) * mix(1.36, 1.24, isPortrait);',
       '  float alpha = clamp(max(color.r, max(color.g, color.b)) * 1.15, 0.0, 1.0);',
       '  gl_FragColor = vec4(color, alpha);',
       '}'
@@ -1023,7 +1035,8 @@ const sourates = [{"id":1,"nom":"Al-Fatihah","nomFr":"L'ouverture","nomEn":"The 
     var uSeed = gl.getUniformLocation(prog, 'u_seed');
 
     function resize() {
-      var targetW = Math.min(window.innerWidth, 860);
+      var maxDim = window.innerWidth < 640 ? 480 : 860;
+      var targetW = Math.min(window.innerWidth, maxDim);
       var scale = targetW / Math.max(window.innerWidth, 1);
       var targetH = Math.max(1, Math.floor(window.innerHeight * scale));
       if (canvas.width === targetW && canvas.height === targetH) return;
@@ -1052,7 +1065,7 @@ const sourates = [{"id":1,"nom":"Al-Fatihah","nomFr":"L'ouverture","nomEn":"The 
     requestAnimationFrame(render);
   }
 
-  // === CIEL ETOILE CINEMATOGRAPHIQUE V18 + ETOILES FILANTES MULTI-TRAJECTOIRES ===
+  // === CIEL ETOILE V19 (CALIBRE DESKTOP + FINESSE IPHONE SANS GROS + SUR LE TEXTE) ===
   function initCinematicGlobalStars() {
     var oldGc = document.getElementById('ctGlobalStarsCanvas');
     if (oldGc) oldGc.remove();
@@ -1082,12 +1095,16 @@ const sourates = [{"id":1,"nom":"Al-Fatihah","nomFr":"L'ouverture","nomEn":"The 
 
     function buildSky() {
       dustCtx.clearRect(0, 0, w, h);
-      var dustCount = Math.max(300, Math.min(620, Math.floor((w * h) / 3100)));
+      var isMob = w < 640;
+      var dustCount = isMob
+        ? Math.max(140, Math.min(260, Math.floor((w * h) / 2200)))
+        : Math.max(300, Math.min(620, Math.floor((w * h) / 3100)));
+
       for (var i = 0; i < dustCount; i++) {
-        var inCluster = Math.random() < 0.72;
+        var inCluster = Math.random() < (isMob ? 0.45 : 0.72);
         var x, y;
         if (inCluster) {
-          if (Math.random() < 0.62) {
+          if (Math.random() < 0.60) {
             var u = Math.random();
             x = (0.04 + u * 0.30 + gaussRand() * 0.065) * w;
             y = (0.76 - u * 0.24 + gaussRand() * 0.11) * h;
@@ -1100,33 +1117,40 @@ const sourates = [{"id":1,"nom":"Al-Fatihah","nomFr":"L'ouverture","nomEn":"The 
           x = Math.random() * w;
           y = Math.random() * h;
         }
-        var r = Math.random() < 0.84 ? (Math.random() * 0.6 + 0.28) : (Math.random() * 0.5 + 0.8);
+        var r = Math.random() < 0.85 ? (Math.random() * 0.55 + 0.25) : (Math.random() * 0.45 + 0.75);
         var cRoll = Math.random();
         var col = cRoll < 0.22 ? '255,226,162' : (cRoll < 0.44 ? '176,244,255' : '236,244,255');
-        var a = Math.random() * 0.58 + 0.20;
+        var a = (Math.random() * 0.50 + 0.18) * (isMob ? 0.75 : 1.0);
         dustCtx.beginPath();
         dustCtx.arc(x, y, r, 0, Math.PI * 2);
         dustCtx.fillStyle = 'rgba(' + col + ',' + a.toFixed(3) + ')';
         dustCtx.fill();
       }
 
-      var twCount = Math.max(65, Math.min(135, Math.floor((w * h) / 14000)));
+      var twCount = isMob ? 45 : Math.max(65, Math.min(135, Math.floor((w * h) / 14000)));
       twinklers = [];
       for (var j = 0; j < twCount; j++) {
         var p = Math.random();
         twinklers.push({
           x: Math.random() * w,
           y: Math.random() * h,
-          r: Math.random() * 0.85 + 0.6,
+          r: (Math.random() * 0.8 + 0.55) * (isMob ? 0.82 : 1.0),
           phase: Math.random() * Math.PI * 2,
           speed: Math.random() * 0.045 + 0.015,
-          minA: 0.20,
-          maxA: 0.94,
+          minA: 0.18,
+          maxA: isMob ? 0.78 : 0.94,
           color: p < 0.28 ? '255,222,148' : (p < 0.52 ? '168,244,255' : '244,248,255')
         });
       }
 
-      var preset = [
+      var preset = isMob ? [
+        { x: 0.12, y: 0.12, s: 0.62, col: '235,248,255' },
+        { x: 0.86, y: 0.16, s: 0.58, col: '255,222,148' },
+        { x: 0.08, y: 0.46, s: 0.52, col: '175,248,255' },
+        { x: 0.91, y: 0.54, s: 0.56, col: '255,232,188' },
+        { x: 0.14, y: 0.84, s: 0.55, col: '255,214,132' },
+        { x: 0.85, y: 0.82, s: 0.54, col: '185,246,255' }
+      ] : [
         { x: 0.15, y: 0.17, s: 1.15, col: '235,248,255' },
         { x: 0.23, y: 0.28, s: 0.82, col: '175,248,255' },
         { x: 0.09, y: 0.56, s: 0.85, col: '245,250,255' },
@@ -1161,8 +1185,8 @@ const sourates = [{"id":1,"nom":"Al-Fatihah","nomFr":"L'ouverture","nomEn":"The 
       var glowR = 10 * hStar.s;
 
       var g = ctx.createRadialGradient(x, y, 0, x, y, glowR);
-      g.addColorStop(0, 'rgba(255,255,255,' + (0.96 * alpha).toFixed(3) + ')');
-      g.addColorStop(0.24, 'rgba(' + hStar.color + ',' + (0.55 * alpha).toFixed(3) + ')');
+      g.addColorStop(0, 'rgba(255,255,255,' + (0.94 * alpha).toFixed(3) + ')');
+      g.addColorStop(0.24, 'rgba(' + hStar.color + ',' + (0.52 * alpha).toFixed(3) + ')');
       g.addColorStop(1, 'rgba(' + hStar.color + ',0)');
       ctx.fillStyle = g;
       ctx.beginPath();
@@ -1171,10 +1195,10 @@ const sourates = [{"id":1,"nom":"Al-Fatihah","nomFr":"L'ouverture","nomEn":"The 
 
       var gh = ctx.createLinearGradient(x - arm, y, x + arm, y);
       gh.addColorStop(0, 'rgba(' + hStar.color + ',0)');
-      gh.addColorStop(0.5, 'rgba(255,255,255,' + (0.94 * alpha).toFixed(3) + ')');
+      gh.addColorStop(0.5, 'rgba(255,255,255,' + (0.90 * alpha).toFixed(3) + ')');
       gh.addColorStop(1, 'rgba(' + hStar.color + ',0)');
       ctx.strokeStyle = gh;
-      ctx.lineWidth = 1.05;
+      ctx.lineWidth = 1.0;
       ctx.beginPath();
       ctx.moveTo(x - arm, y);
       ctx.lineTo(x + arm, y);
@@ -1182,7 +1206,7 @@ const sourates = [{"id":1,"nom":"Al-Fatihah","nomFr":"L'ouverture","nomEn":"The 
 
       var gv = ctx.createLinearGradient(x, y - arm, x, y + arm);
       gv.addColorStop(0, 'rgba(' + hStar.color + ',0)');
-      gv.addColorStop(0.5, 'rgba(255,255,255,' + (0.94 * alpha).toFixed(3) + ')');
+      gv.addColorStop(0.5, 'rgba(255,255,255,' + (0.90 * alpha).toFixed(3) + ')');
       gv.addColorStop(1, 'rgba(' + hStar.color + ',0)');
       ctx.strokeStyle = gv;
       ctx.beginPath();
@@ -1232,11 +1256,10 @@ const sourates = [{"id":1,"nom":"Al-Fatihah","nomFr":"L'ouverture","nomEn":"The 
       for (var k = 0; k < heroes.length; k++) {
         var hs = heroes[k];
         if (!reducedMotion) hs.phase += hs.speed;
-        var ha = 0.62 + 0.38 * (Math.sin(hs.phase) * 0.5 + 0.5);
+        var ha = 0.60 + 0.40 * (Math.sin(hs.phase) * 0.5 + 0.5);
         drawHeroStar(hs, ha);
       }
 
-      // Etoiles filantes variees (gauche/droite, or/cyan, vitesses et angles multiples)
       if (!reducedMotion) {
         if (meteors.length < 2 && Math.random() < 0.012) {
           var fromLeft = Math.random() < 0.5;
