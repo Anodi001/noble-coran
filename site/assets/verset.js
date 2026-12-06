@@ -7846,8 +7846,8 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
 
 /* CT_UX_SYNC_PATCH_V1 */
 (function () {
-  if (window.__ctUxSyncV6) return;
-  window.__ctUxSyncV6 = true;
+  if (window.__ctUxSyncV7) return;
+  window.__ctUxSyncV7 = true;
 
   function shortenPlayLabel(txt) {
     var t = (txt || '').trim();
@@ -7868,7 +7868,26 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
       .trim();
   }
 
-  // === V6 : CIEL ETOILE ANIME VISIBLE DANS #verseStage ===
+  // === V7 : AURORE BOREALE GLOBALE + INTERNE ===
+  function initAuroraLayers() {
+    if (!document.getElementById('ctAuroraGlobal') && document.body) {
+      var g = document.createElement('div');
+      g.id = 'ctAuroraGlobal';
+      g.setAttribute('aria-hidden', 'true');
+      g.innerHTML = '<div class="ct-au-wave ct-au-1"></div><div class="ct-au-wave ct-au-2"></div><div class="ct-au-wave ct-au-3"></div>';
+      document.body.insertBefore(g, document.body.firstChild);
+    }
+    var stage = document.getElementById('verseStage');
+    if (stage && !document.getElementById('ctStageAurora')) {
+      var sa = document.createElement('div');
+      sa.id = 'ctStageAurora';
+      sa.setAttribute('aria-hidden', 'true');
+      sa.innerHTML = '<div class="ct-st-au ct-st-au-1"></div><div class="ct-st-au ct-st-au-2"></div><div class="ct-st-au ct-st-au-3"></div>';
+      stage.insertBefore(sa, stage.firstChild);
+    }
+  }
+
+  // === V7 : CIEL ETOILE DYNAMIQUE AVEC ECLATS EN CROIX ===
   function initStageStars() {
     var stage = document.getElementById('verseStage');
     if (!stage) return;
@@ -7878,7 +7897,12 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
     var canvas = document.createElement('canvas');
     canvas.id = 'ctStageStarsCanvas';
     canvas.setAttribute('aria-hidden', 'true');
-    stage.insertBefore(canvas, stage.firstChild);
+    var stageAurora = document.getElementById('ctStageAurora');
+    if (stageAurora && stageAurora.nextSibling) {
+      stage.insertBefore(canvas, stageAurora.nextSibling);
+    } else {
+      stage.insertBefore(canvas, stage.firstChild);
+    }
 
     var ctx = canvas.getContext('2d');
     if (!ctx) return;
@@ -7889,23 +7913,25 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
     var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     function buildStars() {
-      var count = Math.max(65, Math.min(150, Math.floor((w * h) / 3400)));
+      var count = Math.max(75, Math.min(175, Math.floor((w * h) / 2900)));
       stars = [];
       for (var i = 0; i < count; i++) {
         var tier = Math.random();
-        var isGold = Math.random() < 0.30;
-        var r = tier < 0.65 ? (Math.random() * 0.8 + 0.45) : (tier < 0.92 ? (Math.random() * 0.9 + 1.0) : (Math.random() * 0.7 + 1.6));
+        var paletteRoll = Math.random();
+        var color = paletteRoll < 0.28 ? '248, 218, 146' : (paletteRoll < 0.48 ? '154, 240, 224' : '232, 242, 255');
+        var r = tier < 0.62 ? (Math.random() * 0.75 + 0.4) : (tier < 0.90 ? (Math.random() * 0.85 + 1.0) : (Math.random() * 0.65 + 1.65));
         stars.push({
           x: Math.random() * w,
           y: Math.random() * h,
           r: r,
-          vx: (Math.random() - 0.5) * 0.11,
-          vy: -(Math.random() * 0.13 + 0.03),
+          sparkle: tier >= 0.92,
+          vx: (Math.random() - 0.5) * 0.12,
+          vy: -(Math.random() * 0.14 + 0.03),
           phase: Math.random() * Math.PI * 2,
-          speed: Math.random() * 0.038 + 0.014,
+          speed: Math.random() * 0.04 + 0.014,
           minA: Math.random() * 0.18 + 0.18,
-          maxA: Math.random() * 0.35 + 0.55,
-          color: isGold ? '245, 214, 142' : '226, 238, 255'
+          maxA: Math.random() * 0.34 + 0.58,
+          color: color
         });
       }
     }
@@ -7945,9 +7971,9 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
           s.phase += s.speed;
           s.x += s.vx;
           s.y += s.vy;
-          if (s.y < -6) { s.y = h + 6; s.x = Math.random() * w; }
-          if (s.x < -6) s.x = w + 6;
-          if (s.x > w + 6) s.x = -6;
+          if (s.y < -8) { s.y = h + 8; s.x = Math.random() * w; }
+          if (s.x < -8) s.x = w + 8;
+          if (s.x > w + 8) s.x = -8;
         }
         var alpha = s.minA + (Math.sin(s.phase) * 0.5 + 0.5) * (s.maxA - s.minA);
         ctx.beginPath();
@@ -7957,18 +7983,29 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
 
         if (s.r > 1.15 && alpha > 0.45) {
           ctx.beginPath();
-          ctx.arc(s.x, s.y, s.r * 2.8, 0, Math.PI * 2);
-          ctx.fillStyle = 'rgba(' + s.color + ',' + (alpha * 0.2).toFixed(3) + ')';
+          ctx.arc(s.x, s.y, s.r * 3.0, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(' + s.color + ',' + (alpha * 0.18).toFixed(3) + ')';
           ctx.fill();
+        }
+        if (s.sparkle && alpha > 0.52) {
+          var arm = s.r * 4.2;
+          ctx.strokeStyle = 'rgba(' + s.color + ',' + (alpha * 0.45).toFixed(3) + ')';
+          ctx.lineWidth = 0.8;
+          ctx.beginPath();
+          ctx.moveTo(s.x - arm, s.y);
+          ctx.lineTo(s.x + arm, s.y);
+          ctx.moveTo(s.x, s.y - arm);
+          ctx.lineTo(s.x, s.y + arm);
+          ctx.stroke();
         }
       }
 
       if (!reducedMotion) {
-        if (!shooting && Math.random() < 0.0065) {
+        if (!shooting && Math.random() < 0.007) {
           shooting = {
             x: Math.random() * w * 0.8 + w * 0.1,
             y: Math.random() * h * 0.4,
-            vx: (Math.random() < 0.5 ? -1 : 1) * (3.5 + Math.random() * 2.2),
+            vx: (Math.random() < 0.5 ? -1 : 1) * (3.6 + Math.random() * 2.2),
             vy: 1.3 + Math.random() * 1.2,
             life: 0,
             maxLife: 24 + Math.floor(Math.random() * 14)
@@ -7983,8 +8020,8 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
             shooting.x, shooting.y,
             shooting.x - shooting.vx * 9, shooting.y - shooting.vy * 9
           );
-          grad.addColorStop(0, 'rgba(250, 228, 174, ' + (0.78 * p).toFixed(3) + ')');
-          grad.addColorStop(1, 'rgba(250, 228, 174, 0)');
+          grad.addColorStop(0, 'rgba(252, 232, 180, ' + (0.82 * p).toFixed(3) + ')');
+          grad.addColorStop(1, 'rgba(154, 240, 224, 0)');
           ctx.strokeStyle = grad;
           ctx.lineWidth = 1.4;
           ctx.beginPath();
@@ -8116,7 +8153,7 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
     for (var i = 0; i < nodes.length; i++) {
       var el = nodes[i];
       if (el.getAttribute('data-ct-hidden') === '1') continue;
-      if (el.id && /^ctTop|^verseStage|^wbw|^mainExplanation|^tafsirSectionTag/.test(el.id)) continue;
+      if (el.id && /^ctTop|^verseStage|^wbw|^mainExplanation|^tafsirSectionTag|^ctAurora|^ctStage/.test(el.id)) continue;
       if (el.children && el.children.length > 2) continue;
       var raw = (el.textContent || '').trim();
       if (!raw || raw.length > 24) continue;
@@ -8176,6 +8213,7 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
   }
 
   function boot() {
+    initAuroraLayers();
     initStageStars();
     initTopControls();
     removeTafsirHideBtn();
