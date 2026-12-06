@@ -817,3 +817,48 @@ const sourates = [{"id":1,"nom":"Al-Fatihah","nomFr":"L'ouverture","nomEn":"The 
     bootI18n();
   }
 })();
+
+/* CT_HOME_AURORA_V1 */
+(function () {
+  if (window.__ctHomeAuroraV11) return;
+  window.__ctHomeAuroraV11 = true;
+
+  function syncHomeAuroraFlag() {
+    var showAurora = true;
+    var btns = document.querySelectorAll('button, a');
+    for (var i = 0; i < btns.length; i++) {
+      var t = (btns[i].textContent || '').trim();
+      if (/modes*normal/i.test(t)) { showAurora = false; break; }
+      if (/modes*(noir|nuit|oled|sombre)/i.test(t)) { showAurora = true; break; }
+    }
+    document.documentElement.setAttribute('data-ct-aurora', showAurora ? '1' : '0');
+  }
+
+  function injectHomeAurora() {
+    if (document.getElementById('ctAuroraGlobal') || !document.body) return;
+    var g = document.createElement('div');
+    g.id = 'ctAuroraGlobal';
+    g.setAttribute('aria-hidden', 'true');
+    g.innerHTML =
+      '<div class="ct-au-wave ct-au-1"></div>' +
+      '<div class="ct-au-wave ct-au-4"></div>' +
+      '<div class="ct-au-wave ct-au-2"></div>' +
+      '<div class="ct-au-wave ct-au-5"></div>' +
+      '<div class="ct-au-wave ct-au-3"></div>';
+    document.body.insertBefore(g, document.body.firstChild);
+  }
+
+  function bootHome() {
+    syncHomeAuroraFlag();
+    injectHomeAurora();
+    document.addEventListener('click', function () { setTimeout(syncHomeAuroraFlag, 60); });
+    new MutationObserver(syncHomeAuroraFlag).observe(document.body, { childList: true, subtree: true });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bootHome);
+  } else {
+    bootHome();
+  }
+})();
+/* END_CT_HOME_AURORA_V1 */

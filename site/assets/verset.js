@@ -7846,8 +7846,11 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
 
 /* CT_UX_SYNC_PATCH_V1 */
 (function () {
-  if (window.__ctUxSyncV9) return;
-  window.__ctUxSyncV9 = true;
+  if (window.__ctUxSyncV11) return;
+  window.__ctUxSyncV11 = true;
+
+  var oldMorning = document.getElementById('ctMorningBodies');
+  if (oldMorning) oldMorning.remove();
 
   function shortenPlayLabel(txt) {
     var t = (txt || '').trim();
@@ -7868,16 +7871,17 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
       .trim();
   }
 
-  // Détecte Mode Nuit (Aurore active) vs Mode Normal/Matin (Aurore désactivée)
-  function syncNightThemeFlag() {
-    var isNight = true;
+  // Mode normal (bouton propose "Mode noir") -> Aurore ACTIVE (1)
+  // Mode noir / sombre (bouton propose "Mode normal") -> Aurore COUPEE (0)
+  function syncAuroraThemeFlag() {
+    var showAurora = true;
     var btns = document.querySelectorAll('button, a');
     for (var i = 0; i < btns.length; i++) {
       var t = (btns[i].textContent || '').trim();
-      if (/modes*normal/i.test(t)) { isNight = true; break; }
-      if (/modes*(nuit|oled|sombre)/i.test(t)) { isNight = false; break; }
+      if (/modes*normal/i.test(t)) { showAurora = false; break; }
+      if (/modes*(noir|nuit|oled|sombre)/i.test(t)) { showAurora = true; break; }
     }
-    document.documentElement.setAttribute('data-ct-night', isNight ? '1' : '0');
+    document.documentElement.setAttribute('data-ct-aurora', showAurora ? '1' : '0');
   }
 
   function initAuroraLayers() {
@@ -7885,7 +7889,12 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
       var g = document.createElement('div');
       g.id = 'ctAuroraGlobal';
       g.setAttribute('aria-hidden', 'true');
-      g.innerHTML = '<div class="ct-au-wave ct-au-1"></div><div class="ct-au-wave ct-au-2"></div><div class="ct-au-wave ct-au-3"></div>';
+      g.innerHTML =
+        '<div class="ct-au-wave ct-au-1"></div>' +
+        '<div class="ct-au-wave ct-au-4"></div>' +
+        '<div class="ct-au-wave ct-au-2"></div>' +
+        '<div class="ct-au-wave ct-au-5"></div>' +
+        '<div class="ct-au-wave ct-au-3"></div>';
       document.body.insertBefore(g, document.body.firstChild);
     }
     var stage = document.getElementById('verseStage');
@@ -7893,7 +7902,10 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
       var sa = document.createElement('div');
       sa.id = 'ctStageAurora';
       sa.setAttribute('aria-hidden', 'true');
-      sa.innerHTML = '<div class="ct-st-au ct-st-au-1"></div><div class="ct-st-au ct-st-au-2"></div><div class="ct-st-au ct-st-au-3"></div>';
+      sa.innerHTML =
+        '<div class="ct-st-au ct-st-au-1"></div>' +
+        '<div class="ct-st-au ct-st-au-2"></div>' +
+        '<div class="ct-st-au ct-st-au-3"></div>';
       stage.insertBefore(sa, stage.firstChild);
     }
   }
@@ -7909,8 +7921,8 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
     function buildStars() {
       var area = w * h;
       var count = isGlobal
-        ? Math.max(95, Math.min(220, Math.floor(area / 7500)))
-        : Math.max(60, Math.min(130, Math.floor(area / 3200)));
+        ? Math.max(90, Math.min(200, Math.floor(area / 8000)))
+        : Math.max(55, Math.min(125, Math.floor(area / 3400)));
       stars = [];
       for (var i = 0; i < count; i++) {
         var tier = Math.random();
@@ -7957,8 +7969,8 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
     var lastFrame = 0;
     function draw(now) {
       requestAnimationFrame(draw);
-      if (document.hidden || document.documentElement.getAttribute('data-ct-night') === '0' || w < 2 || h < 2) return;
-      if (now - lastFrame < 40) return; // 25 FPS fluide & très économe
+      if (document.hidden || document.documentElement.getAttribute('data-ct-aurora') === '0' || w < 2 || h < 2) return;
+      if (now - lastFrame < 40) return;
       lastFrame = now;
 
       ctx.clearRect(0, 0, w, h);
@@ -8062,7 +8074,6 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
     var audio = document.getElementById('ayahAudio');
     if (!stage || !prevOrig || !nextOrig || !playOrig || !replayOrig) return;
 
-    // 1. Barre du haut dans #verseStage
     var existingTop = document.getElementById('ctTopControls');
     if (existingTop) existingTop.remove();
 
@@ -8104,7 +8115,6 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
     if (starsCanvas && starsCanvas.nextSibling) stage.insertBefore(bar, starsCanvas.nextSibling);
     else stage.insertBefore(bar, stage.firstChild);
 
-    // 2. Barre Précédent / Suivant tout en bas du Tafsir
     var existingBot = document.getElementById('ctBottomTafsirNav');
     if (existingBot) existingBot.remove();
 
@@ -8251,7 +8261,7 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
   }
 
   function boot() {
-    syncNightThemeFlag();
+    syncAuroraThemeFlag();
     initAuroraLayers();
     initAllStars();
     initNavigationControls();
@@ -8259,14 +8269,14 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
     fixAlaWordGloss();
     initSync60Fps();
 
-    document.addEventListener('click', function () { setTimeout(syncNightThemeFlag, 60); });
+    document.addEventListener('click', function () { setTimeout(syncAuroraThemeFlag, 60); });
 
     var timer = null;
     new MutationObserver(function () {
       if (timer) return;
       timer = setTimeout(function () {
         timer = null;
-        syncNightThemeFlag();
+        syncAuroraThemeFlag();
         removeTafsirHideBtn();
         fixAlaWordGloss();
       }, 90);
