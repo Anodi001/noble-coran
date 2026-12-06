@@ -3069,3 +3069,69 @@ body.wbw-inline-hide-tafsir-box .tafsir-box { display: none !important; }
 body.wbw-inline-hide-dup #mainExplanationEl,
 body.wbw-inline-hide-dup #extraNotesContainer { display: none !important; }
 /* END_WBW_INLINE_TAFSIR */
+
+
+/* CT_UX_SYNC_PATCH_V1 */
+.ct-top-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 0 0 14px 0;
+  padding: 8px 10px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.ct-top-controls .ct-top-mid {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex: 1 1 auto;
+}
+.ct-top-controls .btn-blue-nav,
+.ct-top-controls .btn-listen-sync,
+.ct-top-controls .btn-replay-sync {
+  padding: 8px 12px !important;
+  font-size: 0.86rem !important;
+  min-height: 36px;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+@media (max-width: 560px) {
+  .ct-top-controls {
+    gap: 6px;
+    padding: 8px;
+  }
+  .ct-top-controls .btn-blue-nav {
+    flex: 1 1 46%;
+    text-align: center;
+    order: 2;
+  }
+  .ct-top-controls .ct-top-mid {
+    flex: 1 1 100%;
+    order: 1;
+  }
+  .ct-top-controls .ct-top-mid button {
+    flex: 1 1 48%;
+  }
+}
+/* Garde uniquement Précédent et Suivant en bas */
+.stage-blue-nav > div:has(#playSyncBtn) {
+  display: none !important;
+}
+/* Tafsir toujours visible + bouton Masquer retiré */
+.tafsir-box #mainExplanationEl,
+.tafsir-box #extraNotesContainer {
+  display: block !important;
+  max-height: none !important;
+  opacity: 1 !important;
+}
+/* Réduit la latence visuelle du surlignage mot à mot */
+#wbwStageContainer *,
+#arabicVerseEl * {
+  transition-duration: 0.07s !important;
+}
+/* END_CT_UX_SYNC_PATCH_V1 */

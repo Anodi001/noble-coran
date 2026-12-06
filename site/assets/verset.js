@@ -7842,3 +7842,141 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
   else sync();
 })();
 /* END_WBW_INLINE_TAFSIR */
+
+
+/* CT_UX_SYNC_PATCH_V1 */
+(function () {
+  if (window.__ctUxSyncV1) return;
+  window.__ctUxSyncV1 = true;
+
+  function initTopControls() {
+    var stage = document.getElementById('verseStage');
+    var prevOrig = document.getElementById('prevVerseLink');
+    var nextOrig = document.getElementById('nextVerseLink');
+    var playOrig = document.getElementById('playSyncBtn');
+    var replayOrig = document.getElementById('replaySyncBtn');
+    if (!stage || !prevOrig || !nextOrig || !playOrig || !replayOrig) return;
+    if (document.getElementById('ctTopControls')) return;
+
+    var bar = document.createElement('div');
+    bar.id = 'ctTopControls';
+    bar.className = 'ct-top-controls';
+
+    var prevTop = document.createElement('a');
+    prevTop.id = 'ctTopPrev';
+    prevTop.className = prevOrig.className;
+
+    var mid = document.createElement('div');
+    mid.className = 'ct-top-mid';
+
+    var playTop = document.createElement('button');
+    playTop.type = 'button';
+    playTop.id = 'ctTopPlay';
+    playTop.className = playOrig.className;
+
+    var replayTop = document.createElement('button');
+    replayTop.type = 'button';
+    replayTop.id = 'ctTopReplay';
+    replayTop.className = replayOrig.className;
+
+    var nextTop = document.createElement('a');
+    nextTop.id = 'ctTopNext';
+    nextTop.className = nextOrig.className;
+
+    mid.appendChild(playTop);
+    mid.appendChild(replayTop);
+    bar.appendChild(prevTop);
+    bar.appendChild(mid);
+    bar.appendChild(nextTop);
+
+    stage.insertBefore(bar, stage.firstChild);
+
+    function syncTopState() {
+      prevTop.textContent = prevOrig.textContent;
+      prevTop.setAttribute('href', prevOrig.getAttribute('href') || '#');
+      prevTop.style.visibility = prevOrig.style.visibility || '';
+      prevTop.style.display = prevOrig.style.display || '';
+
+      nextTop.textContent = nextOrig.textContent;
+      nextTop.setAttribute('href', nextOrig.getAttribute('href') || '#');
+      nextTop.style.visibility = nextOrig.style.visibility || '';
+      nextTop.style.display = nextOrig.style.display || '';
+
+      playTop.textContent = playOrig.textContent;
+      playTop.className = playOrig.className;
+      replayTop.textContent = replayOrig.textContent;
+      replayTop.className = replayOrig.className;
+    }
+
+    prevTop.addEventListener('click', function (e) { e.preventDefault(); prevOrig.click(); });
+    nextTop.addEventListener('click', function (e) { e.preventDefault(); nextOrig.click(); });
+    playTop.addEventListener('click', function () { playOrig.click(); setTimeout(syncTopState, 20); });
+    replayTop.addEventListener('click', function () { replayOrig.click(); setTimeout(syncTopState, 20); });
+
+    syncTopState();
+    var obs = new MutationObserver(syncTopState);
+    [prevOrig, nextOrig, playOrig, replayOrig].forEach(function (el) {
+      obs.observe(el, { childList: true, characterData: true, subtree: true, attributes: true });
+    });
+  }
+
+  function removeTafsirHideBtn() {
+    var box = document.querySelector('.tafsir-box');
+    if (!box) return;
+    box.classList.remove('collapsed', 'is-collapsed', 'tafsir-collapsed');
+    var btns = box.querySelectorAll('button');
+    for (var i = 0; i < btns.length; i++) {
+      var txt = (btns[i].textContent || '').trim();
+      if (/^(masquer|afficher|hide|show|إخفاء|إظهار|ocultar|mostrar|ausblenden|nascondi|sembunyikan|скрыть)/i.test(txt)) {
+        btns[i].remove();
+      }
+    }
+  }
+
+  // Booster 60 FPS pour supprimer la latence 250ms de timeupdate
+  function initSync60Fps() {
+    var audio = document.getElementById('ayahAudio');
+    if (!audio || audio.__ct60fps) return;
+    audio.__ct60fps = true;
+    var rafId = null;
+    var lastTime = -1;
+
+    function tick() {
+      if (audio.paused || audio.ended) { rafId = null; return; }
+      if (audio.currentTime !== lastTime) {
+        lastTime = audio.currentTime;
+        audio.dispatchEvent(new Event('timeupdate'));
+      }
+      rafId = requestAnimationFrame(tick);
+    }
+
+    audio.addEventListener('play', function () {
+      if (!rafId) rafId = requestAnimationFrame(tick);
+    });
+    audio.addEventListener('pause', function () {
+      if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+    });
+    audio.addEventListener('ended', function () {
+      if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+    });
+  }
+
+  function boot() {
+    initTopControls();
+    removeTafsirHideBtn();
+    initSync60Fps();
+    var box = document.querySelector('.tafsir-box');
+    if (box) {
+      new MutationObserver(removeTafsirHideBtn).observe(box, { childList: true, subtree: true });
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
+  }
+  setTimeout(removeTafsirHideBtn, 300);
+  setTimeout(removeTafsirHideBtn, 1200);
+})();
+/* END_CT_UX_SYNC_PATCH_V1 */
