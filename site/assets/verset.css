@@ -3094,7 +3094,6 @@ body.wbw-inline-hide-dup #extraNotesContainer { display: none !important; }
   justify-content: center;
   gap: 8px;
 }
-/* Boutons Précédent / Suivant : style ghost épuré */
 .ct-top-controls .ct-nav-btn {
   display: inline-flex;
   align-items: center;
@@ -3124,7 +3123,6 @@ body.wbw-inline-hide-dup #extraNotesContainer { display: none !important; }
   font-size: 1.15rem;
   line-height: 1;
 }
-/* Bouton principal Écouter : accent doré subtil */
 .ct-top-controls .ct-play-btn {
   display: inline-flex;
   align-items: center;
@@ -3158,7 +3156,6 @@ body.wbw-inline-hide-dup #extraNotesContainer { display: none !important; }
 .ct-top-controls .ct-play-btn:active {
   transform: scale(0.96);
 }
-/* Bouton secondaire Rejouer : icône circulaire */
 .ct-top-controls .ct-replay-btn {
   display: inline-flex;
   align-items: center;
@@ -3182,7 +3179,6 @@ body.wbw-inline-hide-dup #extraNotesContainer { display: none !important; }
 .ct-top-controls .ct-replay-btn:active {
   transform: rotate(-45deg) scale(0.92);
 }
-/* Mobile (iPhone) : 1 seule ligne compacte et ergonomique */
 @media (max-width: 560px) {
   .ct-top-controls {
     padding: 5px 6px;
@@ -3216,7 +3212,7 @@ body.wbw-inline-hide-dup #extraNotesContainer { display: none !important; }
 .stage-blue-nav > div:has(#playSyncBtn) {
   display: none !important;
 }
-/* Tafsir toujours visible + bouton Masquer supprimé */
+/* Tafsir toujours visible + bouton Masquer retiré */
 [data-ct-hidden="1"] {
   display: none !important;
 }

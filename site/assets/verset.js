@@ -7846,8 +7846,8 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
 
 /* CT_UX_SYNC_PATCH_V1 */
 (function () {
-  if (window.__ctUxSyncV2) return;
-  window.__ctUxSyncV2 = true;
+  if (window.__ctUxSyncV3) return;
+  window.__ctUxSyncV3 = true;
 
   function shortenPlayLabel(txt) {
     var t = (txt || '').trim();
@@ -7908,29 +7908,41 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
 
     stage.insertBefore(bar, stage.firstChild);
 
+    var prevLblEl = prevTop.querySelector('.ct-nav-lbl');
+    var nextLblEl = nextTop.querySelector('.ct-nav-lbl');
+
     function syncTopState() {
       var prevLbl = cleanNavLabel(prevOrig.textContent) || 'Précédent';
       var nextLbl = cleanNavLabel(nextOrig.textContent) || 'Suivant';
-      prevTop.querySelector('.ct-nav-lbl').textContent = prevLbl;
-      prevTop.setAttribute('aria-label', prevLbl);
-      prevTop.setAttribute('href', prevOrig.getAttribute('href') || '#');
+      if (prevLblEl.textContent !== prevLbl) {
+        prevLblEl.textContent = prevLbl;
+        prevTop.setAttribute('aria-label', prevLbl);
+      }
+      var prevHref = prevOrig.getAttribute('href') || '#';
+      if (prevTop.getAttribute('href') !== prevHref) prevTop.setAttribute('href', prevHref);
       prevTop.style.visibility = prevOrig.style.visibility || '';
       prevTop.style.display = prevOrig.style.display || '';
 
-      nextTop.querySelector('.ct-nav-lbl').textContent = nextLbl;
-      nextTop.setAttribute('aria-label', nextLbl);
-      nextTop.setAttribute('href', nextOrig.getAttribute('href') || '#');
+      if (nextLblEl.textContent !== nextLbl) {
+        nextLblEl.textContent = nextLbl;
+        nextTop.setAttribute('aria-label', nextLbl);
+      }
+      var nextHref = nextOrig.getAttribute('href') || '#';
+      if (nextTop.getAttribute('href') !== nextHref) nextTop.setAttribute('href', nextHref);
       nextTop.style.visibility = nextOrig.style.visibility || '';
       nextTop.style.display = nextOrig.style.display || '';
 
       var pTxt = playOrig.textContent || '';
-      playTop.textContent = shortenPlayLabel(pTxt);
+      var shortP = shortenPlayLabel(pTxt);
+      if (playTop.textContent !== shortP) playTop.textContent = shortP;
       var isPlaying = stage.classList.contains('playing') || /pause|stop|إيقاف|pausa/i.test(pTxt);
       playTop.classList.toggle('is-playing', isPlaying);
 
       var rTxt = (replayOrig.textContent || 'Rejouer').replace(/↺/g, '').trim();
-      replayTop.setAttribute('title', rTxt);
-      replayTop.setAttribute('aria-label', rTxt);
+      if (replayTop.getAttribute('title') !== rTxt) {
+        replayTop.setAttribute('title', rTxt);
+        replayTop.setAttribute('aria-label', rTxt);
+      }
     }
 
     prevTop.addEventListener('click', function (e) { e.preventDefault(); prevOrig.click(); });
@@ -7939,21 +7951,27 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
     replayTop.addEventListener('click', function () { replayOrig.click(); setTimeout(syncTopState, 25); });
 
     syncTopState();
-    var obs = new MutationObserver(syncTopState);
-    [prevOrig, nextOrig, playOrig, replayOrig, stage].forEach(function (el) {
-      obs.observe(el, { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ['class', 'style', 'href'] });
+
+    var obsOrig = new MutationObserver(syncTopState);
+    [prevOrig, nextOrig, playOrig, replayOrig].forEach(function (el) {
+      obsOrig.observe(el, { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ['class', 'style', 'href'] });
     });
+    // Observe uniquement la classe de stage (sans subtree pour éviter toute boucle)
+    var obsStage = new MutationObserver(syncTopState);
+    obsStage.observe(stage, { attributes: true, attributeFilter: ['class'] });
   }
 
-  // Masque définitivement le bouton "Masquer ▲" du Tafsir quel que soit son conteneur
   function removeTafsirHideBtn() {
     var nodes = document.querySelectorAll('button, [role="button"], span, a');
     for (var i = 0; i < nodes.length; i++) {
       var el = nodes[i];
+      if (el.getAttribute('data-ct-hidden') === '1') continue;
       if (el.id === 'ctTopPlay' || el.id === 'ctTopReplay' || el.id === 'ctTopPrev' || el.id === 'ctTopNext') continue;
       if (el.children && el.children.length > 1) continue;
-      var txt = (el.textContent || '').replace(/[▲▼▾▴]/g, '').trim();
-      if (txt.length > 0 && txt.length < 18 && /^(masquer|afficher|hide|show|إخفاء|إظهار|ocultar|mostrar|ausblenden|nascondi|sembunyikan|скрыть)$/i.test(txt)) {
+      var raw = (el.textContent || '').trim();
+      if (!raw || raw.length > 22) continue;
+      var cleaned = raw.replace(/[^a-zA-ZÀ-ÿ؀-ۿЀ-ӿ]/g, '');
+      if (/^(masquer|afficher|hide|show|إخفاء|إظهار|ocultar|mostrar|ausblenden|nascondi|sembunyikan|скрыть)$/i.test(cleaned)) {
         el.setAttribute('data-ct-hidden', '1');
         el.style.setProperty('display', 'none', 'important');
       }
@@ -7962,7 +7980,6 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
     if (mExpl) mExpl.style.removeProperty('display');
   }
 
-  // Corrige la glose mot à mot "Attention" -> "Certes" sur أَلَآ / أَلَا (ex: 2:13)
   function fixAlaWordGloss() {
     var box = document.getElementById('wbwStageContainer');
     if (!box) return;
@@ -7981,7 +7998,6 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
     }
   }
 
-  // Booster 60 FPS pour supprimer la latence 250ms de timeupdate
   function initSync60Fps() {
     var audio = document.getElementById('ayahAudio');
     if (!audio || audio.__ct60fps) return;
@@ -8015,9 +8031,14 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
     fixAlaWordGloss();
     initSync60Fps();
 
+    var timer = null;
     new MutationObserver(function () {
-      removeTafsirHideBtn();
-      fixAlaWordGloss();
+      if (timer) return;
+      timer = setTimeout(function () {
+        timer = null;
+        removeTafsirHideBtn();
+        fixAlaWordGloss();
+      }, 80);
     }).observe(document.body, { childList: true, subtree: true });
   }
 
