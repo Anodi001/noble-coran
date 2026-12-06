@@ -7846,8 +7846,8 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
 
 /* CT_UX_SYNC_PATCH_V1 */
 (function () {
-  if (window.__ctUxSyncV4) return;
-  window.__ctUxSyncV4 = true;
+  if (window.__ctUxSyncV5) return;
+  window.__ctUxSyncV5 = true;
 
   function shortenPlayLabel(txt) {
     var t = (txt || '').trim();
@@ -7866,6 +7866,133 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
       .replace(/[ؐ-ًؚ-ٰٟۖ-ۭـ]/g, '')
       .replace(/[آأإٱ]/g, 'ا')
       .trim();
+  }
+
+  // === CIEL ETOILE ANIME A L'INTERIEUR DE #verseStage ===
+  function initStageStars() {
+    var stage = document.getElementById('verseStage');
+    if (!stage || document.getElementById('ctStageStarsCanvas')) return;
+
+    var canvas = document.createElement('canvas');
+    canvas.id = 'ctStageStarsCanvas';
+    canvas.setAttribute('aria-hidden', 'true');
+    stage.insertBefore(canvas, stage.firstChild);
+
+    var ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    var stars = [];
+    var shooting = null;
+    var w = 0, h = 0;
+    var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function buildStars() {
+      var count = Math.max(42, Math.min(115, Math.floor((w * h) / 4800)));
+      stars = [];
+      for (var i = 0; i < count; i++) {
+        var isGold = Math.random() < 0.24;
+        stars.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: Math.random() * 1.35 + 0.35,
+          vx: (Math.random() - 0.5) * 0.08,
+          vy: -(Math.random() * 0.1 + 0.02),
+          phase: Math.random() * Math.PI * 2,
+          speed: Math.random() * 0.028 + 0.01,
+          minA: Math.random() * 0.14 + 0.08,
+          maxA: Math.random() * 0.42 + 0.28,
+          color: isGold ? '242, 212, 145' : '228, 238, 255'
+        });
+      }
+    }
+
+    function resize() {
+      var rect = stage.getBoundingClientRect();
+      var nw = Math.max(1, Math.floor(rect.width));
+      var nh = Math.max(1, Math.floor(rect.height));
+      if (nw === w && nh === h) return;
+      w = nw; h = nh;
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.floor(w * dpr);
+      canvas.height = Math.floor(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      buildStars();
+    }
+
+    resize();
+    if (typeof ResizeObserver !== 'undefined') {
+      new ResizeObserver(resize).observe(stage);
+    } else {
+      window.addEventListener('resize', resize);
+    }
+
+    var lastFrame = 0;
+    function draw(now) {
+      requestAnimationFrame(draw);
+      if (document.hidden || w < 2 || h < 2) return;
+      if (now - lastFrame < 33) return; // ~30 FPS fluide & économe sur iPhone
+      lastFrame = now;
+
+      ctx.clearRect(0, 0, w, h);
+
+      for (var i = 0; i < stars.length; i++) {
+        var s = stars[i];
+        if (!reducedMotion) {
+          s.phase += s.speed;
+          s.x += s.vx;
+          s.y += s.vy;
+          if (s.y < -4) { s.y = h + 4; s.x = Math.random() * w; }
+          if (s.x < -4) s.x = w + 4;
+          if (s.x > w + 4) s.x = -4;
+        }
+        var alpha = s.minA + (Math.sin(s.phase) * 0.5 + 0.5) * (s.maxA - s.minA);
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(' + s.color + ',' + alpha.toFixed(3) + ')';
+        ctx.fill();
+
+        if (s.r > 1.25 && alpha > 0.42) {
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r * 2.4, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(' + s.color + ',' + (alpha * 0.16).toFixed(3) + ')';
+          ctx.fill();
+        }
+      }
+
+      // Etoile filante très discrète occasionnelle
+      if (!reducedMotion) {
+        if (!shooting && Math.random() < 0.0045) {
+          shooting = {
+            x: Math.random() * w * 0.8 + w * 0.1,
+            y: Math.random() * h * 0.35,
+            vx: (Math.random() < 0.5 ? -1 : 1) * (3.2 + Math.random() * 2),
+            vy: 1.2 + Math.random() * 1.1,
+            life: 0,
+            maxLife: 24 + Math.floor(Math.random() * 14)
+          };
+        }
+        if (shooting) {
+          shooting.life++;
+          shooting.x += shooting.vx;
+          shooting.y += shooting.vy;
+          var p = 1 - (shooting.life / shooting.maxLife);
+          var grad = ctx.createLinearGradient(
+            shooting.x, shooting.y,
+            shooting.x - shooting.vx * 8, shooting.y - shooting.vy * 8
+          );
+          grad.addColorStop(0, 'rgba(248, 226, 175, ' + (0.65 * p).toFixed(3) + ')');
+          grad.addColorStop(1, 'rgba(248, 226, 175, 0)');
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.moveTo(shooting.x, shooting.y);
+          ctx.lineTo(shooting.x - shooting.vx * 8, shooting.y - shooting.vy * 8);
+          ctx.stroke();
+          if (shooting.life >= shooting.maxLife) shooting = null;
+        }
+      }
+    }
+    requestAnimationFrame(draw);
   }
 
   function initTopControls() {
@@ -7913,7 +8040,12 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
     bar.appendChild(mid);
     bar.appendChild(nextTop);
 
-    stage.insertBefore(bar, stage.firstChild);
+    var starsCanvas = document.getElementById('ctStageStarsCanvas');
+    if (starsCanvas && starsCanvas.nextSibling) {
+      stage.insertBefore(bar, starsCanvas.nextSibling);
+    } else {
+      stage.insertBefore(bar, stage.firstChild);
+    }
 
     var prevLblEl = prevTop.querySelector('.ct-nav-lbl');
     var nextLblEl = nextTop.querySelector('.ct-nav-lbl');
@@ -7967,12 +8099,14 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
     obsStage.observe(stage, { attributes: true, attributeFilter: ['class'] });
   }
 
+  // Supprime définitivement le bouton "Masquer ▲" quelle que soit sa balise HTML
   function removeTafsirHideBtn() {
-    var nodes = document.querySelectorAll('button, [role="button"]');
+    var nodes = document.querySelectorAll('button, a, span, div, [role="button"]');
     for (var i = 0; i < nodes.length; i++) {
       var el = nodes[i];
       if (el.getAttribute('data-ct-hidden') === '1') continue;
-      if (el.id && /^ctTop/.test(el.id)) continue;
+      if (el.id && /^ctTop|^verseStage|^wbw|^mainExplanation|^tafsirSectionTag/.test(el.id)) continue;
+      if (el.children && el.children.length > 2) continue;
       var raw = (el.textContent || '').trim();
       if (!raw || raw.length > 24) continue;
       var cleaned = raw.replace(/[^a-zA-ZÀ-ÿ؀-ۿЀ-ӿ]/g, '');
@@ -8031,6 +8165,7 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
   }
 
   function boot() {
+    initStageStars();
     initTopControls();
     removeTafsirHideBtn();
     fixAlaWordGloss();
@@ -8043,7 +8178,7 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
         timer = null;
         removeTafsirHideBtn();
         fixAlaWordGloss();
-      }, 80);
+      }, 90);
     }).observe(document.body, { childList: true, subtree: true });
   }
 
@@ -8052,7 +8187,8 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
   } else {
     boot();
   }
-  setTimeout(removeTafsirHideBtn, 400);
+  setTimeout(removeTafsirHideBtn, 350);
+  setTimeout(removeTafsirHideBtn, 1200);
   setTimeout(fixAlaWordGloss, 600);
 })();
 /* END_CT_UX_SYNC_PATCH_V1 */
