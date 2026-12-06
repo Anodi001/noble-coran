@@ -3072,72 +3072,98 @@ body.wbw-inline-hide-dup #extraNotesContainer { display: none !important; }
 
 
 /* CT_UX_SYNC_PATCH_V1 */
-/* === V7 : AURORE BOREALE GLOBALE ANIMEE === */
-@keyframes ctAuroraFlowA {
-  0%   { transform: translate3d(-6%, -4%, 0) scale(1) rotate(0deg); opacity: 0.52; }
-  50%  { transform: translate3d(6%, 5%, 0) scale(1.12) rotate(6deg); opacity: 0.72; }
-  100% { transform: translate3d(-6%, -4%, 0) scale(1) rotate(0deg); opacity: 0.52; }
+/* === V8 : AURORE BOREALE HAUTE PERF (SANS BLUR LOURD) === */
+@keyframes ctRibbonLeft {
+  0%   { transform: translate3d(-4%, -3%, 0) rotate(-18deg) scale(1); opacity: 0.78; }
+  50%  { transform: translate3d(5%, 4%, 0) rotate(-13deg) scale(1.09); opacity: 0.96; }
+  100% { transform: translate3d(-4%, -3%, 0) rotate(-18deg) scale(1); opacity: 0.78; }
 }
-@keyframes ctAuroraFlowB {
-  0%   { transform: translate3d(5%, 4%, 0) scale(1.06) rotate(0deg); opacity: 0.44; }
-  50%  { transform: translate3d(-7%, -5%, 0) scale(0.96) rotate(-7deg); opacity: 0.66; }
-  100% { transform: translate3d(5%, 4%, 0) scale(1.06) rotate(0deg); opacity: 0.44; }
+@keyframes ctRibbonRight {
+  0%   { transform: translate3d(4%, -2%, 0) rotate(16deg) scale(1.04); opacity: 0.72; }
+  50%  { transform: translate3d(-5%, 5%, 0) rotate(21deg) scale(0.96); opacity: 0.92; }
+  100% { transform: translate3d(4%, -2%, 0) rotate(16deg) scale(1.04); opacity: 0.72; }
 }
-@keyframes ctAuroraFlowC {
-  0%   { transform: translate3d(0%, 3%, 0) scale(1); opacity: 0.32; }
-  50%  { transform: translate3d(4%, -4%, 0) scale(1.14); opacity: 0.52; }
-  100% { transform: translate3d(0%, 3%, 0) scale(1); opacity: 0.32; }
+@keyframes ctNebulaPulse {
+  0%   { transform: translate3d(0%, 2%, 0) scale(1); opacity: 0.55; }
+  50%  { transform: translate3d(-3%, -3%, 0) scale(1.1); opacity: 0.82; }
+  100% { transform: translate3d(0%, 2%, 0) scale(1); opacity: 0.55; }
 }
 
+/* Couche globale visible au-dessus du fond noir (mix-blend-mode: screen = transparent sur le texte) */
 html body #ctAuroraGlobal {
   position: fixed !important;
   inset: 0 !important;
   pointer-events: none !important;
-  z-index: 0 !important;
+  z-index: 1 !important;
   overflow: hidden !important;
+  mix-blend-mode: screen !important;
 }
 html body #ctAuroraGlobal .ct-au-wave {
   position: absolute !important;
-  border-radius: 50% !important;
-  filter: blur(85px) !important;
   will-change: transform, opacity !important;
-  mix-blend-mode: screen !important;
 }
+/* Ruban gauche : Aurore Émeraude & Cyan */
 html body #ctAuroraGlobal .ct-au-1 {
-  top: -18% !important;
-  left: -14% !important;
-  width: 62vw !important;
-  height: 56vh !important;
-  background: radial-gradient(ellipse at center, rgba(22, 224, 154, 0.42) 0%, rgba(16, 152, 188, 0.24) 45%, rgba(0, 0, 0, 0) 75%) !important;
-  animation: ctAuroraFlowA 19s ease-in-out infinite !important;
+  top: -15% !important;
+  left: -18% !important;
+  width: 68vw !important;
+  height: 75vh !important;
+  background:
+    radial-gradient(60% 35% at 45% 45%, rgba(28, 245, 168, 0.42) 0%, rgba(16, 198, 178, 0.24) 38%, rgba(12, 118, 168, 0.08) 65%, rgba(0, 0, 0, 0) 100%),
+    radial-gradient(50% 25% at 62% 58%, rgba(86, 255, 204, 0.28) 0%, rgba(24, 176, 214, 0.12) 48%, rgba(0, 0, 0, 0) 80%) !important;
+  animation: ctRibbonLeft 18s ease-in-out infinite !important;
 }
+/* Ruban droit : Nébuleuse Violette & Magenta */
 html body #ctAuroraGlobal .ct-au-2 {
-  top: -12% !important;
-  right: -14% !important;
-  width: 58vw !important;
-  height: 58vh !important;
-  background: radial-gradient(ellipse at center, rgba(145, 72, 232, 0.38) 0%, rgba(196, 54, 118, 0.22) 48%, rgba(0, 0, 0, 0) 76%) !important;
-  animation: ctAuroraFlowB 23s ease-in-out infinite !important;
+  top: -10% !important;
+  right: -18% !important;
+  width: 66vw !important;
+  height: 78vh !important;
+  background:
+    radial-gradient(55% 38% at 52% 42%, rgba(158, 72, 248, 0.42) 0%, rgba(218, 56, 142, 0.24) 42%, rgba(116, 32, 148, 0.08) 68%, rgba(0, 0, 0, 0) 100%),
+    radial-gradient(45% 28% at 45% 65%, rgba(235, 76, 112, 0.26) 0%, rgba(140, 48, 186, 0.1) 52%, rgba(0, 0, 0, 0) 82%) !important;
+  animation: ctRibbonRight 22s ease-in-out infinite !important;
 }
+/* Voile bas / centre : Transition Turquoise & Pourpre */
 html body #ctAuroraGlobal .ct-au-3 {
-  bottom: -18% !important;
-  left: 22% !important;
-  width: 56vw !important;
-  height: 46vh !important;
-  background: radial-gradient(ellipse at center, rgba(28, 178, 214, 0.28) 0%, rgba(112, 66, 212, 0.16) 50%, rgba(0, 0, 0, 0) 75%) !important;
-  animation: ctAuroraFlowC 26s ease-in-out infinite !important;
+  bottom: -22% !important;
+  left: 16% !important;
+  width: 68vw !important;
+  height: 55vh !important;
+  background: radial-gradient(60% 50% at 50% 50%, rgba(28, 188, 218, 0.22) 0%, rgba(132, 68, 224, 0.16) 45%, rgba(0, 0, 0, 0) 78%) !important;
+  animation: ctNebulaPulse 24s ease-in-out infinite !important;
 }
 
-/* === V7 : CARTE VERSET VERRE FUME + AURORE & ETOILES INTERNES === */
+/* Mode OLED actif -> coupe l'aurore pour noir pur + économie batterie */
+html.oled-mode body #ctAuroraGlobal,
+body.oled-mode #ctAuroraGlobal,
+html[data-theme="oled"] body #ctAuroraGlobal,
+html.oled-mode body #ctStageAurora,
+body.oled-mode #ctStageAurora,
+html[data-theme="oled"] body #ctStageAurora {
+  display: none !important;
+}
+
+/* S'assure que le contenu principal reste au-dessus de l'aurore globale */
+html body main,
+html body .container,
+html body .page-wrapper,
+html body #verseStage,
+html body .tafsir-box {
+  position: relative;
+  z-index: 2;
+}
+
+/* === V8 : CARTE VERSET VERRE FUME TRANSLUCIDE === */
 html body #verseStage {
   position: relative !important;
   overflow: hidden !important;
   border-radius: 24px !important;
-  background: linear-gradient(180deg, rgba(10, 14, 24, 0.72) 0%, rgba(7, 9, 16, 0.84) 55%, rgba(5, 6, 12, 0.9) 100%) !important;
-  border: 1px solid rgba(235, 202, 130, 0.24) !important;
-  box-shadow: 0 26px 70px rgba(0, 0, 0, 0.68), 0 0 42px rgba(24, 185, 155, 0.08), inset 0 1px 0 rgba(255, 244, 214, 0.14) !important;
-  backdrop-filter: blur(18px) saturate(125%) !important;
-  -webkit-backdrop-filter: blur(18px) saturate(125%) !important;
+  background: linear-gradient(180deg, rgba(8, 12, 22, 0.62) 0%, rgba(6, 9, 16, 0.74) 55%, rgba(4, 6, 12, 0.82) 100%) !important;
+  border: 1px solid rgba(238, 206, 134, 0.28) !important;
+  box-shadow: 0 26px 70px rgba(0, 0, 0, 0.65), 0 0 46px rgba(24, 218, 162, 0.08), inset 0 1px 0 rgba(255, 246, 220, 0.16) !important;
+  backdrop-filter: blur(12px) saturate(130%) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(130%) !important;
   padding: 22px 20px 26px 20px !important;
 }
 html body #ctStageAurora {
@@ -3147,37 +3173,35 @@ html body #ctStageAurora {
   z-index: 0 !important;
   overflow: hidden !important;
   border-radius: inherit !important;
+  mix-blend-mode: screen !important;
 }
 html body #ctStageAurora .ct-st-au {
   position: absolute !important;
-  border-radius: 50% !important;
-  filter: blur(62px) !important;
   will-change: transform, opacity !important;
-  mix-blend-mode: screen !important;
 }
 html body #ctStageAurora .ct-st-au-1 {
-  top: -28% !important;
+  top: -20% !important;
   left: -18% !important;
-  width: 72% !important;
-  height: 70% !important;
-  background: radial-gradient(ellipse at center, rgba(24, 218, 156, 0.26) 0%, rgba(20, 148, 194, 0.14) 52%, rgba(0, 0, 0, 0) 76%) !important;
-  animation: ctAuroraFlowA 17s ease-in-out infinite !important;
+  width: 78% !important;
+  height: 76% !important;
+  background: radial-gradient(60% 42% at 45% 45%, rgba(28, 236, 164, 0.24) 0%, rgba(20, 168, 204, 0.12) 48%, rgba(0, 0, 0, 0) 80%) !important;
+  animation: ctRibbonLeft 17s ease-in-out infinite !important;
 }
 html body #ctStageAurora .ct-st-au-2 {
-  top: -15% !important;
-  right: -20% !important;
-  width: 68% !important;
-  height: 72% !important;
-  background: radial-gradient(ellipse at center, rgba(146, 74, 228, 0.24) 0%, rgba(212, 74, 118, 0.13) 50%, rgba(0, 0, 0, 0) 76%) !important;
-  animation: ctAuroraFlowB 21s ease-in-out infinite !important;
+  top: -12% !important;
+  right: -18% !important;
+  width: 74% !important;
+  height: 78% !important;
+  background: radial-gradient(58% 42% at 52% 45%, rgba(162, 74, 244, 0.22) 0%, rgba(224, 68, 134, 0.12) 48%, rgba(0, 0, 0, 0) 80%) !important;
+  animation: ctRibbonRight 21s ease-in-out infinite !important;
 }
 html body #ctStageAurora .ct-st-au-3 {
-  bottom: -26% !important;
-  left: 18% !important;
-  width: 64% !important;
-  height: 56% !important;
-  background: radial-gradient(ellipse at center, rgba(235, 192, 104, 0.12) 0%, rgba(36, 174, 196, 0.12) 48%, rgba(0, 0, 0, 0) 76%) !important;
-  animation: ctAuroraFlowC 24s ease-in-out infinite !important;
+  bottom: -24% !important;
+  left: 15% !important;
+  width: 70% !important;
+  height: 55% !important;
+  background: radial-gradient(60% 50% at 50% 50%, rgba(242, 198, 108, 0.12) 0%, rgba(36, 184, 208, 0.1) 50%, rgba(0, 0, 0, 0) 80%) !important;
+  animation: ctNebulaPulse 23s ease-in-out infinite !important;
 }
 html body #ctStageStarsCanvas {
   position: absolute !important;
@@ -3198,7 +3222,7 @@ html body #verseStage #arabicVerseEl {
   background: transparent !important;
 }
 
-/* === V7 : BARRE DE CONTROLE PREMIUM (VERRE + OR) === */
+/* === V8 : BARRE DE CONTROLE PREMIUM (VERRE + OR) === */
 html body #ctTopControls.ct-top-controls {
   display: flex !important;
   align-items: center !important;
@@ -3208,11 +3232,11 @@ html body #ctTopControls.ct-top-controls {
   padding: 6px 8px !important;
   max-width: 560px !important;
   border-radius: 999px !important;
-  background: linear-gradient(180deg, rgba(20, 25, 38, 0.78) 0%, rgba(11, 14, 22, 0.84) 100%) !important;
-  border: 1px solid rgba(235, 202, 130, 0.22) !important;
-  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 248, 228, 0.12) !important;
-  backdrop-filter: blur(18px) !important;
-  -webkit-backdrop-filter: blur(18px) !important;
+  background: linear-gradient(180deg, rgba(20, 26, 40, 0.78) 0%, rgba(10, 14, 22, 0.86) 100%) !important;
+  border: 1px solid rgba(238, 206, 134, 0.26) !important;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 248, 228, 0.14) !important;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
 }
 html body #ctTopControls .ct-top-mid {
   display: flex !important;
@@ -3223,7 +3247,7 @@ html body #ctTopControls .ct-top-mid {
   border: none !important;
 }
 
-/* Boutons Navigation Précédent / Suivant (Haut + Bas harmonisés) */
+/* Boutons Navigation Précédent / Suivant */
 html body #ctTopControls .ct-nav-btn,
 html body .stage-blue-nav .btn-blue-nav {
   display: inline-flex !important;
@@ -3233,24 +3257,24 @@ html body .stage-blue-nav .btn-blue-nav {
   height: 38px !important;
   padding: 0 16px !important;
   border-radius: 999px !important;
-  border: 1px solid rgba(255, 255, 255, 0.13) !important;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.03) 100%) !important;
-  color: rgba(244, 247, 255, 0.92) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.03) 100%) !important;
+  color: rgba(244, 247, 255, 0.94) !important;
   font-size: 0.84rem !important;
   font-weight: 500 !important;
   letter-spacing: 0.015em !important;
   text-decoration: none !important;
   cursor: pointer !important;
   white-space: nowrap !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
   transition: all 0.18s ease !important;
 }
 html body #ctTopControls .ct-nav-btn:hover,
 html body .stage-blue-nav .btn-blue-nav:hover {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.07) 100%) !important;
-  border-color: rgba(238, 206, 134, 0.55) !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.08) 100%) !important;
+  border-color: rgba(238, 206, 134, 0.58) !important;
   color: #ffffff !important;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35), 0 0 12px rgba(235, 202, 130, 0.16) !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35), 0 0 14px rgba(235, 202, 130, 0.18) !important;
   transform: translateY(-1px) !important;
 }
 html body #ctTopControls .ct-nav-btn:active,
@@ -3263,7 +3287,7 @@ html body #ctTopControls .ct-nav-ico {
   color: #edd08c !important;
 }
 
-/* Bouton Principal Ecouter / Pause : Pilule Or/Ambre Premium */
+/* Bouton Principal Ecouter / Pause : Pilule Or/Ambre */
 html body #ctTopControls #ctTopPlay.ct-play-btn {
   display: inline-flex !important;
   align-items: center !important;
@@ -3272,29 +3296,29 @@ html body #ctTopControls #ctTopPlay.ct-play-btn {
   height: 40px !important;
   padding: 0 24px !important;
   border-radius: 999px !important;
-  border: 1px solid rgba(250, 224, 158, 0.78) !important;
-  background: linear-gradient(180deg, #deb15a 0%, #b5842e 100%) !important;
-  color: #0c0d12 !important;
+  border: 1px solid rgba(250, 224, 158, 0.82) !important;
+  background: linear-gradient(180deg, #e2b760 0%, #b6842c 100%) !important;
+  color: #0b0c10 !important;
   font-size: 0.89rem !important;
   font-weight: 700 !important;
   letter-spacing: 0.02em !important;
   cursor: pointer !important;
   white-space: nowrap !important;
-  box-shadow: 0 4px 18px rgba(218, 168, 72, 0.36), inset 0 1px 0 rgba(255, 249, 232, 0.55) !important;
+  box-shadow: 0 4px 18px rgba(218, 168, 72, 0.38), inset 0 1px 0 rgba(255, 250, 235, 0.6) !important;
   transition: all 0.18s ease !important;
 }
 html body #ctTopControls #ctTopPlay.ct-play-btn:hover {
-  background: linear-gradient(180deg, #eec572 0%, #c69238 100%) !important;
-  border-color: #fff0c6 !important;
-  box-shadow: 0 6px 26px rgba(236, 189, 96, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.7) !important;
+  background: linear-gradient(180deg, #f0c978 0%, #c89438 100%) !important;
+  border-color: #fff2cc !important;
+  box-shadow: 0 6px 26px rgba(236, 189, 96, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.72) !important;
   transform: translateY(-1px) !important;
 }
 html body #ctTopControls #ctTopPlay.ct-play-btn.is-playing,
 html body #ctTopControls #ctTopPlay.ct-play-btn[data-playing="1"] {
-  background: linear-gradient(180deg, #fae2a3 0%, #d49f3f 100%) !important;
-  border-color: #fff6dc !important;
+  background: linear-gradient(180deg, #fce5a8 0%, #d6a140 100%) !important;
+  border-color: #fff8e0 !important;
   color: #090a0e !important;
-  box-shadow: 0 0 30px rgba(246, 212, 134, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.8) !important;
+  box-shadow: 0 0 30px rgba(246, 212, 134, 0.68), inset 0 1px 0 rgba(255, 255, 255, 0.82) !important;
 }
 html body #ctTopControls #ctTopPlay.ct-play-btn:active {
   transform: scale(0.95) !important;
@@ -3309,33 +3333,33 @@ html body #ctTopControls #ctTopReplay.ct-replay-btn {
   height: 40px !important;
   padding: 0 !important;
   border-radius: 50% !important;
-  border: 1px solid rgba(255, 255, 255, 0.15) !important;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.03) 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.03) 100%) !important;
   color: rgba(248, 250, 255, 0.94) !important;
   font-size: 1.08rem !important;
   cursor: pointer !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
   transition: all 0.18s ease !important;
 }
 html body #ctTopControls #ctTopReplay.ct-replay-btn:hover {
-  background: rgba(235, 202, 130, 0.16) !important;
-  border-color: rgba(242, 212, 145, 0.62) !important;
+  background: rgba(235, 202, 130, 0.18) !important;
+  border-color: rgba(242, 212, 145, 0.65) !important;
   color: #fff4d6 !important;
-  box-shadow: 0 0 14px rgba(235, 202, 130, 0.24) !important;
+  box-shadow: 0 0 14px rgba(235, 202, 130, 0.26) !important;
 }
 html body #ctTopControls #ctTopReplay.ct-replay-btn:active {
   transform: rotate(-60deg) scale(0.92) !important;
 }
 
-/* Barre de progression audio dorée lumineuse */
+/* Barre de progression audio */
 html body #syncProgressBar {
   height: 3px !important;
   background: linear-gradient(90deg, #18d89a 0%, #e5be6a 55%, #fff3cf 100%) !important;
-  box-shadow: 0 0 14px rgba(235, 202, 130, 0.7) !important;
+  box-shadow: 0 0 14px rgba(235, 202, 130, 0.72) !important;
   border-radius: 999px !important;
 }
 
-/* Mobile (iPhone) : 1 seule ligne fluide */
+/* Mobile (iPhone) : 1 ligne compacte */
 @media (max-width: 560px) {
   html body #verseStage {
     padding: 14px 12px 18px 12px !important;
@@ -3368,7 +3392,7 @@ html body #syncProgressBar {
   }
 }
 
-/* === V7 : FOCALISATION MOT A MOT (HALO CHALEUREUX) === */
+/* === V8 : FOCALISATION MOT A MOT === */
 html body #wbwStageContainer {
   row-gap: 16px !important;
   column-gap: 10px !important;
@@ -3386,7 +3410,7 @@ html body #wbwStageContainer .wbw-active,
 html body #wbwStageContainer .is-active,
 html body #wbwStageContainer .current-word {
   background: linear-gradient(180deg, rgba(240, 198, 108, 0.24) 0%, rgba(196, 146, 54, 0.14) 100%) !important;
-  box-shadow: 0 0 26px rgba(240, 198, 108, 0.3), inset 0 0 0 1px rgba(248, 218, 148, 0.52) !important;
+  box-shadow: 0 0 26px rgba(240, 198, 108, 0.32), inset 0 0 0 1px rgba(248, 218, 148, 0.54) !important;
   transform: translateY(-2px) !important;
 }
 html body #wbwStageContainer *,
@@ -3394,14 +3418,14 @@ html body #arabicVerseEl * {
   transition-duration: 0.07s !important;
 }
 
-/* Carte Tafsir & Traduction verre fumé + liseré or fin */
+/* Carte Tafsir & Traduction verre fumé */
 html body .tafsir-box {
-  background: linear-gradient(180deg, rgba(12, 15, 24, 0.74) 0%, rgba(8, 10, 16, 0.84) 100%) !important;
-  border: 1px solid rgba(235, 202, 130, 0.16) !important;
+  background: linear-gradient(180deg, rgba(10, 14, 24, 0.68) 0%, rgba(7, 9, 16, 0.8) 100%) !important;
+  border: 1px solid rgba(235, 202, 130, 0.18) !important;
   border-radius: 18px !important;
   box-shadow: 0 14px 36px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 248, 228, 0.08) !important;
-  backdrop-filter: blur(14px) !important;
-  -webkit-backdrop-filter: blur(14px) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
 }
 
 /* Garde uniquement Précédent et Suivant en bas */
