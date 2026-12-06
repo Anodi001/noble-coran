@@ -7846,8 +7846,20 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
 
 /* CT_UX_SYNC_PATCH_V1 */
 (function () {
-  if (window.__ctUxSyncV1) return;
-  window.__ctUxSyncV1 = true;
+  if (window.__ctUxSyncV2) return;
+  window.__ctUxSyncV2 = true;
+
+  function shortenPlayLabel(txt) {
+    var t = (txt || '').trim();
+    if (/écouter le verset/i.test(t)) return '▶ Écouter';
+    if (/listen to verse/i.test(t)) return '▶ Listen';
+    if (/escuchar la aleya/i.test(t)) return '▶ Escuchar';
+    return t || '▶ Écouter';
+  }
+
+  function cleanNavLabel(txt) {
+    return (txt || '').replace(/[‹›<>]/g, '').trim();
+  }
 
   function initTopControls() {
     var stage = document.getElementById('verseStage');
@@ -7856,7 +7868,9 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
     var playOrig = document.getElementById('playSyncBtn');
     var replayOrig = document.getElementById('replaySyncBtn');
     if (!stage || !prevOrig || !nextOrig || !playOrig || !replayOrig) return;
-    if (document.getElementById('ctTopControls')) return;
+
+    var existing = document.getElementById('ctTopControls');
+    if (existing) existing.remove();
 
     var bar = document.createElement('div');
     bar.id = 'ctTopControls';
@@ -7864,7 +7878,8 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
 
     var prevTop = document.createElement('a');
     prevTop.id = 'ctTopPrev';
-    prevTop.className = prevOrig.className;
+    prevTop.className = 'ct-nav-btn';
+    prevTop.innerHTML = '<span class="ct-nav-ico" aria-hidden="true">‹</span><span class="ct-nav-lbl"></span>';
 
     var mid = document.createElement('div');
     mid.className = 'ct-top-mid';
@@ -7872,16 +7887,18 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
     var playTop = document.createElement('button');
     playTop.type = 'button';
     playTop.id = 'ctTopPlay';
-    playTop.className = playOrig.className;
+    playTop.className = 'ct-play-btn';
 
     var replayTop = document.createElement('button');
     replayTop.type = 'button';
     replayTop.id = 'ctTopReplay';
-    replayTop.className = replayOrig.className;
+    replayTop.className = 'ct-replay-btn';
+    replayTop.textContent = '↺';
 
     var nextTop = document.createElement('a');
     nextTop.id = 'ctTopNext';
-    nextTop.className = nextOrig.className;
+    nextTop.className = 'ct-nav-btn';
+    nextTop.innerHTML = '<span class="ct-nav-lbl"></span><span class="ct-nav-ico" aria-hidden="true">›</span>';
 
     mid.appendChild(playTop);
     mid.appendChild(replayTop);
@@ -7892,43 +7909,74 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
     stage.insertBefore(bar, stage.firstChild);
 
     function syncTopState() {
-      prevTop.textContent = prevOrig.textContent;
+      var prevLbl = cleanNavLabel(prevOrig.textContent) || 'Précédent';
+      var nextLbl = cleanNavLabel(nextOrig.textContent) || 'Suivant';
+      prevTop.querySelector('.ct-nav-lbl').textContent = prevLbl;
+      prevTop.setAttribute('aria-label', prevLbl);
       prevTop.setAttribute('href', prevOrig.getAttribute('href') || '#');
       prevTop.style.visibility = prevOrig.style.visibility || '';
       prevTop.style.display = prevOrig.style.display || '';
 
-      nextTop.textContent = nextOrig.textContent;
+      nextTop.querySelector('.ct-nav-lbl').textContent = nextLbl;
+      nextTop.setAttribute('aria-label', nextLbl);
       nextTop.setAttribute('href', nextOrig.getAttribute('href') || '#');
       nextTop.style.visibility = nextOrig.style.visibility || '';
       nextTop.style.display = nextOrig.style.display || '';
 
-      playTop.textContent = playOrig.textContent;
-      playTop.className = playOrig.className;
-      replayTop.textContent = replayOrig.textContent;
-      replayTop.className = replayOrig.className;
+      var pTxt = playOrig.textContent || '';
+      playTop.textContent = shortenPlayLabel(pTxt);
+      var isPlaying = stage.classList.contains('playing') || /pause|stop|إيقاف|pausa/i.test(pTxt);
+      playTop.classList.toggle('is-playing', isPlaying);
+
+      var rTxt = (replayOrig.textContent || 'Rejouer').replace(/↺/g, '').trim();
+      replayTop.setAttribute('title', rTxt);
+      replayTop.setAttribute('aria-label', rTxt);
     }
 
     prevTop.addEventListener('click', function (e) { e.preventDefault(); prevOrig.click(); });
     nextTop.addEventListener('click', function (e) { e.preventDefault(); nextOrig.click(); });
-    playTop.addEventListener('click', function () { playOrig.click(); setTimeout(syncTopState, 20); });
-    replayTop.addEventListener('click', function () { replayOrig.click(); setTimeout(syncTopState, 20); });
+    playTop.addEventListener('click', function () { playOrig.click(); setTimeout(syncTopState, 25); });
+    replayTop.addEventListener('click', function () { replayOrig.click(); setTimeout(syncTopState, 25); });
 
     syncTopState();
     var obs = new MutationObserver(syncTopState);
-    [prevOrig, nextOrig, playOrig, replayOrig].forEach(function (el) {
-      obs.observe(el, { childList: true, characterData: true, subtree: true, attributes: true });
+    [prevOrig, nextOrig, playOrig, replayOrig, stage].forEach(function (el) {
+      obs.observe(el, { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ['class', 'style', 'href'] });
     });
   }
 
+  // Masque définitivement le bouton "Masquer ▲" du Tafsir quel que soit son conteneur
   function removeTafsirHideBtn() {
-    var box = document.querySelector('.tafsir-box');
+    var nodes = document.querySelectorAll('button, [role="button"], span, a');
+    for (var i = 0; i < nodes.length; i++) {
+      var el = nodes[i];
+      if (el.id === 'ctTopPlay' || el.id === 'ctTopReplay' || el.id === 'ctTopPrev' || el.id === 'ctTopNext') continue;
+      if (el.children && el.children.length > 1) continue;
+      var txt = (el.textContent || '').replace(/[▲▼▾▴]/g, '').trim();
+      if (txt.length > 0 && txt.length < 18 && /^(masquer|afficher|hide|show|إخفاء|إظهار|ocultar|mostrar|ausblenden|nascondi|sembunyikan|скрыть)$/i.test(txt)) {
+        el.setAttribute('data-ct-hidden', '1');
+        el.style.setProperty('display', 'none', 'important');
+      }
+    }
+    var mExpl = document.getElementById('mainExplanationEl');
+    if (mExpl) mExpl.style.removeProperty('display');
+  }
+
+  // Corrige la glose mot à mot "Attention" -> "Certes" sur أَلَآ / أَلَا (ex: 2:13)
+  function fixAlaWordGloss() {
+    var box = document.getElementById('wbwStageContainer');
     if (!box) return;
-    box.classList.remove('collapsed', 'is-collapsed', 'tafsir-collapsed');
-    var btns = box.querySelectorAll('button');
-    for (var i = 0; i < btns.length; i++) {
-      var txt = (btns[i].textContent || '').trim();
-      if (/^(masquer|afficher|hide|show|إخفاء|إظهار|ocultar|mostrar|ausblenden|nascondi|sembunyikan|скрыть)/i.test(txt)) {
-        btns[i].remove();
+    var cards = box.children;
+    for (var i = 0; i < cards.length; i++) {
+      var c = cards[i];
+      var fullTxt = c.textContent || '';
+      if ((fullTxt.indexOf('أَلَآ') !== -1 || fullTxt.indexOf('أَلَا') !== -1) && fullTxt.indexOf('Attention') !== -1) {
+        var leaves = c.querySelectorAll('*');
+        for (var j = 0; j < leaves.length; j++) {
+          if (leaves[j].children.length === 0 && (leaves[j].textContent || '').trim() === 'Attention') {
+            leaves[j].textContent = 'Certes';
+          }
+        }
       }
     }
   }
@@ -7964,11 +8012,13 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
   function boot() {
     initTopControls();
     removeTafsirHideBtn();
+    fixAlaWordGloss();
     initSync60Fps();
-    var box = document.querySelector('.tafsir-box');
-    if (box) {
-      new MutationObserver(removeTafsirHideBtn).observe(box, { childList: true, subtree: true });
-    }
+
+    new MutationObserver(function () {
+      removeTafsirHideBtn();
+      fixAlaWordGloss();
+    }).observe(document.body, { childList: true, subtree: true });
   }
 
   if (document.readyState === 'loading') {
@@ -7976,7 +8026,7 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
   } else {
     boot();
   }
-  setTimeout(removeTafsirHideBtn, 300);
-  setTimeout(removeTafsirHideBtn, 1200);
+  setTimeout(removeTafsirHideBtn, 400);
+  setTimeout(fixAlaWordGloss, 600);
 })();
 /* END_CT_UX_SYNC_PATCH_V1 */
