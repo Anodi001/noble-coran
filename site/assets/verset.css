@@ -3086,11 +3086,9 @@ html body #ctAuroraCanvas {
   pointer-events: none !important;
   z-index: 1 !important;
   mix-blend-mode: screen !important;
-  opacity: 0.96 !important;
+  opacity: 0.98 !important;
   display: block !important;
 }
-
-
 html body #ctGlobalStarsCanvas {
   position: fixed !important;
   inset: 0 !important;
@@ -3100,6 +3098,7 @@ html body #ctGlobalStarsCanvas {
   z-index: 1 !important;
   display: block !important;
 }
+
 
 html body main,
 html body .container,
@@ -3132,16 +3131,16 @@ html body [data-ct-killbar="1"] {
   pointer-events: none !important;
 }
 
-/* Carte verset : verre fume translucide */
+/* Carte verset : verre fume translucide qui laisse respirer l'aurore */
 html[data-ct-aurora="1"] body #verseStage {
   position: relative !important;
   overflow: hidden !important;
   border-radius: 22px !important;
-  background: linear-gradient(180deg, rgba(7, 10, 18, 0.56) 0%, rgba(5, 8, 15, 0.70) 60%, rgba(4, 6, 11, 0.80) 100%) !important;
-  border: 1px solid rgba(235, 202, 130, 0.24) !important;
-  box-shadow: 0 26px 70px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 245, 218, 0.12) !important;
-  backdrop-filter: blur(12px) saturate(128%) !important;
-  -webkit-backdrop-filter: blur(12px) saturate(128%) !important;
+  background: linear-gradient(180deg, rgba(6, 10, 18, 0.50) 0%, rgba(5, 8, 15, 0.64) 60%, rgba(4, 6, 11, 0.74) 100%) !important;
+  border: 1px solid rgba(235, 202, 130, 0.26) !important;
+  box-shadow: 0 26px 70px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 245, 218, 0.14) !important;
+  backdrop-filter: blur(10px) saturate(130%) !important;
+  -webkit-backdrop-filter: blur(10px) saturate(130%) !important;
   padding: 26px 22px 28px 22px !important;
 }
 html body #ctStageStarsCanvas {
@@ -3163,7 +3162,7 @@ html body #verseStage #arabicVerseEl {
   background: transparent !important;
 }
 
-/* === V15 : BARRE DE CONTROLE SANS BORDURE EXTERIEURE (TRANSPARENTE & ALIGNEE) === */
+/* === BARRE DE CONTROLE SANS BORDURE EXTERIEURE (TRANSPARENTE & ALIGNEE) === */
 html body #ctTopControls.ct-top-controls {
   display: grid !important;
   grid-template-columns: 1fr auto 1fr !important;
@@ -3212,8 +3211,8 @@ html body #ctBottomTafsirNav .ct-nav-btn {
   box-sizing: border-box !important;
   border-radius: 999px !important;
   border: 1px solid transparent !important;
-  background: rgba(255, 255, 255, 0.07) !important;
-  color: rgba(244, 247, 255, 0.92) !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: rgba(244, 247, 255, 0.94) !important;
   font-size: 0.84rem !important;
   font-weight: 500 !important;
   letter-spacing: 0.015em !important;
@@ -3228,7 +3227,7 @@ html body #ctBottomTafsirNav .ct-nav-btn {
 }
 html body #ctTopControls .ct-nav-btn:hover,
 html body #ctBottomTafsirNav .ct-nav-btn:hover {
-  background: rgba(255, 255, 255, 0.15) !important;
+  background: rgba(255, 255, 255, 0.16) !important;
   border-color: rgba(238, 206, 134, 0.35) !important;
   color: #ffffff !important;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.36), 0 0 14px rgba(235, 202, 130, 0.16) !important;
@@ -3308,7 +3307,7 @@ html body #ctTopControls #ctTopReplay.ct-replay-btn {
   box-sizing: border-box !important;
   border-radius: 50% !important;
   border: 1px solid transparent !important;
-  background: rgba(255, 255, 255, 0.07) !important;
+  background: rgba(255, 255, 255, 0.08) !important;
   color: rgba(246, 248, 255, 0.94) !important;
   font-size: 1.04rem !important;
   line-height: 1 !important;
@@ -3395,12 +3394,12 @@ html body #arabicVerseEl * {
 
 /* Carte Tafsir verre fumé en Mode normal */
 html[data-ct-aurora="1"] body .tafsir-box {
-  background: linear-gradient(180deg, rgba(8, 11, 20, 0.64) 0%, rgba(5, 8, 15, 0.78) 100%) !important;
-  border: 1px solid rgba(235, 202, 130, 0.20) !important;
+  background: linear-gradient(180deg, rgba(8, 11, 20, 0.58) 0%, rgba(5, 8, 15, 0.74) 100%) !important;
+  border: 1px solid rgba(235, 202, 130, 0.22) !important;
   border-radius: 20px !important;
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.50), inset 0 1px 0 rgba(255, 246, 222, 0.08) !important;
-  backdrop-filter: blur(12px) !important;
-  -webkit-backdrop-filter: blur(12px) !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
 }
 
 /* Tafsir toujours ouvert + bouton Masquer retiré */
