@@ -2497,104 +2497,23 @@ html.ct-black-mode #grid a.card.miracle-card-glow::before,html.ct-black-mode #gr
 
 /* CT_HOME_AURORA_V1 */
 
-@keyframes ctCurtainWaveA {
-  0%   { transform: translate3d(-5%, -2%, 0) skewX(-16deg) scaleY(1); opacity: 0.78; }
-  50%  { transform: translate3d(5%, 3%, 0) skewX(-10deg) scaleY(1.12); opacity: 1; }
-  100% { transform: translate3d(-5%, -2%, 0) skewX(-16deg) scaleY(1); opacity: 0.78; }
-}
-@keyframes ctCurtainWaveB {
-  0%   { transform: translate3d(4%, 2%, 0) skewX(14deg) scaleY(1.06); opacity: 0.72; }
-  50%  { transform: translate3d(-6%, -3%, 0) skewX(20deg) scaleY(0.94); opacity: 0.96; }
-  100% { transform: translate3d(4%, 2%, 0) skewX(14deg) scaleY(1.06); opacity: 0.72; }
-}
-@keyframes ctCurtainShimmer {
-  0%   { transform: translate3d(-2%, 0%, 0) scale(1); opacity: 0.55; }
-  50%  { transform: translate3d(3%, -2%, 0) scale(1.08); opacity: 0.88; }
-  100% { transform: translate3d(-2%, 0%, 0) scale(1); opacity: 0.55; }
-}
-
-html[data-ct-aurora="0"] #ctAuroraGlobal,
+html[data-ct-aurora="0"] #ctAuroraCanvas,
 html[data-ct-aurora="0"] #ctGlobalStarsCanvas,
-html[data-ct-aurora="0"] #ctStageAurora,
 html[data-ct-aurora="0"] #ctStageStarsCanvas {
   display: none !important;
 }
-
-html body #ctAuroraGlobal {
+html body #ctAuroraCanvas {
   position: fixed !important;
   inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
   pointer-events: none !important;
   z-index: 1 !important;
-  overflow: hidden !important;
   mix-blend-mode: screen !important;
-}
-html body #ctAuroraGlobal .ct-au-wave {
-  position: absolute !important;
-  will-change: transform, opacity !important;
-}
-/* Rideau principal gauche : arc émeraude & cyan */
-html body #ctAuroraGlobal .ct-au-1 {
-  top: -18% !important;
-  left: -14% !important;
-  width: 68vw !important;
-  height: 76vh !important;
-  background:
-    radial-gradient(62% 22% at 42% 44%, rgba(42, 255, 178, 0.52) 0%, rgba(16, 214, 186, 0.28) 38%, rgba(12, 128, 176, 0.1) 66%, rgba(0, 0, 0, 0) 94%),
-    linear-gradient(118deg, rgba(0, 0, 0, 0) 18%, rgba(36, 248, 176, 0.22) 44%, rgba(20, 192, 218, 0.16) 58%, rgba(0, 0, 0, 0) 82%) !important;
-  filter: blur(22px) !important;
-  animation: ctCurtainWaveA 17s ease-in-out infinite !important;
-}
-/* Rideau secondaire gauche : strie fine turquoise/or */
-html body #ctAuroraGlobal .ct-au-4 {
-  top: -8% !important;
-  left: -6% !important;
-  width: 54vw !important;
-  height: 58vh !important;
-  background: radial-gradient(56% 14% at 48% 50%, rgba(132, 255, 218, 0.36) 0%, rgba(235, 204, 126, 0.14) 46%, rgba(0, 0, 0, 0) 84%) !important;
-  filter: blur(18px) !important;
-  animation: ctCurtainShimmer 14s ease-in-out infinite !important;
-}
-/* Rideau principal droit : couronne améthyste & magenta */
-html body #ctAuroraGlobal .ct-au-2 {
-  top: -14% !important;
-  right: -14% !important;
-  width: 66vw !important;
-  height: 78vh !important;
-  background:
-    radial-gradient(56% 26% at 54% 42%, rgba(168, 78, 255, 0.48) 0%, rgba(224, 62, 152, 0.28) 42%, rgba(112, 32, 154, 0.1) 68%, rgba(0, 0, 0, 0) 94%),
-    linear-gradient(242deg, rgba(0, 0, 0, 0) 18%, rgba(176, 86, 248, 0.2) 46%, rgba(236, 72, 124, 0.16) 60%, rgba(0, 0, 0, 0) 84%) !important;
-  filter: blur(24px) !important;
-  animation: ctCurtainWaveB 21s ease-in-out infinite !important;
-}
-/* Nébuleuse rubis/rose basse droite */
-html body #ctAuroraGlobal .ct-au-5 {
-  bottom: -12% !important;
-  right: -8% !important;
-  width: 48vw !important;
-  height: 46vh !important;
-  background: radial-gradient(54% 34% at 50% 50%, rgba(236, 68, 108, 0.28) 0%, rgba(146, 46, 186, 0.14) 52%, rgba(0, 0, 0, 0) 84%) !important;
-  filter: blur(22px) !important;
-  animation: ctCurtainShimmer 20s ease-in-out infinite reverse !important;
-}
-/* Voile central supérieur : lien cyan-violet discret */
-html body #ctAuroraGlobal .ct-au-3 {
-  top: -22% !important;
-  left: 18% !important;
-  width: 64vw !important;
-  height: 48vh !important;
-  background: radial-gradient(58% 36% at 50% 48%, rgba(32, 212, 224, 0.24) 0%, rgba(138, 76, 232, 0.18) 48%, rgba(0, 0, 0, 0) 82%) !important;
-  filter: blur(24px) !important;
-  animation: ctCurtainShimmer 23s ease-in-out infinite !important;
+  opacity: 0.92 !important;
+  display: block !important;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html body #ctAuroraGlobal .ct-au-wave,
-  html body #ctStageAurora .ct-st-au {
-    animation: none !important;
-  }
-}
-
-/* Garde le contenu de l'accueil lisible au-dessus de l'aurore tout en laissant Soleil & Lune visibles */
 html body header,
 html body main,
 html body .container,

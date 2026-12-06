@@ -820,39 +820,123 @@ const sourates = [{"id":1,"nom":"Al-Fatihah","nomFr":"L'ouverture","nomEn":"The 
 
 /* CT_HOME_AURORA_V1 */
 (function () {
-  if (window.__ctHomeAuroraV11) return;
-  window.__ctHomeAuroraV11 = true;
+  if (window.__ctHomeAuroraV12) return;
+  window.__ctHomeAuroraV12 = true;
 
-  function syncHomeAuroraFlag() {
+
+  function syncAuroraThemeFlag() {
     var showAurora = true;
     var btns = document.querySelectorAll('button, a');
     for (var i = 0; i < btns.length; i++) {
       var t = (btns[i].textContent || '').trim();
-      if (/modes*normal/i.test(t)) { showAurora = false; break; }
-      if (/modes*(noir|nuit|oled|sombre)/i.test(t)) { showAurora = true; break; }
+      if (!t || t.length > 26) continue;
+      if (/mode\s*normal/i.test(t)) { showAurora = false; break; }
+      if (/mode\s*(noir|nuit|oled|sombre)/i.test(t)) { showAurora = true; break; }
     }
     document.documentElement.setAttribute('data-ct-aurora', showAurora ? '1' : '0');
   }
 
-  function injectHomeAurora() {
-    if (document.getElementById('ctAuroraGlobal') || !document.body) return;
-    var g = document.createElement('div');
-    g.id = 'ctAuroraGlobal';
-    g.setAttribute('aria-hidden', 'true');
-    g.innerHTML =
-      '<div class="ct-au-wave ct-au-1"></div>' +
-      '<div class="ct-au-wave ct-au-4"></div>' +
-      '<div class="ct-au-wave ct-au-2"></div>' +
-      '<div class="ct-au-wave ct-au-5"></div>' +
-      '<div class="ct-au-wave ct-au-3"></div>';
-    document.body.insertBefore(g, document.body.firstChild);
+  function initProceduralAurora() {
+    var oldDiv = document.getElementById('ctAuroraGlobal');
+    if (oldDiv) oldDiv.remove();
+    var oldStageAu = document.getElementById('ctStageAurora');
+    if (oldStageAu) oldStageAu.remove();
+    if (document.getElementById('ctAuroraCanvas') || !document.body) return;
+
+    var canvas = document.createElement('canvas');
+    canvas.id = 'ctAuroraCanvas';
+    canvas.setAttribute('aria-hidden', 'true');
+    document.body.insertBefore(canvas, document.body.firstChild);
+
+    var ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    // Basse résolution interne étirée par le GPU = voiles ultra doux & 0 lag iPhone
+    var W = 360;
+    var H = 200;
+    canvas.width = W;
+    canvas.height = H;
+
+    var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var curtains = [
+      // Rideau 1 : grand arc émeraude -> cyan -> indigo (gauche vers centre)
+      {
+        baseY: 0.44, amp1: 0.11, amp2: 0.05, f1: 0.014, f2: 0.029, s1: 0.45, s2: -0.7,
+        height: 0.48, startX: 0.0, endX: 0.78,
+        cBot: [34, 255, 178], cMid: [16, 198, 212], cTop: [88, 72, 220], alpha: 0.22
+      },
+      // Rideau 2 : voile améthyste -> magenta -> cyan (centre vers droite)
+      {
+        baseY: 0.48, amp1: 0.12, amp2: 0.06, f1: 0.012, f2: 0.025, s1: -0.38, s2: 0.62,
+        height: 0.50, startX: 0.22, endX: 1.0,
+        cBot: [162, 82, 255], cMid: [226, 62, 152], cTop: [54, 154, 224], alpha: 0.20
+      },
+      // Rideau 3 : ruban supérieur turquoise lumineux fin
+      {
+        baseY: 0.30, amp1: 0.07, amp2: 0.04, f1: 0.018, f2: 0.036, s1: 0.58, s2: 0.34,
+        height: 0.34, startX: 0.05, endX: 0.95,
+        cBot: [94, 255, 214], cMid: [42, 210, 232], cTop: [148, 76, 238], alpha: 0.15
+      }
+    ];
+
+    var lastFrame = 0;
+    var t = 1.8;
+
+    function drawAurora(now) {
+      requestAnimationFrame(drawAurora);
+      if (document.hidden || document.documentElement.getAttribute('data-ct-aurora') === '0') return;
+      if (now - lastFrame < 42) return; // ~24 FPS soyeux
+      lastFrame = now;
+      if (!reducedMotion) t += 0.014;
+
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.clearRect(0, 0, W, H);
+      ctx.globalCompositeOperation = 'lighter';
+
+      var strips = 46;
+      var stripW = (W / strips) + 2.5;
+
+      for (var c = 0; c < curtains.length; c++) {
+        var cur = curtains[c];
+        for (var i = 0; i <= strips; i++) {
+          var nx = i / strips;
+          if (nx < cur.startX || nx > cur.endX) continue;
+
+          // Enveloppe douce sur les bords du rideau
+          var localN = (nx - cur.startX) / (cur.endX - cur.startX);
+          var edgeFade = Math.sin(localN * Math.PI);
+          if (edgeFade <= 0.02) continue;
+
+          var x = nx * W;
+          var wave = Math.sin(x * cur.f1 + t * cur.s1) * cur.amp1 +
+                     Math.sin(x * cur.f2 + t * cur.s2) * cur.amp2;
+          var rayShimmer = 0.58 + 0.42 * Math.sin(x * 0.075 - t * (cur.s1 * 1.9) + c * 2.1);
+
+          var botY = (cur.baseY + wave) * H;
+          var topY = botY - (cur.height * H * (0.72 + 0.28 * rayShimmer));
+          var a = cur.alpha * edgeFade * rayShimmer;
+
+          var grad = ctx.createLinearGradient(x, botY, x, topY);
+          grad.addColorStop(0, 'rgba(' + cur.cBot[0] + ',' + cur.cBot[1] + ',' + cur.cBot[2] + ',0)');
+          grad.addColorStop(0.16, 'rgba(' + cur.cBot[0] + ',' + cur.cBot[1] + ',' + cur.cBot[2] + ',' + a.toFixed(3) + ')');
+          grad.addColorStop(0.52, 'rgba(' + cur.cMid[0] + ',' + cur.cMid[1] + ',' + cur.cMid[2] + ',' + (a * 0.62).toFixed(3) + ')');
+          grad.addColorStop(0.84, 'rgba(' + cur.cTop[0] + ',' + cur.cTop[1] + ',' + cur.cTop[2] + ',' + (a * 0.22).toFixed(3) + ')');
+          grad.addColorStop(1, 'rgba(' + cur.cTop[0] + ',' + cur.cTop[1] + ',' + cur.cTop[2] + ',0)');
+
+          ctx.fillStyle = grad;
+          ctx.fillRect(x - stripW * 0.5, topY, stripW, botY - topY);
+        }
+      }
+    }
+    requestAnimationFrame(drawAurora);
   }
 
+
   function bootHome() {
-    syncHomeAuroraFlag();
-    injectHomeAurora();
-    document.addEventListener('click', function () { setTimeout(syncHomeAuroraFlag, 60); });
-    new MutationObserver(syncHomeAuroraFlag).observe(document.body, { childList: true, subtree: true });
+    syncAuroraThemeFlag();
+    initProceduralAurora();
+    document.addEventListener('click', function () { setTimeout(syncAuroraThemeFlag, 40); });
+    new MutationObserver(syncAuroraThemeFlag).observe(document.body, { childList: true, subtree: true });
   }
 
   if (document.readyState === 'loading') {
@@ -860,5 +944,6 @@ const sourates = [{"id":1,"nom":"Al-Fatihah","nomFr":"L'ouverture","nomEn":"The 
   } else {
     bootHome();
   }
+  setTimeout(syncAuroraThemeFlag, 250);
 })();
 /* END_CT_HOME_AURORA_V1 */
