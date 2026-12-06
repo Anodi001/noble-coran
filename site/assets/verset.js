@@ -7846,8 +7846,8 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
 
 /* CT_UX_SYNC_PATCH_V1 */
 (function () {
-  if (window.__ctUxSyncV3) return;
-  window.__ctUxSyncV3 = true;
+  if (window.__ctUxSyncV4) return;
+  window.__ctUxSyncV4 = true;
 
   function shortenPlayLabel(txt) {
     var t = (txt || '').trim();
@@ -7859,6 +7859,13 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
 
   function cleanNavLabel(txt) {
     return (txt || '').replace(/[‹›<>]/g, '').trim();
+  }
+
+  function normalizeAr(s) {
+    return (s || '')
+      .replace(/[ؐ-ًؚ-ٰٟۖ-ۭـ]/g, '')
+      .replace(/[آأإٱ]/g, 'ا')
+      .trim();
   }
 
   function initTopControls() {
@@ -7956,20 +7963,18 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
     [prevOrig, nextOrig, playOrig, replayOrig].forEach(function (el) {
       obsOrig.observe(el, { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ['class', 'style', 'href'] });
     });
-    // Observe uniquement la classe de stage (sans subtree pour éviter toute boucle)
     var obsStage = new MutationObserver(syncTopState);
     obsStage.observe(stage, { attributes: true, attributeFilter: ['class'] });
   }
 
   function removeTafsirHideBtn() {
-    var nodes = document.querySelectorAll('button, [role="button"], span, a');
+    var nodes = document.querySelectorAll('button, [role="button"]');
     for (var i = 0; i < nodes.length; i++) {
       var el = nodes[i];
       if (el.getAttribute('data-ct-hidden') === '1') continue;
-      if (el.id === 'ctTopPlay' || el.id === 'ctTopReplay' || el.id === 'ctTopPrev' || el.id === 'ctTopNext') continue;
-      if (el.children && el.children.length > 1) continue;
+      if (el.id && /^ctTop/.test(el.id)) continue;
       var raw = (el.textContent || '').trim();
-      if (!raw || raw.length > 22) continue;
+      if (!raw || raw.length > 24) continue;
       var cleaned = raw.replace(/[^a-zA-ZÀ-ÿ؀-ۿЀ-ӿ]/g, '');
       if (/^(masquer|afficher|hide|show|إخفاء|إظهار|ocultar|mostrar|ausblenden|nascondi|sembunyikan|скрыть)$/i.test(cleaned)) {
         el.setAttribute('data-ct-hidden', '1');
@@ -7986,11 +7991,11 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
     var cards = box.children;
     for (var i = 0; i < cards.length; i++) {
       var c = cards[i];
-      var fullTxt = c.textContent || '';
-      if ((fullTxt.indexOf('أَلَآ') !== -1 || fullTxt.indexOf('أَلَا') !== -1) && fullTxt.indexOf('Attention') !== -1) {
+      var norm = normalizeAr(c.textContent || '');
+      if (norm.indexOf('الا') !== -1 && /Attention/i.test(c.textContent || '')) {
         var leaves = c.querySelectorAll('*');
         for (var j = 0; j < leaves.length; j++) {
-          if (leaves[j].children.length === 0 && (leaves[j].textContent || '').trim() === 'Attention') {
+          if (leaves[j].children.length === 0 && /^Attentions*!?$/i.test((leaves[j].textContent || '').trim())) {
             leaves[j].textContent = 'Certes';
           }
         }

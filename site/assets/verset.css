@@ -3072,41 +3072,43 @@ body.wbw-inline-hide-dup #extraNotesContainer { display: none !important; }
 
 
 /* CT_UX_SYNC_PATCH_V1 */
-/* Barre supérieure minimaliste (Glassmorphism + hiérarchie visuelle) */
+/* Barre supérieure minimaliste (raccord thème Noir & Or) */
 .ct-top-controls {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  margin: 0 auto 18px auto;
-  padding: 6px 8px;
-  max-width: 680px;
+  gap: 8px;
+  margin: 0 auto 20px auto;
+  padding: 5px;
+  max-width: 620px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.035);
+  background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
 }
 .ct-top-controls .ct-top-mid {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 6px;
 }
+/* Navigation ghost épurée */
 .ct-top-controls .ct-nav-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
-  min-height: 38px;
+  height: 38px;
   padding: 0 14px;
   border-radius: 999px;
   border: 1px solid transparent;
   background: transparent;
-  color: rgba(255, 255, 255, 0.78);
-  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.84rem;
   font-weight: 500;
+  letter-spacing: 0.01em;
   text-decoration: none;
   cursor: pointer;
   white-space: nowrap;
@@ -3122,40 +3124,44 @@ body.wbw-inline-hide-dup #extraNotesContainer { display: none !important; }
 .ct-top-controls .ct-nav-ico {
   font-size: 1.15rem;
   line-height: 1;
+  opacity: 0.85;
 }
+/* Bouton principal Écouter : pilule or élégante */
 .ct-top-controls .ct-play-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 7px;
-  min-height: 38px;
-  padding: 0 18px;
+  gap: 8px;
+  height: 38px;
+  padding: 0 20px;
   border-radius: 999px;
-  border: 1px solid rgba(218, 185, 118, 0.55);
-  background: linear-gradient(180deg, rgba(218, 185, 118, 0.22) 0%, rgba(186, 149, 78, 0.14) 100%);
-  color: #f7e6c4;
+  border: 1px solid rgba(229, 193, 123, 0.55);
+  background: linear-gradient(180deg, rgba(229, 193, 123, 0.24) 0%, rgba(186, 146, 72, 0.14) 100%);
+  color: #f8e7c4;
   font-size: 0.88rem;
   font-weight: 600;
-  letter-spacing: 0.01em;
+  letter-spacing: 0.015em;
   cursor: pointer;
   white-space: nowrap;
-  box-shadow: 0 2px 12px rgba(218, 185, 118, 0.16);
-  transition: background 0.16s ease, border-color 0.16s ease, transform 0.12s ease, box-shadow 0.16s ease;
+  box-shadow: 0 2px 14px rgba(229, 193, 123, 0.16), inset 0 1px 0 rgba(255, 245, 220, 0.22);
+  transition: all 0.16s ease;
 }
 .ct-top-controls .ct-play-btn:hover {
-  background: linear-gradient(180deg, rgba(218, 185, 118, 0.32) 0%, rgba(186, 149, 78, 0.22) 100%);
-  border-color: rgba(235, 206, 145, 0.85);
+  background: linear-gradient(180deg, rgba(229, 193, 123, 0.34) 0%, rgba(186, 146, 72, 0.22) 100%);
+  border-color: rgba(242, 213, 152, 0.88);
   color: #ffffff;
+  box-shadow: 0 4px 18px rgba(229, 193, 123, 0.26);
 }
 .ct-top-controls .ct-play-btn.is-playing {
-  background: linear-gradient(180deg, #e0bd74 0%, #c59b49 100%);
-  border-color: #f1d496;
-  color: #0e0e11;
-  box-shadow: 0 0 18px rgba(224, 189, 116, 0.42);
+  background: linear-gradient(180deg, #ebd091 0%, #c9a04c 100%);
+  border-color: #f6e0ae;
+  color: #0b0b0e;
+  box-shadow: 0 0 22px rgba(235, 208, 145, 0.45);
 }
 .ct-top-controls .ct-play-btn:active {
   transform: scale(0.96);
 }
+/* Bouton secondaire Rejouer : cercle discret */
 .ct-top-controls .ct-replay-btn {
   display: inline-flex;
   align-items: center;
@@ -3164,12 +3170,12 @@ body.wbw-inline-hide-dup #extraNotesContainer { display: none !important; }
   height: 38px;
   padding: 0;
   border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.11);
   background: rgba(255, 255, 255, 0.04);
-  color: rgba(255, 255, 255, 0.82);
+  color: rgba(255, 255, 255, 0.8);
   font-size: 1rem;
   cursor: pointer;
-  transition: background 0.16s ease, color 0.16s ease, transform 0.18s ease, border-color 0.16s ease;
+  transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.18s ease;
 }
 .ct-top-controls .ct-replay-btn:hover {
   background: rgba(255, 255, 255, 0.1);
@@ -3177,11 +3183,12 @@ body.wbw-inline-hide-dup #extraNotesContainer { display: none !important; }
   color: #ffffff;
 }
 .ct-top-controls .ct-replay-btn:active {
-  transform: rotate(-45deg) scale(0.92);
+  transform: rotate(-50deg) scale(0.92);
 }
+/* Mobile (iPhone) : 1 seule ligne compacte */
 @media (max-width: 560px) {
   .ct-top-controls {
-    padding: 5px 6px;
+    padding: 5px;
     gap: 6px;
     margin-bottom: 14px;
   }
@@ -3199,8 +3206,8 @@ body.wbw-inline-hide-dup #extraNotesContainer { display: none !important; }
     font-size: 1.35rem;
   }
   .ct-top-controls .ct-play-btn {
-    min-height: 40px;
-    padding: 0 18px;
+    height: 40px;
+    padding: 0 20px;
     font-size: 0.9rem;
   }
   .ct-top-controls .ct-replay-btn {
@@ -3212,7 +3219,7 @@ body.wbw-inline-hide-dup #extraNotesContainer { display: none !important; }
 .stage-blue-nav > div:has(#playSyncBtn) {
   display: none !important;
 }
-/* Tafsir toujours visible + bouton Masquer retiré */
+/* Tafsir toujours ouvert + bouton Masquer retiré */
 [data-ct-hidden="1"] {
   display: none !important;
 }
@@ -3223,7 +3230,7 @@ body.wbw-inline-hide-dup #extraNotesContainer { display: none !important; }
   max-height: none !important;
   opacity: 1 !important;
 }
-/* Réduit la latence visuelle du surlignage mot à mot */
+/* Surlignage mot à mot plus réactif */
 #wbwStageContainer *,
 #arabicVerseEl * {
   transition-duration: 0.07s !important;
