@@ -3077,6 +3077,8 @@ html[data-ct-aurora="0"] #ctAuroraCanvas,
 html[data-ct-aurora="0"] #ctGlobalStarsCanvas,
 html[data-ct-aurora="0"] #ctStageStarsCanvas {
   display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
 }
 html body #ctAuroraCanvas {
   position: fixed !important;
@@ -3133,7 +3135,7 @@ html[data-ct-aurora="1"] body .toolbar-card {
   -webkit-backdrop-filter: blur(12px) saturate(125%) !important;
 }
 
-/* === V19 : PLEIN ECRAN 100% PROPRE (MASQUE #ctTopControls QUI DEPASSAIT + BOUTON QUITTER) === */
+/* === V20 : PLEIN ECRAN PROPRE + BOUTON QUITTER TOUJOURS VISIBLE === */
 html[data-ct-fs="1"] body #ctTopControls {
   display: none !important;
 }
@@ -3152,7 +3154,7 @@ html[data-ct-fs="1"] body [id*="fullscreen" i],
   border-radius: 0 !important;
 }
 html[data-ct-fs="1"] body [data-ct-fs-topbar="1"] {
-  background: linear-gradient(180deg, rgba(4, 6, 12, 0.52) 0%, rgba(4, 6, 12, 0) 100%) !important;
+  background: linear-gradient(180deg, rgba(4, 6, 12, 0.48) 0%, rgba(4, 6, 12, 0) 100%) !important;
   border: none !important;
   border-bottom: none !important;
   box-shadow: none !important;
@@ -3167,43 +3169,45 @@ html[data-ct-fs="1"] body [data-ct-fs-bg="1"] {
   box-shadow: none !important;
 }
 
-/* Bouton Quitter plein ecran (visible uniquement en mode plein ecran) */
-html body #ctFsExitBtn {
+/* Bouton Quitter plein ecran (visible en haut a droite) */
+#ctFsExitBtn {
   display: none !important;
   position: fixed !important;
-  top: 12px !important;
-  right: 126px !important;
-  z-index: 99999 !important;
+  top: 10px !important;
+  right: 124px !important;
+  z-index: 2147483647 !important;
   align-items: center !important;
   justify-content: center !important;
   gap: 6px !important;
   height: 32px !important;
   padding: 0 14px !important;
   border-radius: 999px !important;
-  border: 1px solid rgba(235, 202, 130, 0.34) !important;
-  background: rgba(10, 14, 24, 0.72) !important;
-  color: #f6f8ff !important;
+  border: 1px solid rgba(235, 202, 130, 0.45) !important;
+  background: rgba(12, 16, 28, 0.82) !important;
+  color: #fff6e0 !important;
   font-size: 0.8rem !important;
   font-weight: 600 !important;
   letter-spacing: 0.02em !important;
   cursor: pointer !important;
   backdrop-filter: blur(10px) !important;
   -webkit-backdrop-filter: blur(10px) !important;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4) !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.48) !important;
   transition: all 0.16s ease !important;
 }
-html[data-ct-fs="1"] body #ctFsExitBtn {
+html[data-ct-fs="1"] #ctFsExitBtn,
+:fullscreen #ctFsExitBtn,
+:-webkit-full-screen #ctFsExitBtn {
   display: inline-flex !important;
 }
-html body #ctFsExitBtn:hover {
-  background: rgba(235, 202, 130, 0.22) !important;
-  border-color: rgba(248, 220, 152, 0.75) !important;
+#ctFsExitBtn:hover {
+  background: rgba(235, 202, 130, 0.28) !important;
+  border-color: #f8e0a4 !important;
   color: #ffffff !important;
 }
 @media (max-width: 560px) {
-  html body #ctFsExitBtn {
+  #ctFsExitBtn {
     top: 10px !important;
-    right: 106px !important;
+    right: 108px !important;
     height: 30px !important;
     padding: 0 11px !important;
     font-size: 0.76rem !important;
@@ -3472,7 +3476,7 @@ html body #wbwStageContainer .current-word {
 html body #wbwStageContainer *,
 html body #arabicVerseEl * { transition-duration: 0.07s !important; }
 
-/* === V19 : INTERFACE TAFSIR UNIFIEE (MEME STYLE VERRE & OR QUE LE MODE MOT A MOT) === */
+/* Interface Tafsir unifiee verre & or */
 html body .tafsir-box,
 html body [class*="tafsir-card" i],
 html body [id*="tafsirBox" i] {
@@ -3508,11 +3512,11 @@ html body .tafsir-box p {
 }
 
 /* Tafsir toujours ouvert + bouton Masquer retiré PARTOUT */
-[data-ct-hidden="1"],
-#toggleTafsirBtn,
-.tafsir-toggle-btn,
-button[aria-controls*="tafsir" i],
-button[aria-controls*="Explanation" i] {
+html body [data-ct-hidden="1"],
+html body #toggleTafsirBtn,
+html body .tafsir-toggle-btn,
+html body button[aria-controls*="tafsir" i],
+html body button[aria-controls*="Explanation" i] {
   display: none !important;
   visibility: hidden !important;
   pointer-events: none !important;

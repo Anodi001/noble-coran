@@ -820,20 +820,33 @@ const sourates = [{"id":1,"nom":"Al-Fatihah","nomFr":"L'ouverture","nomEn":"The 
 
 /* CT_HOME_AURORA_V1 */
 (function () {
-  if (window.__ctHomeAuroraV19) return;
-  window.__ctHomeAuroraV19 = true;
+  if (window.__ctHomeAuroraV20) return;
+  window.__ctHomeAuroraV20 = true;
 
 
   function syncAuroraThemeFlag() {
     var showAurora = true;
+    var found = false;
     var btns = document.querySelectorAll('button, a');
     for (var i = 0; i < btns.length; i++) {
-      var t = (btns[i].textContent || '').trim();
+      var b = btns[i];
+      var cs = window.getComputedStyle(b);
+      if (cs.display === 'none' || cs.visibility === 'hidden' || cs.opacity === '0') continue;
+      var t = (b.textContent || '').trim();
       if (!t || t.length > 26) continue;
-      if (/mode\s*normal/i.test(t)) { showAurora = false; break; }
-      if (/mode\s*(noir|nuit|oled|sombre)/i.test(t)) { showAurora = true; break; }
+      if (/mode\s*normal/i.test(t)) { showAurora = false; found = true; break; }
+      if (/mode\s*(noir|nuit|oled|sombre)/i.test(t)) { showAurora = true; found = true; break; }
     }
-    document.documentElement.setAttribute('data-ct-aurora', showAurora ? '1' : '0');
+    if (!found) {
+      var cls = (document.documentElement.className + ' ' + document.body.className).toLowerCase();
+      if (/oled|pure-black|mode-noir/.test(cls)) showAurora = false;
+    }
+    var prev = document.documentElement.getAttribute('data-ct-aurora');
+    var next = showAurora ? '1' : '0';
+    if (prev !== next) {
+      document.documentElement.setAttribute('data-ct-aurora', next);
+      if (next === '0' && window.__ctClearAuroraFrame) window.__ctClearAuroraFrame();
+    }
   }
 
   function initProceduralAurora() {
@@ -853,6 +866,13 @@ const sourates = [{"id":1,"nom":"Al-Fatihah","nomFr":"L'ouverture","nomEn":"The 
     var gl = canvas.getContext('webgl', { alpha: true, antialias: false, depth: false, stencil: false, powerPreference: 'low-power' }) ||
              canvas.getContext('experimental-webgl', { alpha: true, antialias: false, depth: false });
     if (!gl) return;
+
+    window.__ctClearAuroraFrame = function () {
+      try {
+        gl.clearColor(0, 0, 0, 0);
+        gl.clear(gl.COLOR_BUFFER_BIT);
+      } catch (e) {}
+    };
 
     var seedA = Math.random() * 100.0;
     var seedB = Math.random() * 100.0;
@@ -921,50 +941,52 @@ const sourates = [{"id":1,"nom":"Al-Fatihah","nomFr":"L'ouverture","nomEn":"The 
       '  float aspect = u_res.x / max(u_res.y, 1.0);',
       '  float isPortrait = smoothstep(0.95, 0.68, aspect);',
       '  vec2 p = vec2((uv.x - 0.5) * max(aspect, 0.72), uv.y - 0.5);',
-      '  float t = u_time * 0.12;',
-      '  float cycle = u_time * 0.022 + u_seed.z;',
+      '  float t = u_time * 0.115;',
+      '  float cycle = u_time * 0.02 + u_seed.z;',
       '  float m1 = sin(cycle) * 0.5 + 0.5;',
       '  float m2 = sin(cycle * 0.63 + 2.1) * 0.5 + 0.5;',
       '  float m3 = cos(cycle * 0.41 + 1.0) * 0.5 + 0.5;',
       '',
       '  vec2 sOff = vec2(u_seed.x * 0.17, u_seed.y * 0.13);',
-      '  vec2 q = vec2(fbm(p * (1.8 + m1 * 0.3) + sOff + vec2(t * 0.48, -t * 0.2)), fbm(p * 2.0 - sOff + vec2(-t * 0.28, t * 0.38) + 4.1));',
-      '  vec2 r = vec2(fbm(p * (2.5 + m2 * 0.35) + 1.6 * q + vec2(1.7, 9.2) + t * 0.24), fbm(p * 2.7 + 1.55 * q + vec2(8.3, 2.8) - t * 0.2));',
+      '  vec2 q = vec2(fbm(p * (1.8 + m1 * 0.3) + sOff + vec2(t * 0.45, -t * 0.18)), fbm(p * 2.0 - sOff + vec2(-t * 0.25, t * 0.36) + 4.1));',
+      '  vec2 r = vec2(fbm(p * (2.5 + m2 * 0.35) + 1.6 * q + vec2(1.7, 9.2) + t * 0.22), fbm(p * 2.7 + 1.55 * q + vec2(8.3, 2.8) - t * 0.18));',
       '  float wisps = fbm(p * 2.4 + 1.85 * r);',
-      '  float silk  = ridged(p * (2.7 + m3 * 0.45) + 1.4 * q + vec2(t * 0.18, -t * 0.12));',
+      '  float silk  = ridged(p * (2.7 + m3 * 0.45) + 1.4 * q + vec2(t * 0.17, -t * 0.11));',
+      '  // Rayons verticaux soyeux (signature d une vraie aurore boreale)',
+      '  float curtainRays = 0.72 + 0.36 * ridged(vec2(uv.x * 11.0 + q.y * 1.4, uv.y * 1.6 - t * 0.55));',
       '',
-      '  vec3 colMint    = mix(vec3(0.45, 1.00, 0.78), vec3(0.68, 0.98, 0.88), m1);',
-      '  vec3 colEmerald = mix(vec3(0.08, 0.92, 0.54), vec3(0.12, 0.88, 0.76), m2);',
-      '  vec3 colCyan    = mix(vec3(0.14, 0.82, 0.98), vec3(0.24, 0.68, 1.00), m3);',
-      '  vec3 colIce     = mix(vec3(0.78, 0.96, 1.00), vec3(0.95, 0.88, 0.72), m2 * 0.35);',
-      '  vec3 colViolet  = mix(vec3(0.54, 0.24, 0.94), vec3(0.38, 0.30, 0.96), m1);',
-      '  vec3 colMagenta = mix(vec3(0.84, 0.22, 0.56), vec3(0.74, 0.24, 0.84), m3);',
-      '  vec3 colRuby    = mix(vec3(0.94, 0.24, 0.36), vec3(0.96, 0.42, 0.34), m2 * 0.55);',
+      '  vec3 colMint    = mix(vec3(0.46, 1.00, 0.78), vec3(0.68, 0.98, 0.88), m1);',
+      '  vec3 colEmerald = mix(vec3(0.08, 0.94, 0.56), vec3(0.12, 0.88, 0.76), m2);',
+      '  vec3 colCyan    = mix(vec3(0.14, 0.84, 0.98), vec3(0.24, 0.70, 1.00), m3);',
+      '  vec3 colIce     = mix(vec3(0.80, 0.96, 1.00), vec3(0.96, 0.88, 0.72), m2 * 0.35);',
+      '  vec3 colViolet  = mix(vec3(0.55, 0.24, 0.95), vec3(0.38, 0.30, 0.96), m1);',
+      '  vec3 colMagenta = mix(vec3(0.86, 0.22, 0.56), vec3(0.74, 0.24, 0.84), m3);',
+      '  vec3 colRuby    = mix(vec3(0.95, 0.24, 0.36), vec3(0.96, 0.42, 0.34), m2 * 0.55);',
       '',
       '  // === BRANCHE DESKTOP (16:9) ===',
       '  vec3 colDesk = vec3(0.0);',
       '  if (isPortrait < 0.99) {',
       '    float ySafe = smoothstep(0.08, 0.30, uv.y) * smoothstep(0.99, 0.78, uv.y);',
       '    float leftXMask = smoothstep(0.47, 0.10, uv.x) * smoothstep(-0.04, 0.09, uv.x);',
-      '    float slopeL = 0.54 + 0.18 * sin(cycle * 0.7);',
-      '    float baseL  = 0.66 + 0.06 * cos(cycle * 0.5);',
-      '    float leftCurve = baseL - uv.x * slopeL + sin(uv.x * (5.8 + m2 * 2.2) + t * 1.35 + u_seed.x) * 0.058 + (q.x - 0.5) * 0.135;',
+      '    float slopeL = 0.54 + 0.16 * sin(cycle * 0.7);',
+      '    float baseL  = 0.66 + 0.05 * cos(cycle * 0.5);',
+      '    float leftCurve = baseL - uv.x * slopeL + sin(uv.x * (5.6 + m2 * 2.0) + t * 1.3 + u_seed.x) * 0.055 + (q.x - 0.5) * 0.13;',
       '    float dLeft = uv.y - leftCurve;',
-      '    float leftRibbon = (dLeft < 0.0 ? exp(dLeft * 18.0) : exp(-dLeft * (6.8 + m1 * 1.8)));',
-      '    float leftCore   = exp(-abs(dLeft) * 20.0) * (0.45 + 0.88 * silk) * leftXMask * ySafe;',
-      '    float leftBody   = leftRibbon * smoothstep(0.32, 0.84, wisps) * leftXMask * ySafe;',
-      '    float leftTopCurve = 0.83 - uv.x * (0.30 + m3 * 0.12) + cos(uv.x * 5.2 - t * 1.05 + u_seed.y) * 0.045 + (r.x - 0.5) * 0.10;',
-      '    float leftTopArc = exp(-abs(uv.y - leftTopCurve) * 14.0) * smoothstep(0.35, 0.82, silk) * smoothstep(0.45, 0.15, uv.x) * smoothstep(0.98, 0.80, uv.y);',
+      '    float leftRibbon = (dLeft < 0.0 ? exp(dLeft * 18.0) : exp(-dLeft * (6.2 + m1 * 1.6)));',
+      '    float leftCore   = exp(-abs(dLeft) * 19.5) * (0.45 + 0.85 * silk) * curtainRays * leftXMask * ySafe;',
+      '    float leftBody   = leftRibbon * smoothstep(0.30, 0.84, wisps) * curtainRays * leftXMask * ySafe;',
+      '    float leftTopCurve = 0.83 - uv.x * (0.30 + m3 * 0.12) + cos(uv.x * 5.2 - t * 1.0 + u_seed.y) * 0.042 + (r.x - 0.5) * 0.10;',
+      '    float leftTopArc = exp(-abs(uv.y - leftTopCurve) * 13.5) * smoothstep(0.35, 0.82, silk) * smoothstep(0.45, 0.15, uv.x) * smoothstep(0.98, 0.80, uv.y);',
       '    float rightXMask = smoothstep(0.53, 0.73, uv.x) * smoothstep(1.02, 0.84, uv.x);',
-      '    float slopeR = 0.64 + 0.18 * cos(cycle * 0.65);',
-      '    float rightCurve = 0.43 + (uv.x - 0.56) * slopeR + sin(uv.x * (4.9 + m1 * 1.8) - t * 1.25 + u_seed.y) * 0.055 + (q.y - 0.5) * 0.145;',
+      '    float slopeR = 0.64 + 0.16 * cos(cycle * 0.65);',
+      '    float rightCurve = 0.43 + (uv.x - 0.56) * slopeR + sin(uv.x * (4.9 + m1 * 1.8) - t * 1.2 + u_seed.y) * 0.052 + (q.y - 0.5) * 0.14;',
       '    float dRight = abs(uv.y - rightCurve);',
-      '    float rightSlashCore = exp(-dRight * 16.5) * (0.42 + 0.90 * silk) * rightXMask * ySafe;',
-      '    float rightSlashGlow = exp(-dRight * 7.5) * smoothstep(0.38, 0.86, wisps) * rightXMask * ySafe;',
+      '    float rightSlashCore = exp(-dRight * 16.0) * (0.42 + 0.88 * silk) * curtainRays * rightXMask * ySafe;',
+      '    float rightSlashGlow = exp(-dRight * 7.2) * smoothstep(0.36, 0.86, wisps) * rightXMask * ySafe;',
       '    vec2 vCenter = vec2(0.76 + 0.03 * sin(cycle * 0.8), 0.61 + 0.04 * cos(cycle * 0.6));',
-      '    float violetCloud = exp(-length((uv - vCenter) * vec2(3.6, 3.2))) * smoothstep(0.42, 0.86, fbm(p * 2.6 + 1.8 * r)) * rightXMask;',
+      '    float violetCloud = exp(-length((uv - vCenter) * vec2(3.6, 3.2))) * smoothstep(0.40, 0.86, fbm(p * 2.6 + 1.8 * r)) * rightXMask;',
       '    vec2 rCenter = vec2(0.75 + 0.03 * cos(cycle * 0.7), 0.33 + 0.04 * sin(cycle * 0.9));',
-      '    float rubyCloud = exp(-length((uv - rCenter) * vec2(4.4, 5.2))) * smoothstep(0.40, 0.84, fbm(p * 3.2 - r * 1.6)) * rightXMask;',
+      '    float rubyCloud = exp(-length((uv - rCenter) * vec2(4.4, 5.2))) * smoothstep(0.38, 0.84, fbm(p * 3.2 - r * 1.6)) * rightXMask;',
       '    colDesk += mix(colEmerald, colCyan, smoothstep(0.14, 0.40, uv.x)) * leftBody * 0.90;',
       '    colDesk += mix(colMint, colCyan, smoothstep(0.20, 0.42, uv.x)) * leftCore * 0.95;',
       '    colDesk += colCyan * leftTopArc * 0.55;',
@@ -974,25 +996,22 @@ const sourates = [{"id":1,"nom":"Al-Fatihah","nomFr":"L'ouverture","nomEn":"The 
       '    colDesk += colRuby * rubyCloud * 1.15;',
       '  }',
       '',
-      '  // === BRANCHE IPHONE / PORTRAIT (VOILES DOUX SANS LIGNES LASER) ===',
+      '  // === BRANCHE IPHONE / PORTRAIT (VOILES DOUX ENCADRANT LE TEXTE) ===',
       '  vec3 colMob = vec3(0.0);',
       '  if (isPortrait > 0.01) {',
-      '    // Rideau aurore doux dans le haut du ciel (ondulation organique large, zero trait dur)',
-      '    float topWave = 0.78 + sin(uv.x * 2.8 + t * 0.9 + u_seed.x) * 0.065 + (q.x - 0.5) * 0.16;',
+      '    float topWave = 0.82 + sin(uv.x * 2.6 + t * 0.85 + u_seed.x) * 0.055 + (q.x - 0.5) * 0.14;',
       '    float dTop = uv.y - topWave;',
-      '    float topVeil = exp(-abs(dTop) * 4.2) * smoothstep(0.28, 0.86, wisps);',
-      '    float topSilk = exp(-abs(dTop) * 7.2) * smoothstep(0.32, 0.88, silk) * 0.58;',
-      '    // Brume emeraude/turquoise sur le bord gauche superieur',
-      '    float mobLeftGlow = exp(-length((uv - vec2(0.14, 0.62 + 0.05 * sin(cycle))) * vec2(1.9, 2.4))) * smoothstep(0.30, 0.86, wisps);',
-      '    // Nebuleuse amethyste & rubis vaporeuse en bas-droite',
-      '    float mobViolet = exp(-length((uv - vec2(0.82, 0.34 + 0.05 * cos(cycle * 0.8))) * vec2(2.0, 2.3))) * smoothstep(0.34, 0.86, fbm(p * 2.3 + 1.7 * r));',
-      '    float mobRuby   = exp(-length((uv - vec2(0.74, 0.18 + 0.04 * sin(cycle * 0.9))) * vec2(2.3, 2.8))) * smoothstep(0.36, 0.84, fbm(p * 2.8 - r * 1.5));',
-      '    colMob += mix(colEmerald, colCyan, uv.x * 0.8 + 0.15) * (topVeil * 0.78 + topSilk * 0.62);',
+      '    float topVeil = exp(-abs(dTop) * 4.5) * smoothstep(0.28, 0.86, wisps);',
+      '    float topSilk = exp(-abs(dTop) * 7.8) * smoothstep(0.34, 0.88, silk) * 0.55;',
+      '    float mobLeftGlow = exp(-length((uv - vec2(0.10, 0.64 + 0.05 * sin(cycle))) * vec2(2.0, 2.5))) * smoothstep(0.30, 0.86, wisps);',
+      '    float mobViolet = exp(-length((uv - vec2(0.86, 0.32 + 0.05 * cos(cycle * 0.8))) * vec2(2.1, 2.4))) * smoothstep(0.34, 0.86, fbm(p * 2.3 + 1.7 * r));',
+      '    float mobRuby   = exp(-length((uv - vec2(0.78, 0.16 + 0.04 * sin(cycle * 0.9))) * vec2(2.4, 2.9))) * smoothstep(0.36, 0.84, fbm(p * 2.8 - r * 1.5));',
+      '    colMob += mix(colEmerald, colCyan, uv.x * 0.8 + 0.15) * (topVeil * 0.78 + topSilk * 0.60);',
       '    colMob += mix(colMint, colEmerald, 0.6) * mobLeftGlow * 0.65;',
-      '    colMob += mix(colViolet, colMagenta, r.y) * mobViolet * 0.82;',
-      '    colMob += colRuby * mobRuby * 0.85;',
-      '    // Attenuation legere au centre pour une lisibilite royale des mots arabes sur iPhone',
-      '    float centerDim = 1.0 - 0.32 * exp(-length((uv - vec2(0.5, 0.52)) * vec2(2.4, 2.2)));',
+      '    colMob += mix(colViolet, colMagenta, r.y) * mobViolet * 0.80;',
+      '    colMob += colRuby * mobRuby * 0.84;',
+      '    // Centre degage pour garder un contraste parfait sous l arabe sur iPhone',
+      '    float centerDim = 1.0 - 0.42 * exp(-length((uv - vec2(0.5, 0.52)) * vec2(2.3, 2.1)));',
       '    colMob *= centerDim;',
       '  }',
       '',
@@ -1065,7 +1084,7 @@ const sourates = [{"id":1,"nom":"Al-Fatihah","nomFr":"L'ouverture","nomEn":"The 
     requestAnimationFrame(render);
   }
 
-  // === CIEL ETOILE V19 (CALIBRE DESKTOP + FINESSE IPHONE SANS GROS + SUR LE TEXTE) ===
+  // === CIEL ETOILE V20 (SCINTILLEMENT ORGANIQUE + ZERO GENE SUR IPHONE) ===
   function initCinematicGlobalStars() {
     var oldGc = document.getElementById('ctGlobalStarsCanvas');
     if (oldGc) oldGc.remove();
@@ -1097,7 +1116,7 @@ const sourates = [{"id":1,"nom":"Al-Fatihah","nomFr":"L'ouverture","nomEn":"The 
       dustCtx.clearRect(0, 0, w, h);
       var isMob = w < 640;
       var dustCount = isMob
-        ? Math.max(140, Math.min(260, Math.floor((w * h) / 2200)))
+        ? Math.max(130, Math.min(240, Math.floor((w * h) / 2400)))
         : Math.max(300, Math.min(620, Math.floor((w * h) / 3100)));
 
       for (var i = 0; i < dustCount; i++) {
@@ -1119,37 +1138,37 @@ const sourates = [{"id":1,"nom":"Al-Fatihah","nomFr":"L'ouverture","nomEn":"The 
         }
         var r = Math.random() < 0.85 ? (Math.random() * 0.55 + 0.25) : (Math.random() * 0.45 + 0.75);
         var cRoll = Math.random();
-        var col = cRoll < 0.22 ? '255,226,162' : (cRoll < 0.44 ? '176,244,255' : '236,244,255');
-        var a = (Math.random() * 0.50 + 0.18) * (isMob ? 0.75 : 1.0);
+        var col = cRoll < 0.24 ? '255,226,162' : (cRoll < 0.46 ? '176,244,255' : '236,244,255');
+        var a = (Math.random() * 0.50 + 0.18) * (isMob ? 0.72 : 1.0);
         dustCtx.beginPath();
         dustCtx.arc(x, y, r, 0, Math.PI * 2);
         dustCtx.fillStyle = 'rgba(' + col + ',' + a.toFixed(3) + ')';
         dustCtx.fill();
       }
 
-      var twCount = isMob ? 45 : Math.max(65, Math.min(135, Math.floor((w * h) / 14000)));
+      var twCount = isMob ? 42 : Math.max(65, Math.min(135, Math.floor((w * h) / 14000)));
       twinklers = [];
       for (var j = 0; j < twCount; j++) {
         var p = Math.random();
         twinklers.push({
           x: Math.random() * w,
           y: Math.random() * h,
-          r: (Math.random() * 0.8 + 0.55) * (isMob ? 0.82 : 1.0),
+          r: (Math.random() * 0.8 + 0.55) * (isMob ? 0.8 : 1.0),
           phase: Math.random() * Math.PI * 2,
-          speed: Math.random() * 0.045 + 0.015,
-          minA: 0.18,
-          maxA: isMob ? 0.78 : 0.94,
+          speed: Math.random() * 0.042 + 0.014,
+          minA: 0.16,
+          maxA: isMob ? 0.74 : 0.94,
           color: p < 0.28 ? '255,222,148' : (p < 0.52 ? '168,244,255' : '244,248,255')
         });
       }
 
       var preset = isMob ? [
-        { x: 0.12, y: 0.12, s: 0.62, col: '235,248,255' },
-        { x: 0.86, y: 0.16, s: 0.58, col: '255,222,148' },
-        { x: 0.08, y: 0.46, s: 0.52, col: '175,248,255' },
-        { x: 0.91, y: 0.54, s: 0.56, col: '255,232,188' },
-        { x: 0.14, y: 0.84, s: 0.55, col: '255,214,132' },
-        { x: 0.85, y: 0.82, s: 0.54, col: '185,246,255' }
+        { x: 0.10, y: 0.12, s: 0.58, col: '235,248,255' },
+        { x: 0.88, y: 0.15, s: 0.54, col: '255,222,148' },
+        { x: 0.07, y: 0.46, s: 0.48, col: '175,248,255' },
+        { x: 0.92, y: 0.54, s: 0.52, col: '255,232,188' },
+        { x: 0.12, y: 0.84, s: 0.52, col: '255,214,132' },
+        { x: 0.86, y: 0.82, s: 0.50, col: '185,246,255' }
       ] : [
         { x: 0.15, y: 0.17, s: 1.15, col: '235,248,255' },
         { x: 0.23, y: 0.28, s: 0.82, col: '175,248,255' },
@@ -1173,7 +1192,7 @@ const sourates = [{"id":1,"nom":"Al-Fatihah","nomFr":"L'ouverture","nomEn":"The 
           s: preset[k].s,
           color: preset[k].col,
           phase: Math.random() * Math.PI * 2,
-          speed: 0.025 + Math.random() * 0.025
+          speed: 0.022 + Math.random() * 0.024
         });
       }
     }
@@ -1181,7 +1200,7 @@ const sourates = [{"id":1,"nom":"Al-Fatihah","nomFr":"L'ouverture","nomEn":"The 
     function drawHeroStar(hStar, alpha) {
       var x = hStar.x;
       var y = hStar.y;
-      var arm = 15 * hStar.s * (0.88 + 0.18 * alpha);
+      var arm = 15 * hStar.s * (0.86 + 0.20 * alpha);
       var glowR = 10 * hStar.s;
 
       var g = ctx.createRadialGradient(x, y, 0, x, y, glowR);
@@ -1246,7 +1265,9 @@ const sourates = [{"id":1,"nom":"Al-Fatihah","nomFr":"L'ouverture","nomEn":"The 
       for (var i = 0; i < twinklers.length; i++) {
         var s = twinklers[i];
         if (!reducedMotion) s.phase += s.speed;
-        var a = s.minA + (Math.sin(s.phase) * 0.5 + 0.5) * (s.maxA - s.minA);
+        // Scintillement organique non-lineaire (plus naturel qu un sinus simple)
+        var wave = Math.sin(s.phase) * 0.5 + 0.5;
+        var a = s.minA + (wave * wave) * (s.maxA - s.minA);
         ctx.beginPath();
         ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
         ctx.fillStyle = 'rgba(' + s.color + ',' + a.toFixed(3) + ')';
@@ -1256,7 +1277,8 @@ const sourates = [{"id":1,"nom":"Al-Fatihah","nomFr":"L'ouverture","nomEn":"The 
       for (var k = 0; k < heroes.length; k++) {
         var hs = heroes[k];
         if (!reducedMotion) hs.phase += hs.speed;
-        var ha = 0.60 + 0.40 * (Math.sin(hs.phase) * 0.5 + 0.5);
+        var hw = Math.sin(hs.phase) * 0.5 + 0.5;
+        var ha = 0.58 + 0.42 * (hw * hw);
         drawHeroStar(hs, ha);
       }
 
@@ -1305,7 +1327,8 @@ const sourates = [{"id":1,"nom":"Al-Fatihah","nomFr":"L'ouverture","nomEn":"The 
     syncAuroraThemeFlag();
     initProceduralAurora();
     initCinematicGlobalStars();
-    document.addEventListener('click', function () { setTimeout(syncAuroraThemeFlag, 40); });
+    document.addEventListener('click', function () { setTimeout(syncAuroraThemeFlag, 50); });
+    document.addEventListener('touchend', function () { setTimeout(syncAuroraThemeFlag, 80); }, { passive: true });
     new MutationObserver(syncAuroraThemeFlag).observe(document.body, { childList: true, subtree: true });
   }
 

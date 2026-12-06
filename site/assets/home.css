@@ -2501,6 +2501,8 @@ html[data-ct-aurora="0"] #ctAuroraCanvas,
 html[data-ct-aurora="0"] #ctGlobalStarsCanvas,
 html[data-ct-aurora="0"] #ctStageStarsCanvas {
   display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
 }
 html body #ctAuroraCanvas {
   position: fixed !important;
