@@ -7846,8 +7846,8 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
 
 /* CT_UX_SYNC_PATCH_V1 */
 (function () {
-  if (window.__ctUxSyncV5) return;
-  window.__ctUxSyncV5 = true;
+  if (window.__ctUxSyncV6) return;
+  window.__ctUxSyncV6 = true;
 
   function shortenPlayLabel(txt) {
     var t = (txt || '').trim();
@@ -7868,10 +7868,12 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
       .trim();
   }
 
-  // === CIEL ETOILE ANIME A L'INTERIEUR DE #verseStage ===
+  // === V6 : CIEL ETOILE ANIME VISIBLE DANS #verseStage ===
   function initStageStars() {
     var stage = document.getElementById('verseStage');
-    if (!stage || document.getElementById('ctStageStarsCanvas')) return;
+    if (!stage) return;
+    var oldCanvas = document.getElementById('ctStageStarsCanvas');
+    if (oldCanvas) oldCanvas.remove();
 
     var canvas = document.createElement('canvas');
     canvas.id = 'ctStageStarsCanvas';
@@ -7887,21 +7889,23 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
     var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     function buildStars() {
-      var count = Math.max(42, Math.min(115, Math.floor((w * h) / 4800)));
+      var count = Math.max(65, Math.min(150, Math.floor((w * h) / 3400)));
       stars = [];
       for (var i = 0; i < count; i++) {
-        var isGold = Math.random() < 0.24;
+        var tier = Math.random();
+        var isGold = Math.random() < 0.30;
+        var r = tier < 0.65 ? (Math.random() * 0.8 + 0.45) : (tier < 0.92 ? (Math.random() * 0.9 + 1.0) : (Math.random() * 0.7 + 1.6));
         stars.push({
           x: Math.random() * w,
           y: Math.random() * h,
-          r: Math.random() * 1.35 + 0.35,
-          vx: (Math.random() - 0.5) * 0.08,
-          vy: -(Math.random() * 0.1 + 0.02),
+          r: r,
+          vx: (Math.random() - 0.5) * 0.11,
+          vy: -(Math.random() * 0.13 + 0.03),
           phase: Math.random() * Math.PI * 2,
-          speed: Math.random() * 0.028 + 0.01,
-          minA: Math.random() * 0.14 + 0.08,
-          maxA: Math.random() * 0.42 + 0.28,
-          color: isGold ? '242, 212, 145' : '228, 238, 255'
+          speed: Math.random() * 0.038 + 0.014,
+          minA: Math.random() * 0.18 + 0.18,
+          maxA: Math.random() * 0.35 + 0.55,
+          color: isGold ? '245, 214, 142' : '226, 238, 255'
         });
       }
     }
@@ -7930,7 +7934,7 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
     function draw(now) {
       requestAnimationFrame(draw);
       if (document.hidden || w < 2 || h < 2) return;
-      if (now - lastFrame < 33) return; // ~30 FPS fluide & économe sur iPhone
+      if (now - lastFrame < 33) return;
       lastFrame = now;
 
       ctx.clearRect(0, 0, w, h);
@@ -7941,9 +7945,9 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
           s.phase += s.speed;
           s.x += s.vx;
           s.y += s.vy;
-          if (s.y < -4) { s.y = h + 4; s.x = Math.random() * w; }
-          if (s.x < -4) s.x = w + 4;
-          if (s.x > w + 4) s.x = -4;
+          if (s.y < -6) { s.y = h + 6; s.x = Math.random() * w; }
+          if (s.x < -6) s.x = w + 6;
+          if (s.x > w + 6) s.x = -6;
         }
         var alpha = s.minA + (Math.sin(s.phase) * 0.5 + 0.5) * (s.maxA - s.minA);
         ctx.beginPath();
@@ -7951,22 +7955,21 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
         ctx.fillStyle = 'rgba(' + s.color + ',' + alpha.toFixed(3) + ')';
         ctx.fill();
 
-        if (s.r > 1.25 && alpha > 0.42) {
+        if (s.r > 1.15 && alpha > 0.45) {
           ctx.beginPath();
-          ctx.arc(s.x, s.y, s.r * 2.4, 0, Math.PI * 2);
-          ctx.fillStyle = 'rgba(' + s.color + ',' + (alpha * 0.16).toFixed(3) + ')';
+          ctx.arc(s.x, s.y, s.r * 2.8, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(' + s.color + ',' + (alpha * 0.2).toFixed(3) + ')';
           ctx.fill();
         }
       }
 
-      // Etoile filante très discrète occasionnelle
       if (!reducedMotion) {
-        if (!shooting && Math.random() < 0.0045) {
+        if (!shooting && Math.random() < 0.0065) {
           shooting = {
             x: Math.random() * w * 0.8 + w * 0.1,
-            y: Math.random() * h * 0.35,
-            vx: (Math.random() < 0.5 ? -1 : 1) * (3.2 + Math.random() * 2),
-            vy: 1.2 + Math.random() * 1.1,
+            y: Math.random() * h * 0.4,
+            vx: (Math.random() < 0.5 ? -1 : 1) * (3.5 + Math.random() * 2.2),
+            vy: 1.3 + Math.random() * 1.2,
             life: 0,
             maxLife: 24 + Math.floor(Math.random() * 14)
           };
@@ -7978,15 +7981,15 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
           var p = 1 - (shooting.life / shooting.maxLife);
           var grad = ctx.createLinearGradient(
             shooting.x, shooting.y,
-            shooting.x - shooting.vx * 8, shooting.y - shooting.vy * 8
+            shooting.x - shooting.vx * 9, shooting.y - shooting.vy * 9
           );
-          grad.addColorStop(0, 'rgba(248, 226, 175, ' + (0.65 * p).toFixed(3) + ')');
-          grad.addColorStop(1, 'rgba(248, 226, 175, 0)');
+          grad.addColorStop(0, 'rgba(250, 228, 174, ' + (0.78 * p).toFixed(3) + ')');
+          grad.addColorStop(1, 'rgba(250, 228, 174, 0)');
           ctx.strokeStyle = grad;
-          ctx.lineWidth = 1.2;
+          ctx.lineWidth = 1.4;
           ctx.beginPath();
           ctx.moveTo(shooting.x, shooting.y);
-          ctx.lineTo(shooting.x - shooting.vx * 8, shooting.y - shooting.vy * 8);
+          ctx.lineTo(shooting.x - shooting.vx * 9, shooting.y - shooting.vy * 9);
           ctx.stroke();
           if (shooting.life >= shooting.maxLife) shooting = null;
         }
@@ -8001,6 +8004,7 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
     var nextOrig = document.getElementById('nextVerseLink');
     var playOrig = document.getElementById('playSyncBtn');
     var replayOrig = document.getElementById('replaySyncBtn');
+    var audio = document.getElementById('ayahAudio');
     if (!stage || !prevOrig || !nextOrig || !playOrig || !replayOrig) return;
 
     var existing = document.getElementById('ctTopControls');
@@ -8074,8 +8078,10 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
       var pTxt = playOrig.textContent || '';
       var shortP = shortenPlayLabel(pTxt);
       if (playTop.textContent !== shortP) playTop.textContent = shortP;
-      var isPlaying = stage.classList.contains('playing') || /pause|stop|إيقاف|pausa/i.test(pTxt);
+
+      var isPlaying = (audio && !audio.paused && !audio.ended) || stage.classList.contains('playing') || /pause|stop|إيقاف|pausa/i.test(pTxt);
       playTop.classList.toggle('is-playing', isPlaying);
+      playTop.setAttribute('data-playing', isPlaying ? '1' : '0');
 
       var rTxt = (replayOrig.textContent || 'Rejouer').replace(/↺/g, '').trim();
       if (replayTop.getAttribute('title') !== rTxt) {
@@ -8089,6 +8095,12 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
     playTop.addEventListener('click', function () { playOrig.click(); setTimeout(syncTopState, 25); });
     replayTop.addEventListener('click', function () { replayOrig.click(); setTimeout(syncTopState, 25); });
 
+    if (audio) {
+      audio.addEventListener('play', syncTopState);
+      audio.addEventListener('pause', syncTopState);
+      audio.addEventListener('ended', syncTopState);
+    }
+
     syncTopState();
 
     var obsOrig = new MutationObserver(syncTopState);
@@ -8099,7 +8111,6 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
     obsStage.observe(stage, { attributes: true, attributeFilter: ['class'] });
   }
 
-  // Supprime définitivement le bouton "Masquer ▲" quelle que soit sa balise HTML
   function removeTafsirHideBtn() {
     var nodes = document.querySelectorAll('button, a, span, div, [role="button"]');
     for (var i = 0; i < nodes.length; i++) {
