@@ -974,7 +974,7 @@ function majTextesInterfaceWbw() {
       if (window.__wbwAudioClickPro) { window.__wbwAudioClickPro.stopper(); window.__wbwAudioClickPro.attacherArretAuto(); }
 
       /* __WBW_FR_PRIMARY_V3__ */
-      vraisMots.forEach(w => { w.estManuelFr = false; });
+      vraisMots.forEach(w => { w.estManuelFr = false; w.tradLocalisee = ''; });
       let __wbwStaticOk = false;
       if (langSite === 'fr') {
         try {
@@ -997,34 +997,89 @@ function majTextesInterfaceWbw() {
           }
         } catch (e) {}
       }
-      /* CT_WBW_NATIVE_API_V42 */
-if (!__wbwStaticOk && (langSite === 'de' || langSite === 'id' || langSite === 'ru')) {
+/* CT_WBW_NATIVE_API_V42 */
+if (!__wbwStaticOk && (langSite === 'de' || langSite === 'it' || langSite === 'id' || langSite === 'ru')) {
   try {
-    window.__cacheWbwApiLang = window.__cacheWbwApiLang || {};
-    var __kLang = langSite + ':' + cleVerset;
-    var __dLang = window.__cacheWbwApiLang[__kLang];
-    if (!__dLang) {
-      var __rLang = await fetch('https://api.quran.com/api/v4/verses/by_key/' + cleVerset + '?language=' + langSite + '&words=true');
-      if (__rLang.ok) {
-        var __jLang = await __rLang.json();
-        if (__jLang && __jLang.verse && Array.isArray(__jLang.verse.words)) {
-          __dLang = __jLang.verse.words.filter(function (x) { return x && x.char_type_name === 'word'; });
-          window.__cacheWbwApiLang[__kLang] = __dLang;
+    window.__cacheWbwFullLang = window.__cacheWbwFullLang || {};
+    var __kFull = langSite + ':' + cleVerset;
+    var __cachedArr = window.__cacheWbwFullLang[__kFull];
+
+    if (Array.isArray(__cachedArr) && __cachedArr.length === vraisMots.length) {
+      for (var __ci = 0; __ci < vraisMots.length; __ci++) {
+        vraisMots[__ci].tradLocalisee = __cachedArr[__ci];
+      }
+      __wbwStaticOk = true;
+    } else {
+      var __resArr = new Array(vraisMots.length).fill('');
+
+      // Etape A : tente les gloses natives Quran.com pour DE, ID, RU (en rejetant les doublons anglais non traduits)
+      if (langSite === 'de' || langSite === 'id' || langSite === 'ru') {
+        try {
+          var __rApi = await fetch('https://api.quran.com/api/v4/verses/by_key/' + cleVerset + '?language=' + langSite + '&words=true');
+          if (__rApi.ok) {
+            var __jApi = await __rApi.json();
+            var __wApi = (__jApi && __jApi.verse && Array.isArray(__jApi.verse.words))
+              ? __jApi.verse.words.filter(function (x) { return x && x.char_type_name === 'word'; })
+              : [];
+            for (var __ai = 0; __ai < vraisMots.length && __ai < __wApi.length; __ai++) {
+              var __tApi = (__wApi[__ai] && __wApi[__ai].translation && __wApi[__ai].translation.text) ? String(__wApi[__ai].translation.text).trim() : '';
+              var __tEn = (vraisMots[__ai].translation && vraisMots[__ai].translation.text) ? String(vraisMots[__ai].translation.text).trim() : '';
+              var __isSameAsEn = __tApi && __tEn && __tApi.toLowerCase() === __tEn.toLowerCase() && /[a-zA-Z]{3,}/.test(__tApi);
+              if (__tApi && !__isSameAsEn) {
+                __resArr[__ai] = __tApi;
+              }
+            }
+          }
+        } catch (__eApi) {}
+      }
+
+      // Etape B : traduit en 1 seule requete groupee tous les mots manquants (et tout l'italien IT) depuis l'anglais
+      var __missingIdx = [];
+      var __missingEn = [];
+      for (var __mi = 0; __mi < vraisMots.length; __mi++) {
+        if (!__resArr[__mi]) {
+          var __enTxt = (vraisMots[__mi].translation && vraisMots[__mi].translation.text)
+            ? String(vraisMots[__mi].translation.text).replace(/[\r\n]+/g, ' ').trim()
+            : '';
+          if (__enTxt) {
+            __missingIdx.push(__mi);
+            __missingEn.push(__enTxt);
+          }
         }
       }
-    }
-    if (Array.isArray(__dLang) && __dLang.length > 0) {
-      var __applied = 0;
-      for (var __wi = 0; __wi < vraisMots.length && __wi < __dLang.length; __wi++) {
-        var __trTxt = __dLang[__wi] && __dLang[__wi].translation && __dLang[__wi].translation.text;
-        if (__trTxt) {
-          vraisMots[__wi].tradLocalisee = __trTxt;
-          __applied++;
-        }
+
+      if (__missingEn.length > 0) {
+        try {
+          var __gUrl = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=' + encodeURIComponent(langSite) + '&dt=t&q=' + encodeURIComponent(__missingEn.join('\n'));
+          var __gRes = await fetch(__gUrl);
+          if (__gRes.ok) {
+            var __gJson = await __gRes.json();
+            var __gFull = (__gJson && Array.isArray(__gJson[0]))
+              ? __gJson[0].map(function (seg) { return seg && seg[0] ? seg[0] : ''; }).join('')
+              : '';
+            var __gLines = __gFull.split(/\r?\n/);
+            for (var __gi = 0; __gi < __missingIdx.length; __gi++) {
+              var __trLine = (__gLines[__gi] || '').trim();
+              if (__trLine) __resArr[__missingIdx[__gi]] = __trLine;
+            }
+          }
+        } catch (__eGtx) {}
       }
-      if (__applied > 0) __wbwStaticOk = true;
+
+      // Applique et met en cache
+      var __okCount = 0;
+      for (var __fi = 0; __fi < vraisMots.length; __fi++) {
+        var __val = __resArr[__fi] || (vraisMots[__fi].translation && vraisMots[__fi].translation.text) || '';
+        vraisMots[__fi].tradLocalisee = __val;
+        __resArr[__fi] = __val;
+        if (__val) __okCount++;
+      }
+      if (__okCount > 0) {
+        window.__cacheWbwFullLang[__kFull] = __resArr;
+        __wbwStaticOk = true;
+      }
     }
-  } catch (__eWbw) {}
+  } catch (__eWbw43) {}
 }
 /* END_CT_WBW_NATIVE_API_V42 */
 if (!__wbwStaticOk) await traduireGlossaireVerset(vraisMots, langSite, cleVerset);
