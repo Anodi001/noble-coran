@@ -8965,3 +8965,120 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
   setTimeout(refreshAllStates, 700);
 })();
 /* END_CT_UX_SYNC_PATCH_V1 */
+
+/* CT_FS_STUDIO_V26 */
+(function () {
+  if (window.__ctFsStudioV26) return;
+  window.__ctFsStudioV26 = true;
+
+  var hideTafsir = false;
+  var idleTimer = null;
+
+  function applyTafsirToggleState() {
+    document.documentElement.setAttribute('data-ct-hide-tafsir', hideTafsir ? '1' : '0');
+    var btn = document.getElementById('ctFsTafsirToggle');
+    if (btn) {
+      btn.textContent = hideTafsir ? '👁 Afficher Tafsir' : '🎬 Masquer Tafsir';
+      btn.setAttribute('aria-pressed', hideTafsir ? 'true' : 'false');
+    }
+    if (!hideTafsir) {
+      document.documentElement.setAttribute('data-ct-idle', '0');
+    }
+    tagStudioHideElements();
+  }
+
+  function tagStudioHideElements() {
+    var stage = document.getElementById('verseStage');
+    var wbw = document.getElementById('wbwStageContainer');
+    var ar = document.getElementById('arabicVerseEl');
+
+    // 1. Cible la carte Traduction + Tafsir (zone entouree en rouge) sans jamais toucher le verset arabe
+    var candidates = document.querySelectorAll('.tafsir-box, #mainExplanationEl, #translationEl, [class*="translation" i], [id*="translation" i], [class*="tafsir" i], [id*="tafsir" i]');
+    for (var i = 0; i < candidates.length; i++) {
+      var el = candidates[i];
+      if (!el || el.id === 'ctFsTafsirToggle' || el.id === 'ctFsDock') continue;
+      if ((wbw && el.contains(wbw)) || (ar && el.contains(ar)) || (stage && el.contains(stage))) continue;
+      // Remonte au conteneur carte parent s'il ne contient pas le texte arabe
+      var box = el;
+      var p = el.parentElement;
+      for (var d = 0; d < 2 && p && p !== document.body && p !== stage; d++) {
+        if ((wbw && p.contains(wbw)) || (ar && p.contains(ar))) break;
+        if (p.id === 'ctFsDock' || p.id === 'ctTopControls') break;
+        var st = window.getComputedStyle(p);
+        if (st.borderRadius && st.borderRadius !== '0px' && st.backgroundColor !== 'rgba(0, 0, 0, 0)') {
+          box = p;
+        }
+        p = p.parentElement;
+      }
+      box.setAttribute('data-ct-studio-hide', '1');
+    }
+
+    // 2. Cible la ligne bleue "Sens de lecture..." et la barre de raccourcis en bas ("Espace : Lecture...")
+    var texts = document.querySelectorAll('div, p, span, button');
+    for (var j = 0; j < texts.length; j++) {
+      var tEl = texts[j];
+      if (tEl.children.length > 2) continue;
+      var txt = (tEl.textContent || '').trim();
+      if (!txt || txt.length > 140) continue;
+      if (/sens de lectures*:|cliquer pour inverser|espaces*:s*lecture|echaps*:s*quitter/i.test(txt)) {
+        tEl.setAttribute('data-ct-studio-hide', '1');
+      }
+    }
+  }
+
+  function injectTafsirToggleBtn() {
+    var dock = document.getElementById('ctFsDock');
+    if (!dock || document.getElementById('ctFsTafsirToggle')) return;
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.id = 'ctFsTafsirToggle';
+    btn.title = 'Masquer/Afficher Traduction & Tafsir (Touche T)';
+    btn.addEventListener('click', function () {
+      hideTafsir = !hideTafsir;
+      applyTafsirToggleState();
+    });
+    dock.appendChild(btn);
+    applyTafsirToggleState();
+  }
+
+  function resetIdleTimer() {
+    document.documentElement.setAttribute('data-ct-idle', '0');
+    if (idleTimer) clearTimeout(idleTimer);
+    if (hideTafsir && document.documentElement.getAttribute('data-ct-fs') === '1') {
+      idleTimer = setTimeout(function () {
+        document.documentElement.setAttribute('data-ct-idle', '1');
+      }, 3000);
+    }
+  }
+
+  function bootV26() {
+    injectTafsirToggleBtn();
+    tagStudioHideElements();
+
+    document.addEventListener('mousemove', resetIdleTimer, { passive: true });
+    document.addEventListener('touchstart', resetIdleTimer, { passive: true });
+    document.addEventListener('keydown', function (e) {
+      resetIdleTimer();
+      if (document.documentElement.getAttribute('data-ct-fs') !== '1') return;
+      if (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+      if (e.key === 't' || e.key === 'T') {
+        e.preventDefault();
+        hideTafsir = !hideTafsir;
+        applyTafsirToggleState();
+      }
+    });
+
+    new MutationObserver(function () {
+      injectTafsirToggleBtn();
+      if (hideTafsir) tagStudioHideElements();
+    }).observe(document.body, { childList: true, subtree: true });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bootV26);
+  } else {
+    bootV26();
+  }
+  setTimeout(bootV26, 300);
+})();
+/* END_CT_FS_STUDIO_V26 */
