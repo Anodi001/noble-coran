@@ -3631,11 +3631,18 @@ html[data-ct-hide-tafsir="1"] #ctFsDock #ctFsTafsirToggle {
   color: #fff4d2 !important;
 }
 
-/* Mode Sans Tafsir (16:9) : masque tous les blocs marques */
-html[data-ct-fs="1"][data-ct-hide-tafsir="1"] [data-ct-studio-hide="1"] {
+/* Mode Sans Tafsir (16:9) : masque a coup sur la carte Tafsir et les elements marques */
+html[data-ct-fs="1"][data-ct-hide-tafsir="1"] [data-ct-studio-hide="1"],
+html[data-ct-fs="1"][data-ct-hide-tafsir="1"] .tafsir-box,
+html[data-ct-fs="1"][data-ct-hide-tafsir="1"] .tafsir-box #mainExplanationEl,
+html[data-ct-fs="1"][data-ct-hide-tafsir="1"] #mainExplanationEl {
   display: none !important;
   opacity: 0 !important;
   visibility: hidden !important;
+  height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
   pointer-events: none !important;
 }
 

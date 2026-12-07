@@ -8880,7 +8880,7 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
       }
     }
     var mExpl = document.getElementById('mainExplanationEl');
-    if (mExpl) mExpl.style.removeProperty('display');
+    if (mExpl && document.documentElement.getAttribute('data-ct-hide-tafsir') !== '1') mExpl.style.removeProperty('display');
   }
 
   function fixAlaWordGloss() {
@@ -8974,8 +8974,8 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
 
 /* CT_FS_STUDIO_V26 */
 (function () {
-  if (window.__ctFsStudioV29) return;
-  window.__ctFsStudioV29 = true;
+  if (window.__ctFsStudioV30) return;
+  window.__ctFsStudioV30 = true;
 
   var hideTafsir = false;
   var idleTimer = null;
@@ -8984,10 +8984,12 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
     return /[\u0600-\u06FF]/.test(str || '');
   }
 
-  function isVisible(el) {
+  function isUiControl(el) {
     if (!el || el.nodeType !== 1) return false;
-    var cs = window.getComputedStyle(el);
-    return cs.display !== 'none' && cs.visibility !== 'hidden';
+    if (el.id === 'ctFsDock' || el.id === 'ctFsExitBtn' || el.id === 'ctFsTafsirToggle' || el.id === 'ctTopControls') return true;
+    if (el.getAttribute('data-ct-fs-topbar') === '1') return true;
+    if (el.closest && (el.closest('#ctFsDock') || el.closest('[data-ct-fs-topbar="1"]'))) return true;
+    return false;
   }
 
   function restoreStudioHidden() {
@@ -9004,7 +9006,6 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
       var c = centered[k];
       c.removeAttribute('data-ct-fs-center');
       c.style.removeProperty('min-height');
-      c.style.removeProperty('height');
       c.style.removeProperty('display');
       c.style.removeProperty('flex-direction');
       c.style.removeProperty('align-items');
@@ -9023,27 +9024,19 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
   }
 
   function containsProtectedArabic(el) {
-    if (!el) return false;
+    if (!el || el.nodeType !== 1) return false;
     return el.getAttribute('data-ct-ar-keep') === '1' || !!el.querySelector('[data-ct-ar-keep="1"]');
   }
 
-  function isUiControl(el) {
-    if (!el) return false;
-    if (el.id === 'ctFsDock' || el.id === 'ctFsExitBtn' || el.id === 'ctFsTafsirToggle' || el.id === 'ctTopControls') return true;
-    if (el.getAttribute('data-ct-fs-topbar') === '1') return true;
-    if (el.closest && (el.closest('#ctFsDock') || el.closest('[data-ct-fs-topbar="1"]'))) return true;
-    return false;
-  }
+  function hideCardFromNode(startEl) {
+    if (!startEl || startEl.nodeType !== 1) return;
+    if (isUiControl(startEl) || containsProtectedArabic(startEl)) return;
 
-  function forceHideElement(el) {
-    if (!el || isUiControl(el) || containsProtectedArabic(el)) return;
-    // Remonte jusqu au cadre carte parent le plus haut qui ne contient PAS l arabe
-    var target = el;
-    var up = el.parentElement;
-    for (var step = 0; step < 6 && up && up !== document.body && up !== document.documentElement; step++) {
+    var target = startEl;
+    var up = startEl.parentElement;
+    // Remonte jusqu au cadre carte complet (en s arretant AVANT tout parent contenant le texte arabe)
+    for (var step = 0; step < 8 && up && up !== document.body && up !== document.documentElement; step++) {
       if (containsProtectedArabic(up) || isUiControl(up)) break;
-      var rect = up.getBoundingClientRect();
-      if (rect.height > window.innerHeight * 0.80) break;
       target = up;
       up = up.parentElement;
     }
@@ -9057,54 +9050,50 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
     restoreStudioHidden();
     if (!hideTafsir || document.documentElement.getAttribute('data-ct-fs') !== '1') return;
 
-    var all = document.querySelectorAll('div, p, span, section, article, aside, button, a, h2, h3, h4');
-
-    // 1. PROTEGE TOUS LES MOTS/VERSETS ARABES VISIBLES
+    // 1. PROTEGE TOUS LES TEXTES ARABES VISIBLES (taille >= 18px)
     var arNodes = [];
-    for (var i = 0; i < all.length; i++) {
-      var el = all[i];
-      if (isUiControl(el) || !isVisible(el)) continue;
-      var txt = (el.textContent || '').trim();
-      if (!hasArabic(txt)) continue;
-      if (el.children.length <= 2) {
-        var fs = parseFloat(window.getComputedStyle(el).fontSize || '0');
-        if (fs >= 20) {
-          el.setAttribute('data-ct-ar-keep', '1');
-          arNodes.push(el);
-        }
+    var walkerAr = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+    var tNode;
+    while ((tNode = walkerAr.nextNode())) {
+      var val = (tNode.nodeValue || '').trim();
+      if (!val || !hasArabic(val)) continue;
+      var pEl = tNode.parentElement;
+      if (!pEl || isUiControl(pEl)) continue;
+      var cs = window.getComputedStyle(pEl);
+      if (cs.display === 'none' || cs.visibility === 'hidden') continue;
+      if (parseFloat(cs.fontSize || '0') >= 18) {
+        pEl.setAttribute('data-ct-ar-keep', '1');
+        arNodes.push(pEl);
       }
     }
     var wbw = document.getElementById('wbwStageContainer');
     var arEl = document.getElementById('arabicVerseEl');
-    if (wbw && isVisible(wbw)) { wbw.setAttribute('data-ct-ar-keep', '1'); arNodes.push(wbw); }
-    if (arEl && isVisible(arEl)) { arEl.setAttribute('data-ct-ar-keep', '1'); arNodes.push(arEl); }
+    if (wbw && window.getComputedStyle(wbw).display !== 'none') { wbw.setAttribute('data-ct-ar-keep', '1'); arNodes.push(wbw); }
+    if (arEl && window.getComputedStyle(arEl).display !== 'none') { arEl.setAttribute('data-ct-ar-keep', '1'); arNodes.push(arEl); }
 
-    // 2. MASQUE LA CARTE TRADUCTION + TAFSIR, SENS DE LECTURE & RACCOURCIS
-    for (var j = 0; j < all.length; j++) {
-      var n = all[j];
-      if (isUiControl(n) || containsProtectedArabic(n) || !isVisible(n)) continue;
+    // 2. TROUVE DIRECTEMENT PAR TEXTE LES CARTES TAFSIR, TRADUCTION, SENS DE LECTURE & RACCOURCIS
+    var walkerHide = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+    var toHide = [];
+    while ((tNode = walkerHide.nextNode())) {
+      var txt = (tNode.nodeValue || '').trim();
+      if (!txt) continue;
+      var parent = tNode.parentElement;
+      if (!parent || isUiControl(parent) || containsProtectedArabic(parent)) continue;
 
-      var idCls = ((n.id || '') + ' ' + (typeof n.className === 'string' ? n.className : '')).toLowerCase();
-      if (/tafsir|translation|traduction|explanation|shortcut|reading-dir/.test(idCls)) {
-        forceHideElement(n);
+      if (/(tafsir\s*&\s*explication|explication du verset|traduction\s*[—–-]|muhammad hamidullah|sens de lecture|cliquer pour inverser|espace\s*:\s*lecture|echap\s*:\s*quitter)/i.test(txt)) {
+        toHide.push(parent);
         continue;
       }
-
-      var raw = (n.textContent || '').trim();
-      if (!raw || raw.length > 4500) continue;
-
-      if (/(traduction|tafsir|explication du verset|hamidullah|mukhtasar|ibn kathir|sens de lecture|cliquer pour inverser|espace\s*:\s*lecture|echap\s*:\s*quitter)/i.test(raw)) {
-        forceHideElement(n);
-        continue;
-      }
-
-      // Paragraphe de traduction francaise seul sous l arabe (ex: "20. L'éclair presque...")
-      if (!hasArabic(raw) && /^\d{1,3}\.\s+\S{2,}/.test(raw) && raw.length >= 16 && raw.length <= 1200 && n.children.length <= 3) {
-        forceHideElement(n);
+      // Paragraphe de traduction francaise autonome sous le verset (ex: "20. L'éclair presque...")
+      if (!hasArabic(txt) && /^\d{1,3}\.\s+\S{2,}/.test(txt) && txt.length >= 16) {
+        toHide.push(parent);
       }
     }
+    for (var h = 0; h < toHide.length; h++) {
+      hideCardFromNode(toHide[h]);
+    }
 
-    // 3. CENTRE VERTICALEMENT ET HORIZONTALEMENT LE BLOC MOT A MOT / VERSET EN 16:9
+    // 3. CENTRE VERTICALEMENT ET HORIZONTALEMENT LE BLOC MOT A MOT / VERSET AU MILIEU DE L ECRAN
     if (arNodes.length > 0) {
       var common = arNodes[0];
       for (var a = 1; a < arNodes.length; a++) {
@@ -9119,8 +9108,8 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
 
         var host = common.parentElement;
         while (host && host !== document.body && host.parentElement !== document.body) {
-          var cs = window.getComputedStyle(host);
-          if (cs.position === 'fixed' || host.getBoundingClientRect().height >= window.innerHeight * 0.72) break;
+          var hcs = window.getComputedStyle(host);
+          if (hcs.position === 'fixed' || host.getBoundingClientRect().height >= window.innerHeight * 0.70) break;
           host = host.parentElement;
         }
         if (host && host !== document.body) {
@@ -9176,7 +9165,7 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
     }
   }
 
-  function bootV29() {
+  function bootV30() {
     injectTafsirToggleBtn();
     applyStudioMode();
 
@@ -9218,10 +9207,10 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', bootV29);
+    document.addEventListener('DOMContentLoaded', bootV30);
   } else {
-    bootV29();
+    bootV30();
   }
-  setTimeout(bootV29, 300);
+  setTimeout(bootV30, 300);
 })();
 /* END_CT_FS_STUDIO_V26 */
