@@ -2535,19 +2535,12 @@ html body .surah-grid {
 }
 /* END_CT_HOME_AURORA_V1 */
 
-
-/* CT_SUN_MOON_ZFIX_V24 */
+/* CT_SUN_MOON_ZFIX_V25 */
 html body #ctAuroraCanvas,
 html body #ctGlobalStarsCanvas {
   z-index: 1 !important;
 }
-html body #flatEarthSun,
-html body #flatEarthMoon,
-html body [id*="sun" i]:not(button):not(a):not(input):not(select),
-html body [id*="moon" i]:not(button):not(a):not(input):not(select),
-html body [class*="sun-orb" i],
-html body [class*="moon-orb" i],
-html body [data-ct-celestial="1"] {
+html body [data-ct-orb="1"] {
   z-index: 2 !important;
 }
 html body header,
@@ -2556,9 +2549,8 @@ html body main,
 html body footer,
 html body .container,
 html body .hero,
-html body .surah-grid,
-html body .cards-grid {
+html body .surah-grid {
   position: relative;
   z-index: 3 !important;
 }
-/* END_CT_SUN_MOON_ZFIX_V24 */
+/* END_CT_SUN_MOON_ZFIX_V25 */
