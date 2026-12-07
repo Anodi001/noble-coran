@@ -1,3 +1,17 @@
+/* CT_TRUE_LANG_HELPER_V53 */
+window.__getCtTrueLang = function () {
+  try {
+    var ul = (localStorage.getItem('corantafsir_user_lang_v77') || '').trim().toLowerCase();
+    if (/^(fr|en|es|ar|de|it|id|ru)$/.test(ul)) return ul;
+    var el = (localStorage.getItem('corantafsir_lang_ext_v77') || '').trim().toLowerCase();
+    if (/^(de|it|id|ru)$/.test(el)) return el;
+  } catch (e) {}
+  if (typeof currentLang !== 'undefined' && /^(fr|en|es|ar|de|it|id|ru)$/i.test(String(currentLang))) {
+    return String(currentLang).toLowerCase();
+  }
+  return 'fr';
+};
+/* END_CT_TRUE_LANG_HELPER_V53 */
 /* __INJECT_LUHAIDAN_OPT__ */
 (function(){function add(){var s=Array.from(document.querySelectorAll('select')).find(function(e){return e.querySelector('option[value=Yasser_Ad-Dussary_128kbps]');});if(s&&!s.querySelector('option[value=Muhammad_Al-Luhaidan]')){var o=document.createElement('option');o.value='Muhammad_Al-Luhaidan';o.textContent='Muhammad Al-Luhaidan';s.insertBefore(o,s.children[1]||null);}}add();document.addEventListener('DOMContentLoaded',add);})();
 
@@ -475,7 +489,7 @@ majAudio(); if (enCours) audio.play().catch(arreterVisuel); if (typeof majBouton
     document.getElementById('nextVerseLink').textContent = isAr ? "التالية ›" : (isEn ? "Next ›" : (isEs ? "Siguiente ›" : "Suivant ›"));
   }
 
-  function changerLangueVerset(l) { currentLang = l; try { localStorage.setItem('site_lang_v32', l); } catch(e){} appliquerLangueVerset(); }
+  function changerLangueVerset(l) { currentLang = l; /* CT_SYNC_USERLANG_V53 */ try { localStorage.setItem('site_lang_v32', l); localStorage.setItem('corantafsir_user_lang_v77', l); if (/^(fr|en|es|ar)$/i.test(l)) localStorage.removeItem('corantafsir_lang_ext_v77'); } catch(e){} appliquerLangueVerset(); }
   appliquerLangueVerset();
 
   function allerAuVerset(n, auto) {
@@ -910,7 +924,7 @@ function majTextesInterfaceWbw() {
 
     async function chargerDonneesMotAMotEtTajweed() {
       majTextesInterfaceWbw();
-      const langSite = (typeof currentLang !== 'undefined' && /^(fr|en|es|ar|de|it|id|ru)$/i.test(String(currentLang))) ? String(currentLang).toLowerCase() : 'fr'; /* CT_ACTIVE_LANG_V52 */ window.__ctActiveLang = langSite;
+      const langSite = (typeof window.__getCtTrueLang === 'function') ? window.__getCtTrueLang() : 'fr'; /* CT_ACTIVE_LANG_V52 */ window.__ctActiveLang = langSite;
       const afficherMotAMot = modeMotAMotActif && (langSite !== 'ar');
 
       const btnWbw = document.getElementById('btnToggleWbw');
@@ -1429,7 +1443,7 @@ if (!__wbwStaticOk) await traduireGlossaireVerset(vraisMots, langSite, cleVerset
       });
 
       const verifierMajWbw = () => {
-        const lg = (typeof currentLang !== 'undefined' && ['fr', 'en', 'es', 'ar', 'de', 'it', 'id', 'ru'].includes(currentLang)) ? currentLang : 'fr';
+        const lg = (typeof window.__getCtTrueLang === 'function') ? window.__getCtTrueLang() : 'fr';
         const signatureActuelle = numSourateActuelle + ':' + numVersetActuel + '_' + lg + '_' + (modeMotAMotActif ? '1' : '0') + '_' + (modeTajweedActif ? '1' : '0');
         const arEl = document.getElementById('arabicVerseEl');
         const besoinMaj = (signatureActuelle !== dernierVersetCharge) || (!modeMotAMotActif && arEl && arEl.children.length === 0 && motsActuelsDuVerset.length > 0);
@@ -3544,7 +3558,7 @@ b.remove();
           });
         }
         /* __WBW_FR_ENGINE1_V2__ */
-        /* CT_WBW_STOP_E1_V52 */ if (lang === 'fr' && !/^(de|it|id|ru)$/i.test(typeof currentLang !== 'undefined' ? String(currentLang) : String(window.__ctActiveLang || ''))) {
+        /* CT_WBW_STOP_E1_V52 */ if (lang === 'fr' && !/^(de|it|id|ru)$/i.test(typeof window.__getCtTrueLang === 'function' ? window.__getCtTrueLang() : '')) {
           var sN2 = String(vk).split(':')[0];
           window.__cacheWbwFrJson = window.__cacheWbwFrJson || {};
           window.__promWbwFrJson = window.__promWbwFrJson || {};
@@ -3622,7 +3636,7 @@ b.remove();
     return cartes;
   }
 
-  function appliquerVraiMotAMotSurDOM() { /* CT_WBW_STOP_DOM_V52 */ var __lg52 = (typeof currentLang !== 'undefined' ? String(currentLang) : String(window.__ctActiveLang || document.documentElement.lang || '')).slice(0, 2).toLowerCase(); if (/^(de|it|id|ru)$/.test(__lg52)) return; setTimeout(function(){ if(window.__appliquerRubanColleWBW) window.__appliquerRubanColleWBW(); }, 0); 
+  function appliquerVraiMotAMotSurDOM() { /* CT_WBW_STOP_DOM_V52 */ var __lg52 = (typeof window.__getCtTrueLang === 'function' ? window.__getCtTrueLang() : '').slice(0, 2).toLowerCase(); if (/^(de|it|id|ru)$/.test(__lg52)) return; setTimeout(function(){ if(window.__appliquerRubanColleWBW) window.__appliquerRubanColleWBW(); }, 0); 
     window.__obtenirCartesWBWOrig = obtenirCartesMotAMotVisibles; window.__obtenirCleVersetWBW = typeof obtenirCleVerset === "function" ? obtenirCleVerset : null; window.__rafraichirDomMotAMotOrig = typeof appliquerVraiMotAMotSurDOM === "function" ? appliquerVraiMotAMotSurDOM : null; var cartes = obtenirCartesMotAMotVisibles();
     var oldBanner = document.getElementById("wbwSensLectureBanner");
     if (cartes.length === 0) {
@@ -5170,7 +5184,7 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
   chargerLexiqueStatiqueFr();
   // __WBW_FR_STATIC_V1__
   var cacheWbwFrSourate={},promesseWbwFrSourate={};
-  function chargerWbwFrSourate(n){/* CT_WBW_NOFR_V45 */ if(typeof currentLang!=='undefined'&&/^(de|it|id|ru)$/i.test(String(currentLang)))return Promise.resolve(null);if(!n)return Promise.resolve(null);if(Object.prototype.hasOwnProperty.call(cacheWbwFrSourate,n))return Promise.resolve(cacheWbwFrSourate[n]);if(!promesseWbwFrSourate[n]){promesseWbwFrSourate[n]=fetch('/assets/wbw-fr/'+encodeURIComponent(n)+'.json?v=4').then(function(r){return r.ok?r.json():null;}).then(function(d){cacheWbwFrSourate[n]=(d&&typeof d==='object')?d:null;return cacheWbwFrSourate[n];}).catch(function(){cacheWbwFrSourate[n]=null;return null;});}return promesseWbwFrSourate[n];}
+  function chargerWbwFrSourate(n){/* CT_WBW_NOFR_V45 */ if(/^(de|it|id|ru)$/i.test(typeof window.__getCtTrueLang==='function'?window.__getCtTrueLang():''))return Promise.resolve(null);if(!n)return Promise.resolve(null);if(Object.prototype.hasOwnProperty.call(cacheWbwFrSourate,n))return Promise.resolve(cacheWbwFrSourate[n]);if(!promesseWbwFrSourate[n]){promesseWbwFrSourate[n]=fetch('/assets/wbw-fr/'+encodeURIComponent(n)+'.json?v=4').then(function(r){return r.ok?r.json():null;}).then(function(d){cacheWbwFrSourate[n]=(d&&typeof d==='object')?d:null;return cacheWbwFrSourate[n];}).catch(function(){cacheWbwFrSourate[n]=null;return null;});}return promesseWbwFrSourate[n];}
   try{var mS=(location&&location.pathname)?location.pathname.match(/sourate-(\d+)-verset-/i):null;if(mS&&mS[1])chargerWbwFrSourate(mS[1]);}catch(e){}
 
   function estMotArabePluriel(arNorm) {
@@ -5332,7 +5346,7 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
       }
       return;
     }
-    if (/* CT_WBW_SKIP_V45 */ ((typeof currentLang !== 'undefined' && /^(de|it|id|ru)$/i.test(String(currentLang))) || (elTrad.dataset.wbwTrLock === '1' && /^(de|it|id|ru)$/i.test(elTrad.dataset.wbwTrOk || '')) || (!forcerRetraduction && elTrad.dataset.wbwTrOk === lang && elTrad.dataset.wbwTrLock === '1'))) {
+    if (/* CT_WBW_SKIP_V45 */ ((/^(de|it|id|ru)$/i.test(typeof window.__getCtTrueLang === 'function' ? window.__getCtTrueLang() : '')) || (elTrad.dataset.wbwTrLock === '1' && /^(de|it|id|ru)$/i.test(elTrad.dataset.wbwTrOk || '')) || (!forcerRetraduction && elTrad.dataset.wbwTrOk === lang && elTrad.dataset.wbwTrLock === '1'))) {
       if (elTrad.dataset.wbwTrFinal && elTrad.textContent !== elTrad.dataset.wbwTrFinal) {
         definirTexteSansBoucle(elTrad, elTrad.dataset.wbwTrFinal);
       }
@@ -5366,7 +5380,7 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
     var cleVerset = obtenirCleVersetActuelDom();
 
     // En français : attendre le chargement du lexique statique (/lexique-wbw-fr.json) avant tout appel externe
-    /* CT_WBW_STOP_E2_V52 */ if (lang === 'fr' && cleVerset && !/^(de|it|id|ru)$/i.test(typeof currentLang !== 'undefined' ? String(currentLang) : String(window.__ctActiveLang || ''))) {var sN=String(cleVerset).split(':')[0];if(sN&&!Object.prototype.hasOwnProperty.call(cacheWbwFrSourate,sN)){chargerWbwFrSourate(sN).then(function(){if(elTrad&&elTrad.isConnected&&obtenirLanguePage()==='fr')nettoyerEtTraduireMotUneFois(elTrad,elAr,'fr',true);});return;}var dS=sN?cacheWbwFrSourate[sN]:null,arrF=dS&&dS[cleVerset];if(Array.isArray(arrF)){var ix=idxMot;if(ix<0&&carteParent&&carteParent.parentElement){var cs=carteParent.parentElement.querySelectorAll('.wbw-word-box,.wbw-card-v110,.wbw-card-unit');for(var ci=0;ci<cs.length;ci++){if(cs[ci]===carteParent){ix=ci;break;}}}var nbC=(Array.isArray(window.__wbwMotsCourants)&&window.__wbwCleVersetActuelle===cleVerset)?window.__wbwMotsCourants.length:(carteParent&&carteParent.parentElement?carteParent.parentElement.querySelectorAll('.wbw-word-box,.wbw-card-v110,.wbw-card-unit').length:0);if(ix>=0&&ix<arrF.length&&(!nbC?true:arrF.length===nbC)){var trS=String(arrF[ix]?arrF[ix]:'').trim();if(trS){figerTraduction(trS);return;}}}}
+    /* CT_WBW_STOP_E2_V52 */ if (lang === 'fr' && cleVerset && !/^(de|it|id|ru)$/i.test(typeof window.__getCtTrueLang === 'function' ? window.__getCtTrueLang() : '')) {var sN=String(cleVerset).split(':')[0];if(sN&&!Object.prototype.hasOwnProperty.call(cacheWbwFrSourate,sN)){chargerWbwFrSourate(sN).then(function(){if(elTrad&&elTrad.isConnected&&obtenirLanguePage()==='fr')nettoyerEtTraduireMotUneFois(elTrad,elAr,'fr',true);});return;}var dS=sN?cacheWbwFrSourate[sN]:null,arrF=dS&&dS[cleVerset];if(Array.isArray(arrF)){var ix=idxMot;if(ix<0&&carteParent&&carteParent.parentElement){var cs=carteParent.parentElement.querySelectorAll('.wbw-word-box,.wbw-card-v110,.wbw-card-unit');for(var ci=0;ci<cs.length;ci++){if(cs[ci]===carteParent){ix=ci;break;}}}var nbC=(Array.isArray(window.__wbwMotsCourants)&&window.__wbwCleVersetActuelle===cleVerset)?window.__wbwMotsCourants.length:(carteParent&&carteParent.parentElement?carteParent.parentElement.querySelectorAll('.wbw-word-box,.wbw-card-v110,.wbw-card-unit').length:0);if(ix>=0&&ix<arrF.length&&(!nbC?true:arrF.length===nbC)){var trS=String(arrF[ix]?arrF[ix]:'').trim();if(trS){figerTraduction(trS);return;}}}}
     if (lang === 'fr' && !lexiqueStatiqueFr) {
       chargerLexiqueStatiqueFr().then(function() {
         if (elTrad && elTrad.isConnected && obtenirLanguePage() === 'fr') {
@@ -9900,9 +9914,7 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
     var ctrls = document.querySelectorAll('button, select, a[role="button"], #wbwFullscreenBtnV1, span, div');
     var matchedCtrls = [];
     var langPills = [];
-    var knownCurrentLang = (typeof currentLang !== 'undefined' && /^(fr|en|es|ar|de|it|id|ru)$/i.test(String(currentLang)))
-      ? String(currentLang).toLowerCase()
-      : '';
+    var knownCurrentLang = (typeof window.__getCtTrueLang === 'function') ? window.__getCtTrueLang() : '';
 
     for (var i = 0; i < ctrls.length; i++) {
       var el = ctrls[i];
