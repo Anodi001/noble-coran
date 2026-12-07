@@ -910,7 +910,7 @@ function majTextesInterfaceWbw() {
 
     async function chargerDonneesMotAMotEtTajweed() {
       majTextesInterfaceWbw();
-      const langSite = (typeof currentLang !== 'undefined' && /^(fr|en|es|ar|de|it|id|ru)$/i.test(String(currentLang))) ? String(currentLang).toLowerCase() : 'fr';
+      const langSite = (typeof currentLang !== 'undefined' && /^(fr|en|es|ar|de|it|id|ru)$/i.test(String(currentLang))) ? String(currentLang).toLowerCase() : 'fr'; /* CT_ACTIVE_LANG_V52 */ window.__ctActiveLang = langSite;
       const afficherMotAMot = modeMotAMotActif && (langSite !== 'ar');
 
       const btnWbw = document.getElementById('btnToggleWbw');
@@ -3544,7 +3544,7 @@ b.remove();
           });
         }
         /* __WBW_FR_ENGINE1_V2__ */
-        if (lang === 'fr') {
+        /* CT_WBW_STOP_E1_V52 */ if (lang === 'fr' && !/^(de|it|id|ru)$/i.test(typeof currentLang !== 'undefined' ? String(currentLang) : String(window.__ctActiveLang || ''))) {
           var sN2 = String(vk).split(':')[0];
           window.__cacheWbwFrJson = window.__cacheWbwFrJson || {};
           window.__promWbwFrJson = window.__promWbwFrJson || {};
@@ -3622,7 +3622,7 @@ b.remove();
     return cartes;
   }
 
-  function appliquerVraiMotAMotSurDOM() { setTimeout(function(){ if(window.__appliquerRubanColleWBW) window.__appliquerRubanColleWBW(); }, 0); 
+  function appliquerVraiMotAMotSurDOM() { /* CT_WBW_STOP_DOM_V52 */ var __lg52 = (typeof currentLang !== 'undefined' ? String(currentLang) : String(window.__ctActiveLang || document.documentElement.lang || '')).slice(0, 2).toLowerCase(); if (/^(de|it|id|ru)$/.test(__lg52)) return; setTimeout(function(){ if(window.__appliquerRubanColleWBW) window.__appliquerRubanColleWBW(); }, 0); 
     window.__obtenirCartesWBWOrig = obtenirCartesMotAMotVisibles; window.__obtenirCleVersetWBW = typeof obtenirCleVerset === "function" ? obtenirCleVerset : null; window.__rafraichirDomMotAMotOrig = typeof appliquerVraiMotAMotSurDOM === "function" ? appliquerVraiMotAMotSurDOM : null; var cartes = obtenirCartesMotAMotVisibles();
     var oldBanner = document.getElementById("wbwSensLectureBanner");
     if (cartes.length === 0) {
@@ -5366,7 +5366,7 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
     var cleVerset = obtenirCleVersetActuelDom();
 
     // En français : attendre le chargement du lexique statique (/lexique-wbw-fr.json) avant tout appel externe
-    if(lang==='fr'&&cleVerset){var sN=String(cleVerset).split(':')[0];if(sN&&!Object.prototype.hasOwnProperty.call(cacheWbwFrSourate,sN)){chargerWbwFrSourate(sN).then(function(){if(elTrad&&elTrad.isConnected&&obtenirLanguePage()==='fr')nettoyerEtTraduireMotUneFois(elTrad,elAr,'fr',true);});return;}var dS=sN?cacheWbwFrSourate[sN]:null,arrF=dS&&dS[cleVerset];if(Array.isArray(arrF)){var ix=idxMot;if(ix<0&&carteParent&&carteParent.parentElement){var cs=carteParent.parentElement.querySelectorAll('.wbw-word-box,.wbw-card-v110,.wbw-card-unit');for(var ci=0;ci<cs.length;ci++){if(cs[ci]===carteParent){ix=ci;break;}}}var nbC=(Array.isArray(window.__wbwMotsCourants)&&window.__wbwCleVersetActuelle===cleVerset)?window.__wbwMotsCourants.length:(carteParent&&carteParent.parentElement?carteParent.parentElement.querySelectorAll('.wbw-word-box,.wbw-card-v110,.wbw-card-unit').length:0);if(ix>=0&&ix<arrF.length&&(!nbC?true:arrF.length===nbC)){var trS=String(arrF[ix]?arrF[ix]:'').trim();if(trS){figerTraduction(trS);return;}}}}
+    /* CT_WBW_STOP_E2_V52 */ if (lang === 'fr' && cleVerset && !/^(de|it|id|ru)$/i.test(typeof currentLang !== 'undefined' ? String(currentLang) : String(window.__ctActiveLang || ''))) {var sN=String(cleVerset).split(':')[0];if(sN&&!Object.prototype.hasOwnProperty.call(cacheWbwFrSourate,sN)){chargerWbwFrSourate(sN).then(function(){if(elTrad&&elTrad.isConnected&&obtenirLanguePage()==='fr')nettoyerEtTraduireMotUneFois(elTrad,elAr,'fr',true);});return;}var dS=sN?cacheWbwFrSourate[sN]:null,arrF=dS&&dS[cleVerset];if(Array.isArray(arrF)){var ix=idxMot;if(ix<0&&carteParent&&carteParent.parentElement){var cs=carteParent.parentElement.querySelectorAll('.wbw-word-box,.wbw-card-v110,.wbw-card-unit');for(var ci=0;ci<cs.length;ci++){if(cs[ci]===carteParent){ix=ci;break;}}}var nbC=(Array.isArray(window.__wbwMotsCourants)&&window.__wbwCleVersetActuelle===cleVerset)?window.__wbwMotsCourants.length:(carteParent&&carteParent.parentElement?carteParent.parentElement.querySelectorAll('.wbw-word-box,.wbw-card-v110,.wbw-card-unit').length:0);if(ix>=0&&ix<arrF.length&&(!nbC?true:arrF.length===nbC)){var trS=String(arrF[ix]?arrF[ix]:'').trim();if(trS){figerTraduction(trS);return;}}}}
     if (lang === 'fr' && !lexiqueStatiqueFr) {
       chargerLexiqueStatiqueFr().then(function() {
         if (elTrad && elTrad.isConnected && obtenirLanguePage() === 'fr') {
