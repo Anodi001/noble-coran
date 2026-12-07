@@ -2482,6 +2482,7 @@ if (!__wbwStaticOk) await traduireGlossaireVerset(vraisMots, langSite, cleVerset
           basculerDepuisArabeSurClicUtilisateur(conteneurLang, nvBtn);
           setTimeout(synchroniserTout, 15);
           /* CT_TRIGGER_WBW_EXT_V54 */ if (typeof window.__ctVerifierMajWbw === 'function') { setTimeout(window.__ctVerifierMajWbw, 30); setTimeout(window.__ctVerifierMajWbw, 160); }
+          /* CT_CALL_TOOLBAR_EXT_V57 */ if (typeof window.__ctSyncToolbarLabelsV57 === 'function') { window.__ctSyncToolbarLabelsV57(); setTimeout(window.__ctSyncToolbarLabelsV57, 80); setTimeout(window.__ctSyncToolbarLabelsV57, 260); }
         });
         return nvBtn;
       }
@@ -2525,6 +2526,7 @@ if (!__wbwStaticOk) await traduireGlossaireVerset(vraisMots, langSite, cleVerset
                 }
               }
               synchroniserTout();
+              /* CT_CALL_TOOLBAR_NAT_V57 */ if (typeof window.__ctSyncToolbarLabelsV57 === 'function') { window.__ctSyncToolbarLabelsV57(); setTimeout(window.__ctSyncToolbarLabelsV57, 120); }
             }, 25);
           });
         })(freresInit[a]);
@@ -10086,3 +10088,51 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
   setTimeout(bootV51, 300);
 })();
 /* END_CT_GLASS_GOLD_TOOLBAR_V37 */
+
+
+/* CT_SYNC_TOOLBAR_V57 */
+window.__ctSyncToolbarLabelsV57 = function () {
+  var lg = (typeof window.__getCtTrueLang === 'function') ? window.__getCtTrueLang() : 'fr';
+  var dict = {
+    fr: { wbw: '📖 Mot à mot', brown: '🌊 Bruit Brun', fs: '⛶ Plein écran', taj: '🎨 Tajwid' },
+    en: { wbw: '📖 Word by Word', brown: '🌊 Brown Noise', fs: '⛶ Fullscreen', taj: '🎨 Tajweed' },
+    es: { wbw: '📖 Palabra por palabra', brown: '🌊 Ruido Marrón', fs: '⛶ Pantalla completa', taj: '🎨 Tajwid' },
+    ar: { wbw: '📖 كلمة بكلمة', brown: '🌊 ضوضاء بنية', fs: '⛶ ملء الشاشة', taj: '🎨 التجويد' },
+    de: { wbw: '📖 Wort für Wort', brown: '🌊 Braunes Rauschen', fs: '⛶ Vollbild', taj: '🎨 Tadschwid' },
+    it: { wbw: '📖 Parola per parola', brown: '🌊 Rumore Marrone', fs: '⛶ Schermo intero', taj: '🎨 Tajwid' },
+    id: { wbw: '📖 Kata demi Kata', brown: '🌊 Derau Cokelat', fs: '⛶ Layar penuh', taj: '🎨 Tajwid' },
+    ru: { wbw: '📖 Пословный перевод', brown: '🌊 Коричневый шум', fs: '⛶ Полный экран', taj: '🎨 Таджвид' }
+  };
+  var t = dict[lg] || dict.fr;
+
+  var btnWbw = document.getElementById('btnToggleWbw') || document.getElementById('wbwToggleBtn');
+  if (btnWbw) {
+    btnWbw.textContent = t.wbw;
+    btnWbw.style.display = (lg === 'ar') ? 'none' : '';
+  }
+
+  var btnFs = document.getElementById('wbwFullscreenBtnV1');
+  if (btnFs) btnFs.textContent = t.fs;
+
+  var btns = document.querySelectorAll('button, .btn');
+  for (var i = 0; i < btns.length; i++) {
+    var txt = (btns[i].textContent || '').trim();
+    if (/^(🌊|Bruit Brun|Brown Noise|Ruido Marr|Braunes Rauschen|Rumore Marrone|Derau Cokelat|Коричневый шум|ضوضاء بنية)/i.test(txt)) {
+      btns[i].textContent = t.brown;
+    } else if (/^🎨/.test(txt) && btns[i].id !== 'wbwFsTajwidV1') {
+      btns[i].textContent = t.taj;
+    }
+  }
+
+  // Met a jour immediatement l'etat visuel actif des 4 boutons DE/IT/ID/RU
+  var extMap = { btnLangDeV77: 'de', btnLangItV77: 'it', btnLangIdV77: 'id', btnLangRuV77: 'ru' };
+  Object.keys(extMap).forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.toggle('active-ext-v77', extMap[id] === lg);
+  });
+};
+document.addEventListener('DOMContentLoaded', function () {
+  setTimeout(window.__ctSyncToolbarLabelsV57, 120);
+  setTimeout(window.__ctSyncToolbarLabelsV57, 500);
+});
+/* END_CT_SYNC_TOOLBAR_V57 */
