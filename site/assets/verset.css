@@ -3801,7 +3801,7 @@ html[data-ct-fs="1"][data-ct-hide-tafsir="1"][data-ct-idle="1"] [data-ct-fs-topb
 /* END_CT_FS_STUDIO_V26 */
 
 /* CT_GLASS_GOLD_TOOLBAR_V37 */
-/* Carte conteneur de la barre d'outils en vue normale */
+/* Carte principale unique de la barre d'outils en vue normale */
 html:not([data-ct-fs="1"]) body:not(.wbw-fullscreen-mode) [data-ct-toolbar-card="1"] {
   background: linear-gradient(180deg, rgba(10, 13, 22, 0.62) 0%, rgba(6, 9, 16, 0.76) 100%) !important;
   border: 1px solid rgba(235, 202, 130, 0.22) !important;
@@ -3811,31 +3811,53 @@ html:not([data-ct-fs="1"]) body:not(.wbw-fullscreen-mode) [data-ct-toolbar-card=
   -webkit-backdrop-filter: blur(12px) saturate(120%) !important;
 }
 
-/* Tous les boutons & menus de la barre d'outils (etat normal : verre fume sobre) */
+/* Supprime les cadres/bordures internes autour de A-/A+ et Bruit Brun / Plage / Plein ecran */
+html:not([data-ct-fs="1"]) body:not(.wbw-fullscreen-mode) [data-ct-inner-group="1"] {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  gap: 8px !important;
+}
+
+/* Harmonisation stricte de tous les boutons & menus (hauteur, pilule, verre fume) */
 html:not([data-ct-fs="1"]) body:not(.wbw-fullscreen-mode) [data-ct-glass-ctrl="1"],
 html:not([data-ct-fs="1"]) body:not(.wbw-fullscreen-mode) #wbwFullscreenBtnV1 {
+  height: 36px !important;
+  min-height: 36px !important;
+  padding: 0 14px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
   background: rgba(20, 25, 38, 0.82) !important;
   background-color: rgba(20, 25, 38, 0.82) !important;
   background-image: none !important;
   border: 1px solid rgba(255, 255, 255, 0.12) !important;
-  color: rgba(238, 242, 251, 0.92) !important;
+  color: rgba(238, 242, 251, 0.94) !important;
   border-radius: 999px !important;
+  font-size: 0.86rem !important;
+  font-weight: 600 !important;
+  line-height: 1 !important;
   box-shadow: 0 3px 10px rgba(0, 0, 0, 0.26) !important;
+  box-sizing: border-box !important;
   transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease !important;
 }
 
-/* Survol : lueur or douce (plus aucun flash bleu) */
+/* Survol : lueur or douce */
 html:not([data-ct-fs="1"]) body:not(.wbw-fullscreen-mode) [data-ct-glass-ctrl="1"]:hover,
 html:not([data-ct-fs="1"]) body:not(.wbw-fullscreen-mode) #wbwFullscreenBtnV1:hover {
   background: rgba(235, 202, 130, 0.16) !important;
   background-color: rgba(235, 202, 130, 0.16) !important;
   background-image: none !important;
-  border-color: rgba(242, 212, 145, 0.50) !important;
+  border-color: rgba(242, 212, 145, 0.52) !important;
   color: #ffffff !important;
   box-shadow: 0 4px 14px rgba(235, 202, 130, 0.18) !important;
 }
 
-/* Etat actif (Mot a mot, Suivi, Tajwid, Bruit Brun actives) : verre dore propre */
+/* Etat actif : verre dore uniforme */
 html:not([data-ct-fs="1"]) body:not(.wbw-fullscreen-mode) [data-ct-glass-ctrl="1"][data-ct-glass-active="1"],
 html:not([data-ct-fs="1"]) body:not(.wbw-fullscreen-mode) [data-ct-glass-ctrl="1"].active,
 html:not([data-ct-fs="1"]) body:not(.wbw-fullscreen-mode) [data-ct-glass-ctrl="1"].is-active,
@@ -3853,7 +3875,7 @@ html:not([data-ct-fs="1"]) body:not(.wbw-fullscreen-mode) select[data-ct-glass-c
   color: #f4f7ff !important;
 }
 
-/* Accent dore pour les interrupteurs (Enchainement automatique) */
+/* Accent dore pour les interrupteurs dans la barre d'outils */
 html:not([data-ct-fs="1"]) body:not(.wbw-fullscreen-mode) [data-ct-toolbar-card="1"] input[type="checkbox"],
 html:not([data-ct-fs="1"]) body:not(.wbw-fullscreen-mode) [data-ct-toolbar-card="1"] input[type="radio"] {
   accent-color: #e2b85c !important;

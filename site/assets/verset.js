@@ -9748,8 +9748,8 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
 
 /* CT_GLASS_GOLD_TOOLBAR_V37 */
 (function () {
-  if (window.__ctGlassToolbarV46) return;
-  window.__ctGlassToolbarV46 = true;
+  if (window.__ctGlassToolbarV47) return;
+  window.__ctGlassToolbarV47 = true;
 
   var SKIP_IDS = {
     ctTopControls: 1, ctTopPrev: 1, ctTopPlay: 1, ctTopReplay: 1, ctTopNext: 1,
@@ -9761,8 +9761,7 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
     if (!el) return false;
     if (el.hasAttribute('data-lang') || el.hasAttribute('data-language')) return true;
     var txt = (el.textContent || '').trim().toUpperCase();
-    if (/^(FR|EN|ES|AR|DE|IT|ID|RU)$/.test(txt)) return true;
-    return false;
+    return /^(FR|EN|ES|AR|DE|IT|ID|RU)$/.test(txt);
   }
 
   function styleNormalToolbar() {
@@ -9774,6 +9773,7 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
 
     var stageTop = (topBar || stage).getBoundingClientRect().top + window.scrollY;
     var ctrls = document.querySelectorAll('button, select, a[role="button"], #wbwFullscreenBtnV1');
+    var matchedCtrls = [];
 
     for (var i = 0; i < ctrls.length; i++) {
       var el = ctrls[i];
@@ -9790,11 +9790,12 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
       if (cs.position === 'fixed') continue;
 
       el.setAttribute('data-ct-glass-ctrl', '1');
+      matchedCtrls.push(el);
 
-      // Nettoie tout background bleu pose en inline par le script d'origine
-      if (el.style && (el.style.background || el.style.backgroundColor)) {
+      if (el.style && (el.style.background || el.style.backgroundColor || el.style.borderColor || el.style.border)) {
         el.style.removeProperty('background');
         el.style.removeProperty('background-color');
+        el.style.removeProperty('border');
         el.style.removeProperty('border-color');
       }
 
@@ -9807,23 +9808,48 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
       } else {
         el.removeAttribute('data-ct-glass-active');
       }
+    }
 
-      var p = el.parentElement;
-      for (var d = 0; d < 3 && p && p !== document.body; d++) {
+    // Identifie la carte principale (la plus grande au-dessus du verset) et nettoie les sous-boites internes
+    var outerCard = null;
+    for (var j = 0; j < matchedCtrls.length; j++) {
+      var p = matchedCtrls[j].parentElement;
+      var chain = [];
+      for (var d = 0; d < 4 && p && p !== document.body; d++) {
         if (p.contains(stage)) break;
-        var pcs = window.getComputedStyle(p);
-        if ((pcs.borderRadius && pcs.borderRadius !== '0px') || (pcs.backgroundColor && pcs.backgroundColor !== 'rgba(0, 0, 0, 0)' && pcs.backgroundColor !== 'transparent')) {
-          if (p.getBoundingClientRect().width >= 260) {
-            p.setAttribute('data-ct-toolbar-card', '1');
-            break;
-          }
-        }
+        chain.push(p);
         p = p.parentElement;
+      }
+      // Le plus haut ancetre avec bordure/fond devient la carte principale
+      for (var c = chain.length - 1; c >= 0; c--) {
+        var cand = chain[c];
+        var ccs = window.getComputedStyle(cand);
+        var hasBox = (ccs.borderRadius && ccs.borderRadius !== '0px') ||
+          (ccs.borderStyle && ccs.borderStyle !== 'none') ||
+          (ccs.backgroundColor && ccs.backgroundColor !== 'rgba(0, 0, 0, 0)' && ccs.backgroundColor !== 'transparent');
+        if (hasBox && cand.getBoundingClientRect().width >= 480) {
+          outerCard = cand;
+          cand.setAttribute('data-ct-toolbar-card', '1');
+          cand.removeAttribute('data-ct-inner-group');
+          break;
+        }
+      }
+    }
+
+    // Tout parent direct d'un bouton qui n'est PAS la carte principale (ex: groupe A-/A+ ou Bruit Brun/Plage/Plein ecran) perd sa double bordure
+    for (var k = 0; k < matchedCtrls.length; k++) {
+      var par = matchedCtrls[k].parentElement;
+      if (par && par !== outerCard && par !== document.body && !par.contains(stage)) {
+        var parRect = par.getBoundingClientRect();
+        if (parRect.width < (outerCard ? outerCard.getBoundingClientRect().width - 20 : 600)) {
+          par.removeAttribute('data-ct-toolbar-card');
+          par.setAttribute('data-ct-inner-group', '1');
+        }
       }
     }
   }
 
-  function bootV46() {
+  function bootV47() {
     styleNormalToolbar();
     document.addEventListener('click', function () { setTimeout(styleNormalToolbar, 50); });
     document.addEventListener('change', function () { setTimeout(styleNormalToolbar, 50); });
@@ -9836,10 +9862,10 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', bootV46);
+    document.addEventListener('DOMContentLoaded', bootV47);
   } else {
-    bootV46();
+    bootV47();
   }
-  setTimeout(bootV46, 300);
+  setTimeout(bootV47, 300);
 })();
 /* END_CT_GLASS_GOLD_TOOLBAR_V37 */
