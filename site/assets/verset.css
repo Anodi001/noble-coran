@@ -3822,7 +3822,7 @@ html:not([data-ct-fs="1"]) body:not(.wbw-fullscreen-mode) [data-ct-inner-group="
   gap: 8px !important;
 }
 
-/* Harmonisation stricte de tous les boutons & menus (hauteur, pilule, verre fume) */
+/* Harmonisation stricte de tous les boutons, menus & badge verset (2:3) */
 html:not([data-ct-fs="1"]) body:not(.wbw-fullscreen-mode) [data-ct-glass-ctrl="1"],
 html:not([data-ct-fs="1"]) body:not(.wbw-fullscreen-mode) #wbwFullscreenBtnV1 {
   height: 36px !important;
@@ -3857,7 +3857,7 @@ html:not([data-ct-fs="1"]) body:not(.wbw-fullscreen-mode) #wbwFullscreenBtnV1:ho
   box-shadow: 0 4px 14px rgba(235, 202, 130, 0.18) !important;
 }
 
-/* Etat actif : verre dore uniforme */
+/* Etat actif : verre dore uniforme (y compris Plage & Repetition actif et badge 2:3) */
 html:not([data-ct-fs="1"]) body:not(.wbw-fullscreen-mode) [data-ct-glass-ctrl="1"][data-ct-glass-active="1"],
 html:not([data-ct-fs="1"]) body:not(.wbw-fullscreen-mode) [data-ct-glass-ctrl="1"].active,
 html:not([data-ct-fs="1"]) body:not(.wbw-fullscreen-mode) [data-ct-glass-ctrl="1"].is-active,
@@ -3875,9 +3875,24 @@ html:not([data-ct-fs="1"]) body:not(.wbw-fullscreen-mode) select[data-ct-glass-c
   color: #f4f7ff !important;
 }
 
-/* Accent dore pour les interrupteurs dans la barre d'outils */
+/* Switch "Enchainer automatiquement" en OR (checkbox natif, label switch ou pseudo-element) */
 html:not([data-ct-fs="1"]) body:not(.wbw-fullscreen-mode) [data-ct-toolbar-card="1"] input[type="checkbox"],
 html:not([data-ct-fs="1"]) body:not(.wbw-fullscreen-mode) [data-ct-toolbar-card="1"] input[type="radio"] {
   accent-color: #e2b85c !important;
+}
+html:not([data-ct-fs="1"]) body:not(.wbw-fullscreen-mode) [data-ct-gold-switch="1"],
+html:not([data-ct-fs="1"]) body:not(.wbw-fullscreen-mode) [data-ct-gold-switch="1"]::before,
+html:not([data-ct-fs="1"]) body:not(.wbw-fullscreen-mode) [data-ct-gold-switch="1"] > span:first-child {
+  background: linear-gradient(180deg, #ecc76e 0%, #c49232 100%) !important;
+  background-color: #d8ad4c !important;
+  border-color: rgba(247, 220, 154, 0.75) !important;
+  box-shadow: 0 0 14px rgba(235, 196, 108, 0.28) !important;
+}
+html:not([data-ct-fs="1"]) body:not(.wbw-fullscreen-mode) [data-ct-gold-switch-off="1"],
+html:not([data-ct-fs="1"]) body:not(.wbw-fullscreen-mode) [data-ct-gold-switch-off="1"]::before {
+  background: rgba(34, 40, 56, 0.88) !important;
+  background-color: rgba(34, 40, 56, 0.88) !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.4) !important;
 }
 /* END_CT_GLASS_GOLD_TOOLBAR_V37 */
