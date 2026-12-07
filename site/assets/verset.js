@@ -8974,11 +8974,22 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
 
 /* CT_FS_STUDIO_V26 */
 (function () {
-  if (window.__ctFsStudioV34) return;
-  window.__ctFsStudioV34 = true;
+  if (window.__ctFsStudioV35) return;
+  window.__ctFsStudioV35 = true;
 
   var hideTafsir = false;
   var idleTimer = null;
+  var langSelectFocused = false;
+  var LANGS = [
+    { code: 'fr', label: 'FR' },
+    { code: 'en', label: 'EN' },
+    { code: 'es', label: 'ES' },
+    { code: 'ar', label: 'AR' },
+    { code: 'de', label: 'DE' },
+    { code: 'it', label: 'IT' },
+    { code: 'id', label: 'ID' },
+    { code: 'ru', label: 'RU' }
+  ];
 
   function isFullscreenActive() {
     return document.body.classList.contains('wbw-fullscreen-mode') ||
@@ -8989,10 +9000,89 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
 
   function isUiControl(el) {
     if (!el || el.nodeType !== 1) return false;
-    if (el.id === 'ctFsDock' || el.id === 'ctFsExitBtn' || el.id === 'ctFsTafsirToggle' || el.id === 'ctTopControls' || el.id === 'ctNightToggleBtn') return true;
+    if (el.id === 'ctFsDock' || el.id === 'ctFsExitBtn' || el.id === 'ctFsTafsirToggle' || el.id === 'ctFsLangSelect' || el.id === 'ctTopControls' || el.id === 'ctNightToggleBtn') return true;
     if (el.getAttribute('data-ct-fs-topbar') === '1') return true;
     if (el.closest && (el.closest('#ctFsDock') || el.closest('[data-ct-fs-topbar="1"]'))) return true;
     return false;
+  }
+
+  function findNativeLangControl(code) {
+    var up = code.toUpperCase();
+    var low = code.toLowerCase();
+    var els = document.querySelectorAll('button, a, [role="button"], [data-lang]');
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      if (el.id === 'ctFsLangSelect' || (el.closest && el.closest('#ctFsDock'))) continue;
+      var dl = (el.getAttribute('data-lang') || '').toLowerCase();
+      if (dl === low) return { type: 'btn', el: el };
+      var txt = (el.textContent || '').trim().toUpperCase();
+      if (txt === up && el.children.length <= 1) return { type: 'btn', el: el };
+    }
+    var sels = document.querySelectorAll('select');
+    for (var j = 0; j < sels.length; j++) {
+      var s = sels[j];
+      if (s.id === 'ctFsLangSelect') continue;
+      for (var k = 0; k < s.options.length; k++) {
+        if ((s.options[k].value || '').toLowerCase() === low) {
+          return { type: 'select', el: s, value: s.options[k].value };
+        }
+      }
+    }
+    return null;
+  }
+
+  function detectActiveLang() {
+    var codes = ['fr', 'en', 'es', 'ar', 'de', 'it', 'id', 'ru'];
+    var els = document.querySelectorAll('button, a, [role="button"], [data-lang]');
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      if (el.id === 'ctFsLangSelect' || (el.closest && el.closest('#ctFsDock'))) continue;
+      var cls = (typeof el.className === 'string' ? el.className : '').toLowerCase();
+      var isAct = /active|selected|current/.test(cls) || el.getAttribute('aria-pressed') === 'true';
+      if (!isAct) continue;
+      var dl = (el.getAttribute('data-lang') || '').toLowerCase();
+      if (codes.indexOf(dl) !== -1) return dl;
+      var txt = (el.textContent || '').trim().toLowerCase();
+      if (codes.indexOf(txt) !== -1) return txt;
+    }
+    var sels = document.querySelectorAll('select');
+    for (var j = 0; j < sels.length; j++) {
+      if (sels[j].id === 'ctFsLangSelect') continue;
+      var val = (sels[j].value || '').toLowerCase();
+      if (codes.indexOf(val) !== -1) return val;
+    }
+    var htmlLang = (document.documentElement.lang || '').slice(0, 2).toLowerCase();
+    if (codes.indexOf(htmlLang) !== -1) return htmlLang;
+    return 'fr';
+  }
+
+  function syncLangSelectValue() {
+    var sel = document.getElementById('ctFsLangSelect');
+    if (!sel || langSelectFocused) return;
+    var active = detectActiveLang();
+    if (sel.value !== active) sel.value = active;
+  }
+
+  function switchSiteLanguage(code) {
+    var ctrl = findNativeLangControl(code);
+    if (ctrl) {
+      if (ctrl.type === 'btn') {
+        ctrl.el.click();
+      } else if (ctrl.type === 'select') {
+        ctrl.el.value = ctrl.value;
+        ctrl.el.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+    } else if (typeof window.setLanguage === 'function') {
+      window.setLanguage(code);
+    } else if (typeof window.changeLanguage === 'function') {
+      window.changeLanguage(code);
+    } else if (typeof window.setLang === 'function') {
+      window.setLang(code);
+    }
+    setTimeout(function () {
+      if (hideTafsir) applyStudioMode();
+      syncLangSelectValue();
+    }, 140);
   }
 
   function restoreStudioHidden() {
@@ -9009,14 +9099,12 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
     restoreStudioHidden();
     if (!hideTafsir || !isFullscreenActive()) return;
 
-    // 1. Masque uniquement les cartes Tafsir (#wbwInlineTafsirV1, .tafsir-box, #mainExplanationEl)
     var directTargets = document.querySelectorAll('#wbwInlineTafsirV1, wbw-tafsir-card, .tafsir-box, #mainExplanationEl');
     for (var i = 0; i < directTargets.length; i++) {
       directTargets[i].setAttribute('data-ct-studio-hide', '1');
       directTargets[i].style.setProperty('display', 'none', 'important');
     }
 
-    // 2. Masque uniquement "Sens de lecture" et les raccourcis clavier du bas (la traduction Hamidullah reste intacte)
     var wbw = document.getElementById('wbwStageContainer');
     var arEl = document.getElementById('arabicVerseEl');
     var stage = document.getElementById('verseStage');
@@ -9049,34 +9137,69 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
     applyStudioMode();
   }
 
-  function injectTafsirToggleBtn() {
+  function injectDockExtras() {
     var dock = document.getElementById('ctFsDock');
-    if (!dock || document.getElementById('ctFsTafsirToggle')) return;
-    var btn = document.createElement('button');
-    btn.type = 'button';
-    btn.id = 'ctFsTafsirToggle';
-    btn.title = 'Masquer/Afficher le Tafsir (Touche T)';
-    btn.addEventListener('click', function () {
-      hideTafsir = !hideTafsir;
+    if (!dock) return;
+
+    if (!document.getElementById('ctFsTafsirToggle')) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.id = 'ctFsTafsirToggle';
+      btn.title = 'Masquer/Afficher le Tafsir (Touche T)';
+      btn.addEventListener('click', function () {
+        hideTafsir = !hideTafsir;
+        applyTafsirToggleState();
+        resetIdleTimer();
+      });
+      dock.appendChild(btn);
       applyTafsirToggleState();
-      resetIdleTimer();
-    });
-    dock.appendChild(btn);
-    applyTafsirToggleState();
+    }
+
+    if (!document.getElementById('ctFsLangSelect')) {
+      var sel = document.createElement('select');
+      sel.id = 'ctFsLangSelect';
+      sel.title = 'Changer la langue';
+      sel.setAttribute('aria-label', 'Langue');
+      for (var i = 0; i < LANGS.length; i++) {
+        var opt = document.createElement('option');
+        opt.value = LANGS[i].code;
+        opt.textContent = '🌐 ' + LANGS[i].label;
+        sel.appendChild(opt);
+      }
+      sel.value = detectActiveLang();
+      sel.addEventListener('focus', function () {
+        langSelectFocused = true;
+        document.documentElement.setAttribute('data-ct-idle', '0');
+        if (idleTimer) clearTimeout(idleTimer);
+      });
+      sel.addEventListener('blur', function () {
+        langSelectFocused = false;
+        resetIdleTimer();
+      });
+      sel.addEventListener('change', function () {
+        langSelectFocused = false;
+        switchSiteLanguage(sel.value);
+        resetIdleTimer();
+      });
+      dock.appendChild(sel);
+    }
+    syncLangSelectValue();
   }
 
   function resetIdleTimer() {
     document.documentElement.setAttribute('data-ct-idle', '0');
     if (idleTimer) clearTimeout(idleTimer);
-    if (hideTafsir && isFullscreenActive()) {
+    if (hideTafsir && isFullscreenActive() && !langSelectFocused) {
       idleTimer = setTimeout(function () {
-        document.documentElement.setAttribute('data-ct-idle', '1');
+        if (!langSelectFocused) {
+          document.documentElement.setAttribute('data-ct-idle', '1');
+        }
       }, 3000);
     }
   }
 
-  function bootV34() {
-    injectTafsirToggleBtn();
+  function bootV35() {
+    injectDockExtras();
     applyStudioMode();
 
     document.addEventListener('mousemove', resetIdleTimer, { passive: true });
@@ -9085,11 +9208,12 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
       setTimeout(function () {
         if (!isFullscreenActive()) restoreStudioHidden();
         else if (hideTafsir) applyStudioMode();
+        syncLangSelectValue();
       }, 80);
     });
     document.addEventListener('click', function () {
       setTimeout(function () {
-        injectTafsirToggleBtn();
+        injectDockExtras();
         if (hideTafsir) applyStudioMode();
       }, 80);
     });
@@ -9110,17 +9234,17 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
       if (obsTimer) return;
       obsTimer = setTimeout(function () {
         obsTimer = null;
-        injectTafsirToggleBtn();
+        injectDockExtras();
         if (hideTafsir) applyStudioMode();
       }, 100);
     }).observe(document.body, { childList: true, subtree: true });
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', bootV34);
+    document.addEventListener('DOMContentLoaded', bootV35);
   } else {
-    bootV34();
+    bootV35();
   }
-  setTimeout(bootV34, 300);
+  setTimeout(bootV35, 300);
 })();
 /* END_CT_FS_STUDIO_V26 */

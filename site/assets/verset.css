@@ -3635,7 +3635,34 @@ html[data-ct-hide-tafsir="1"] #ctFsDock #ctFsTafsirToggle {
   color: #fff4d2 !important;
 }
 
-/* === MODE STUDIO 16:9 : MASQUE UNIQUEMENT LE TAFSIR & ELEMENTS ANNEXES (GARDE TRADUCTION HAMIDULLAH) === */
+/* Selecteur de langue compact dans le dock plein ecran */
+#ctFsDock #ctFsLangSelect {
+  height: 32px !important;
+  padding: 0 10px !important;
+  border-radius: 999px !important;
+  border: 1px solid rgba(235, 202, 130, 0.28) !important;
+  background: rgba(14, 18, 30, 0.85) !important;
+  color: #f6f0dc !important;
+  font-size: 0.78rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.03em !important;
+  cursor: pointer !important;
+  outline: none !important;
+  transition: all 0.16s ease !important;
+}
+#ctFsDock #ctFsLangSelect:hover,
+#ctFsDock #ctFsLangSelect:focus {
+  background: rgba(235, 202, 130, 0.20) !important;
+  border-color: rgba(244, 214, 146, 0.75) !important;
+  color: #ffffff !important;
+}
+#ctFsDock #ctFsLangSelect option {
+  background: #0b0f1a !important;
+  color: #f4f7ff !important;
+  font-weight: 600 !important;
+}
+
+/* === MODE STUDIO 16:9 : MASQUE UNIQUEMENT LE TAFSIR & ELEMENTS ANNEXES (GARDE TRADUCTION) === */
 html[data-ct-hide-tafsir="1"] body.wbw-fullscreen-mode #wbwInlineTafsirV1,
 html[data-ct-hide-tafsir="1"] body.wbw-fullscreen-mode wbw-tafsir-card,
 html[data-ct-hide-tafsir="1"] body.wbw-fullscreen-mode .tafsir-box,
