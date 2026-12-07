@@ -3953,4 +3953,17 @@ html:not([data-ct-fs="1"]) body:not(.wbw-fullscreen-mode) [data-ct-gold-switch-w
 html:not([data-ct-fs="1"]) body:not(.wbw-fullscreen-mode) [data-ct-gold-switch-wrap="1"] span {
   color: rgba(238, 242, 251, 0.94) !important;
 }
+
+/* CT_BADGE_INNER_CLEAN_V51 */
+html:not([data-ct-fs="1"]) body:not(.wbw-fullscreen-mode) [data-ct-verse-badge="1"] * {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  color: #fff6dc !important;
+}
+/* END_CT_BADGE_INNER_CLEAN_V51 */
 /* END_CT_GLASS_GOLD_TOOLBAR_V37 */
