@@ -3742,80 +3742,49 @@ html:not([data-ct-fs="1"]) body:not(.wbw-fullscreen-mode) [data-ct-toolbar-card=
   -webkit-backdrop-filter: blur(12px) saturate(125%) !important;
 }
 
-/* Boutons & menus verre fume (vue normale + barre haut-gauche plein ecran) */
-html body [data-ct-glass-ctrl="1"],
-html body #wbwFullscreenBtnV1 {
-  background: rgba(14, 18, 30, 0.68) !important;
-  background-color: rgba(14, 18, 30, 0.68) !important;
+/* Boutons & menus (Recitateur, Mot a mot, Tajwid, Plein ecran, Versets, A-/A+) : verre fume */
+html:not([data-ct-fs="1"]) body:not(.wbw-fullscreen-mode) [data-ct-glass-ctrl="1"],
+html:not([data-ct-fs="1"]) body:not(.wbw-fullscreen-mode) #wbwFullscreenBtnV1 {
+  background: rgba(255, 255, 255, 0.06) !important;
   background-image: none !important;
-  border: 1px solid rgba(235, 202, 130, 0.22) !important;
+  border: 1px solid rgba(235, 202, 130, 0.20) !important;
   color: rgba(242, 245, 252, 0.92) !important;
   border-radius: 999px !important;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.26) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.24) !important;
   backdrop-filter: blur(8px) !important;
   -webkit-backdrop-filter: blur(8px) !important;
   transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease !important;
 }
 
 /* Survol : lueur or douce */
-html body [data-ct-glass-ctrl="1"]:hover,
-html body #wbwFullscreenBtnV1:hover {
-  background: rgba(235, 202, 130, 0.18) !important;
-  background-color: rgba(235, 202, 130, 0.18) !important;
-  border-color: rgba(242, 212, 145, 0.56) !important;
+html:not([data-ct-fs="1"]) body:not(.wbw-fullscreen-mode) [data-ct-glass-ctrl="1"]:hover,
+html:not([data-ct-fs="1"]) body:not(.wbw-fullscreen-mode) #wbwFullscreenBtnV1:hover {
+  background: rgba(235, 202, 130, 0.16) !important;
+  border-color: rgba(242, 212, 145, 0.52) !important;
   color: #ffffff !important;
   box-shadow: 0 4px 16px rgba(235, 202, 130, 0.22) !important;
 }
 
-/* Etat actif (Tajwid, Mot a mot, Auto, badge 2:46) : verre dore au lieu du bleu/cyan */
-html body [data-ct-glass-ctrl="1"][data-ct-glass-active="1"],
-html body [data-ct-glass-ctrl="1"].active,
-html body [data-ct-glass-ctrl="1"].is-active,
-html body [data-ct-glass-ctrl="1"][aria-pressed="true"] {
+/* Etat actif (Tajwid / Mot a mot / Suivi actives) : verre dore au lieu du bleu vif */
+html:not([data-ct-fs="1"]) body:not(.wbw-fullscreen-mode) [data-ct-glass-ctrl="1"][data-ct-glass-active="1"],
+html:not([data-ct-fs="1"]) body:not(.wbw-fullscreen-mode) [data-ct-glass-ctrl="1"].active,
+html:not([data-ct-fs="1"]) body:not(.wbw-fullscreen-mode) [data-ct-glass-ctrl="1"].is-active,
+html:not([data-ct-fs="1"]) body:not(.wbw-fullscreen-mode) [data-ct-glass-ctrl="1"][aria-pressed="true"] {
   background: linear-gradient(180deg, rgba(235, 196, 108, 0.28) 0%, rgba(186, 138, 48, 0.20) 100%) !important;
-  border-color: rgba(245, 214, 142, 0.72) !important;
+  border-color: rgba(245, 214, 142, 0.68) !important;
   color: #fff6dc !important;
   box-shadow: 0 0 18px rgba(235, 196, 108, 0.26), inset 0 1px 0 rgba(255, 248, 224, 0.28) !important;
 }
 
 /* Options des menus deroulants lisibles sur fond sombre */
-html body select[data-ct-glass-ctrl="1"] option {
+html:not([data-ct-fs="1"]) body:not(.wbw-fullscreen-mode) select[data-ct-glass-ctrl="1"] option {
   background: #0b0f1a !important;
   color: #f4f7ff !important;
 }
 
-/* Accent dore pour le switch Enchainement automatique */
-html body [data-ct-toolbar-card="1"] input[type="checkbox"],
-html body [data-ct-toolbar-card="1"] input[type="radio"] {
+/* Accent dore pour les cases/interrupteurs dans la barre d'outils */
+html:not([data-ct-fs="1"]) body:not(.wbw-fullscreen-mode) [data-ct-toolbar-card="1"] input[type="checkbox"],
+html:not([data-ct-fs="1"]) body:not(.wbw-fullscreen-mode) [data-ct-toolbar-card="1"] input[type="radio"] {
   accent-color: #e2b85c !important;
-}
-
-/* === FILIGRANE DISCRET SOURATE • VERSET (MODE CINEMA 16:9 UNIQUEMENT) === */
-#ctCinemaWatermark {
-  position: fixed !important;
-  bottom: 22px !important;
-  left: 50% !important;
-  transform: translateX(-50%) !important;
-  z-index: 99990 !important;
-  pointer-events: none !important;
-  user-select: none !important;
-  padding: 5px 16px !important;
-  border-radius: 999px !important;
-  background: rgba(8, 11, 20, 0.36) !important;
-  border: 1px solid rgba(235, 202, 130, 0.20) !important;
-  color: rgba(242, 218, 162, 0.68) !important;
-  font-size: 0.80rem !important;
-  font-weight: 600 !important;
-  letter-spacing: 0.10em !important;
-  text-transform: uppercase !important;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75) !important;
-  backdrop-filter: blur(6px) !important;
-  -webkit-backdrop-filter: blur(6px) !important;
-  opacity: 0 !important;
-  transition: opacity 0.7s ease !important;
-}
-html[data-ct-hide-tafsir="1"][data-ct-idle="1"] body.wbw-fullscreen-mode #ctCinemaWatermark,
-html[data-ct-fs="1"][data-ct-hide-tafsir="1"][data-ct-idle="1"] #ctCinemaWatermark {
-  opacity: 1 !important;
 }
 /* END_CT_GLASS_GOLD_TOOLBAR_V37 */
