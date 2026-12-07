@@ -225,8 +225,8 @@
     if (!isNaN(savedZoom) && savedZoom >= 0.75 && savedZoom <= 1.45) zoomScale = savedZoom;
     const up = new URLSearchParams(window.location.search).get('lang');
     const sl = localStorage.getItem('site_lang_v32');
-    if (['fr','en','es','ar'].includes(up)) { currentLang = up; localStorage.setItem('site_lang_v32', up); }
-    else if (['fr','en','es','ar'].includes(sl)) currentLang = sl;
+    if (['fr', 'en', 'es', 'ar', 'de', 'it', 'id', 'ru'].includes(up)) { currentLang = up; localStorage.setItem('site_lang_v32', up); }
+    else if (['fr', 'en', 'es', 'ar', 'de', 'it', 'id', 'ru'].includes(sl)) currentLang = sl;
     else {
       currentLang = 'fr';
     }
@@ -910,7 +910,7 @@ function majTextesInterfaceWbw() {
 
     async function chargerDonneesMotAMotEtTajweed() {
       majTextesInterfaceWbw();
-      const langSite = (typeof currentLang !== 'undefined' && ['fr','en','es','ar'].includes(currentLang)) ? currentLang : 'fr';
+      const langSite = (typeof currentLang !== 'undefined' && /^(fr|en|es|ar|de|it|id|ru)$/i.test(String(currentLang))) ? String(currentLang).toLowerCase() : 'fr';
       const afficherMotAMot = modeMotAMotActif && (langSite !== 'ar');
 
       const btnWbw = document.getElementById('btnToggleWbw');
@@ -1405,7 +1405,7 @@ if (!__wbwStaticOk) await traduireGlossaireVerset(vraisMots, langSite, cleVerset
       });
 
       const verifierMajWbw = () => {
-        const lg = (typeof currentLang !== 'undefined' && ['fr','en','es','ar'].includes(currentLang)) ? currentLang : 'fr';
+        const lg = (typeof currentLang !== 'undefined' && ['fr', 'en', 'es', 'ar', 'de', 'it', 'id', 'ru'].includes(currentLang)) ? currentLang : 'fr';
         const signatureActuelle = numSourateActuelle + ':' + numVersetActuel + '_' + lg + '_' + (modeMotAMotActif ? '1' : '0') + '_' + (modeTajweedActif ? '1' : '0');
         const arEl = document.getElementById('arabicVerseEl');
         const besoinMaj = (signatureActuelle !== dernierVersetCharge) || (!modeMotAMotActif && arEl && arEl.children.length === 0 && motsActuelsDuVerset.length > 0);
@@ -9634,7 +9634,7 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
       var txt = (n.textContent || '').trim();
       if (!txt || txt.length > 260) continue;
 
-      if (/sens de lecture\s*:|cliquer pour inverser|reading direction|dirección de lectura|leserichtung|direzione di lettura|arah baca|направление чтения|espace\s*:\s*lecture|echap\s*:\s*quitter|space\s*:\s*play|esc\s*:\s*exit/i.test(txt)) {
+      if (/sens de lecture|cliquer pour inverser|reading direction|click to invert|dirección de lectura|leserichtung|direzione di lettura|arah baca|направление чтения|espace\s*:\s*lecture|echap\s*:\s*quitter|space\s*:\s*play|esc\s*:\s*exit/i.test(txt)) {
         n.setAttribute('data-ct-studio-hide', '1');
         n.style.setProperty('display', 'none', 'important');
       }
