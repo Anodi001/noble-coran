@@ -8974,8 +8974,8 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
 
 /* CT_FS_STUDIO_V26 */
 (function () {
-  if (window.__ctFsStudioV30) return;
-  window.__ctFsStudioV30 = true;
+  if (window.__ctFsStudioV31) return;
+  window.__ctFsStudioV31 = true;
 
   var hideTafsir = false;
   var idleTimer = null;
@@ -9023,26 +9023,45 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
     }
   }
 
-  function containsProtectedArabic(el) {
+  // Verifie si un element contient un vrai bloc mot-a-mot / verset arabe (grande police >= 22px)
+  function isVerseContainer(el) {
     if (!el || el.nodeType !== 1) return false;
-    return el.getAttribute('data-ct-ar-keep') === '1' || !!el.querySelector('[data-ct-ar-keep="1"]');
+    var wbw = document.getElementById('wbwStageContainer');
+    var arEl = document.getElementById('arabicVerseEl');
+    if ((wbw && (el === wbw || el.contains(wbw))) || (arEl && (el === arEl || el.contains(arEl)))) {
+      return true;
+    }
+    var bigAr = el.querySelectorAll('[data-ct-ar-keep="1"]');
+    return bigAr.length >= 2;
   }
 
-  function hideCardFromNode(startEl) {
-    if (!startEl || startEl.nodeType !== 1) return;
-    if (isUiControl(startEl) || containsProtectedArabic(startEl)) return;
-
-    var target = startEl;
-    var up = startEl.parentElement;
-    // Remonte jusqu au cadre carte complet (en s arretant AVANT tout parent contenant le texte arabe)
-    for (var step = 0; step < 8 && up && up !== document.body && up !== document.documentElement; step++) {
-      if (containsProtectedArabic(up) || isUiControl(up)) break;
-      target = up;
-      up = up.parentElement;
+  function hideCardBox(startEl) {
+    if (!startEl || startEl.nodeType !== 1 || isUiControl(startEl)) return;
+    var cur = startEl;
+    // Monte jusqu a la carte contenant Traduction/Tafsir, en s arretant des qu un parent contient le verset arabe
+    for (var s = 0; s < 6; s++) {
+      var p = cur.parentElement;
+      if (!p || p === document.body || p === document.documentElement) break;
+      if (isUiControl(p) || isVerseContainer(p)) break;
+      var pcs = window.getComputedStyle(p);
+      var hasBoxStyle = (pcs.borderRadius && pcs.borderRadius !== '0px') ||
+                        (pcs.backgroundColor && pcs.backgroundColor !== 'rgba(0, 0, 0, 0)' && pcs.backgroundColor !== 'transparent');
+      cur = p;
+      if (hasBoxStyle && p.getBoundingClientRect().height < window.innerHeight * 0.72) {
+        // Si le parent suivant a aussi une bordure/fond carte et ne contient pas le verset, on peut monter encore 1 fois
+        var gp = p.parentElement;
+        if (gp && gp !== document.body && !isVerseContainer(gp) && gp.getBoundingClientRect().height < window.innerHeight * 0.72) {
+          var gcs = window.getComputedStyle(gp);
+          if ((gcs.borderRadius && gcs.borderRadius !== '0px') || (gcs.backgroundColor && gcs.backgroundColor !== 'rgba(0, 0, 0, 0)' && gcs.backgroundColor !== 'transparent')) {
+            cur = gp;
+          }
+        }
+        break;
+      }
     }
-    if (!containsProtectedArabic(target) && !isUiControl(target)) {
-      target.setAttribute('data-ct-studio-hide', '1');
-      target.style.setProperty('display', 'none', 'important');
+    if (!isVerseContainer(cur) && !isUiControl(cur)) {
+      cur.setAttribute('data-ct-studio-hide', '1');
+      cur.style.setProperty('display', 'none', 'important');
     }
   }
 
@@ -9050,50 +9069,37 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
     restoreStudioHidden();
     if (!hideTafsir || document.documentElement.getAttribute('data-ct-fs') !== '1') return;
 
-    // 1. PROTEGE TOUS LES TEXTES ARABES VISIBLES (taille >= 18px)
+    var all = document.querySelectorAll('div, p, span, section, article, aside, button, a, h2, h3, h4');
     var arNodes = [];
-    var walkerAr = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
-    var tNode;
-    while ((tNode = walkerAr.nextNode())) {
-      var val = (tNode.nodeValue || '').trim();
-      if (!val || !hasArabic(val)) continue;
-      var pEl = tNode.parentElement;
-      if (!pEl || isUiControl(pEl)) continue;
-      var cs = window.getComputedStyle(pEl);
+
+    // 1. Marque les mots/versets arabes de grande taille (>= 22px)
+    for (var i = 0; i < all.length; i++) {
+      var el = all[i];
+      if (isUiControl(el)) continue;
+      var cs = window.getComputedStyle(el);
       if (cs.display === 'none' || cs.visibility === 'hidden') continue;
-      if (parseFloat(cs.fontSize || '0') >= 18) {
-        pEl.setAttribute('data-ct-ar-keep', '1');
-        arNodes.push(pEl);
+      var txt = (el.textContent || '').trim();
+      if (txt && hasArabic(txt) && el.children.length <= 2 && parseFloat(cs.fontSize || '0') >= 22) {
+        el.setAttribute('data-ct-ar-keep', '1');
+        arNodes.push(el);
       }
     }
-    var wbw = document.getElementById('wbwStageContainer');
-    var arEl = document.getElementById('arabicVerseEl');
-    if (wbw && window.getComputedStyle(wbw).display !== 'none') { wbw.setAttribute('data-ct-ar-keep', '1'); arNodes.push(wbw); }
-    if (arEl && window.getComputedStyle(arEl).display !== 'none') { arEl.setAttribute('data-ct-ar-keep', '1'); arNodes.push(arEl); }
 
-    // 2. TROUVE DIRECTEMENT PAR TEXTE LES CARTES TAFSIR, TRADUCTION, SENS DE LECTURE & RACCOURCIS
-    var walkerHide = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
-    var toHide = [];
-    while ((tNode = walkerHide.nextNode())) {
-      var txt = (tNode.nodeValue || '').trim();
-      if (!txt) continue;
-      var parent = tNode.parentElement;
-      if (!parent || isUiControl(parent) || containsProtectedArabic(parent)) continue;
+    // 2. Masque toute carte contenant Traduction / Tafsir / Sens de lecture / Raccourcis
+    for (var j = 0; j < all.length; j++) {
+      var n = all[j];
+      if (isUiControl(n) || isVerseContainer(n)) continue;
+      var csN = window.getComputedStyle(n);
+      if (csN.display === 'none' || csN.visibility === 'hidden') continue;
+      var raw = (n.textContent || '').trim();
+      if (!raw || raw.length > 5000) continue;
 
-      if (/(tafsir\s*&\s*explication|explication du verset|traduction\s*[—–-]|muhammad hamidullah|sens de lecture|cliquer pour inverser|espace\s*:\s*lecture|echap\s*:\s*quitter)/i.test(txt)) {
-        toHide.push(parent);
-        continue;
-      }
-      // Paragraphe de traduction francaise autonome sous le verset (ex: "20. L'éclair presque...")
-      if (!hasArabic(txt) && /^\d{1,3}\.\s+\S{2,}/.test(txt) && txt.length >= 16) {
-        toHide.push(parent);
+      if (/(traduction\s*[—–-]|tafsir\s*&\s*explication|explication du verset|muhammad hamidullah|sens de lecture|cliquer pour inverser|espace\s*:\s*lecture|echap\s*:\s*quitter)/i.test(raw)) {
+        hideCardBox(n);
       }
     }
-    for (var h = 0; h < toHide.length; h++) {
-      hideCardFromNode(toHide[h]);
-    }
 
-    // 3. CENTRE VERTICALEMENT ET HORIZONTALEMENT LE BLOC MOT A MOT / VERSET AU MILIEU DE L ECRAN
+    // 3. Centre le bloc mot-a-mot / verset au milieu de l ecran 16:9
     if (arNodes.length > 0) {
       var common = arNodes[0];
       for (var a = 1; a < arNodes.length; a++) {
@@ -9109,7 +9115,7 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
         var host = common.parentElement;
         while (host && host !== document.body && host.parentElement !== document.body) {
           var hcs = window.getComputedStyle(host);
-          if (hcs.position === 'fixed' || host.getBoundingClientRect().height >= window.innerHeight * 0.70) break;
+          if (hcs.position === 'fixed' || host.getBoundingClientRect().height >= window.innerHeight * 0.72) break;
           host = host.parentElement;
         }
         if (host && host !== document.body) {
@@ -9165,7 +9171,7 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
     }
   }
 
-  function bootV30() {
+  function bootV31() {
     injectTafsirToggleBtn();
     applyStudioMode();
 
@@ -9207,10 +9213,10 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', bootV30);
+    document.addEventListener('DOMContentLoaded', bootV31);
   } else {
-    bootV30();
+    bootV31();
   }
-  setTimeout(bootV30, 300);
+  setTimeout(bootV31, 300);
 })();
 /* END_CT_FS_STUDIO_V26 */
