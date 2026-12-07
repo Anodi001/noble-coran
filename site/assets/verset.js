@@ -1449,6 +1449,7 @@ if (!__wbwStaticOk) await traduireGlossaireVerset(vraisMots, langSite, cleVerset
         const besoinMaj = (signatureActuelle !== dernierVersetCharge) || (!modeMotAMotActif && arEl && arEl.children.length === 0 && motsActuelsDuVerset.length > 0);
         if (besoinMaj) chargerDonneesMotAMotEtTajweed();
       };
+      /* CT_EXPOSE_WBW_V54 */ window.__ctVerifierMajWbw = verifierMajWbw;
       document.addEventListener('click', () => setTimeout(verifierMajWbw, 25));
       document.addEventListener('change', () => setTimeout(verifierMajWbw, 25));
       window.addEventListener('popstate', () => setTimeout(verifierMajWbw, 25));
@@ -2480,6 +2481,7 @@ if (!__wbwStaticOk) await traduireGlossaireVerset(vraisMots, langSite, cleVerset
           } catch (e) {}
           basculerDepuisArabeSurClicUtilisateur(conteneurLang, nvBtn);
           setTimeout(synchroniserTout, 15);
+          /* CT_TRIGGER_WBW_EXT_V54 */ if (typeof window.__ctVerifierMajWbw === 'function') { setTimeout(window.__ctVerifierMajWbw, 30); setTimeout(window.__ctVerifierMajWbw, 160); }
         });
         return nvBtn;
       }
