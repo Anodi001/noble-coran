@@ -3577,6 +3577,7 @@ html body button[aria-controls*="Explanation" i] {
 /* CT_FS_STUDIO_V26 */
 /* Dock plein ecran EN HAUT au centre */
 html[data-ct-fs="1"] body #ctFsDock,
+body.wbw-fullscreen-mode #ctFsDock,
 :fullscreen #ctFsDock,
 :-webkit-full-screen #ctFsDock {
   top: 8px !important;
@@ -3590,13 +3591,16 @@ html[data-ct-fs="1"] body #ctFsDock,
   transition: opacity 0.45s ease !important;
 }
 html[data-ct-fs="1"] body #ctFsDock .ct-nav-btn,
-html[data-ct-fs="1"] body #ctFsDock .ct-play-btn {
+html[data-ct-fs="1"] body #ctFsDock .ct-play-btn,
+body.wbw-fullscreen-mode #ctFsDock .ct-nav-btn,
+body.wbw-fullscreen-mode #ctFsDock .ct-play-btn {
   height: 32px !important;
   font-size: 0.80rem !important;
   padding: 0 14px !important;
   min-width: auto !important;
 }
-html[data-ct-fs="1"] body #ctFsDock .ct-replay-btn {
+html[data-ct-fs="1"] body #ctFsDock .ct-replay-btn,
+body.wbw-fullscreen-mode #ctFsDock .ct-replay-btn {
   width: 32px !important;
   height: 32px !important;
   font-size: 0.94rem !important;
@@ -3631,16 +3635,17 @@ html[data-ct-hide-tafsir="1"] #ctFsDock #ctFsTafsirToggle {
   color: #fff4d2 !important;
 }
 
-/* Mode Sans Tafsir (16:9) : masque les selecteurs reels + les blocs detectes */
-html[data-ct-fs="1"][data-ct-hide-tafsir="1"] [data-ct-studio-hide="1"],
+/* === MODE STUDIO 16:9 : MASQUAGE TOTAL DE #wbwInlineTafsirV1, .tafsir-box & ELEMENTS ANNEXES === */
+html[data-ct-hide-tafsir="1"] body.wbw-fullscreen-mode #wbwInlineTafsirV1,
+html[data-ct-hide-tafsir="1"] body.wbw-fullscreen-mode wbw-tafsir-card,
+html[data-ct-hide-tafsir="1"] body.wbw-fullscreen-mode .tafsir-box,
+html[data-ct-hide-tafsir="1"] body.wbw-fullscreen-mode #mainExplanationEl,
+html[data-ct-hide-tafsir="1"] body.wbw-fullscreen-mode [data-ct-studio-hide="1"],
+html[data-ct-fs="1"][data-ct-hide-tafsir="1"] #wbwInlineTafsirV1,
+html[data-ct-fs="1"][data-ct-hide-tafsir="1"] wbw-tafsir-card,
 html[data-ct-fs="1"][data-ct-hide-tafsir="1"] .tafsir-box,
 html[data-ct-fs="1"][data-ct-hide-tafsir="1"] #mainExplanationEl,
-html[data-ct-fs="1"][data-ct-hide-tafsir="1"] #mainExplanationEl,
-html[data-ct-fs="1"][data-ct-hide-tafsir="1"] #tafsirSectionTagEl,
-html[data-ct-fs="1"][data-ct-hide-tafsir="1"] .tafsir-ref-link,
-html[data-ct-fs="1"][data-ct-hide-tafsir="1"] .trad-wrap,
-html[data-ct-fs="1"][data-ct-hide-tafsir="1"] .trad-label,
-html[data-ct-fs="1"][data-ct-hide-tafsir="1"] .trad-text {
+html[data-ct-fs="1"][data-ct-hide-tafsir="1"] [data-ct-studio-hide="1"] {
   display: none !important;
   opacity: 0 !important;
   visibility: hidden !important;
@@ -3651,7 +3656,34 @@ html[data-ct-fs="1"][data-ct-hide-tafsir="1"] .trad-text {
   pointer-events: none !important;
 }
 
+/* === CENTRAGE PARFAIT AU MILIEU DE L ECRAN 16:9 (MOT A MOT & VERSET NORMAL) === */
+html[data-ct-hide-tafsir="1"] body.wbw-fullscreen-mode #verseStage,
+html[data-ct-fs="1"][data-ct-hide-tafsir="1"] body #verseStage {
+  min-height: 100vh !important;
+  height: 100vh !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 20px 6vw !important;
+  margin: 0 auto !important;
+  box-sizing: border-box !important;
+}
+html[data-ct-hide-tafsir="1"] body.wbw-fullscreen-mode #wbwStageContainer,
+html[data-ct-hide-tafsir="1"] body.wbw-fullscreen-mode #arabicVerseEl,
+html[data-ct-fs="1"][data-ct-hide-tafsir="1"] body #wbwStageContainer,
+html[data-ct-fs="1"][data-ct-hide-tafsir="1"] body #arabicVerseEl {
+  margin-top: auto !important;
+  margin-bottom: auto !important;
+  justify-content: center !important;
+  align-items: center !important;
+  text-align: center !important;
+}
+
 /* Auto-hide cinema des barres en haut apres 3s d'inactivite souris en Mode Sans Tafsir */
+html[data-ct-hide-tafsir="1"][data-ct-idle="1"] body.wbw-fullscreen-mode #ctFsDock,
+html[data-ct-hide-tafsir="1"][data-ct-idle="1"] body.wbw-fullscreen-mode #ctFsExitBtn,
+html[data-ct-hide-tafsir="1"][data-ct-idle="1"] body.wbw-fullscreen-mode [data-ct-fs-topbar="1"],
 html[data-ct-fs="1"][data-ct-hide-tafsir="1"][data-ct-idle="1"] #ctFsDock,
 html[data-ct-fs="1"][data-ct-hide-tafsir="1"][data-ct-idle="1"] #ctFsExitBtn,
 html[data-ct-fs="1"][data-ct-hide-tafsir="1"][data-ct-idle="1"] [data-ct-fs-topbar="1"] {
@@ -3661,7 +3693,8 @@ html[data-ct-fs="1"][data-ct-hide-tafsir="1"][data-ct-idle="1"] [data-ct-fs-topb
 }
 
 @media (max-width: 760px) {
-  html[data-ct-fs="1"] body #ctFsDock {
+  html[data-ct-fs="1"] body #ctFsDock,
+  body.wbw-fullscreen-mode #ctFsDock {
     top: 48px !important;
     padding: 4px 6px !important;
   }
