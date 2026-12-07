@@ -9352,3 +9352,97 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
   new MutationObserver(bindAudioPreload).observe(document.documentElement, { childList: true, subtree: true });
 })();
 /* END_CT_AUDIO_PRELOAD_V36 */
+
+/* CT_GLASS_GOLD_TOOLBAR_V37 */
+(function () {
+  if (window.__ctGlassToolbarV37) return;
+  window.__ctGlassToolbarV37 = true;
+
+  var SKIP_IDS = {
+    ctTopControls: 1, ctTopPrev: 1, ctTopPlay: 1, ctTopReplay: 1, ctTopNext: 1,
+    ctFsDock: 1, ctFsExitBtn: 1, ctFsTafsirToggle: 1, ctFsLangSelect: 1,
+    ctNightToggleBtn: 1, playSyncBtn: 1, replaySyncBtn: 1, prevVerseLink: 1, nextVerseLink: 1
+  };
+
+  function isBlueishBg(bg) {
+    if (!bg || bg === 'transparent' || bg === 'rgba(0, 0, 0, 0)') return false;
+    var m = bg.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
+    if (!m) return false;
+    var r = parseInt(m[1], 10), g = parseInt(m[2], 10), b = parseInt(m[3], 10);
+    return b >= 120 && b > r + 35;
+  }
+
+  function styleNormalToolbar() {
+    if (document.body.classList.contains('wbw-fullscreen-mode') || document.documentElement.getAttribute('data-ct-fs') === '1') return;
+
+    var stage = document.getElementById('verseStage');
+    var topBar = document.getElementById('ctTopControls');
+    if (!stage) return;
+
+    var stageTop = (topBar || stage).getBoundingClientRect().top + window.scrollY;
+    var ctrls = document.querySelectorAll('button, select, a[role="button"], #wbwFullscreenBtnV1');
+
+    for (var i = 0; i < ctrls.length; i++) {
+      var el = ctrls[i];
+      if (!el || SKIP_IDS[el.id]) continue;
+      if (el.closest && (el.closest('#ctTopControls') || el.closest('#ctFsDock') || el.closest('#verseStage') || el.closest('.tafsir-box') || el.closest('#ctBottomTafsirNav'))) continue;
+      if (el.getAttribute('data-ct-hidden') === '1') continue;
+
+      var rect = el.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) continue;
+      var absTop = rect.top + window.scrollY;
+      // Cible uniquement les boutons/menus situes AU-DESSUS du verset (barre d'outils & en-tete)
+      if (absTop > stageTop + 10) continue;
+
+      // Ignore le bouton Mode noir fixe en haut a droite
+      var cs = window.getComputedStyle(el);
+      if (cs.position === 'fixed') continue;
+
+      var cls = (typeof el.className === 'string' ? el.className : '').toLowerCase();
+      var isActive = /active|selected|enabled|is-on|checked/.test(cls) ||
+        el.getAttribute('aria-pressed') === 'true' ||
+        isBlueishBg(cs.backgroundColor);
+
+      el.setAttribute('data-ct-glass-ctrl', '1');
+      if (isActive && el.tagName !== 'SELECT' && el.id !== 'wbwFullscreenBtnV1') {
+        el.setAttribute('data-ct-glass-active', '1');
+      } else {
+        el.removeAttribute('data-ct-glass-active');
+      }
+
+      // Marque la carte parente de la barre d'outils pour lui donner le meme verre fume & or
+      var p = el.parentElement;
+      for (var d = 0; d < 3 && p && p !== document.body; d++) {
+        if (p.contains(stage)) break;
+        var pcs = window.getComputedStyle(p);
+        if ((pcs.borderRadius && pcs.borderRadius !== '0px') || (pcs.backgroundColor && pcs.backgroundColor !== 'rgba(0, 0, 0, 0)' && pcs.backgroundColor !== 'transparent')) {
+          if (p.getBoundingClientRect().width >= 260) {
+            p.setAttribute('data-ct-toolbar-card', '1');
+            break;
+          }
+        }
+        p = p.parentElement;
+      }
+    }
+  }
+
+  function bootV37() {
+    styleNormalToolbar();
+    document.addEventListener('click', function () { setTimeout(styleNormalToolbar, 60); });
+    document.addEventListener('change', function () { setTimeout(styleNormalToolbar, 60); });
+    document.addEventListener('fullscreenchange', function () { setTimeout(styleNormalToolbar, 100); });
+    var t = null;
+    new MutationObserver(function () {
+      if (t) return;
+      t = setTimeout(function () { t = null; styleNormalToolbar(); }, 120);
+    }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'aria-pressed'] });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bootV37);
+  } else {
+    bootV37();
+  }
+  setTimeout(bootV37, 300);
+})();
+/* END_CT_GLASS_GOLD_TOOLBAR_V37 */

@@ -3730,3 +3730,61 @@ html[data-ct-fs="1"][data-ct-hide-tafsir="1"][data-ct-idle="1"] [data-ct-fs-topb
   }
 }
 /* END_CT_FS_STUDIO_V26 */
+
+/* CT_GLASS_GOLD_TOOLBAR_V37 */
+/* Carte conteneur de la barre d'outils en vue normale */
+html:not([data-ct-fs="1"]) body:not(.wbw-fullscreen-mode) [data-ct-toolbar-card="1"] {
+  background: linear-gradient(180deg, rgba(10, 13, 22, 0.58) 0%, rgba(6, 9, 16, 0.72) 100%) !important;
+  border: 1px solid rgba(235, 202, 130, 0.24) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.44), inset 0 1px 0 rgba(255, 245, 218, 0.10) !important;
+  backdrop-filter: blur(12px) saturate(125%) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(125%) !important;
+}
+
+/* Boutons & menus (Recitateur, Mot a mot, Tajwid, Plein ecran, Versets, A-/A+) : verre fume */
+html:not([data-ct-fs="1"]) body:not(.wbw-fullscreen-mode) [data-ct-glass-ctrl="1"],
+html:not([data-ct-fs="1"]) body:not(.wbw-fullscreen-mode) #wbwFullscreenBtnV1 {
+  background: rgba(255, 255, 255, 0.06) !important;
+  background-image: none !important;
+  border: 1px solid rgba(235, 202, 130, 0.20) !important;
+  color: rgba(242, 245, 252, 0.92) !important;
+  border-radius: 999px !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.24) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease !important;
+}
+
+/* Survol : lueur or douce */
+html:not([data-ct-fs="1"]) body:not(.wbw-fullscreen-mode) [data-ct-glass-ctrl="1"]:hover,
+html:not([data-ct-fs="1"]) body:not(.wbw-fullscreen-mode) #wbwFullscreenBtnV1:hover {
+  background: rgba(235, 202, 130, 0.16) !important;
+  border-color: rgba(242, 212, 145, 0.52) !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 16px rgba(235, 202, 130, 0.22) !important;
+}
+
+/* Etat actif (ex: Tajwid / Mot a mot / Suivi actives) : verre dore au lieu du bleu vif */
+html:not([data-ct-fs="1"]) body:not(.wbw-fullscreen-mode) [data-ct-glass-ctrl="1"][data-ct-glass-active="1"],
+html:not([data-ct-fs="1"]) body:not(.wbw-fullscreen-mode) [data-ct-glass-ctrl="1"].active,
+html:not([data-ct-fs="1"]) body:not(.wbw-fullscreen-mode) [data-ct-glass-ctrl="1"].is-active,
+html:not([data-ct-fs="1"]) body:not(.wbw-fullscreen-mode) [data-ct-glass-ctrl="1"][aria-pressed="true"] {
+  background: linear-gradient(180deg, rgba(235, 196, 108, 0.28) 0%, rgba(186, 138, 48, 0.20) 100%) !important;
+  border-color: rgba(245, 214, 142, 0.68) !important;
+  color: #fff6dc !important;
+  box-shadow: 0 0 18px rgba(235, 196, 108, 0.26), inset 0 1px 0 rgba(255, 248, 224, 0.28) !important;
+}
+
+/* Options des menus deroulants lisibles sur fond sombre */
+html:not([data-ct-fs="1"]) body:not(.wbw-fullscreen-mode) select[data-ct-glass-ctrl="1"] option {
+  background: #0b0f1a !important;
+  color: #f4f7ff !important;
+}
+
+/* Accent doré pour les cases/interrupteurs dans la barre d'outils (Enchainement automatique) */
+html:not([data-ct-fs="1"]) body:not(.wbw-fullscreen-mode) [data-ct-toolbar-card="1"] input[type="checkbox"],
+html:not([data-ct-fs="1"]) body:not(.wbw-fullscreen-mode) [data-ct-toolbar-card="1"] input[type="radio"] {
+  accent-color: #e2b85c !important;
+}
+/* END_CT_GLASS_GOLD_TOOLBAR_V37 */
