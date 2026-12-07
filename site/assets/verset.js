@@ -9748,8 +9748,8 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
 
 /* CT_GLASS_GOLD_TOOLBAR_V37 */
 (function () {
-  if (window.__ctGlassToolbarV49) return;
-  window.__ctGlassToolbarV49 = true;
+  if (window.__ctGlassToolbarV50) return;
+  window.__ctGlassToolbarV50 = true;
 
   var SKIP_IDS = {
     ctTopControls: 1, ctTopPrev: 1, ctTopPlay: 1, ctTopReplay: 1, ctTopNext: 1,
@@ -9816,29 +9816,46 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
     for (var i = 0; i < inputs.length; i++) {
       var cb = inputs[i];
       var isChecked = !!cb.checked;
+      var wrap = cb.closest ? cb.closest('label') : cb.parentElement;
+      if (wrap && wrap !== rootCard) {
+        wrap.setAttribute('data-ct-gold-switch-wrap', '1');
+      }
+
       var cbRect = cb.getBoundingClientRect();
       if (cbRect.width >= 28 && cbRect.height >= 14) {
         cb.setAttribute(isChecked ? 'data-ct-gold-switch' : 'data-ct-gold-switch-off', '1');
         cb.removeAttribute(isChecked ? 'data-ct-gold-switch-off' : 'data-ct-gold-switch');
       }
+
       var candidates = [];
-      if (cb.parentElement && cb.parentElement !== rootCard) candidates.push(cb.parentElement);
       var sib = cb.nextElementSibling;
       while (sib) { candidates.push(sib); sib = sib.nextElementSibling; }
+      if (cb.parentElement && cb.parentElement !== rootCard && cb.parentElement !== wrap) {
+        candidates.push(cb.parentElement);
+      }
 
       for (var c = 0; c < candidates.length; c++) {
         var cand = candidates[c];
         var r = cand.getBoundingClientRect();
         var cs = window.getComputedStyle(cand);
         var hasBlue = isBlueishCss(cs.backgroundColor) || isBlueishCss(cs.backgroundImage) || isBlueishCss(cs.borderColor);
-        var looksLikeTrack = (r.width >= 26 && r.width <= 90 && r.height >= 14 && r.height <= 44) || hasBlue;
-        if (looksLikeTrack && r.width < rootCard.getBoundingClientRect().width - 40) {
+        var looksLikeTrack = (r.width >= 26 && r.width <= 76 && r.height >= 14 && r.height <= 38) || (hasBlue && r.width <= 90);
+        if (looksLikeTrack) {
           cand.setAttribute(isChecked ? 'data-ct-gold-switch' : 'data-ct-gold-switch-off', '1');
           cand.removeAttribute(isChecked ? 'data-ct-gold-switch-off' : 'data-ct-gold-switch');
           if (cand.style) {
             cand.style.removeProperty('background');
             cand.style.removeProperty('background-color');
             cand.style.removeProperty('border-color');
+          }
+          // Cible une eventuelle pastille ronde enfant (span/div)
+          var inner = cand.querySelectorAll('span, div');
+          for (var m = 0; m < inner.length; m++) {
+            var ir = inner[m].getBoundingClientRect();
+            if (ir.width >= 8 && ir.width <= 28 && Math.abs(ir.width - ir.height) <= 5) {
+              inner[m].setAttribute(isChecked ? 'data-ct-gold-knob' : 'data-ct-gold-knob-off', '1');
+              inner[m].removeAttribute(isChecked ? 'data-ct-gold-knob-off' : 'data-ct-gold-knob');
+            }
           }
           break;
         }
@@ -9856,6 +9873,7 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
     var stageTop = (topBar || stage).getBoundingClientRect().top + window.scrollY;
     var ctrls = document.querySelectorAll('button, select, a[role="button"], #wbwFullscreenBtnV1, span, div');
     var matchedCtrls = [];
+    var langPills = [];
     var activeLangCode = (typeof currentLang !== 'undefined' ? String(currentLang) : (document.documentElement.lang || '')).slice(0, 2).toLowerCase();
 
     for (var i = 0; i < ctrls.length; i++) {
@@ -9875,6 +9893,7 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
       // 1. Harmonise les 8 boutons de langue en haut
       if ((el.tagName === 'BUTTON' || el.tagName === 'A') && isLangPill(el)) {
         el.setAttribute('data-ct-lang-pill', '1');
+        langPills.push(el);
         if (el.id && /^[a-zA-Z0-9_-]+$/.test(el.id)) trackedLangIdSet[el.id] = 1;
         if (el.style) {
           el.style.removeProperty('background');
@@ -9894,10 +9913,16 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
         continue;
       }
 
-      // 2. Harmonise la barre d'outils & le badge 2:1
+      // 2. Harmonise la barre d'outils & le badge 2:1 (UNIQUEMENT l'element externe pour eviter la double pilule)
       var tag = el.tagName;
       var txtTrim = (el.textContent || '').trim();
       var isVerseBadge = (tag === 'SPAN' || tag === 'DIV') && /^\d{1,3}\s*:\s*\d{1,3}$/.test(txtTrim);
+      if (isVerseBadge && el.parentElement && el.parentElement.closest('[data-ct-glass-ctrl="1"]')) {
+        el.removeAttribute('data-ct-glass-ctrl');
+        el.removeAttribute('data-ct-glass-active');
+        continue;
+      }
+
       var isInteractive = tag === 'BUTTON' || tag === 'SELECT' || el.id === 'wbwFullscreenBtnV1' || (tag === 'A' && el.getAttribute('role') === 'button');
       if (!isInteractive && !isVerseBadge) continue;
 
@@ -9921,6 +9946,14 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
         el.setAttribute('data-ct-glass-active', '1');
       } else {
         el.removeAttribute('data-ct-glass-active');
+      }
+    }
+
+    // Supprime le cadre bleu qui entoure la rangee des 8 boutons de langue
+    if (langPills.length >= 4 && langPills[0].parentElement) {
+      var lParent = langPills[0].parentElement;
+      if (lParent && lParent !== document.body && lParent.getBoundingClientRect().height < 80) {
+        lParent.setAttribute('data-ct-lang-row', '1');
       }
     }
 
@@ -9963,7 +9996,7 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
     syncDynamicIdOverrideStyle();
   }
 
-  function bootV49() {
+  function bootV50() {
     styleNormalToolbar();
     document.addEventListener('click', function () { setTimeout(styleNormalToolbar, 50); });
     document.addEventListener('change', function () { setTimeout(styleNormalToolbar, 50); });
@@ -9976,10 +10009,10 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', bootV49);
+    document.addEventListener('DOMContentLoaded', bootV50);
   } else {
-    bootV49();
+    bootV50();
   }
-  setTimeout(bootV49, 300);
+  setTimeout(bootV50, 300);
 })();
 /* END_CT_GLASS_GOLD_TOOLBAR_V37 */

@@ -3811,8 +3811,9 @@ html:not([data-ct-fs="1"]) body:not(.wbw-fullscreen-mode) [data-ct-toolbar-card=
   -webkit-backdrop-filter: blur(12px) saturate(120%) !important;
 }
 
-/* Supprime les cadres/bordures internes autour de A-/A+ et Bruit Brun / Plage / Plein ecran */
-html:not([data-ct-fs="1"]) body:not(.wbw-fullscreen-mode) [data-ct-inner-group="1"] {
+/* Supprime les cadres/bordures internes (A-/A+, Bruit Brun/Plage/Plein ecran, rangee des 8 langues) */
+html:not([data-ct-fs="1"]) body:not(.wbw-fullscreen-mode) [data-ct-inner-group="1"],
+html:not([data-ct-fs="1"]) body:not(.wbw-fullscreen-mode) [data-ct-lang-row="1"] {
   background: transparent !important;
   background-color: transparent !important;
   border: none !important;
@@ -3912,24 +3913,44 @@ html:not([data-ct-fs="1"]) body:not(.wbw-fullscreen-mode) select[data-ct-glass-c
   color: #f4f7ff !important;
 }
 
-/* Switch "Enchainer automatiquement" en OR */
+/* Switch "Enchainer automatiquement" : piste OR + pastille IVOIRE + texte blanc casse */
 html:not([data-ct-fs="1"]) body:not(.wbw-fullscreen-mode) [data-ct-toolbar-card="1"] input[type="checkbox"],
 html:not([data-ct-fs="1"]) body:not(.wbw-fullscreen-mode) [data-ct-toolbar-card="1"] input[type="radio"] {
   accent-color: #e2b85c !important;
 }
-html:not([data-ct-fs="1"]) body:not(.wbw-fullscreen-mode) [data-ct-gold-switch="1"],
-html:not([data-ct-fs="1"]) body:not(.wbw-fullscreen-mode) [data-ct-gold-switch="1"]::before,
-html:not([data-ct-fs="1"]) body:not(.wbw-fullscreen-mode) [data-ct-gold-switch="1"] > span:first-child {
-  background: linear-gradient(180deg, #ecc76e 0%, #c49232 100%) !important;
+html:not([data-ct-fs="1"]) body:not(.wbw-fullscreen-mode) [data-ct-gold-switch="1"] {
+  background: linear-gradient(180deg, #e7c268 0%, #c69635 100%) !important;
   background-color: #d8ad4c !important;
   border-color: rgba(247, 220, 154, 0.75) !important;
   box-shadow: 0 0 14px rgba(235, 196, 108, 0.28) !important;
 }
-html:not([data-ct-fs="1"]) body:not(.wbw-fullscreen-mode) [data-ct-gold-switch-off="1"],
-html:not([data-ct-fs="1"]) body:not(.wbw-fullscreen-mode) [data-ct-gold-switch-off="1"]::before {
+html:not([data-ct-fs="1"]) body:not(.wbw-fullscreen-mode) [data-ct-gold-switch-off="1"] {
   background: rgba(34, 40, 56, 0.88) !important;
   background-color: rgba(34, 40, 56, 0.88) !important;
   border-color: rgba(255, 255, 255, 0.14) !important;
   box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.4) !important;
+}
+/* Pastille ronde du switch (pseudo-element ::after, ::before ou span interne) */
+html:not([data-ct-fs="1"]) body:not(.wbw-fullscreen-mode) [data-ct-gold-switch="1"]::after,
+html:not([data-ct-fs="1"]) body:not(.wbw-fullscreen-mode) [data-ct-gold-switch="1"]::before,
+html:not([data-ct-fs="1"]) body:not(.wbw-fullscreen-mode) [data-ct-gold-knob="1"] {
+  background: #fff7e2 !important;
+  background-color: #fff7e2 !important;
+  background-image: none !important;
+  border-color: rgba(255, 247, 226, 0.9) !important;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45) !important;
+}
+html:not([data-ct-fs="1"]) body:not(.wbw-fullscreen-mode) [data-ct-gold-switch-off="1"]::after,
+html:not([data-ct-fs="1"]) body:not(.wbw-fullscreen-mode) [data-ct-gold-switch-off="1"]::before,
+html:not([data-ct-fs="1"]) body:not(.wbw-fullscreen-mode) [data-ct-gold-knob-off="1"] {
+  background: rgba(215, 222, 236, 0.85) !important;
+  background-color: rgba(215, 222, 236, 0.85) !important;
+  background-image: none !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4) !important;
+}
+/* Texte "Enchainer automatiquement" sans teinte cyan */
+html:not([data-ct-fs="1"]) body:not(.wbw-fullscreen-mode) [data-ct-gold-switch-wrap="1"],
+html:not([data-ct-fs="1"]) body:not(.wbw-fullscreen-mode) [data-ct-gold-switch-wrap="1"] span {
+  color: rgba(238, 242, 251, 0.94) !important;
 }
 /* END_CT_GLASS_GOLD_TOOLBAR_V37 */
