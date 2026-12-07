@@ -3631,11 +3631,16 @@ html[data-ct-hide-tafsir="1"] #ctFsDock #ctFsTafsirToggle {
   color: #fff4d2 !important;
 }
 
-/* Mode Sans Tafsir (16:9) : masque les blocs marques */
+/* Mode Sans Tafsir (16:9) : masque les selecteurs reels + les blocs detectes */
 html[data-ct-fs="1"][data-ct-hide-tafsir="1"] [data-ct-studio-hide="1"],
 html[data-ct-fs="1"][data-ct-hide-tafsir="1"] .tafsir-box,
-html[data-ct-fs="1"][data-ct-hide-tafsir="1"] .tafsir-box #mainExplanationEl,
-html[data-ct-fs="1"][data-ct-hide-tafsir="1"] #mainExplanationEl {
+html[data-ct-fs="1"][data-ct-hide-tafsir="1"] #mainExplanationEl,
+html[data-ct-fs="1"][data-ct-hide-tafsir="1"] #mainExplanationEl,
+html[data-ct-fs="1"][data-ct-hide-tafsir="1"] #tafsirSectionTagEl,
+html[data-ct-fs="1"][data-ct-hide-tafsir="1"] .tafsir-ref-link,
+html[data-ct-fs="1"][data-ct-hide-tafsir="1"] .trad-wrap,
+html[data-ct-fs="1"][data-ct-hide-tafsir="1"] .trad-label,
+html[data-ct-fs="1"][data-ct-hide-tafsir="1"] .trad-text {
   display: none !important;
   opacity: 0 !important;
   visibility: hidden !important;

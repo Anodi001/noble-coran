@@ -8974,8 +8974,8 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
 
 /* CT_FS_STUDIO_V26 */
 (function () {
-  if (window.__ctFsStudioV31) return;
-  window.__ctFsStudioV31 = true;
+  if (window.__ctFsStudioV32) return;
+  window.__ctFsStudioV32 = true;
 
   var hideTafsir = false;
   var idleTimer = null;
@@ -9023,89 +9023,81 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
     }
   }
 
-  // Verifie si un element contient un vrai bloc mot-a-mot / verset arabe (grande police >= 22px)
-  function isVerseContainer(el) {
+  function hasProtectedArabic(el) {
     if (!el || el.nodeType !== 1) return false;
-    var wbw = document.getElementById('wbwStageContainer');
-    var arEl = document.getElementById('arabicVerseEl');
-    if ((wbw && (el === wbw || el.contains(wbw))) || (arEl && (el === arEl || el.contains(arEl)))) {
-      return true;
-    }
-    var bigAr = el.querySelectorAll('[data-ct-ar-keep="1"]');
-    return bigAr.length >= 2;
+    return el.getAttribute('data-ct-ar-keep') === '1' || !!el.querySelector('[data-ct-ar-keep="1"]');
   }
 
-  function hideCardBox(startEl) {
-    if (!startEl || startEl.nodeType !== 1 || isUiControl(startEl)) return;
-    var cur = startEl;
-    // Monte jusqu a la carte contenant Traduction/Tafsir, en s arretant des qu un parent contient le verset arabe
-    for (var s = 0; s < 6; s++) {
-      var p = cur.parentElement;
-      if (!p || p === document.body || p === document.documentElement) break;
-      if (isUiControl(p) || isVerseContainer(p)) break;
-      var pcs = window.getComputedStyle(p);
-      var hasBoxStyle = (pcs.borderRadius && pcs.borderRadius !== '0px') ||
-                        (pcs.backgroundColor && pcs.backgroundColor !== 'rgba(0, 0, 0, 0)' && pcs.backgroundColor !== 'transparent');
-      cur = p;
-      if (hasBoxStyle && p.getBoundingClientRect().height < window.innerHeight * 0.72) {
-        // Si le parent suivant a aussi une bordure/fond carte et ne contient pas le verset, on peut monter encore 1 fois
-        var gp = p.parentElement;
-        if (gp && gp !== document.body && !isVerseContainer(gp) && gp.getBoundingClientRect().height < window.innerHeight * 0.72) {
-          var gcs = window.getComputedStyle(gp);
-          if ((gcs.borderRadius && gcs.borderRadius !== '0px') || (gcs.backgroundColor && gcs.backgroundColor !== 'rgba(0, 0, 0, 0)' && gcs.backgroundColor !== 'transparent')) {
-            cur = gp;
-          }
-        }
-        break;
-      }
+  function hideHighestSafeCard(el) {
+    if (!el || el.nodeType !== 1 || isUiControl(el) || hasProtectedArabic(el)) return;
+    var target = el;
+    var p = el.parentElement;
+    while (p && p !== document.body && p !== document.documentElement) {
+      if (isUiControl(p) || hasProtectedArabic(p)) break;
+      var r = p.getBoundingClientRect();
+      if (r.height > window.innerHeight * 0.85) break;
+      target = p;
+      p = p.parentElement;
     }
-    if (!isVerseContainer(cur) && !isUiControl(cur)) {
-      cur.setAttribute('data-ct-studio-hide', '1');
-      cur.style.setProperty('display', 'none', 'important');
-    }
+    target.setAttribute('data-ct-studio-hide', '1');
+    target.style.setProperty('display', 'none', 'important');
   }
 
   function applyStudioMode() {
     restoreStudioHidden();
     if (!hideTafsir || document.documentElement.getAttribute('data-ct-fs') !== '1') return;
 
-    var all = document.querySelectorAll('div, p, span, section, article, aside, button, a, h2, h3, h4');
+    var root = document.fullscreenElement || document.webkitFullscreenElement || document.body;
+    var all = root.querySelectorAll('*');
     var arNodes = [];
 
-    // 1. Marque les mots/versets arabes de grande taille (>= 22px)
+    // 1. Marque uniquement les VRAIS textes arabes de grande taille (>= 20px)
     for (var i = 0; i < all.length; i++) {
       var el = all[i];
       if (isUiControl(el)) continue;
+      if (el.tagName === 'SCRIPT' || el.tagName === 'STYLE' || el.tagName === 'CANVAS') continue;
       var cs = window.getComputedStyle(el);
       if (cs.display === 'none' || cs.visibility === 'hidden') continue;
-      var txt = (el.textContent || '').trim();
-      if (txt && hasArabic(txt) && el.children.length <= 2 && parseFloat(cs.fontSize || '0') >= 22) {
-        el.setAttribute('data-ct-ar-keep', '1');
-        arNodes.push(el);
+      if (el.children.length === 0) {
+        var txt = (el.textContent || '').trim();
+        if (txt && hasArabic(txt) && parseFloat(cs.fontSize || '0') >= 20) {
+          el.setAttribute('data-ct-ar-keep', '1');
+          arNodes.push(el);
+        }
       }
     }
 
-    // 2. Masque toute carte contenant Traduction / Tafsir / Sens de lecture / Raccourcis
+    // 2. Scanne toutes les feuilles texte non-arabes et masque la carte Tafsir / Traduction / Raccourcis
+    var reTarget = /(tafsir|explication du verset|traduction|hamidullah|sens de lecture|cliquer pour inverser|espace\s*:\s*lecture|echap\s*:\s*quitter)/i;
     for (var j = 0; j < all.length; j++) {
       var n = all[j];
-      if (isUiControl(n) || isVerseContainer(n)) continue;
-      var csN = window.getComputedStyle(n);
-      if (csN.display === 'none' || csN.visibility === 'hidden') continue;
+      if (isUiControl(n) || hasProtectedArabic(n)) continue;
+      if (n.tagName === 'SCRIPT' || n.tagName === 'STYLE' || n.tagName === 'CANVAS') continue;
+      if (n.children.length > 0) continue;
       var raw = (n.textContent || '').trim();
-      if (!raw || raw.length > 5000) continue;
+      if (!raw) continue;
 
-      if (/(traduction\s*[—–-]|tafsir\s*&\s*explication|explication du verset|muhammad hamidullah|sens de lecture|cliquer pour inverser|espace\s*:\s*lecture|echap\s*:\s*quitter)/i.test(raw)) {
-        hideCardBox(n);
+      if (reTarget.test(raw)) {
+        hideHighestSafeCard(n);
+        continue;
+      }
+      // Traduction autonome du verset (ex: "1. Alif, Lâm, Mîm." ou "20. L'éclair...")
+      if (!hasArabic(raw) && /^\d{1,3}\.\s+\S/.test(raw) && raw.length >= 6 && raw.length <= 1200) {
+        hideHighestSafeCard(n);
       }
     }
 
-    // 3. Centre le bloc mot-a-mot / verset au milieu de l ecran 16:9
+    // 3. Centre verticalement et horizontalement le bloc arabe / mot-a-mot au milieu de l'ecran 16:9
     if (arNodes.length > 0) {
       var common = arNodes[0];
       for (var a = 1; a < arNodes.length; a++) {
-        while (common && common !== document.body && !common.contains(arNodes[a])) {
+        while (common && common !== root && common !== document.body && !common.contains(arNodes[a])) {
           common = common.parentElement;
         }
+      }
+      // Remonte d'un cran si common est juste un span/mot unique
+      if (common && common.parentElement && common.parentElement !== root && common.parentElement !== document.body && common.children.length === 0) {
+        common = common.parentElement;
       }
       if (common && common !== document.body) {
         common.setAttribute('data-ct-ar-block', '1');
@@ -9171,7 +9163,7 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
     }
   }
 
-  function bootV31() {
+  function bootV32() {
     injectTafsirToggleBtn();
     applyStudioMode();
 
@@ -9213,10 +9205,10 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', bootV31);
+    document.addEventListener('DOMContentLoaded', bootV32);
   } else {
-    bootV31();
+    bootV32();
   }
-  setTimeout(bootV31, 300);
+  setTimeout(bootV32, 300);
 })();
 /* END_CT_FS_STUDIO_V26 */
