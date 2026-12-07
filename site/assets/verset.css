@@ -3669,7 +3669,8 @@ body.wbw-fullscreen-mode #ctFsDock .ct-replay-btn {
   font-size: 0.94rem !important;
 }
 
-/* Harmonisation stricte des boutons Tafsir et Langue avec Previous / Next */
+/* Harmonisation stricte des boutons Sourate/Verset, Tafsir et Langue avec Previous / Next */
+#ctFsDock #ctFsJumpBtn,
 #ctFsDock #ctFsTafsirToggle,
 #ctFsDock #ctFsLangSelect {
   display: inline-flex !important;
@@ -3690,9 +3691,10 @@ body.wbw-fullscreen-mode #ctFsDock .ct-replay-btn {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
   transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease !important;
 }
+#ctFsDock #ctFsJumpBtn,
 #ctFsDock #ctFsTafsirToggle {
-  padding: 0 14px !important;
-  gap: 6px !important;
+  padding: 0 13px !important;
+  gap: 5px !important;
 }
 #ctFsDock #ctFsLangSelect {
   appearance: none !important;
@@ -3705,9 +3707,11 @@ body.wbw-fullscreen-mode #ctFsDock .ct-replay-btn {
   background-position: right 10px center !important;
   background-size: 9px 6px !important;
 }
+#ctFsDock #ctFsJumpBtn:hover,
 #ctFsDock #ctFsTafsirToggle:hover,
 #ctFsDock #ctFsLangSelect:hover,
-#ctFsDock #ctFsLangSelect:focus {
+#ctFsDock #ctFsLangSelect:focus,
+#ctFsDock #ctFsJumpBtn[aria-expanded="true"] {
   background-color: rgba(235, 202, 130, 0.18) !important;
   border-color: rgba(238, 206, 134, 0.48) !important;
   color: #fff6dc !important;
@@ -3722,6 +3726,60 @@ html[data-ct-hide-tafsir="1"] #ctFsDock #ctFsTafsirToggle {
   background: #0d1220 !important;
   color: #f4f7ff !important;
   font-weight: 600 !important;
+}
+
+/* Panneau flottant Sourate / Verset en plein ecran */
+#ctFsJumpPanel {
+  position: fixed !important;
+  top: 52px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  z-index: 999999 !important;
+  display: none !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 8px 10px !important;
+  border-radius: 16px !important;
+  background: rgba(10, 14, 24, 0.92) !important;
+  border: 1px solid rgba(235, 202, 130, 0.34) !important;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65) !important;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+}
+#ctFsJumpPanel.open {
+  display: flex !important;
+}
+#ctFsJumpPanel select {
+  height: 34px !important;
+  padding: 0 10px !important;
+  border-radius: 999px !important;
+  border: 1px solid rgba(235, 202, 130, 0.24) !important;
+  background: rgba(22, 28, 42, 0.95) !important;
+  color: #f4f7ff !important;
+  font-size: 0.82rem !important;
+  font-weight: 600 !important;
+  outline: none !important;
+  cursor: pointer !important;
+  max-width: 220px !important;
+}
+#ctFsJumpPanel select option {
+  background: #0d1220 !important;
+  color: #f4f7ff !important;
+}
+#ctFsJumpPanel button#ctFsJumpGo {
+  height: 34px !important;
+  padding: 0 14px !important;
+  border-radius: 999px !important;
+  border: 1px solid rgba(244, 214, 146, 0.65) !important;
+  background: linear-gradient(180deg, #e7c268 0%, #c69635 100%) !important;
+  color: #141008 !important;
+  font-size: 0.82rem !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+  white-space: nowrap !important;
+}
+#ctFsJumpPanel button#ctFsJumpGo:hover {
+  filter: brightness(1.08) !important;
 }
 
 /* === MODE STUDIO 16:9 : MASQUE UNIQUEMENT LE TAFSIR & ELEMENTS ANNEXES === */
@@ -3789,6 +3847,11 @@ html[data-ct-fs="1"][data-ct-hide-tafsir="1"][data-ct-idle="1"] [data-ct-fs-topb
   body.wbw-fullscreen-mode #ctFsDock {
     top: 48px !important;
     padding: 4px 6px !important;
+  }
+  #ctFsJumpPanel {
+    top: 94px !important;
+    flex-wrap: wrap !important;
+    max-width: 92vw !important;
   }
 }
 /* END_CT_FS_STUDIO_V26 */

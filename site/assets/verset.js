@@ -232,7 +232,6 @@
     }
   } catch(e){}
 
-  /* CT_LANG_HOOK_V40 */ window.__ctNativeSetLang = appliquerTailleTexte; /* END_CT_LANG_HOOK_V40 */
   function appliquerTailleTexte() {
     const arEl = document.getElementById('arabicVerseEl');
     const frEl = document.getElementById('frenchVerseEl');
@@ -9172,23 +9171,25 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
 
 /* CT_FS_STUDIO_V26 */
 (function () {
-  if (window.__ctFsStudioV40) return;
-  window.__ctFsStudioV40 = true;
+  if (window.__ctFsStudioV41) return;
+  window.__ctFsStudioV41 = true;
 
   var hideTafsir = false;
   var idleTimer = null;
-  var langSelectFocused = false;
+  var uiInteractLock = false;
   var lastSelectedLang = null;
 
+  var SURAH_COUNTS = [7,286,200,176,120,165,206,75,129,109,123,111,43,52,99,128,111,110,98,135,112,78,118,64,77,227,93,88,69,60,34,30,73,54,45,83,182,88,75,85,54,53,89,59,37,35,38,29,18,45,60,49,62,55,78,96,29,22,24,13,14,11,11,18,12,12,30,52,52,44,28,28,20,56,40,31,50,40,46,42,29,19,36,25,22,17,19,26,30,20,15,21,11,8,8,19,5,8,8,11,11,8,3,9,5,4,7,3,6,3,5,4,5,6];
+
   var LANGS = [
-    { code: 'fr', label: 'FR', aliases: ['fr', 'français', 'francais', 'french'] },
+    { code: 'fr', label: 'FR', aliases: ['fr', 'francais', 'français', 'french'] },
     { code: 'en', label: 'EN', aliases: ['en', 'english', 'anglais'] },
-    { code: 'es', label: 'ES', aliases: ['es', 'español', 'espanol', 'spanish'] },
-    { code: 'ar', label: 'AR', aliases: ['ar', 'العربية', 'arabic', 'arabe'] },
+    { code: 'es', label: 'ES', aliases: ['es', 'espanol', 'español', 'spanish'] },
+    { code: 'ar', label: 'AR', aliases: ['ar', 'arabic', 'arabe', 'العربية'] },
     { code: 'de', label: 'DE', aliases: ['de', 'deutsch', 'german', 'allemand'] },
     { code: 'it', label: 'IT', aliases: ['it', 'italiano', 'italian', 'italien'] },
     { code: 'id', label: 'ID', aliases: ['id', 'indonesia', 'indonesian', 'bahasa'] },
-    { code: 'ru', label: 'RU', aliases: ['ru', 'русский', 'russian', 'russe'] }
+    { code: 'ru', label: 'RU', aliases: ['ru', 'russian', 'russe', 'русский'] }
   ];
 
   var TAFSIR_LABELS = {
@@ -9211,9 +9212,9 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
 
   function isUiControl(el) {
     if (!el || el.nodeType !== 1) return false;
-    if (el.id === 'ctFsDock' || el.id === 'ctFsExitBtn' || el.id === 'ctFsTafsirToggle' || el.id === 'ctFsLangSelect' || el.id === 'ctTopControls' || el.id === 'ctNightToggleBtn') return true;
+    if (el.id === 'ctFsDock' || el.id === 'ctFsExitBtn' || el.id === 'ctFsTafsirToggle' || el.id === 'ctFsLangSelect' || el.id === 'ctFsJumpBtn' || el.id === 'ctFsJumpPanel' || el.id === 'ctTopControls' || el.id === 'ctNightToggleBtn') return true;
     if (el.getAttribute('data-ct-fs-topbar') === '1') return true;
-    if (el.closest && (el.closest('#ctFsDock') || el.closest('[data-ct-fs-topbar="1"]'))) return true;
+    if (el.closest && (el.closest('#ctFsDock') || el.closest('#ctFsJumpPanel') || el.closest('[data-ct-fs-topbar="1"]'))) return true;
     return false;
   }
 
@@ -9222,34 +9223,45 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
     var langObj = LANGS.filter(function (l) { return l.code === low; })[0];
     var aliases = langObj ? langObj.aliases : [low];
 
+    // 1. Cherche d'abord dans tous les boutons/liens (y compris ceux avec drapeaux ou attributs data-lang/onclick)
     var els = document.querySelectorAll('button, a, [role="button"], [data-lang], [data-language], [onclick]');
     for (var i = 0; i < els.length; i++) {
       var el = els[i];
-      if (el.id === 'ctFsLangSelect' || (el.closest && el.closest('#ctFsDock'))) continue;
+      if (el.id === 'ctFsLangSelect' || (el.closest && (el.closest('#ctFsDock') || el.closest('#ctFsJumpPanel')))) continue;
 
       var dl = (el.getAttribute('data-lang') || el.getAttribute('data-language') || '').toLowerCase().trim();
       if (dl === low) return { type: 'btn', el: el };
 
       var oc = (el.getAttribute('onclick') || '').toLowerCase();
-      if (oc && new RegExp("lang|setlang|switchlang|changelang", "i").test(oc) &&
-          (oc.indexOf("'" + low + "'") !== -1 || oc.indexOf('"' + low + '"') !== -1)) {
+      if (oc && /lang/.test(oc) && (oc.indexOf("'" + low + "'") !== -1 || oc.indexOf('"' + low + '"') !== -1)) {
         return { type: 'btn', el: el };
       }
 
       var rawTxt = (el.textContent || '').trim().toLowerCase();
-      var cleanLetters = rawTxt.replace(/[^a-z\u0400-\u04ff\u0600-\u06ff]+/g, ' ').trim();
-      if (el.children.length <= 2 && aliases.indexOf(cleanLetters) !== -1) {
-        return { type: 'btn', el: el };
+      var words = rawTxt.replace(/[^a-z\u00c0-\u024f\u0400-\u04ff\u0600-\u06ff]+/g, ' ').trim().split(/\s+/);
+      if (el.children.length <= 2 && words.length <= 3) {
+        for (var w = 0; w < words.length; w++) {
+          if (aliases.indexOf(words[w]) !== -1) return { type: 'btn', el: el };
+        }
       }
     }
 
+    // 2. Cherche dans les <select> natifs de la page
     var sels = document.querySelectorAll('select');
     for (var j = 0; j < sels.length; j++) {
       var s = sels[j];
-      if (s.id === 'ctFsLangSelect') continue;
+      if (s.id === 'ctFsLangSelect' || (s.closest && s.closest('#ctFsJumpPanel'))) continue;
       for (var k = 0; k < s.options.length; k++) {
         var ov = (s.options[k].value || '').toLowerCase().trim();
-        if (ov === low) return { type: 'select', el: s, value: s.options[k].value };
+        var ot = (s.options[k].textContent || '').toLowerCase();
+        if (ov === low || (ov.length === 2 && aliases.indexOf(ov) !== -1)) {
+          return { type: 'select', el: s, value: s.options[k].value };
+        }
+        for (var a = 0; a < aliases.length; a++) {
+          if (aliases[a].length > 2 && ot.indexOf(aliases[a]) !== -1) {
+            return { type: 'select', el: s, value: s.options[k].value };
+          }
+        }
       }
     }
     return null;
@@ -9260,18 +9272,20 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
     var els = document.querySelectorAll('button, a, [role="button"], [data-lang], [data-language]');
     for (var i = 0; i < els.length; i++) {
       var el = els[i];
-      if (el.id === 'ctFsLangSelect' || (el.closest && el.closest('#ctFsDock'))) continue;
+      if (el.id === 'ctFsLangSelect' || (el.closest && (el.closest('#ctFsDock') || el.closest('#ctFsJumpPanel')))) continue;
       var cls = (typeof el.className === 'string' ? el.className : '').toLowerCase();
       var isAct = /active|selected|current/.test(cls) || el.getAttribute('aria-pressed') === 'true';
       if (!isAct) continue;
       var dl = (el.getAttribute('data-lang') || el.getAttribute('data-language') || '').toLowerCase().trim();
       if (codes.indexOf(dl) !== -1) return dl;
-      var txt = (el.textContent || '').replace(/[^a-zA-Z]+/g, '').toLowerCase();
-      if (codes.indexOf(txt) !== -1) return txt;
+      var words = (el.textContent || '').toLowerCase().replace(/[^a-z]+/g, ' ').trim().split(/\s+/);
+      for (var w = 0; w < words.length; w++) {
+        if (codes.indexOf(words[w]) !== -1) return words[w];
+      }
     }
     var sels = document.querySelectorAll('select');
     for (var j = 0; j < sels.length; j++) {
-      if (sels[j].id === 'ctFsLangSelect') continue;
+      if (sels[j].id === 'ctFsLangSelect' || (sels[j].closest && sels[j].closest('#ctFsJumpPanel'))) continue;
       var val = (sels[j].value || '').toLowerCase().trim();
       if (codes.indexOf(val) !== -1) return val;
     }
@@ -9292,7 +9306,7 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
 
   function syncLangSelectValue() {
     var sel = document.getElementById('ctFsLangSelect');
-    if (!sel || langSelectFocused) return;
+    if (!sel || uiInteractLock) return;
     var active = detectActiveLang();
     if (sel.value !== active) sel.value = active;
     updateTafsirButtonLabel();
@@ -9300,34 +9314,187 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
 
   function switchSiteLanguage(code) {
     lastSelectedLang = code;
-    // 1. Priorite au hook direct dans verset.js (fonctionne pour les 8 langues meme sans bouton DOM)
-    if (typeof window.__ctNativeSetLang === 'function') {
-      try { window.__ctNativeSetLang(code); } catch (e) {}
-    } else if (typeof window.setLanguage === 'function') {
-      window.setLanguage(code);
-    } else if (typeof window.changeLanguage === 'function') {
-      window.changeLanguage(code);
-    } else if (typeof window.setLang === 'function') {
-      window.setLang(code);
-    } else if (typeof window.changerLangue === 'function') {
-      window.changerLangue(code);
-    } else {
-      // 2. Fallback sur le controle natif dans le DOM
-      var ctrl = findNativeLangControl(code);
-      if (ctrl) {
-        if (ctrl.type === 'btn') {
-          ctrl.el.click();
-        } else if (ctrl.type === 'select') {
-          ctrl.el.value = ctrl.value;
-          ctrl.el.dispatchEvent(new Event('change', { bubbles: true }));
+    var triggered = false;
+    var ctrl = findNativeLangControl(code);
+    if (ctrl) {
+      if (ctrl.type === 'btn') {
+        ctrl.el.click();
+        triggered = true;
+      } else if (ctrl.type === 'select') {
+        ctrl.el.value = ctrl.value;
+        ctrl.el.dispatchEvent(new Event('change', { bubbles: true }));
+        triggered = true;
+      }
+    }
+    if (!triggered) {
+      var fns = ['setLanguage', 'changeLanguage', 'setLang', 'changerLangue', 'switchLang', 'applyLang'];
+      for (var i = 0; i < fns.length; i++) {
+        if (typeof window[fns[i]] === 'function') {
+          try { window[fns[i]](code); triggered = true; break; } catch (e) {}
         }
       }
     }
-
     setTimeout(function () {
       if (hideTafsir) applyStudioMode();
       syncLangSelectValue();
     }, 150);
+  }
+
+  // === SELECTEUR SOURATE / VERSET PLEIN ECRAN ===
+  function findNativeSurahAndAyahSelects() {
+    var surahSel = null;
+    var ayahSel = null;
+    var sels = document.querySelectorAll('select');
+    for (var i = 0; i < sels.length; i++) {
+      var s = sels[i];
+      if (s.id === 'ctFsLangSelect' || (s.closest && s.closest('#ctFsJumpPanel'))) continue;
+      var idCls = ((s.id || '') + ' ' + (typeof s.className === 'string' ? s.className : '')).toLowerCase();
+      if (!surahSel && (s.options.length === 114 || /surah|sourate/.test(idCls))) {
+        surahSel = s;
+      } else if (!ayahSel && (/ayah|verset|verse/.test(idCls) || (s.options.length >= 3 && s.options.length <= 286 && /^\s*(?:verset\s*)?1\b/i.test(s.options[0].textContent || '')))) {
+        ayahSel = s;
+      }
+    }
+    return { surahSel: surahSel, ayahSel: ayahSel };
+  }
+
+  function getCurrentSurahAyah() {
+    var s = 1, a = 1;
+    var mTitle = (document.title || '').match(/\((\d{1,3}):(\d{1,3})\)/);
+    if (mTitle) {
+      s = parseInt(mTitle[1], 10);
+      a = parseInt(mTitle[2], 10);
+    } else {
+      var mUrl = (window.location.href || '').match(/(\d{1,3})[-_:/](\d{1,3})/);
+      if (mUrl) { s = parseInt(mUrl[1], 10); a = parseInt(mUrl[2], 10); }
+    }
+    var nativeSels = findNativeSurahAndAyahSelects();
+    if (nativeSels.surahSel && nativeSels.surahSel.value) {
+      var ms = String(nativeSels.surahSel.value).match(/\d+/);
+      if (ms) s = parseInt(ms[0], 10);
+    }
+    if (nativeSels.ayahSel && nativeSels.ayahSel.value) {
+      var ma = String(nativeSels.ayahSel.value).match(/\d+/);
+      if (ma) a = parseInt(ma[0], 10);
+    }
+    if (s < 1 || s > 114) s = 1;
+    if (a < 1) a = 1;
+    return { s: s, a: a };
+  }
+
+  function populateJumpPanel() {
+    var surahPick = document.getElementById('ctFsSurahPick');
+    var ayahPick = document.getElementById('ctFsAyahPick');
+    if (!surahPick || !ayahPick) return;
+
+    var cur = getCurrentSurahAyah();
+    var nativeSels = findNativeSurahAndAyahSelects();
+
+    surahPick.innerHTML = '';
+    if (nativeSels.surahSel && nativeSels.surahSel.options.length > 0) {
+      for (var i = 0; i < nativeSels.surahSel.options.length; i++) {
+        var o = nativeSels.surahSel.options[i];
+        var opt = document.createElement('option');
+        opt.value = o.value;
+        opt.textContent = o.textContent;
+        if (o.selected) opt.selected = true;
+        surahPick.appendChild(opt);
+      }
+    } else {
+      for (var s = 1; s <= 114; s++) {
+        var opt2 = document.createElement('option');
+        opt2.value = String(s);
+        opt2.textContent = 'Sourate ' + s;
+        if (s === cur.s) opt2.selected = true;
+        surahPick.appendChild(opt2);
+      }
+    }
+
+    fillAyahOptionsForSurah(surahPick.value, cur.a);
+  }
+
+  function fillAyahOptionsForSurah(surahVal, selectedAyah) {
+    var ayahPick = document.getElementById('ctFsAyahPick');
+    if (!ayahPick) return;
+    var m = String(surahVal || '1').match(/\d+/);
+    var sNum = m ? parseInt(m[0], 10) : 1;
+    if (sNum < 1 || sNum > 114) sNum = 1;
+    var maxA = SURAH_COUNTS[sNum - 1] || 7;
+    var targetA = Math.min(Math.max(1, parseInt(selectedAyah, 10) || 1), maxA);
+
+    ayahPick.innerHTML = '';
+    for (var a = 1; a <= maxA; a++) {
+      var opt = document.createElement('option');
+      opt.value = String(a);
+      opt.textContent = 'Verset ' + a;
+      if (a === targetA) opt.selected = true;
+      ayahPick.appendChild(opt);
+    }
+  }
+
+  function navigateFromJumpPanel() {
+    var surahPick = document.getElementById('ctFsSurahPick');
+    var ayahPick = document.getElementById('ctFsAyahPick');
+    var panel = document.getElementById('ctFsJumpPanel');
+    var btn = document.getElementById('ctFsJumpBtn');
+    if (!surahPick || !ayahPick) return;
+
+    var cur = getCurrentSurahAyah();
+    var mS = String(surahPick.value).match(/\d+/);
+    var newS = mS ? parseInt(mS[0], 10) : cur.s;
+    var newA = parseInt(ayahPick.value, 10) || 1;
+    var nativeSels = findNativeSurahAndAyahSelects();
+
+    if (panel) panel.classList.remove('open');
+    if (btn) btn.setAttribute('aria-expanded', 'false');
+    uiInteractLock = false;
+    resetIdleTimer();
+
+    // Cas 1 : meme sourate -> changement instantane sans quitter le plein ecran
+    if (newS === cur.s) {
+      if (nativeSels.ayahSel) {
+        nativeSels.ayahSel.value = String(newA);
+        nativeSels.ayahSel.dispatchEvent(new Event('change', { bubbles: true }));
+        return;
+      }
+      if (typeof window.allerAuVersetDepuisRef === 'function') {
+        window.allerAuVersetDepuisRef(newA);
+        return;
+      }
+    }
+
+    // Cas 2 : changement de sourate via select natif si present
+    if (nativeSels.surahSel) {
+      nativeSels.surahSel.value = surahPick.value;
+      nativeSels.surahSel.dispatchEvent(new Event('change', { bubbles: true }));
+      if (newA > 1) {
+        setTimeout(function () {
+          if (typeof window.allerAuVersetDepuisRef === 'function') {
+            window.allerAuVersetDepuisRef(newA);
+          }
+        }, 250);
+      }
+      return;
+    }
+
+    // Cas 3 : fallback URL propre
+    var href = window.location.href;
+    if (/(\?|&)s=\d+/.test(href)) {
+      var nextUrl = href.replace(/([?&]s=)\d+/, '$1' + newS);
+      nextUrl = /([?&]v=)\d+/.test(nextUrl) ? nextUrl.replace(/([?&]v=)\d+/, '$1' + newA) : (nextUrl + '&v=' + newA);
+      window.location.href = nextUrl;
+    } else if (/\/\d{1,3}[-_]\d{1,3}/.test(href)) {
+      window.location.href = href.replace(/(\/)\d{1,3}([-_])\d{1,3}/, '$1' + newS + '$2' + newA);
+    } else if (/sourate-\d+/.test(href)) {
+      window.location.href = href.replace(/sourate-\d+/, 'sourate-' + newS);
+    }
+  }
+
+  function updateJumpButtonLabel() {
+    var btn = document.getElementById('ctFsJumpBtn');
+    if (!btn) return;
+    var cur = getCurrentSurahAyah();
+    btn.textContent = cur.s + ':' + cur.a + ' ▾';
   }
 
   function restoreStudioHidden() {
@@ -9376,9 +9543,67 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
     applyStudioMode();
   }
 
+  function ensureJumpPanel() {
+    if (document.getElementById('ctFsJumpPanel')) return;
+    var panel = document.createElement('div');
+    panel.id = 'ctFsJumpPanel';
+
+    var sPick = document.createElement('select');
+    sPick.id = 'ctFsSurahPick';
+    sPick.setAttribute('aria-label', 'Sourate');
+    sPick.addEventListener('change', function () {
+      fillAyahOptionsForSurah(sPick.value, 1);
+    });
+
+    var aPick = document.createElement('select');
+    aPick.id = 'ctFsAyahPick';
+    aPick.setAttribute('aria-label', 'Verset');
+
+    var goBtn = document.createElement('button');
+    goBtn.type = 'button';
+    goBtn.id = 'ctFsJumpGo';
+    goBtn.textContent = 'Aller';
+    goBtn.addEventListener('click', navigateFromJumpPanel);
+
+    panel.appendChild(sPick);
+    panel.appendChild(aPick);
+    panel.appendChild(goBtn);
+    document.body.appendChild(panel);
+  }
+
   function injectDockExtras() {
     var dock = document.getElementById('ctFsDock');
     if (!dock) return;
+    ensureJumpPanel();
+
+    if (!document.getElementById('ctFsJumpBtn')) {
+      var jBtn = document.createElement('button');
+      jBtn.type = 'button';
+      jBtn.id = 'ctFsJumpBtn';
+      jBtn.title = 'Choisir Sourate & Verset';
+      jBtn.setAttribute('aria-expanded', 'false');
+      jBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var panel = document.getElementById('ctFsJumpPanel');
+        if (!panel) return;
+        var willOpen = !panel.classList.contains('open');
+        if (willOpen) {
+          populateJumpPanel();
+          panel.classList.add('open');
+          jBtn.setAttribute('aria-expanded', 'true');
+          uiInteractLock = true;
+          document.documentElement.setAttribute('data-ct-idle', '0');
+          if (idleTimer) clearTimeout(idleTimer);
+        } else {
+          panel.classList.remove('open');
+          jBtn.setAttribute('aria-expanded', 'false');
+          uiInteractLock = false;
+          resetIdleTimer();
+        }
+      });
+      dock.appendChild(jBtn);
+    }
+    updateJumpButtonLabel();
 
     if (!document.getElementById('ctFsTafsirToggle')) {
       var btn = document.createElement('button');
@@ -9407,16 +9632,16 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
       }
       sel.value = detectActiveLang();
       sel.addEventListener('focus', function () {
-        langSelectFocused = true;
+        uiInteractLock = true;
         document.documentElement.setAttribute('data-ct-idle', '0');
         if (idleTimer) clearTimeout(idleTimer);
       });
       sel.addEventListener('blur', function () {
-        langSelectFocused = false;
+        uiInteractLock = false;
         resetIdleTimer();
       });
       sel.addEventListener('change', function () {
-        langSelectFocused = false;
+        uiInteractLock = false;
         switchSiteLanguage(sel.value);
         resetIdleTimer();
       });
@@ -9428,16 +9653,16 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
   function resetIdleTimer() {
     document.documentElement.setAttribute('data-ct-idle', '0');
     if (idleTimer) clearTimeout(idleTimer);
-    if (hideTafsir && isFullscreenActive() && !langSelectFocused) {
+    if (hideTafsir && isFullscreenActive() && !uiInteractLock) {
       idleTimer = setTimeout(function () {
-        if (!langSelectFocused) {
+        if (!uiInteractLock) {
           document.documentElement.setAttribute('data-ct-idle', '1');
         }
       }, 3000);
     }
   }
 
-  function bootV40() {
+  function bootV41() {
     injectDockExtras();
     applyStudioMode();
 
@@ -9445,12 +9670,27 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
     document.addEventListener('touchstart', resetIdleTimer, { passive: true });
     document.addEventListener('fullscreenchange', function () {
       setTimeout(function () {
-        if (!isFullscreenActive()) restoreStudioHidden();
-        else if (hideTafsir) applyStudioMode();
+        var panel = document.getElementById('ctFsJumpPanel');
+        if (!isFullscreenActive()) {
+          restoreStudioHidden();
+          if (panel) panel.classList.remove('open');
+          uiInteractLock = false;
+        } else if (hideTafsir) {
+          applyStudioMode();
+        }
         syncLangSelectValue();
+        updateJumpButtonLabel();
       }, 80);
     });
-    document.addEventListener('click', function () {
+    document.addEventListener('click', function (e) {
+      var panel = document.getElementById('ctFsJumpPanel');
+      var jBtn = document.getElementById('ctFsJumpBtn');
+      if (panel && panel.classList.contains('open') && !panel.contains(e.target) && e.target !== jBtn) {
+        panel.classList.remove('open');
+        if (jBtn) jBtn.setAttribute('aria-expanded', 'false');
+        uiInteractLock = false;
+        resetIdleTimer();
+      }
       setTimeout(function () {
         injectDockExtras();
         if (hideTafsir) applyStudioMode();
@@ -9475,15 +9715,15 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
         obsTimer = null;
         injectDockExtras();
         if (hideTafsir) applyStudioMode();
-      }, 100);
+      }, 120);
     }).observe(document.body, { childList: true, subtree: true });
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', bootV40);
+    document.addEventListener('DOMContentLoaded', bootV41);
   } else {
-    bootV40();
+    bootV41();
   }
-  setTimeout(bootV40, 300);
+  setTimeout(bootV41, 300);
 })();
 /* END_CT_FS_STUDIO_V26 */
