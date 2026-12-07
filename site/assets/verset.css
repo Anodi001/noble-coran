@@ -3635,7 +3635,7 @@ html[data-ct-hide-tafsir="1"] #ctFsDock #ctFsTafsirToggle {
   color: #fff4d2 !important;
 }
 
-/* === MODE STUDIO 16:9 : MASQUAGE TOTAL DE #wbwInlineTafsirV1, .tafsir-box & ELEMENTS ANNEXES === */
+/* === MODE STUDIO 16:9 : MASQUE UNIQUEMENT LE TAFSIR & ELEMENTS ANNEXES (GARDE TRADUCTION HAMIDULLAH) === */
 html[data-ct-hide-tafsir="1"] body.wbw-fullscreen-mode #wbwInlineTafsirV1,
 html[data-ct-hide-tafsir="1"] body.wbw-fullscreen-mode wbw-tafsir-card,
 html[data-ct-hide-tafsir="1"] body.wbw-fullscreen-mode .tafsir-box,
@@ -3656,7 +3656,7 @@ html[data-ct-fs="1"][data-ct-hide-tafsir="1"] [data-ct-studio-hide="1"] {
   pointer-events: none !important;
 }
 
-/* === CENTRAGE PARFAIT AU MILIEU DE L ECRAN 16:9 (MOT A MOT & VERSET NORMAL) === */
+/* === CENTRAGE PARFAIT AU MILIEU DE L'ECRAN 16:9 (ARABE + TRADUCTION GROUPES ENSEMBLE) === */
 html[data-ct-hide-tafsir="1"] body.wbw-fullscreen-mode #verseStage,
 html[data-ct-fs="1"][data-ct-hide-tafsir="1"] body #verseStage {
   min-height: 100vh !important;
@@ -3665,6 +3665,7 @@ html[data-ct-fs="1"][data-ct-hide-tafsir="1"] body #verseStage {
   flex-direction: column !important;
   align-items: center !important;
   justify-content: center !important;
+  gap: 18px !important;
   padding: 20px 6vw !important;
   margin: 0 auto !important;
   box-sizing: border-box !important;
@@ -3673,19 +3674,21 @@ html[data-ct-hide-tafsir="1"] body.wbw-fullscreen-mode #wbwStageContainer,
 html[data-ct-hide-tafsir="1"] body.wbw-fullscreen-mode #arabicVerseEl,
 html[data-ct-fs="1"][data-ct-hide-tafsir="1"] body #wbwStageContainer,
 html[data-ct-fs="1"][data-ct-hide-tafsir="1"] body #arabicVerseEl {
-  margin-top: auto !important;
-  margin-bottom: auto !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
   justify-content: center !important;
   align-items: center !important;
   text-align: center !important;
 }
 
-/* Auto-hide cinema des barres en haut apres 3s d'inactivite souris en Mode Sans Tafsir */
+/* Auto-hide cinema des barres en haut (y compris Mode noir) apres 3s d'inactivite souris */
 html[data-ct-hide-tafsir="1"][data-ct-idle="1"] body.wbw-fullscreen-mode #ctFsDock,
 html[data-ct-hide-tafsir="1"][data-ct-idle="1"] body.wbw-fullscreen-mode #ctFsExitBtn,
+html[data-ct-hide-tafsir="1"][data-ct-idle="1"] body.wbw-fullscreen-mode #ctNightToggleBtn,
 html[data-ct-hide-tafsir="1"][data-ct-idle="1"] body.wbw-fullscreen-mode [data-ct-fs-topbar="1"],
 html[data-ct-fs="1"][data-ct-hide-tafsir="1"][data-ct-idle="1"] #ctFsDock,
 html[data-ct-fs="1"][data-ct-hide-tafsir="1"][data-ct-idle="1"] #ctFsExitBtn,
+html[data-ct-fs="1"][data-ct-hide-tafsir="1"][data-ct-idle="1"] #ctNightToggleBtn,
 html[data-ct-fs="1"][data-ct-hide-tafsir="1"][data-ct-idle="1"] [data-ct-fs-topbar="1"] {
   opacity: 0 !important;
   pointer-events: none !important;

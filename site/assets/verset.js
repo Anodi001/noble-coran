@@ -8974,8 +8974,8 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
 
 /* CT_FS_STUDIO_V26 */
 (function () {
-  if (window.__ctFsStudioV33) return;
-  window.__ctFsStudioV33 = true;
+  if (window.__ctFsStudioV34) return;
+  window.__ctFsStudioV34 = true;
 
   var hideTafsir = false;
   var idleTimer = null;
@@ -8987,13 +8987,9 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
       !!(document.fullscreenElement || document.webkitFullscreenElement);
   }
 
-  function hasArabic(str) {
-    return /[\u0600-\u06FF]/.test(str || '');
-  }
-
   function isUiControl(el) {
     if (!el || el.nodeType !== 1) return false;
-    if (el.id === 'ctFsDock' || el.id === 'ctFsExitBtn' || el.id === 'ctFsTafsirToggle' || el.id === 'ctTopControls') return true;
+    if (el.id === 'ctFsDock' || el.id === 'ctFsExitBtn' || el.id === 'ctFsTafsirToggle' || el.id === 'ctTopControls' || el.id === 'ctNightToggleBtn') return true;
     if (el.getAttribute('data-ct-fs-topbar') === '1') return true;
     if (el.closest && (el.closest('#ctFsDock') || el.closest('[data-ct-fs-topbar="1"]'))) return true;
     return false;
@@ -9013,14 +9009,14 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
     restoreStudioHidden();
     if (!hideTafsir || !isFullscreenActive()) return;
 
-    // 1. Masque directement la carte custom <wbw-tafsir-card id="wbwInlineTafsirV1"> et .tafsir-box
+    // 1. Masque uniquement les cartes Tafsir (#wbwInlineTafsirV1, .tafsir-box, #mainExplanationEl)
     var directTargets = document.querySelectorAll('#wbwInlineTafsirV1, wbw-tafsir-card, .tafsir-box, #mainExplanationEl');
     for (var i = 0; i < directTargets.length; i++) {
       directTargets[i].setAttribute('data-ct-studio-hide', '1');
       directTargets[i].style.setProperty('display', 'none', 'important');
     }
 
-    // 2. Masque "Sens de lecture", les raccourcis clavier du bas et la traduction libre sous le verset
+    // 2. Masque uniquement "Sens de lecture" et les raccourcis clavier du bas (la traduction Hamidullah reste intacte)
     var wbw = document.getElementById('wbwStageContainer');
     var arEl = document.getElementById('arabicVerseEl');
     var stage = document.getElementById('verseStage');
@@ -9031,15 +9027,9 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
       if ((wbw && n.contains(wbw)) || (arEl && n.contains(arEl)) || (stage && n.contains(stage))) continue;
       if (n.children.length > 3) continue;
       var txt = (n.textContent || '').trim();
-      if (!txt || txt.length > 1400) continue;
+      if (!txt || txt.length > 260) continue;
 
       if (/sens de lecture\s*:|cliquer pour inverser|espace\s*:\s*lecture|echap\s*:\s*quitter/i.test(txt)) {
-        n.setAttribute('data-ct-studio-hide', '1');
-        n.style.setProperty('display', 'none', 'important');
-        continue;
-      }
-      // Traduction autonome sous le verset en mode normal (ex: "20. L'éclair presque...")
-      if (!hasArabic(txt) && /^\d{1,3}\.\s+\S/.test(txt) && txt.length >= 6) {
         n.setAttribute('data-ct-studio-hide', '1');
         n.style.setProperty('display', 'none', 'important');
       }
@@ -9065,7 +9055,7 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
     var btn = document.createElement('button');
     btn.type = 'button';
     btn.id = 'ctFsTafsirToggle';
-    btn.title = 'Masquer/Afficher Traduction & Tafsir (Touche T)';
+    btn.title = 'Masquer/Afficher le Tafsir (Touche T)';
     btn.addEventListener('click', function () {
       hideTafsir = !hideTafsir;
       applyTafsirToggleState();
@@ -9085,7 +9075,7 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
     }
   }
 
-  function bootV33() {
+  function bootV34() {
     injectTafsirToggleBtn();
     applyStudioMode();
 
@@ -9127,10 +9117,10 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', bootV33);
+    document.addEventListener('DOMContentLoaded', bootV34);
   } else {
-    bootV33();
+    bootV34();
   }
-  setTimeout(bootV33, 300);
+  setTimeout(bootV34, 300);
 })();
 /* END_CT_FS_STUDIO_V26 */
