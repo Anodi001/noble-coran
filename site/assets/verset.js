@@ -1121,7 +1121,7 @@ if (!__wbwStaticOk) await traduireGlossaireVerset(vraisMots, langSite, cleVerset
           traduction.textContent = w.tradLocalisee || '';
           if (w.estManuelFr) {
             traduction.dataset.wbwManual = '1';
-            traduction.dataset.wbwTrOk = langSite;
+            traduction.dataset.wbwTrOk = langSite; /* CT_WBW_LOCK_V45 */ if (/^(de|it|id|ru)$/i.test(langSite)) { traduction.dataset.wbwTrLock = '1'; traduction.dataset.wbwManual = '1'; }
             traduction.dataset.wbwTrLock = '1';
             traduction.dataset.wbwTrFinal = w.tradLocalisee || '';
           }
@@ -5146,7 +5146,7 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
   chargerLexiqueStatiqueFr();
   // __WBW_FR_STATIC_V1__
   var cacheWbwFrSourate={},promesseWbwFrSourate={};
-  function chargerWbwFrSourate(n){if(!n)return Promise.resolve(null);if(Object.prototype.hasOwnProperty.call(cacheWbwFrSourate,n))return Promise.resolve(cacheWbwFrSourate[n]);if(!promesseWbwFrSourate[n]){promesseWbwFrSourate[n]=fetch('/assets/wbw-fr/'+encodeURIComponent(n)+'.json?v=4').then(function(r){return r.ok?r.json():null;}).then(function(d){cacheWbwFrSourate[n]=(d&&typeof d==='object')?d:null;return cacheWbwFrSourate[n];}).catch(function(){cacheWbwFrSourate[n]=null;return null;});}return promesseWbwFrSourate[n];}
+  function chargerWbwFrSourate(n){/* CT_WBW_NOFR_V45 */ if(typeof currentLang!=='undefined'&&/^(de|it|id|ru)$/i.test(String(currentLang)))return Promise.resolve(null);if(!n)return Promise.resolve(null);if(Object.prototype.hasOwnProperty.call(cacheWbwFrSourate,n))return Promise.resolve(cacheWbwFrSourate[n]);if(!promesseWbwFrSourate[n]){promesseWbwFrSourate[n]=fetch('/assets/wbw-fr/'+encodeURIComponent(n)+'.json?v=4').then(function(r){return r.ok?r.json():null;}).then(function(d){cacheWbwFrSourate[n]=(d&&typeof d==='object')?d:null;return cacheWbwFrSourate[n];}).catch(function(){cacheWbwFrSourate[n]=null;return null;});}return promesseWbwFrSourate[n];}
   try{var mS=(location&&location.pathname)?location.pathname.match(/sourate-(\d+)-verset-/i):null;if(mS&&mS[1])chargerWbwFrSourate(mS[1]);}catch(e){}
 
   function estMotArabePluriel(arNorm) {
@@ -5308,7 +5308,7 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
       }
       return;
     }
-    if (!forcerRetraduction && elTrad.dataset.wbwTrOk === lang && elTrad.dataset.wbwTrLock === '1') {
+    if (/* CT_WBW_SKIP_V45 */ ((typeof currentLang !== 'undefined' && /^(de|it|id|ru)$/i.test(String(currentLang))) || (elTrad.dataset.wbwTrLock === '1' && /^(de|it|id|ru)$/i.test(elTrad.dataset.wbwTrOk || '')) || (!forcerRetraduction && elTrad.dataset.wbwTrOk === lang && elTrad.dataset.wbwTrLock === '1'))) {
       if (elTrad.dataset.wbwTrFinal && elTrad.textContent !== elTrad.dataset.wbwTrFinal) {
         definirTexteSansBoucle(elTrad, elTrad.dataset.wbwTrFinal);
       }
