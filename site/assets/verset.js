@@ -717,7 +717,29 @@ function basculerSuivi() { modeSuiviActif = true; majBoutonSuivi(); }
       return tokens.filter(tok => squeletteSansVoyelles(tok).length > 0);
     }
 
-    function majTextesInterfaceWbw() {
+    
+/* CT_WBW_LANGS_V42 */
+if (typeof UI_WBW_I18N === 'object' && UI_WBW_I18N && UI_WBW_I18N.en) {
+  UI_WBW_I18N.de = Object.assign({}, UI_WBW_I18N.en, {
+    btnWbw: "📖 Wort für Wort", btnSuivi: "✨ Folgen", btnTaj: "🎨 Tadschwid",
+    btnBrown: "🌊 Braunes Rauschen", pos: "Koranisches Wort", lemma: "Lemma / Abgeleitete Form"
+  });
+  UI_WBW_I18N.it = Object.assign({}, UI_WBW_I18N.en, {
+    btnWbw: "📖 Parola per parola", btnSuivi: "✨ Segui", btnTaj: "🎨 Tajwid",
+    btnBrown: "🌊 Rumore Marrone", pos: "Parola coranica", lemma: "Lemma / Forma derivata"
+  });
+  UI_WBW_I18N.id = Object.assign({}, UI_WBW_I18N.en, {
+    btnWbw: "📖 Kata per Kata", btnSuivi: "✨ Ikuti", btnTaj: "🎨 Tajwid",
+    btnBrown: "🌊 Derau Cokelat", pos: "Kata Al-Qur'an", lemma: "Lema / Bentuk turunan"
+  });
+  UI_WBW_I18N.ru = Object.assign({}, UI_WBW_I18N.en, {
+    btnWbw: "📖 Слово за словом", btnSuivi: "✨ Следовать", btnTaj: "🎨 Таджвид",
+    btnBrown: "🌊 Коричневый шум", pos: "Кораническое слово", lemma: "Лемма / Производная форма"
+  });
+}
+/* END_CT_WBW_LANGS_V42 */
+
+function majTextesInterfaceWbw() {
       const lg = (typeof currentLang !== 'undefined' && UI_WBW_I18N[currentLang]) ? currentLang : 'fr';
       const t = UI_WBW_I18N[lg];
       const bW = document.getElementById('btnToggleWbw');
@@ -975,7 +997,37 @@ function basculerSuivi() { modeSuiviActif = true; majBoutonSuivi(); }
           }
         } catch (e) {}
       }
-      if (!__wbwStaticOk) await traduireGlossaireVerset(vraisMots, langSite, cleVerset);
+      /* CT_WBW_NATIVE_API_V42 */
+if (!__wbwStaticOk && (langSite === 'de' || langSite === 'id' || langSite === 'ru')) {
+  try {
+    window.__cacheWbwApiLang = window.__cacheWbwApiLang || {};
+    var __kLang = langSite + ':' + cleVerset;
+    var __dLang = window.__cacheWbwApiLang[__kLang];
+    if (!__dLang) {
+      var __rLang = await fetch('https://api.quran.com/api/v4/verses/by_key/' + cleVerset + '?language=' + langSite + '&words=true');
+      if (__rLang.ok) {
+        var __jLang = await __rLang.json();
+        if (__jLang && __jLang.verse && Array.isArray(__jLang.verse.words)) {
+          __dLang = __jLang.verse.words.filter(function (x) { return x && x.char_type_name === 'word'; });
+          window.__cacheWbwApiLang[__kLang] = __dLang;
+        }
+      }
+    }
+    if (Array.isArray(__dLang) && __dLang.length > 0) {
+      var __applied = 0;
+      for (var __wi = 0; __wi < vraisMots.length && __wi < __dLang.length; __wi++) {
+        var __trTxt = __dLang[__wi] && __dLang[__wi].translation && __dLang[__wi].translation.text;
+        if (__trTxt) {
+          vraisMots[__wi].tradLocalisee = __trTxt;
+          __applied++;
+        }
+      }
+      if (__applied > 0) __wbwStaticOk = true;
+    }
+  } catch (__eWbw) {}
+}
+/* END_CT_WBW_NATIVE_API_V42 */
+if (!__wbwStaticOk) await traduireGlossaireVerset(vraisMots, langSite, cleVerset);
       const signatureActuelle = cleVerset + '_' + langSite + '_' + (modeMotAMotActif ? '1' : '0') + '_' + (modeTajweedActif ? '1' : '0');
       if (signatureActuelle !== dernierVersetCharge) return;
 
@@ -9527,7 +9579,7 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
       var txt = (n.textContent || '').trim();
       if (!txt || txt.length > 260) continue;
 
-      if (/sens de lecture\s*:|cliquer pour inverser|espace\s*:\s*lecture|echap\s*:\s*quitter|space\s*:\s*play|esc\s*:\s*exit/i.test(txt)) {
+      if (/sens de lecture\s*:|cliquer pour inverser|reading direction|dirección de lectura|leserichtung|direzione di lettura|arah baca|направление чтения|espace\s*:\s*lecture|echap\s*:\s*quitter|space\s*:\s*play|esc\s*:\s*exit/i.test(txt)) {
         n.setAttribute('data-ct-studio-hide', '1');
         n.style.setProperty('display', 'none', 'important');
       }
