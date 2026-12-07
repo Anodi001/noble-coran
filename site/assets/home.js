@@ -1359,3 +1359,52 @@ const sourates = [{"id":1,"nom":"Al-Fatihah","nomFr":"L'ouverture","nomEn":"The 
   setTimeout(syncAuroraThemeFlag, 250);
 })();
 /* END_CT_HOME_AURORA_V1 */
+
+
+/* CT_SUN_MOON_ZFIX_V24 */
+(function () {
+  if (window.__ctSunMoonZFixV24) return;
+  window.__ctSunMoonZFixV24 = true;
+
+  function elevateSunAndMoon() {
+    var nodes = document.querySelectorAll('div, span, img, svg, canvas');
+    for (var i = 0; i < nodes.length; i++) {
+      var el = nodes[i];
+      if (el.id === 'ctAuroraCanvas' || el.id === 'ctGlobalStarsCanvas') continue;
+      var idCls = ((el.id || '') + ' ' + (typeof el.className === 'string' ? el.className : '')).toLowerCase();
+      var isSunMoon = /(^|[-_\s])(sun|moon|soleil|lune|flatearthsun|flatearthmoon)([-_\s]|$)/i.test(idCls);
+      if (!isSunMoon) {
+        // Detection visuelle de secours : disque fixe/absolu lumineux (soleil ou lune)
+        var cs = window.getComputedStyle(el);
+        if ((cs.position === 'fixed' || cs.position === 'absolute') && cs.pointerEvents === 'none' && cs.borderRadius.indexOf('50%') !== -1) {
+          var r = el.getBoundingClientRect();
+          if (r.width >= 30 && r.width <= 180 && Math.abs(r.width - r.height) <= 4) {
+            isSunMoon = true;
+          }
+        }
+      }
+      if (isSunMoon) {
+        el.setAttribute('data-ct-celestial', '1');
+        el.style.setProperty('z-index', '2', 'important');
+        // Si le parent est un calque celeste a z-index 0, on le monte aussi a 2
+        var p = el.parentElement;
+        if (p && p !== document.body && p !== document.documentElement) {
+          var pcs = window.getComputedStyle(p);
+          if ((pcs.position === 'fixed' || pcs.position === 'absolute') && pcs.pointerEvents === 'none') {
+            p.setAttribute('data-ct-celestial', '1');
+            p.style.setProperty('z-index', '2', 'important');
+          }
+        }
+      }
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', elevateSunAndMoon);
+  } else {
+    elevateSunAndMoon();
+  }
+  setTimeout(elevateSunAndMoon, 300);
+  setTimeout(elevateSunAndMoon, 1000);
+})();
+/* END_CT_SUN_MOON_ZFIX_V24 */
