@@ -9355,33 +9355,37 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
 
 /* CT_GLASS_GOLD_TOOLBAR_V37 */
 (function () {
-  if (window.__ctGlassToolbarV37) return;
-  window.__ctGlassToolbarV37 = true;
+  if (window.__ctGlassToolbarV38) return;
+  window.__ctGlassToolbarV38 = true;
 
   var SKIP_IDS = {
     ctTopControls: 1, ctTopPrev: 1, ctTopPlay: 1, ctTopReplay: 1, ctTopNext: 1,
     ctFsDock: 1, ctFsExitBtn: 1, ctFsTafsirToggle: 1, ctFsLangSelect: 1,
-    ctNightToggleBtn: 1, playSyncBtn: 1, replaySyncBtn: 1, prevVerseLink: 1, nextVerseLink: 1
+    ctNightToggleBtn: 1, playSyncBtn: 1, replaySyncBtn: 1, prevVerseLink: 1, nextVerseLink: 1,
+    ctCinemaWatermark: 1
   };
 
-  function isBlueishBg(bg) {
+  function isFullscreenNow() {
+    return document.body.classList.contains('wbw-fullscreen-mode') ||
+      document.documentElement.getAttribute('data-ct-fs') === '1' ||
+      !!(document.fullscreenElement || document.webkitFullscreenElement);
+  }
+
+  function isBlueishColor(bg) {
     if (!bg || bg === 'transparent' || bg === 'rgba(0, 0, 0, 0)') return false;
     var m = bg.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
     if (!m) return false;
     var r = parseInt(m[1], 10), g = parseInt(m[2], 10), b = parseInt(m[3], 10);
-    return b >= 120 && b > r + 35;
+    return b >= 115 && b > r + 28;
   }
 
-  function styleNormalToolbar() {
-    if (document.body.classList.contains('wbw-fullscreen-mode') || document.documentElement.getAttribute('data-ct-fs') === '1') return;
-
+  function styleAllToolbars() {
+    var fs = isFullscreenNow();
     var stage = document.getElementById('verseStage');
     var topBar = document.getElementById('ctTopControls');
-    if (!stage) return;
+    var stageTop = stage ? ((topBar || stage).getBoundingClientRect().top + window.scrollY) : 520;
 
-    var stageTop = (topBar || stage).getBoundingClientRect().top + window.scrollY;
-    var ctrls = document.querySelectorAll('button, select, a[role="button"], #wbwFullscreenBtnV1');
-
+    var ctrls = document.querySelectorAll('button, select, a[role="button"], #wbwFullscreenBtnV1, span[class*="badge" i], div[class*="badge" i]');
     for (var i = 0; i < ctrls.length; i++) {
       var el = ctrls[i];
       if (!el || SKIP_IDS[el.id]) continue;
@@ -9390,59 +9394,134 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
 
       var rect = el.getBoundingClientRect();
       if (rect.width === 0 || rect.height === 0) continue;
-      var absTop = rect.top + window.scrollY;
-      // Cible uniquement les boutons/menus situes AU-DESSUS du verset (barre d'outils & en-tete)
-      if (absTop > stageTop + 10) continue;
 
-      // Ignore le bouton Mode noir fixe en haut a droite
-      var cs = window.getComputedStyle(el);
-      if (cs.position === 'fixed') continue;
+      if (fs) {
+        // En plein ecran : cible uniquement la barre haute (y < 76px)
+        if (rect.top > 76) continue;
+      } else {
+        // En vue normale : cible les boutons/menus au-dessus du verset
+        var absTop = rect.top + window.scrollY;
+        if (absTop > stageTop + 14) continue;
+        if (window.getComputedStyle(el).position === 'fixed') continue;
+      }
 
+      // Detecte l'etat actif AVANT d'appliquer notre attribut verre (pour capturer les fonds bleus d'origine)
+      var alreadyTagged = el.getAttribute('data-ct-glass-ctrl') === '1';
       var cls = (typeof el.className === 'string' ? el.className : '').toLowerCase();
+      var inlineBg = (el.style && (el.style.backgroundColor || el.style.background)) || '';
+      var cs = window.getComputedStyle(el);
+
+      var isBlue = isBlueishColor(inlineBg) || (!alreadyTagged && isBlueishColor(cs.backgroundColor));
+      var isRefBadge = /^\d{1,3}\s*:\s*\d{1,3}$/.test((el.textContent || '').trim());
       var isActive = /active|selected|enabled|is-on|checked/.test(cls) ||
         el.getAttribute('aria-pressed') === 'true' ||
-        isBlueishBg(cs.backgroundColor);
+        isBlue ||
+        isRefBadge;
 
       el.setAttribute('data-ct-glass-ctrl', '1');
+      // Nettoie tout background bleu pose en inline par le script d'origine
+      if (isBlueishColor(inlineBg)) {
+        el.style.removeProperty('background');
+        el.style.removeProperty('background-color');
+        el.style.removeProperty('border-color');
+      }
+
       if (isActive && el.tagName !== 'SELECT' && el.id !== 'wbwFullscreenBtnV1') {
         el.setAttribute('data-ct-glass-active', '1');
       } else {
         el.removeAttribute('data-ct-glass-active');
       }
 
-      // Marque la carte parente de la barre d'outils pour lui donner le meme verre fume & or
-      var p = el.parentElement;
-      for (var d = 0; d < 3 && p && p !== document.body; d++) {
-        if (p.contains(stage)) break;
-        var pcs = window.getComputedStyle(p);
-        if ((pcs.borderRadius && pcs.borderRadius !== '0px') || (pcs.backgroundColor && pcs.backgroundColor !== 'rgba(0, 0, 0, 0)' && pcs.backgroundColor !== 'transparent')) {
-          if (p.getBoundingClientRect().width >= 260) {
-            p.setAttribute('data-ct-toolbar-card', '1');
-            break;
+      if (!fs) {
+        var p = el.parentElement;
+        for (var d = 0; d < 3 && p && p !== document.body; d++) {
+          if (stage && p.contains(stage)) break;
+          var pcs = window.getComputedStyle(p);
+          if ((pcs.borderRadius && pcs.borderRadius !== '0px') || (pcs.backgroundColor && pcs.backgroundColor !== 'rgba(0, 0, 0, 0)' && pcs.backgroundColor !== 'transparent')) {
+            if (p.getBoundingClientRect().width >= 260) {
+              p.setAttribute('data-ct-toolbar-card', '1');
+              break;
+            }
           }
+          p = p.parentElement;
         }
-        p = p.parentElement;
       }
     }
   }
 
-  function bootV37() {
-    styleNormalToolbar();
-    document.addEventListener('click', function () { setTimeout(styleNormalToolbar, 60); });
-    document.addEventListener('change', function () { setTimeout(styleNormalToolbar, 60); });
-    document.addEventListener('fullscreenchange', function () { setTimeout(styleNormalToolbar, 100); });
+  function updateCinemaWatermark() {
+    var wm = document.getElementById('ctCinemaWatermark');
+    if (!wm) {
+      wm = document.createElement('div');
+      wm.id = 'ctCinemaWatermark';
+      document.body.appendChild(wm);
+    }
+
+    var surahName = '';
+    var ref = '';
+    var title = document.title || '';
+    var mTitle = title.match(/(?:Sourate|Surah|Sura|Sure)\s+([^(\u2014-]+?)\s*\((\d{1,3}:\d{1,3})\)/i);
+    if (mTitle) {
+      surahName = mTitle[1].trim();
+      ref = mTitle[2].trim();
+    } else {
+      var h1 = document.querySelector('h1, h2');
+      if (h1) surahName = (h1.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 42);
+      var badges = document.querySelectorAll('span, div, button');
+      for (var i = 0; i < badges.length; i++) {
+        var t = (badges[i].textContent || '').trim();
+        if (/^\d{1,3}\s*:\s*\d{1,3}$/.test(t)) {
+          ref = t.replace(/\s+/g, '');
+          break;
+        }
+      }
+    }
+
+    var label = surahName && ref ? (surahName + '  \u2022  ' + ref) : (surahName || ref);
+    if (label && wm.textContent !== label) {
+      wm.textContent = label;
+    }
+  }
+
+  function bootV38() {
+    styleAllToolbars();
+    updateCinemaWatermark();
+
+    document.addEventListener('click', function () {
+      setTimeout(function () {
+        styleAllToolbars();
+        updateCinemaWatermark();
+      }, 70);
+    });
+    document.addEventListener('change', function () {
+      setTimeout(function () {
+        styleAllToolbars();
+        updateCinemaWatermark();
+      }, 70);
+    });
+    document.addEventListener('fullscreenchange', function () {
+      setTimeout(function () {
+        styleAllToolbars();
+        updateCinemaWatermark();
+      }, 100);
+    });
+
     var t = null;
     new MutationObserver(function () {
       if (t) return;
-      t = setTimeout(function () { t = null; styleNormalToolbar(); }, 120);
-    }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'aria-pressed'] });
+      t = setTimeout(function () {
+        t = null;
+        styleAllToolbars();
+        updateCinemaWatermark();
+      }, 140);
+    }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'aria-pressed', 'style'] });
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', bootV37);
+    document.addEventListener('DOMContentLoaded', bootV38);
   } else {
-    bootV37();
+    bootV38();
   }
-  setTimeout(bootV37, 300);
+  setTimeout(bootV38, 300);
 })();
 /* END_CT_GLASS_GOLD_TOOLBAR_V37 */
