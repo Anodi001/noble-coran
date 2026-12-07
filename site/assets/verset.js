@@ -8974,8 +8974,8 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
 
 /* CT_FS_STUDIO_V26 */
 (function () {
-  if (window.__ctFsStudioV27) return;
-  window.__ctFsStudioV27 = true;
+  if (window.__ctFsStudioV28) return;
+  window.__ctFsStudioV28 = true;
 
   var hideTafsir = false;
   var idleTimer = null;
@@ -8984,13 +8984,38 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
     return /[\u0600-\u06FF]/.test(str || '');
   }
 
-  function clearStudioTags() {
-    var oldH = document.querySelectorAll('[data-ct-studio-hide="1"]');
-    for (var i = 0; i < oldH.length; i++) oldH[i].removeAttribute('data-ct-studio-hide');
-    var oldK = document.querySelectorAll('[data-ct-ar-keep="1"]');
-    for (var j = 0; j < oldK.length; j++) oldK[j].removeAttribute('data-ct-ar-keep');
-    var oldC = document.querySelectorAll('[data-ct-fs-center="1"]');
-    for (var k = 0; k < oldC.length; k++) oldC[k].removeAttribute('data-ct-fs-center');
+  function restoreStudioHidden() {
+    var hidden = document.querySelectorAll('[data-ct-studio-hide="1"]');
+    for (var i = 0; i < hidden.length; i++) {
+      hidden[i].removeAttribute('data-ct-studio-hide');
+      hidden[i].style.removeProperty('display');
+    }
+    var kept = document.querySelectorAll('[data-ct-ar-keep="1"]');
+    for (var j = 0; j < kept.length; j++) kept[j].removeAttribute('data-ct-ar-keep');
+
+    var centered = document.querySelectorAll('[data-ct-fs-center="1"]');
+    for (var k = 0; k < centered.length; k++) {
+      var c = centered[k];
+      c.removeAttribute('data-ct-fs-center');
+      c.style.removeProperty('min-height');
+      c.style.removeProperty('height');
+      c.style.removeProperty('display');
+      c.style.removeProperty('flex-direction');
+      c.style.removeProperty('align-items');
+      c.style.removeProperty('justify-content');
+      c.style.removeProperty('padding-top');
+      c.style.removeProperty('padding-bottom');
+      c.style.removeProperty('margin-top');
+      c.style.removeProperty('margin-bottom');
+    }
+
+    var arBlocks = document.querySelectorAll('[data-ct-ar-block="1"]');
+    for (var m = 0; m < arBlocks.length; m++) {
+      var b = arBlocks[m];
+      b.removeAttribute('data-ct-ar-block');
+      b.style.removeProperty('margin-top');
+      b.style.removeProperty('margin-bottom');
+    }
   }
 
   function containsProtectedArabic(el) {
@@ -8998,23 +9023,47 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
     return el.getAttribute('data-ct-ar-keep') === '1' || !!el.querySelector('[data-ct-ar-keep="1"]');
   }
 
-  function tagStudioHideElements() {
-    clearStudioTags();
+  function isUiControl(el) {
+    if (!el) return false;
+    if (el.id === 'ctFsDock' || el.id === 'ctFsExitBtn' || el.id === 'ctFsTafsirToggle' || el.id === 'ctTopControls') return true;
+    if (el.getAttribute('data-ct-fs-topbar') === '1') return true;
+    if (el.closest && (el.closest('#ctFsDock') || el.closest('[data-ct-fs-topbar="1"]'))) return true;
+    return false;
+  }
+
+  function forceHideCard(el) {
+    if (!el || isUiControl(el) || containsProtectedArabic(el)) return;
+    // Remonte jusqu au cadre parent le plus haut qui ne contient PAS le texte arabe
+    var target = el;
+    var up = el.parentElement;
+    for (var step = 0; step < 5 && up && up !== document.body && up !== document.documentElement; step++) {
+      if (containsProtectedArabic(up) || isUiControl(up)) break;
+      var rect = up.getBoundingClientRect();
+      if (rect.height > window.innerHeight * 0.75) break;
+      target = up;
+      up = up.parentElement;
+    }
+    if (!containsProtectedArabic(target) && !isUiControl(target)) {
+      target.setAttribute('data-ct-studio-hide', '1');
+      target.style.setProperty('display', 'none', 'important');
+    }
+  }
+
+  function applyStudioMode() {
+    restoreStudioHidden();
     if (!hideTafsir || document.documentElement.getAttribute('data-ct-fs') !== '1') return;
 
-    // 1. PROTEGE TOUT BLOC ARABE VISIBLE (verset normal ou mot-a-mot)
+    // 1. PROTEGE TOUS LES BLOCS ARABES VISIBLES (normal ou mot-a-mot)
     var arNodes = [];
-    var all = document.querySelectorAll('div, p, span, section, article');
+    var all = document.querySelectorAll('div, p, span, section, article, aside, h2, h3, h4');
     for (var i = 0; i < all.length; i++) {
       var el = all[i];
-      if (el.id === 'ctFsDock' || el.id === 'ctFsExitBtn' || el.id === 'ctTopControls') continue;
-      if (el.offsetParent === null) continue;
+      if (isUiControl(el) || el.offsetParent === null) continue;
       var txt = (el.textContent || '').trim();
       if (!hasArabic(txt)) continue;
-      // Feuille ou mot arabe de grande taille (>= 22px)
       if (el.children.length <= 2) {
         var fs = parseFloat(window.getComputedStyle(el).fontSize || '0');
-        if (fs >= 22) {
+        if (fs >= 20) {
           el.setAttribute('data-ct-ar-keep', '1');
           arNodes.push(el);
         }
@@ -9025,68 +9074,63 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
     if (wbw && wbw.offsetParent !== null) { wbw.setAttribute('data-ct-ar-keep', '1'); arNodes.push(wbw); }
     if (arEl && arEl.offsetParent !== null) { arEl.setAttribute('data-ct-ar-keep', '1'); arNodes.push(arEl); }
 
-    // 2. TROUVE ET CENTRE LE CONTENEUR DU VERSET ARABE
-    if (arNodes.length > 0) {
-      var host = arNodes[0].parentElement;
-      while (host && host !== document.body) {
-        var r = host.getBoundingClientRect();
-        if (r.width >= window.innerWidth * 0.5 && r.height >= 120) {
-          // Remonte jusqu au conteneur principal plein ecran
-          var p = host.parentElement;
-          if (p && p !== document.body && p.getBoundingClientRect().height >= window.innerHeight * 0.65) {
-            host = p;
-          }
-          break;
-        }
-        host = host.parentElement;
-      }
-      if (host && host !== document.body) host.setAttribute('data-ct-fs-center', '1');
-    }
-
-    // 3. MASQUE LA CARTE TRADUCTION + TAFSIR (sans JAMAIS toucher un ancetre de l arabe)
-    var tafsirTriggers = document.querySelectorAll('.tafsir-box, #mainExplanationEl, #translationEl, [class*="tafsir" i], [id*="tafsir" i], [class*="translation" i], [id*="translation" i]');
-    for (var t = 0; t < tafsirTriggers.length; t++) {
-      var node = tafsirTriggers[t];
-      if (!node || node.id === 'ctFsTafsirToggle' || node.id === 'ctFsDock' || node.id === 'ctFsExitBtn') continue;
-      if (containsProtectedArabic(node)) continue;
-      // Remonte au cadre carte parent tant qu il ne contient PAS le texte arabe
-      var target = node;
-      var up = node.parentElement;
-      for (var step = 0; step < 3 && up && up !== document.body; step++) {
-        if (containsProtectedArabic(up)) break;
-        if (up.id === 'ctFsDock' || up.id === 'ctFsExitBtn' || up.getAttribute('data-ct-fs-topbar') === '1') break;
-        if (up.getBoundingClientRect().height < window.innerHeight * 0.78) {
-          target = up;
-        }
-        up = up.parentElement;
-      }
-      if (!containsProtectedArabic(target)) {
-        target.setAttribute('data-ct-studio-hide', '1');
-      }
-    }
-
-    // 4. MASQUE LA TRADUCTION FRANCAISE AUTONOME, "SENS DE LECTURE", ET LES RACCOURCIS EN BAS
+    // 2. MASQUE CHIRURGICALEMENT LA CARTE TRADUCTION + TAFSIR, SENS DE LECTURE & RACCOURCIS
     for (var j = 0; j < all.length; j++) {
       var n = all[j];
-      if (n.id === 'ctFsDock' || n.id === 'ctFsExitBtn' || n.id === 'ctFsTafsirToggle') continue;
-      if (n.closest && (n.closest('#ctFsDock') || n.closest('[data-ct-fs-topbar="1"]'))) continue;
-      if (containsProtectedArabic(n)) continue;
-      var raw = (n.textContent || '').trim();
-      if (!raw) continue;
+      if (isUiControl(n) || containsProtectedArabic(n)) continue;
+      if (n.offsetParent === null) continue;
 
-      // Ligne bleue Sens de lecture OU raccourcis clavier en bas
-      if (/sens de lecture\s*:|cliquer pour inverser|espace\s*:\s*lecture|echap\s*:\s*quitter/i.test(raw) && raw.length <= 220) {
-        n.setAttribute('data-ct-studio-hide', '1');
+      var idCls = ((n.id || '') + ' ' + (typeof n.className === 'string' ? n.className : '')).toLowerCase();
+      if (/tafsir|translation|traduction|explanation|shortcut|reading-dir/.test(idCls)) {
+        forceHideCard(n);
         continue;
       }
-      // Carte ou bloc contenant "TRADUCTION —" ou "TAFSIR & EXPLICATION"
-      if (/(traduction\s*[—–-]|tafsir\s*&\s*explication)/i.test(raw) && raw.length <= 3500) {
-        n.setAttribute('data-ct-studio-hide', '1');
+
+      var raw = (n.textContent || '').trim();
+      if (!raw || raw.length > 4000) continue;
+
+      if (/(traduction|tafsir|explication du verset|hamidullah|mukhtasar|ibn kathir|sens de lecture|cliquer pour inverser|espace\s*:\s*lecture|echap\s*:\s*quitter)/i.test(raw)) {
+        forceHideCard(n);
         continue;
       }
-      // Paragraphe de traduction francaise seul sous le verset arabe (ex: "20. L'éclair presque...")
-      if (!hasArabic(raw) && /^\d{1,3}\.\s+\S{2,}/.test(raw) && raw.length >= 18 && raw.length <= 1200 && n.children.length <= 3) {
-        n.setAttribute('data-ct-studio-hide', '1');
+
+      // Paragraphe de traduction francaise autonome sous le verset (ex: "20. L'éclair presque...")
+      if (!hasArabic(raw) && /^\d{1,3}\.\s+\S{2,}/.test(raw) && raw.length >= 16 && raw.length <= 1200 && n.children.length <= 3) {
+        forceHideCard(n);
+      }
+    }
+
+    // 3. CENTRE PARFAITEMENT LE BLOC MOT A MOT / VERSET AU MILIEU DE L ECRAN 16:9
+    if (arNodes.length > 0) {
+      // Trouve le plus petit conteneur qui englobe tous les mots arabes visibles
+      var common = arNodes[0];
+      for (var a = 1; a < arNodes.length; a++) {
+        while (common && common !== document.body && !common.contains(arNodes[a])) {
+          common = common.parentElement;
+        }
+      }
+      if (common && common !== document.body) {
+        common.setAttribute('data-ct-ar-block', '1');
+        common.style.setProperty('margin-top', 'auto', 'important');
+        common.style.setProperty('margin-bottom', 'auto', 'important');
+
+        var host = common.parentElement;
+        // Remonte sur le conteneur de mise en page plein ecran (sans toucher body ni la barre fixe)
+        while (host && host !== document.body && host.parentElement !== document.body) {
+          var cs = window.getComputedStyle(host);
+          if (cs.position === 'fixed' || host.getBoundingClientRect().height >= window.innerHeight * 0.75) break;
+          host = host.parentElement;
+        }
+        if (host && host !== document.body) {
+          host.setAttribute('data-ct-fs-center', '1');
+          host.style.setProperty('min-height', '100vh', 'important');
+          host.style.setProperty('display', 'flex', 'important');
+          host.style.setProperty('flex-direction', 'column', 'important');
+          host.style.setProperty('align-items', 'center', 'important');
+          host.style.setProperty('justify-content', 'center', 'important');
+          host.style.setProperty('padding-top', '16px', 'important');
+          host.style.setProperty('padding-bottom', '16px', 'important');
+        }
       }
     }
   }
@@ -9101,7 +9145,7 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
     if (!hideTafsir) {
       document.documentElement.setAttribute('data-ct-idle', '0');
     }
-    tagStudioHideElements();
+    applyStudioMode();
   }
 
   function injectTafsirToggleBtn() {
@@ -9130,16 +9174,22 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
     }
   }
 
-  function bootV27() {
+  function bootV28() {
     injectTafsirToggleBtn();
-    tagStudioHideElements();
+    applyStudioMode();
 
     document.addEventListener('mousemove', resetIdleTimer, { passive: true });
     document.addEventListener('touchstart', resetIdleTimer, { passive: true });
+    document.addEventListener('fullscreenchange', function () {
+      setTimeout(function () {
+        if (document.documentElement.getAttribute('data-ct-fs') !== '1') restoreStudioHidden();
+        else if (hideTafsir) applyStudioMode();
+      }, 80);
+    });
     document.addEventListener('click', function () {
       setTimeout(function () {
         injectTafsirToggleBtn();
-        if (hideTafsir) tagStudioHideElements();
+        if (hideTafsir) applyStudioMode();
       }, 80);
     });
     document.addEventListener('keydown', function (e) {
@@ -9160,16 +9210,16 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
       obsTimer = setTimeout(function () {
         obsTimer = null;
         injectTafsirToggleBtn();
-        if (hideTafsir) tagStudioHideElements();
-      }, 100);
+        if (hideTafsir) applyStudioMode();
+      }, 120);
     }).observe(document.body, { childList: true, subtree: true });
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', bootV27);
+    document.addEventListener('DOMContentLoaded', bootV28);
   } else {
-    bootV27();
+    bootV28();
   }
-  setTimeout(bootV27, 300);
+  setTimeout(bootV28, 300);
 })();
 /* END_CT_FS_STUDIO_V26 */
