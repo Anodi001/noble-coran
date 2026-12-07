@@ -9748,14 +9748,16 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
 
 /* CT_GLASS_GOLD_TOOLBAR_V37 */
 (function () {
-  if (window.__ctGlassToolbarV48) return;
-  window.__ctGlassToolbarV48 = true;
+  if (window.__ctGlassToolbarV49) return;
+  window.__ctGlassToolbarV49 = true;
 
   var SKIP_IDS = {
     ctTopControls: 1, ctTopPrev: 1, ctTopPlay: 1, ctTopReplay: 1, ctTopNext: 1,
     ctFsDock: 1, ctFsExitBtn: 1, ctFsTafsirToggle: 1, ctFsLangSelect: 1, ctFsJumpBtn: 1,
     ctNightToggleBtn: 1, playSyncBtn: 1, replaySyncBtn: 1, prevVerseLink: 1, nextVerseLink: 1
   };
+  var trackedIdSet = {};
+  var trackedLangIdSet = {};
 
   function isBlueishCss(val) {
     if (!val || val === 'transparent' || val === 'rgba(0, 0, 0, 0)') return false;
@@ -9768,8 +9770,44 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
   function isLangPill(el) {
     if (!el) return false;
     if (el.hasAttribute('data-lang') || el.hasAttribute('data-language')) return true;
-    var txt = (el.textContent || '').trim().toUpperCase();
-    return /^(FR|EN|ES|AR|DE|IT|ID|RU)$/.test(txt);
+    var txt = (el.textContent || '').replace(/[^a-zA-Z]+/g, ' ').trim().toUpperCase();
+    return /^([A-Z]{2}\s+)?(FR|EN|ES|AR|DE|IT|ID|RU)$/.test(txt);
+  }
+
+  function syncDynamicIdOverrideStyle() {
+    var ctrlIds = Object.keys(trackedIdSet);
+    var langIds = Object.keys(trackedLangIdSet);
+    if (!ctrlIds.length && !langIds.length) return;
+
+    var st = document.getElementById('ctV49IdOverrideStyle');
+    if (!st) {
+      st = document.createElement('style');
+      st.id = 'ctV49IdOverrideStyle';
+      document.body.appendChild(st);
+    }
+
+    var rules = [];
+    if (ctrlIds.length) {
+      var baseSels = ctrlIds.map(function (id) { return 'html:not([data-ct-fs="1"]) body:not(.wbw-fullscreen-mode) #' + id + '[data-ct-glass-ctrl="1"]'; });
+      var hoverSels = ctrlIds.map(function (id) { return 'html:not([data-ct-fs="1"]) body:not(.wbw-fullscreen-mode) #' + id + '[data-ct-glass-ctrl="1"]:hover'; });
+      var activeSels = ctrlIds.map(function (id) {
+        return 'html:not([data-ct-fs="1"]) body:not(.wbw-fullscreen-mode) #' + id + '[data-ct-glass-ctrl="1"][data-ct-glass-active="1"], ' +
+          'html:not([data-ct-fs="1"]) body:not(.wbw-fullscreen-mode) #' + id + '[data-ct-glass-ctrl="1"].active, ' +
+          'html:not([data-ct-fs="1"]) body:not(.wbw-fullscreen-mode) #' + id + '[data-ct-glass-ctrl="1"][aria-pressed="true"]';
+      });
+      rules.push(baseSels.join(', ') + ' { background: rgba(20, 25, 38, 0.82) !important; background-color: rgba(20, 25, 38, 0.82) !important; background-image: none !important; border: 1px solid rgba(255, 255, 255, 0.12) !important; color: rgba(238, 242, 251, 0.94) !important; border-radius: 999px !important; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.26) !important; }');
+      rules.push(hoverSels.join(', ') + ' { background: rgba(235, 202, 130, 0.16) !important; background-color: rgba(235, 202, 130, 0.16) !important; border-color: rgba(242, 212, 145, 0.52) !important; color: #ffffff !important; box-shadow: 0 4px 14px rgba(235, 202, 130, 0.18) !important; }');
+      rules.push(activeSels.join(', ') + ' { background: linear-gradient(180deg, rgba(235, 196, 108, 0.26) 0%, rgba(186, 138, 48, 0.18) 100%) !important; background-color: rgba(212, 170, 82, 0.22) !important; border-color: rgba(245, 214, 142, 0.68) !important; color: #fff6dc !important; box-shadow: 0 0 14px rgba(235, 196, 108, 0.22), inset 0 1px 0 rgba(255, 248, 224, 0.24) !important; }');
+    }
+    if (langIds.length) {
+      var lBase = langIds.map(function (id) { return 'html:not([data-ct-fs="1"]) body:not(.wbw-fullscreen-mode) #' + id + '[data-ct-lang-pill="1"]'; });
+      var lAct = langIds.map(function (id) { return 'html:not([data-ct-fs="1"]) body:not(.wbw-fullscreen-mode) #' + id + '[data-ct-lang-pill="1"][data-ct-lang-active="1"]'; });
+      rules.push(lBase.join(', ') + ' { background: rgba(20, 25, 38, 0.78) !important; background-color: rgba(20, 25, 38, 0.78) !important; background-image: none !important; border: 1px solid rgba(255, 255, 255, 0.12) !important; color: rgba(230, 236, 248, 0.88) !important; border-radius: 999px !important; }');
+      rules.push(lAct.join(', ') + ' { background: linear-gradient(180deg, rgba(235, 196, 108, 0.30) 0%, rgba(186, 138, 48, 0.22) 100%) !important; background-color: rgba(212, 170, 82, 0.26) !important; border-color: rgba(245, 214, 142, 0.76) !important; color: #fff6dc !important; }');
+    }
+
+    var cssText = rules.join('\n');
+    if (st.textContent !== cssText) st.textContent = cssText;
   }
 
   function styleGoldSwitches(rootCard) {
@@ -9778,15 +9816,11 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
     for (var i = 0; i < inputs.length; i++) {
       var cb = inputs[i];
       var isChecked = !!cb.checked;
-
-      // Si le checkbox est un element visuel direct (ex: appearance:none / pill)
       var cbRect = cb.getBoundingClientRect();
       if (cbRect.width >= 28 && cbRect.height >= 14) {
         cb.setAttribute(isChecked ? 'data-ct-gold-switch' : 'data-ct-gold-switch-off', '1');
         cb.removeAttribute(isChecked ? 'data-ct-gold-switch-off' : 'data-ct-gold-switch');
       }
-
-      // Cible l'element visuel de piste (label ou span frere/parent de taille switch)
       var candidates = [];
       if (cb.parentElement && cb.parentElement !== rootCard) candidates.push(cb.parentElement);
       var sib = cb.nextElementSibling;
@@ -9822,18 +9856,13 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
     var stageTop = (topBar || stage).getBoundingClientRect().top + window.scrollY;
     var ctrls = document.querySelectorAll('button, select, a[role="button"], #wbwFullscreenBtnV1, span, div');
     var matchedCtrls = [];
+    var activeLangCode = (typeof currentLang !== 'undefined' ? String(currentLang) : (document.documentElement.lang || '')).slice(0, 2).toLowerCase();
 
     for (var i = 0; i < ctrls.length; i++) {
       var el = ctrls[i];
-      if (!el || SKIP_IDS[el.id] || isLangPill(el)) continue;
+      if (!el || SKIP_IDS[el.id]) continue;
       if (el.closest && (el.closest('#ctTopControls') || el.closest('#ctFsDock') || el.closest('#ctFsJumpPanel') || el.closest('#verseStage') || el.closest('.tafsir-box') || el.closest('#ctBottomTafsirNav'))) continue;
       if (el.getAttribute('data-ct-hidden') === '1') continue;
-
-      var tag = el.tagName;
-      var txtTrim = (el.textContent || '').trim();
-      var isVerseBadge = (tag === 'SPAN' || tag === 'DIV') && /^\d{1,3}\s*:\s*\d{1,3}$/.test(txtTrim);
-      var isInteractive = tag === 'BUTTON' || tag === 'SELECT' || el.id === 'wbwFullscreenBtnV1' || (tag === 'A' && el.getAttribute('role') === 'button');
-      if (!isInteractive && !isVerseBadge) continue;
 
       var rect = el.getBoundingClientRect();
       if (rect.width === 0 || rect.height === 0) continue;
@@ -9843,7 +9872,37 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
       var cs = window.getComputedStyle(el);
       if (cs.position === 'fixed') continue;
 
+      // 1. Harmonise les 8 boutons de langue en haut
+      if ((el.tagName === 'BUTTON' || el.tagName === 'A') && isLangPill(el)) {
+        el.setAttribute('data-ct-lang-pill', '1');
+        if (el.id && /^[a-zA-Z0-9_-]+$/.test(el.id)) trackedLangIdSet[el.id] = 1;
+        if (el.style) {
+          el.style.removeProperty('background');
+          el.style.removeProperty('background-color');
+          el.style.removeProperty('border');
+          el.style.removeProperty('border-color');
+        }
+        var lCls = (typeof el.className === 'string' ? el.className : '').toLowerCase();
+        var lAttr = (el.getAttribute('data-lang') || el.getAttribute('data-language') || '').toLowerCase().trim();
+        var lWords = (el.textContent || '').replace(/[^a-zA-Z]+/g, ' ').trim().toLowerCase().split(/\s+/);
+        var lCode = lAttr || lWords[lWords.length - 1] || '';
+        var isLangAct = /\b(active|is-active|selected|current)\b/.test(lCls) ||
+          el.getAttribute('aria-pressed') === 'true' ||
+          (activeLangCode && lCode === activeLangCode);
+        if (isLangAct) el.setAttribute('data-ct-lang-active', '1');
+        else el.removeAttribute('data-ct-lang-active');
+        continue;
+      }
+
+      // 2. Harmonise la barre d'outils & le badge 2:1
+      var tag = el.tagName;
+      var txtTrim = (el.textContent || '').trim();
+      var isVerseBadge = (tag === 'SPAN' || tag === 'DIV') && /^\d{1,3}\s*:\s*\d{1,3}$/.test(txtTrim);
+      var isInteractive = tag === 'BUTTON' || tag === 'SELECT' || el.id === 'wbwFullscreenBtnV1' || (tag === 'A' && el.getAttribute('role') === 'button');
+      if (!isInteractive && !isVerseBadge) continue;
+
       el.setAttribute('data-ct-glass-ctrl', '1');
+      if (el.id && /^[a-zA-Z0-9_-]+$/.test(el.id)) trackedIdSet[el.id] = 1;
       if (isInteractive) matchedCtrls.push(el);
 
       if (el.style && (el.style.background || el.style.backgroundColor || el.style.borderColor || el.style.border)) {
@@ -9856,9 +9915,7 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
       var cls = (typeof el.className === 'string' ? el.className : '').toLowerCase();
       var isActive = isVerseBadge ||
         /\b(active|is-active|selected|enabled|is-on|on)\b/.test(cls) ||
-        el.getAttribute('aria-pressed') === 'true' ||
-        isBlueishCss(cs.backgroundColor) ||
-        isBlueishCss(cs.borderColor);
+        el.getAttribute('aria-pressed') === 'true';
 
       if (isActive && tag !== 'SELECT' && el.id !== 'wbwFullscreenBtnV1') {
         el.setAttribute('data-ct-glass-active', '1');
@@ -9903,9 +9960,10 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
     }
 
     if (outerCard) styleGoldSwitches(outerCard);
+    syncDynamicIdOverrideStyle();
   }
 
-  function bootV48() {
+  function bootV49() {
     styleNormalToolbar();
     document.addEventListener('click', function () { setTimeout(styleNormalToolbar, 50); });
     document.addEventListener('change', function () { setTimeout(styleNormalToolbar, 50); });
@@ -9918,10 +9976,10 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', bootV48);
+    document.addEventListener('DOMContentLoaded', bootV49);
   } else {
-    bootV48();
+    bootV49();
   }
-  setTimeout(bootV48, 300);
+  setTimeout(bootV49, 300);
 })();
 /* END_CT_GLASS_GOLD_TOOLBAR_V37 */

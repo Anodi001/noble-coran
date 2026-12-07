@@ -3822,7 +3822,7 @@ html:not([data-ct-fs="1"]) body:not(.wbw-fullscreen-mode) [data-ct-inner-group="
   gap: 8px !important;
 }
 
-/* Harmonisation stricte de tous les boutons, menus & badge verset (2:3) */
+/* Harmonisation stricte de tous les boutons, menus & badge verset (2:1) */
 html:not([data-ct-fs="1"]) body:not(.wbw-fullscreen-mode) [data-ct-glass-ctrl="1"],
 html:not([data-ct-fs="1"]) body:not(.wbw-fullscreen-mode) #wbwFullscreenBtnV1 {
   height: 36px !important;
@@ -3846,7 +3846,6 @@ html:not([data-ct-fs="1"]) body:not(.wbw-fullscreen-mode) #wbwFullscreenBtnV1 {
   transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease !important;
 }
 
-/* Survol : lueur or douce */
 html:not([data-ct-fs="1"]) body:not(.wbw-fullscreen-mode) [data-ct-glass-ctrl="1"]:hover,
 html:not([data-ct-fs="1"]) body:not(.wbw-fullscreen-mode) #wbwFullscreenBtnV1:hover {
   background: rgba(235, 202, 130, 0.16) !important;
@@ -3857,7 +3856,6 @@ html:not([data-ct-fs="1"]) body:not(.wbw-fullscreen-mode) #wbwFullscreenBtnV1:ho
   box-shadow: 0 4px 14px rgba(235, 202, 130, 0.18) !important;
 }
 
-/* Etat actif : verre dore uniforme (y compris Plage & Repetition actif et badge 2:3) */
 html:not([data-ct-fs="1"]) body:not(.wbw-fullscreen-mode) [data-ct-glass-ctrl="1"][data-ct-glass-active="1"],
 html:not([data-ct-fs="1"]) body:not(.wbw-fullscreen-mode) [data-ct-glass-ctrl="1"].active,
 html:not([data-ct-fs="1"]) body:not(.wbw-fullscreen-mode) [data-ct-glass-ctrl="1"].is-active,
@@ -3869,13 +3867,52 @@ html:not([data-ct-fs="1"]) body:not(.wbw-fullscreen-mode) [data-ct-glass-ctrl="1
   box-shadow: 0 0 14px rgba(235, 196, 108, 0.22), inset 0 1px 0 rgba(255, 248, 224, 0.24) !important;
 }
 
+/* Harmonisation identique des 8 boutons de langue en haut (FR EN ES AR DE IT ID RU) */
+html:not([data-ct-fs="1"]) body:not(.wbw-fullscreen-mode) [data-ct-lang-pill="1"] {
+  height: 30px !important;
+  min-height: 30px !important;
+  padding: 0 11px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 5px !important;
+  background: rgba(20, 25, 38, 0.78) !important;
+  background-color: rgba(20, 25, 38, 0.78) !important;
+  background-image: none !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 999px !important;
+  color: rgba(230, 236, 248, 0.88) !important;
+  font-size: 0.78rem !important;
+  font-weight: 600 !important;
+  line-height: 1 !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.24) !important;
+  box-sizing: border-box !important;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease !important;
+}
+html:not([data-ct-fs="1"]) body:not(.wbw-fullscreen-mode) [data-ct-lang-pill="1"]:hover {
+  background: rgba(235, 202, 130, 0.16) !important;
+  background-color: rgba(235, 202, 130, 0.16) !important;
+  border-color: rgba(242, 212, 145, 0.50) !important;
+  color: #ffffff !important;
+}
+html:not([data-ct-fs="1"]) body:not(.wbw-fullscreen-mode) [data-ct-lang-pill="1"][data-ct-lang-active="1"],
+html:not([data-ct-fs="1"]) body:not(.wbw-fullscreen-mode) [data-ct-lang-pill="1"].active,
+html:not([data-ct-fs="1"]) body:not(.wbw-fullscreen-mode) [data-ct-lang-pill="1"].is-active,
+html:not([data-ct-fs="1"]) body:not(.wbw-fullscreen-mode) [data-ct-lang-pill="1"][aria-pressed="true"] {
+  background: linear-gradient(180deg, rgba(235, 196, 108, 0.30) 0%, rgba(186, 138, 48, 0.22) 100%) !important;
+  background-color: rgba(212, 170, 82, 0.26) !important;
+  border-color: rgba(245, 214, 142, 0.76) !important;
+  color: #fff6dc !important;
+  box-shadow: 0 0 14px rgba(235, 196, 108, 0.26), inset 0 1px 0 rgba(255, 248, 224, 0.28) !important;
+}
+
 /* Menus deroulants lisibles sur fond sombre */
 html:not([data-ct-fs="1"]) body:not(.wbw-fullscreen-mode) select[data-ct-glass-ctrl="1"] option {
   background: #0b0f1a !important;
   color: #f4f7ff !important;
 }
 
-/* Switch "Enchainer automatiquement" en OR (checkbox natif, label switch ou pseudo-element) */
+/* Switch "Enchainer automatiquement" en OR */
 html:not([data-ct-fs="1"]) body:not(.wbw-fullscreen-mode) [data-ct-toolbar-card="1"] input[type="checkbox"],
 html:not([data-ct-fs="1"]) body:not(.wbw-fullscreen-mode) [data-ct-toolbar-card="1"] input[type="radio"] {
   accent-color: #e2b85c !important;
