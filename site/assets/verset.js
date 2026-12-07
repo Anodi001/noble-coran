@@ -9248,3 +9248,107 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
   setTimeout(bootV35, 300);
 })();
 /* END_CT_FS_STUDIO_V26 */
+
+/* CT_AUDIO_PRELOAD_V36 */
+(function () {
+  if (window.__ctAudioPreloadV36) return;
+  window.__ctAudioPreloadV36 = true;
+
+  var cache = {};
+  var preloadOrder = [];
+
+  function pad3(n) {
+    var s = String(n);
+    while (s.length < 3) s = '0' + s;
+    return s;
+  }
+
+  function parseNextSurahAyah() {
+    var nextLink = document.getElementById('nextVerseLink');
+    if (!nextLink) return null;
+    var href = nextLink.getAttribute('href') || '';
+    var m = href.match(/(\d{1,3})[-_:/](\d{1,3})/);
+    if (m) return { s: parseInt(m[1], 10), a: parseInt(m[2], 10) };
+    return null;
+  }
+
+  function computeNextUrls(src) {
+    if (!src || typeof src !== 'string') return [];
+    var urls = [];
+    // Format EveryAyah SSSAAA.mp3 (ex: 002003.mp3)
+    var m6 = src.match(/^(.*?)(\d{3})(\d{3})(\.(?:mp3|ogg|m4a|opus))(\?.*)?$/i);
+    if (m6) {
+      var prefix = m6[1], s = parseInt(m6[2], 10), a = parseInt(m6[3], 10), ext = m6[4], qs = m6[5] || '';
+      var nextRef = parseNextSurahAyah();
+      if (nextRef && (nextRef.s !== s || nextRef.a !== a)) {
+        urls.push(prefix + pad3(nextRef.s) + pad3(nextRef.a) + ext + qs);
+        urls.push(prefix + pad3(nextRef.s) + pad3(nextRef.a + 1) + ext + qs);
+      } else {
+        urls.push(prefix + pad3(s) + pad3(a + 1) + ext + qs);
+        urls.push(prefix + pad3(s) + pad3(a + 2) + ext + qs);
+      }
+      return urls;
+    }
+    // Format numero global NNN.mp3 (ex: .../128/ar.alafasy/10.mp3)
+    var mNum = src.match(/^(.*\/)(\d+)(\.(?:mp3|ogg|m4a|opus))(\?.*)?$/i);
+    if (mNum) {
+      var base = mNum[1], num = parseInt(mNum[2], 10), ext2 = mNum[3], qs2 = mNum[4] || '';
+      if (num > 0 && num < 6236) {
+        urls.push(base + (num + 1) + ext2 + qs2);
+        if (num + 2 <= 6236) urls.push(base + (num + 2) + ext2 + qs2);
+      }
+      return urls;
+    }
+    return urls;
+  }
+
+  function preloadUrl(url) {
+    if (!url || cache[url]) return;
+    try {
+      var a = new Audio();
+      a.preload = 'auto';
+      a.muted = true;
+      a.src = url;
+      a.load();
+      cache[url] = a;
+      preloadOrder.push(url);
+      // Limite a 6 fichiers en memoire pour garder une conso legere sur mobile
+      if (preloadOrder.length > 6) {
+        var oldest = preloadOrder.shift();
+        if (cache[oldest]) {
+          try { cache[oldest].src = ''; } catch (e) {}
+          delete cache[oldest];
+        }
+      }
+    } catch (e) {}
+  }
+
+  function triggerPreload() {
+    var audio = document.getElementById('ayahAudio');
+    if (!audio) return;
+    var src = audio.currentSrc || audio.getAttribute('src') || audio.src || '';
+    var nextUrls = computeNextUrls(src);
+    for (var i = 0; i < nextUrls.length; i++) {
+      preloadUrl(nextUrls[i]);
+    }
+  }
+
+  function bindAudioPreload() {
+    var audio = document.getElementById('ayahAudio');
+    if (!audio || audio.__ctPreloadBound) return;
+    audio.__ctPreloadBound = true;
+    audio.addEventListener('play', triggerPreload);
+    audio.addEventListener('loadedmetadata', triggerPreload);
+    audio.addEventListener('canplay', triggerPreload);
+    triggerPreload();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bindAudioPreload);
+  } else {
+    bindAudioPreload();
+  }
+  setTimeout(bindAudioPreload, 400);
+  new MutationObserver(bindAudioPreload).observe(document.documentElement, { childList: true, subtree: true });
+})();
+/* END_CT_AUDIO_PRELOAD_V36 */
