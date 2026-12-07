@@ -1091,7 +1091,7 @@ const sourates = [{"id":1,"nom":"Al-Fatihah","nomFr":"L'ouverture","nomEn":"The 
     function render(now) {
       requestAnimationFrame(render);
       if (document.hidden || document.documentElement.getAttribute('data-ct-aurora') === '0') return;
-      if (now - lastFrame < 33) return;
+      if (window.innerWidth < 768 && now - lastFrame < 33) return;
       lastFrame = now;
       var elapsed = reducedMotion ? 14.0 : ((now - startTime) * 0.001 + 14.0);
       gl.uniform1f(uTime, elapsed);
@@ -1276,7 +1276,10 @@ const sourates = [{"id":1,"nom":"Al-Fatihah","nomFr":"L'ouverture","nomEn":"The 
     function draw(now) {
       requestAnimationFrame(draw);
       if (document.hidden || document.documentElement.getAttribute('data-ct-aurora') === '0' || w < 2 || h < 2) return;
-      if (now - lastFrame < 42) return;
+      var dtMs = lastFrame ? (now - lastFrame) : 16.67;
+      var minMs = window.innerWidth < 768 ? 42 : 14;
+      if (dtMs < minMs) return;
+      var dt = Math.min(dtMs / 42, 2.5);
       lastFrame = now;
 
       ctx.clearRect(0, 0, w, h);
@@ -1284,7 +1287,7 @@ const sourates = [{"id":1,"nom":"Al-Fatihah","nomFr":"L'ouverture","nomEn":"The 
 
       for (var i = 0; i < twinklers.length; i++) {
         var s = twinklers[i];
-        if (!reducedMotion) s.phase += s.speed;
+        if (!reducedMotion) s.phase += s.speed * dt;
         var wave = Math.sin(s.phase) * 0.5 + 0.5;
         var a = s.minA + (wave * wave) * (s.maxA - s.minA);
         ctx.beginPath();
@@ -1295,7 +1298,7 @@ const sourates = [{"id":1,"nom":"Al-Fatihah","nomFr":"L'ouverture","nomEn":"The 
 
       for (var k = 0; k < heroes.length; k++) {
         var hs = heroes[k];
-        if (!reducedMotion) hs.phase += hs.speed;
+        if (!reducedMotion) hs.phase += hs.speed * dt;
         var hw = Math.sin(hs.phase) * 0.5 + 0.5;
         var ha = 0.60 + 0.40 * (hw * hw);
         drawHeroStar(hs, ha);
@@ -1320,9 +1323,9 @@ const sourates = [{"id":1,"nom":"Al-Fatihah","nomFr":"L'ouverture","nomEn":"The 
         }
         for (var m = meteors.length - 1; m >= 0; m--) {
           var mt = meteors[m];
-          mt.life++;
-          mt.x += mt.vx;
-          mt.y += mt.vy;
+          mt.life += dt;
+          mt.x += mt.vx * dt;
+          mt.y += mt.vy * dt;
           var p = Math.sin((mt.life / mt.maxLife) * Math.PI);
           var mg = ctx.createLinearGradient(mt.x, mt.y, mt.x - mt.vx * mt.tail, mt.y - mt.vy * mt.tail);
           mg.addColorStop(0, 'rgba(255,255,255,' + (0.9 * p).toFixed(3) + ')');

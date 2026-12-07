@@ -3575,7 +3575,7 @@ html body button[aria-controls*="Explanation" i] {
 /* END_CT_UX_SYNC_PATCH_V1 */
 
 /* CT_FS_STUDIO_V26 */
-/* Dock plein ecran deplace EN HAUT au centre (plus aucun chevauchement en bas) */
+/* Dock plein ecran EN HAUT au centre */
 html[data-ct-fs="1"] body #ctFsDock,
 :fullscreen #ctFsDock,
 :-webkit-full-screen #ctFsDock {
@@ -3631,10 +3631,8 @@ html[data-ct-hide-tafsir="1"] #ctFsDock #ctFsTafsirToggle {
   color: #fff4d2 !important;
 }
 
-/* Mode Sans Tafsir (16:9) : cache totalement la carte Traduction+Tafsir, sens de lecture et raccourcis */
-html[data-ct-fs="1"][data-ct-hide-tafsir="1"] body [data-ct-studio-hide="1"],
-html[data-ct-fs="1"][data-ct-hide-tafsir="1"] body .tafsir-box,
-html[data-ct-fs="1"][data-ct-hide-tafsir="1"] body [class*="tafsir" i]:not(#ctFsTafsirToggle):not(#ctFsDock):not(body):not(html) {
+/* Mode Sans Tafsir (16:9) : masque UNIQUEMENT les blocs tagges de facon sure (jamais l arabe) */
+html[data-ct-fs="1"][data-ct-hide-tafsir="1"] [data-ct-studio-hide="1"] {
   display: none !important;
   opacity: 0 !important;
   visibility: hidden !important;
@@ -3642,22 +3640,15 @@ html[data-ct-fs="1"][data-ct-hide-tafsir="1"] body [class*="tafsir" i]:not(#ctFs
 }
 
 /* Centrage vertical et horizontal parfait du verset arabe en mode Sans Tafsir */
-html[data-ct-fs="1"][data-ct-hide-tafsir="1"] body #verseStage {
+html[data-ct-fs="1"][data-ct-hide-tafsir="1"] [data-ct-fs-center="1"] {
   min-height: 100vh !important;
-  height: 100vh !important;
   display: flex !important;
   flex-direction: column !important;
   align-items: center !important;
   justify-content: center !important;
-  padding: 24px 6vw !important;
+  padding-top: 24px !important;
+  padding-bottom: 24px !important;
   box-sizing: border-box !important;
-}
-html[data-ct-fs="1"][data-ct-hide-tafsir="1"] body #wbwStageContainer,
-html[data-ct-fs="1"][data-ct-hide-tafsir="1"] body #arabicVerseEl {
-  margin: auto !important;
-  justify-content: center !important;
-  align-items: center !important;
-  text-align: center !important;
 }
 
 /* Auto-hide cinema des barres en haut apres 3s d'inactivite souris en Mode Sans Tafsir */

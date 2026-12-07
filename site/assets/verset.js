@@ -8139,7 +8139,7 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
     function render(now) {
       requestAnimationFrame(render);
       if (document.hidden || document.documentElement.getAttribute('data-ct-aurora') === '0') return;
-      if (now - lastFrame < 33) return;
+      if (window.innerWidth < 768 && now - lastFrame < 33) return;
       lastFrame = now;
       var elapsed = reducedMotion ? 14.0 : ((now - startTime) * 0.001 + 14.0);
       gl.uniform1f(uTime, elapsed);
@@ -8324,7 +8324,10 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
     function draw(now) {
       requestAnimationFrame(draw);
       if (document.hidden || document.documentElement.getAttribute('data-ct-aurora') === '0' || w < 2 || h < 2) return;
-      if (now - lastFrame < 42) return;
+      var dtMs = lastFrame ? (now - lastFrame) : 16.67;
+      var minMs = window.innerWidth < 768 ? 42 : 14;
+      if (dtMs < minMs) return;
+      var dt = Math.min(dtMs / 42, 2.5);
       lastFrame = now;
 
       ctx.clearRect(0, 0, w, h);
@@ -8332,7 +8335,7 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
 
       for (var i = 0; i < twinklers.length; i++) {
         var s = twinklers[i];
-        if (!reducedMotion) s.phase += s.speed;
+        if (!reducedMotion) s.phase += s.speed * dt;
         var wave = Math.sin(s.phase) * 0.5 + 0.5;
         var a = s.minA + (wave * wave) * (s.maxA - s.minA);
         ctx.beginPath();
@@ -8343,7 +8346,7 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
 
       for (var k = 0; k < heroes.length; k++) {
         var hs = heroes[k];
-        if (!reducedMotion) hs.phase += hs.speed;
+        if (!reducedMotion) hs.phase += hs.speed * dt;
         var hw = Math.sin(hs.phase) * 0.5 + 0.5;
         var ha = 0.60 + 0.40 * (hw * hw);
         drawHeroStar(hs, ha);
@@ -8368,9 +8371,9 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
         }
         for (var m = meteors.length - 1; m >= 0; m--) {
           var mt = meteors[m];
-          mt.life++;
-          mt.x += mt.vx;
-          mt.y += mt.vy;
+          mt.life += dt;
+          mt.x += mt.vx * dt;
+          mt.y += mt.vy * dt;
           var p = Math.sin((mt.life / mt.maxLife) * Math.PI);
           var mg = ctx.createLinearGradient(mt.x, mt.y, mt.x - mt.vx * mt.tail, mt.y - mt.vy * mt.tail);
           mg.addColorStop(0, 'rgba(255,255,255,' + (0.9 * p).toFixed(3) + ')');
@@ -8600,7 +8603,10 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
     function draw(now) {
       requestAnimationFrame(draw);
       if (document.hidden || document.documentElement.getAttribute('data-ct-aurora') === '0' || w < 2 || h < 2) return;
-      if (now - lastFrame < 42) return;
+      var dtMs = lastFrame ? (now - lastFrame) : 16.67;
+      var minMs = window.innerWidth < 768 ? 42 : 14;
+      if (dtMs < minMs) return;
+      var dt = Math.min(dtMs / 42, 2.5);
       lastFrame = now;
 
       ctx.clearRect(0, 0, w, h);
@@ -8608,9 +8614,9 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
       for (var i = 0; i < stars.length; i++) {
         var s = stars[i];
         if (!reducedMotion) {
-          s.phase += s.speed;
-          s.x += s.vx;
-          s.y += s.vy;
+          s.phase += s.speed * dt;
+          s.x += s.vx * dt;
+          s.y += s.vy * dt;
           if (s.y < -8) { s.y = h + 8; s.x = Math.random() * w; }
           if (s.x < -8) s.x = w + 8;
           if (s.x > w + 8) s.x = -8;
@@ -8647,9 +8653,9 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
           };
         }
         if (shooting) {
-          shooting.life++;
-          shooting.x += shooting.vx;
-          shooting.y += shooting.vy;
+          shooting.life += dt;
+          shooting.x += shooting.vx * dt;
+          shooting.y += shooting.vy * dt;
           var p = 1 - (shooting.life / shooting.maxLife);
           var grad = ctx.createLinearGradient(shooting.x, shooting.y, shooting.x - shooting.vx * 9, shooting.y - shooting.vy * 9);
           grad.addColorStop(0, 'rgba(252, 232, 180, ' + (0.80 * p).toFixed(3) + ')');
@@ -8968,11 +8974,122 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
 
 /* CT_FS_STUDIO_V26 */
 (function () {
-  if (window.__ctFsStudioV26) return;
-  window.__ctFsStudioV26 = true;
+  if (window.__ctFsStudioV27) return;
+  window.__ctFsStudioV27 = true;
 
   var hideTafsir = false;
   var idleTimer = null;
+
+  function hasArabic(str) {
+    return /[\u0600-\u06FF]/.test(str || '');
+  }
+
+  function clearStudioTags() {
+    var oldH = document.querySelectorAll('[data-ct-studio-hide="1"]');
+    for (var i = 0; i < oldH.length; i++) oldH[i].removeAttribute('data-ct-studio-hide');
+    var oldK = document.querySelectorAll('[data-ct-ar-keep="1"]');
+    for (var j = 0; j < oldK.length; j++) oldK[j].removeAttribute('data-ct-ar-keep');
+    var oldC = document.querySelectorAll('[data-ct-fs-center="1"]');
+    for (var k = 0; k < oldC.length; k++) oldC[k].removeAttribute('data-ct-fs-center');
+  }
+
+  function containsProtectedArabic(el) {
+    if (!el) return false;
+    return el.getAttribute('data-ct-ar-keep') === '1' || !!el.querySelector('[data-ct-ar-keep="1"]');
+  }
+
+  function tagStudioHideElements() {
+    clearStudioTags();
+    if (!hideTafsir || document.documentElement.getAttribute('data-ct-fs') !== '1') return;
+
+    // 1. PROTEGE TOUT BLOC ARABE VISIBLE (verset normal ou mot-a-mot)
+    var arNodes = [];
+    var all = document.querySelectorAll('div, p, span, section, article');
+    for (var i = 0; i < all.length; i++) {
+      var el = all[i];
+      if (el.id === 'ctFsDock' || el.id === 'ctFsExitBtn' || el.id === 'ctTopControls') continue;
+      if (el.offsetParent === null) continue;
+      var txt = (el.textContent || '').trim();
+      if (!hasArabic(txt)) continue;
+      // Feuille ou mot arabe de grande taille (>= 22px)
+      if (el.children.length <= 2) {
+        var fs = parseFloat(window.getComputedStyle(el).fontSize || '0');
+        if (fs >= 22) {
+          el.setAttribute('data-ct-ar-keep', '1');
+          arNodes.push(el);
+        }
+      }
+    }
+    var wbw = document.getElementById('wbwStageContainer');
+    var arEl = document.getElementById('arabicVerseEl');
+    if (wbw && wbw.offsetParent !== null) { wbw.setAttribute('data-ct-ar-keep', '1'); arNodes.push(wbw); }
+    if (arEl && arEl.offsetParent !== null) { arEl.setAttribute('data-ct-ar-keep', '1'); arNodes.push(arEl); }
+
+    // 2. TROUVE ET CENTRE LE CONTENEUR DU VERSET ARABE
+    if (arNodes.length > 0) {
+      var host = arNodes[0].parentElement;
+      while (host && host !== document.body) {
+        var r = host.getBoundingClientRect();
+        if (r.width >= window.innerWidth * 0.5 && r.height >= 120) {
+          // Remonte jusqu au conteneur principal plein ecran
+          var p = host.parentElement;
+          if (p && p !== document.body && p.getBoundingClientRect().height >= window.innerHeight * 0.65) {
+            host = p;
+          }
+          break;
+        }
+        host = host.parentElement;
+      }
+      if (host && host !== document.body) host.setAttribute('data-ct-fs-center', '1');
+    }
+
+    // 3. MASQUE LA CARTE TRADUCTION + TAFSIR (sans JAMAIS toucher un ancetre de l arabe)
+    var tafsirTriggers = document.querySelectorAll('.tafsir-box, #mainExplanationEl, #translationEl, [class*="tafsir" i], [id*="tafsir" i], [class*="translation" i], [id*="translation" i]');
+    for (var t = 0; t < tafsirTriggers.length; t++) {
+      var node = tafsirTriggers[t];
+      if (!node || node.id === 'ctFsTafsirToggle' || node.id === 'ctFsDock' || node.id === 'ctFsExitBtn') continue;
+      if (containsProtectedArabic(node)) continue;
+      // Remonte au cadre carte parent tant qu il ne contient PAS le texte arabe
+      var target = node;
+      var up = node.parentElement;
+      for (var step = 0; step < 3 && up && up !== document.body; step++) {
+        if (containsProtectedArabic(up)) break;
+        if (up.id === 'ctFsDock' || up.id === 'ctFsExitBtn' || up.getAttribute('data-ct-fs-topbar') === '1') break;
+        if (up.getBoundingClientRect().height < window.innerHeight * 0.78) {
+          target = up;
+        }
+        up = up.parentElement;
+      }
+      if (!containsProtectedArabic(target)) {
+        target.setAttribute('data-ct-studio-hide', '1');
+      }
+    }
+
+    // 4. MASQUE LA TRADUCTION FRANCAISE AUTONOME, "SENS DE LECTURE", ET LES RACCOURCIS EN BAS
+    for (var j = 0; j < all.length; j++) {
+      var n = all[j];
+      if (n.id === 'ctFsDock' || n.id === 'ctFsExitBtn' || n.id === 'ctFsTafsirToggle') continue;
+      if (n.closest && (n.closest('#ctFsDock') || n.closest('[data-ct-fs-topbar="1"]'))) continue;
+      if (containsProtectedArabic(n)) continue;
+      var raw = (n.textContent || '').trim();
+      if (!raw) continue;
+
+      // Ligne bleue Sens de lecture OU raccourcis clavier en bas
+      if (/sens de lecture\s*:|cliquer pour inverser|espace\s*:\s*lecture|echap\s*:\s*quitter/i.test(raw) && raw.length <= 220) {
+        n.setAttribute('data-ct-studio-hide', '1');
+        continue;
+      }
+      // Carte ou bloc contenant "TRADUCTION —" ou "TAFSIR & EXPLICATION"
+      if (/(traduction\s*[—–-]|tafsir\s*&\s*explication)/i.test(raw) && raw.length <= 3500) {
+        n.setAttribute('data-ct-studio-hide', '1');
+        continue;
+      }
+      // Paragraphe de traduction francaise seul sous le verset arabe (ex: "20. L'éclair presque...")
+      if (!hasArabic(raw) && /^\d{1,3}\.\s+\S{2,}/.test(raw) && raw.length >= 18 && raw.length <= 1200 && n.children.length <= 3) {
+        n.setAttribute('data-ct-studio-hide', '1');
+      }
+    }
+  }
 
   function applyTafsirToggleState() {
     document.documentElement.setAttribute('data-ct-hide-tafsir', hideTafsir ? '1' : '0');
@@ -8987,45 +9104,6 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
     tagStudioHideElements();
   }
 
-  function tagStudioHideElements() {
-    var stage = document.getElementById('verseStage');
-    var wbw = document.getElementById('wbwStageContainer');
-    var ar = document.getElementById('arabicVerseEl');
-
-    // 1. Cible la carte Traduction + Tafsir (zone entouree en rouge) sans jamais toucher le verset arabe
-    var candidates = document.querySelectorAll('.tafsir-box, #mainExplanationEl, #translationEl, [class*="translation" i], [id*="translation" i], [class*="tafsir" i], [id*="tafsir" i]');
-    for (var i = 0; i < candidates.length; i++) {
-      var el = candidates[i];
-      if (!el || el.id === 'ctFsTafsirToggle' || el.id === 'ctFsDock') continue;
-      if ((wbw && el.contains(wbw)) || (ar && el.contains(ar)) || (stage && el.contains(stage))) continue;
-      // Remonte au conteneur carte parent s'il ne contient pas le texte arabe
-      var box = el;
-      var p = el.parentElement;
-      for (var d = 0; d < 2 && p && p !== document.body && p !== stage; d++) {
-        if ((wbw && p.contains(wbw)) || (ar && p.contains(ar))) break;
-        if (p.id === 'ctFsDock' || p.id === 'ctTopControls') break;
-        var st = window.getComputedStyle(p);
-        if (st.borderRadius && st.borderRadius !== '0px' && st.backgroundColor !== 'rgba(0, 0, 0, 0)') {
-          box = p;
-        }
-        p = p.parentElement;
-      }
-      box.setAttribute('data-ct-studio-hide', '1');
-    }
-
-    // 2. Cible la ligne bleue "Sens de lecture..." et la barre de raccourcis en bas ("Espace : Lecture...")
-    var texts = document.querySelectorAll('div, p, span, button');
-    for (var j = 0; j < texts.length; j++) {
-      var tEl = texts[j];
-      if (tEl.children.length > 2) continue;
-      var txt = (tEl.textContent || '').trim();
-      if (!txt || txt.length > 140) continue;
-      if (/sens de lectures*:|cliquer pour inverser|espaces*:s*lecture|echaps*:s*quitter/i.test(txt)) {
-        tEl.setAttribute('data-ct-studio-hide', '1');
-      }
-    }
-  }
-
   function injectTafsirToggleBtn() {
     var dock = document.getElementById('ctFsDock');
     if (!dock || document.getElementById('ctFsTafsirToggle')) return;
@@ -9036,6 +9114,7 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
     btn.addEventListener('click', function () {
       hideTafsir = !hideTafsir;
       applyTafsirToggleState();
+      resetIdleTimer();
     });
     dock.appendChild(btn);
     applyTafsirToggleState();
@@ -9051,12 +9130,18 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
     }
   }
 
-  function bootV26() {
+  function bootV27() {
     injectTafsirToggleBtn();
     tagStudioHideElements();
 
     document.addEventListener('mousemove', resetIdleTimer, { passive: true });
     document.addEventListener('touchstart', resetIdleTimer, { passive: true });
+    document.addEventListener('click', function () {
+      setTimeout(function () {
+        injectTafsirToggleBtn();
+        if (hideTafsir) tagStudioHideElements();
+      }, 80);
+    });
     document.addEventListener('keydown', function (e) {
       resetIdleTimer();
       if (document.documentElement.getAttribute('data-ct-fs') !== '1') return;
@@ -9065,20 +9150,26 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
         e.preventDefault();
         hideTafsir = !hideTafsir;
         applyTafsirToggleState();
+        resetIdleTimer();
       }
     });
 
+    var obsTimer = null;
     new MutationObserver(function () {
-      injectTafsirToggleBtn();
-      if (hideTafsir) tagStudioHideElements();
+      if (obsTimer) return;
+      obsTimer = setTimeout(function () {
+        obsTimer = null;
+        injectTafsirToggleBtn();
+        if (hideTafsir) tagStudioHideElements();
+      }, 100);
     }).observe(document.body, { childList: true, subtree: true });
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', bootV26);
+    document.addEventListener('DOMContentLoaded', bootV27);
   } else {
-    bootV26();
+    bootV27();
   }
-  setTimeout(bootV26, 300);
+  setTimeout(bootV27, 300);
 })();
 /* END_CT_FS_STUDIO_V26 */
