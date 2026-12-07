@@ -5348,6 +5348,7 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
       }
       return;
     }
+    /* CT_WBW_HARDSTOP_V56 */ if (/^(de|it|id|ru)$/i.test(typeof window.__getCtTrueLang === 'function' ? window.__getCtTrueLang() : '')) { return; }
     if (/* CT_WBW_SKIP_V45 */ ((/^(de|it|id|ru)$/i.test(typeof window.__getCtTrueLang === 'function' ? window.__getCtTrueLang() : '')) || (elTrad.dataset.wbwTrLock === '1' && /^(de|it|id|ru)$/i.test(elTrad.dataset.wbwTrOk || '')) || (!forcerRetraduction && elTrad.dataset.wbwTrOk === lang && elTrad.dataset.wbwTrLock === '1'))) {
       if (elTrad.dataset.wbwTrFinal && elTrad.textContent !== elTrad.dataset.wbwTrFinal) {
         definirTexteSansBoucle(elTrad, elTrad.dataset.wbwTrFinal);
