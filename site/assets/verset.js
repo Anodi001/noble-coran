@@ -10184,3 +10184,128 @@ document.addEventListener('DOMContentLoaded', function () {
   }, true);
 })();
 /* END_CT_FIX_TAJWID_LEGEND_V58 */
+
+
+/* CT_FIX_LANG_AND_TAFSIR_V59 */
+(function () {
+  var DICT_V59 = {
+    fr: { wbw: '📖 Mot à mot', brown: '🌊 Bruit Brun', fs: '⛶ Plein écran', taj: '🎨 Tajwid' },
+    en: { wbw: '📖 Word by Word', brown: '🌊 Brown Noise', fs: '⛶ Fullscreen', taj: '🎨 Tajweed' },
+    es: { wbw: '📖 Palabra por palabra', brown: '🌊 Ruido Marrón', fs: '⛶ Pantalla completa', taj: '🎨 Tajwid' },
+    ar: { wbw: '📖 كلمة بكلمة', brown: '🌊 ضوضاء بنية', fs: '⛶ ملء الشاشة', taj: '🎨 التجويد' },
+    de: { wbw: '📖 Wort für Wort', brown: '🌊 Braunes Rauschen', fs: '⛶ Vollbild', taj: '🎨 Tadschwid' },
+    it: { wbw: '📖 Parola per parola', brown: '🌊 Rumore Marrone', fs: '⛶ Schermo intero', taj: '🎨 Tajwid' },
+    id: { wbw: '📖 Kata demi Kata', brown: '🌊 Derau Cokelat', fs: '⛶ Layar penuh', taj: '🎨 Tajwid' },
+    ru: { wbw: '📖 Пословный перевод', brown: '🌊 Коричневый шум', fs: '⛶ Полный экран', taj: '🎨 Таджвид' }
+  };
+
+  var EXT_IDS = { de: 'btnLangDeV77', it: 'btnLangItV77', id: 'btnLangIdV77', ru: 'btnLangRuV77' };
+
+  function injectTafsirCssV59() {
+    if (document.getElementById('ctTafsirSizeV59')) return;
+    var st = document.createElement('style');
+    st.id = 'ctTafsirSizeV59';
+    st.textContent =
+      '.tafsir-box #mainExplanationEl.ct-tafsir-long-v59 {' +
+      '  font-size: 0.98rem !important;' +
+      '  line-height: 1.72 !important;' +
+      '  font-weight: 400 !important;' +
+      '  color: #ebe6dc !important;' +
+      '  background: transparent !important;' +
+      '  padding: 4px 2px !important;' +
+      '}';
+    (document.head || document.documentElement).appendChild(st);
+  }
+
+  function getActiveLangV59() {
+    try {
+      var ext = (localStorage.getItem('corantafsir_lang_ext_v77') || '').toLowerCase();
+      if (/^(de|it|id|ru)$/.test(ext)) return ext;
+    } catch (e) {}
+    if (typeof window.__getCtTrueLang === 'function') {
+      var tl = (window.__getCtTrueLang() || '').toLowerCase();
+      if (DICT_V59[tl]) return tl;
+    }
+    var dl = (document.documentElement.lang || 'fr').toLowerCase().slice(0, 2);
+    return DICT_V59[dl] ? dl : 'fr';
+  }
+
+  function syncAllV59() {
+    injectTafsirCssV59();
+    var lg = getActiveLangV59();
+    var t = DICT_V59[lg] || DICT_V59.fr;
+    var isExt = /^(de|it|id|ru)$/.test(lg);
+
+    // 1. Corriger la surbrillance dorée du bouton de langue actif
+    var refExt = document.getElementById('btnLangDeV77');
+    if (refExt && refExt.parentElement) {
+      var siblings = refExt.parentElement.children;
+      for (var i = 0; i < siblings.length; i++) {
+        var b = siblings[i];
+        if (!b || b.nodeType !== 1) continue;
+        if (isExt) {
+          var isTarget = (b.id === EXT_IDS[lg]);
+          b.classList.toggle('active', isTarget);
+          b.classList.toggle('active-ext-v77', isTarget);
+          if (isTarget) {
+            b.setAttribute('data-ct-lang-active', '1');
+            b.setAttribute('aria-pressed', 'true');
+          } else {
+            b.removeAttribute('data-ct-lang-active');
+            b.setAttribute('aria-pressed', 'false');
+          }
+        } else if (b.id && /^btnLang(De|It|Id|Ru)V77$/.test(b.id)) {
+          b.classList.remove('active', 'active-ext-v77');
+          b.removeAttribute('data-ct-lang-active');
+          b.setAttribute('aria-pressed', 'false');
+        }
+      }
+    }
+
+    // 2. Forcer la bonne langue sur Mot à mot, Bruit Brun, Plein écran et Tajwid
+    var btnWbw = document.getElementById('btnToggleWbw') || document.getElementById('wbwToggleBtn');
+    if (btnWbw && btnWbw.textContent !== t.wbw) {
+      btnWbw.textContent = t.wbw;
+      btnWbw.style.display = (lg === 'ar') ? 'none' : '';
+    }
+
+    var btnFs = document.getElementById('wbwFullscreenBtnV1');
+    if (btnFs && btnFs.textContent !== t.fs) btnFs.textContent = t.fs;
+
+    var btns = document.querySelectorAll('button, .btn');
+    for (var j = 0; j < btns.length; j++) {
+      var txt = (btns[j].textContent || '').trim();
+      if (/^(🌊|Bruit Brun|Brown Noise|Ruido Marr|Braunes Rauschen|Rumore Marrone|Derau Cokelat|Коричневый шум|ضوضاء بنية)/i.test(txt)) {
+        if (btns[j].textContent !== t.brown) btns[j].textContent = t.brown;
+      } else if (/^🎨/.test(txt) && btns[j].id !== 'wbwFsTajwidV1') {
+        if (btns[j].textContent !== t.taj) btns[j].textContent = t.taj;
+      }
+    }
+
+    // 3. Réduire la taille du Tafsir quand c'est un long paragraphe (IT / ID / RU)
+    var mainEl = document.getElementById('mainExplanationEl');
+    if (mainEl) {
+      var len = (mainEl.textContent || '').trim().length;
+      mainEl.classList.toggle('ct-tafsir-long-v59', len > 110);
+    }
+  }
+
+  window.__ctSyncAllV59 = syncAllV59;
+
+  document.addEventListener('DOMContentLoaded', function () {
+    syncAllV59();
+    setTimeout(syncAllV59, 250);
+    setTimeout(syncAllV59, 800);
+    setTimeout(syncAllV59, 1800);
+  });
+
+  document.addEventListener('click', function () {
+    setTimeout(syncAllV59, 60);
+    setTimeout(syncAllV59, 300);
+    setTimeout(syncAllV59, 900);
+  }, true);
+
+  // Surveille les mises à jour asynchrones du Tafsir (API QuranEnc)
+  setInterval(syncAllV59, 1200);
+})();
+/* END_CT_FIX_LANG_AND_TAFSIR_V59 */
