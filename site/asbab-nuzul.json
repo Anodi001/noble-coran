@@ -1,5 +1,5 @@
 {
-  "version": 16,
+  "version": 17,
   "recits": {
     "96:1": {
       "versets": [
@@ -6406,6 +6406,32 @@
         "it": "Secondo i racconti di esegesi di At-Tabari e Ibn Kathir, durante la conquista della Mecca, il Profeta ﷺ prese le chiavi della Ka'ba da 'Uthman ibn Talhah per entrare a pregare. Quando un parente chiese di riceverne la custodia, fu rivelato questo verso che ordina di restituire i depositi ai loro legittimi proprietari, e il Profeta ﷺ restituì definitivamente le chiavi a 'Uthman ibn Talhah e alla sua discendenza.",
         "id": "Menurut riwayat tafsir dari At-Tabari dan Ibnu Katsir, pada saat penaklukan Kota Makkah, Nabi ﷺ mengambil kunci Ka'bah dari Utsman bin Thalhah untuk masuk dan shalat di dalamnya. Ketika seorang kerabat meminta agar dipercaya untuk memegang penjagaannya, turunlah ayat ini yang memerintahkan untuk mengembalikan amanat kepada yang berhak, dan Nabi ﷺ menyerahkan kembali kunci tersebut secara permanen kepada Utsman bin Thalhah dan keturunannya.",
         "ru": "Согласно преданиям экзегезы Ат-Табари и Ибн Касира, во время взятия Мекки Пророк ﷺ взял ключи от Каабы у Усмана ибн Тальхи, чтобы войти и совершить в ней молитву. Когда один из родственников попросил доверить ему их хранение, был ниспослан этот аят, повелевающий возвращать вверенное имущество его владельцам, и Пророк ﷺ окончательно вернул ключи Усману ибн Тальхе и его роду."
+      }
+    },
+    "2:8": {
+      "versets": [
+        "2:8",
+        "2:9",
+        "2:10",
+        "2:11",
+        "2:12",
+        "2:13",
+        "2:14",
+        "2:15",
+        "2:16"
+      ],
+      "plage": "2:8–16",
+      "source": "Tafsir At-Tabari & Ibn Kathir (rapporté d'Ibn ‘Abbas et d'Ibn Mas‘ud)",
+      "degre": "Athar",
+      "texte": {
+        "fr": "Selon Ibn ‘Abbas et Ibn Mas‘ud (qu'Allah les agrée), ces versets furent révélés à Médine au sujet des hypocrites (Al-Munafiqun), menés notamment par ‘Abdullah ibn Ubayy ibn Salul. Contrairement à La Mecque où les croyants étaient minoritaires, la montée en puissance de l'Islam à Médine poussa certains notables à professer la foi en apparence pour préserver leurs intérêts, tout en dissimulant leur mécréance et en se moquant des croyants en secret.",
+        "en": "According to Ibn 'Abbas and Ibn Mas'ud (may Allah be pleased with them), these verses were revealed in Medina concerning the hypocrites (Al-Munafiqun), notably led by 'Abdullah ibn Ubayy ibn Salul. Unlike Mecca where the believers were a minority, the rise of Islam in Medina pushed certain notables to profess faith outwardly to preserve their interests, while concealing their disbelief and secretly mocking the believers.",
+        "es": "Según Ibn 'Abbas e Ibn Mas'ud (que Alá esté complacido con ellos), estos versículos fueron revelados en Medina acerca de los hipócritas (Al-Munafiqun), liderados notablemente por 'Abdullah ibn Ubayy ibn Salul. A diferencia de La Meca, donde los creyentes eran minoría, el ascenso del Islam en Medina llevó a ciertos notables a profesar la fe en apariencia para preservar sus intereses, mientras ocultaban su incredulidad y se burlaban de los creyentes en secreto.",
+        "ar": "روي عن ابن عباس وابن مسعود (رضي الله عنهما) أن هذه الآيات نزلت في المدينة المنورة في شان المنافقين، ولا سيما زعيمهم عبد الله بن أبي بن سلول. وبعكس مكة حيث كان المؤمنون أقلية، دفع صعود الإسلام في المدينة بعض وجهاء القوم إلى إظهار الإيمان حفاظاً على مصالحهم، بينما كانوا يخفون كفارهم وستهزؤون بالمؤمنين سرّاً.",
+        "de": "Überliefert von Ibn 'Abbas und Ibn Mas'ud (möge Allah mit ihnen zufrieden sein), wurden diese Verse in Medina bezüglich der Heuchler (Al-Munafiqun) offenbart, die insbesondere von 'Abdullah ibn Ubayy ibn Salul angeführt wurden. Im Gegensatz zu Mekka, wo die Gläubigen in der Minderheit waren, drängte der Aufstieg des Islam in Medina einige Notabeln dazu, den Glauben äußerlich zu bekennen, um ihre Interessen zu wahren, während sie ihren Unglauben verargten und sich imgeheimen über die Gläubigen lustig machten.",
+        "it": "Secondo Ibn 'Abbas e Ibn Mas'ud (che Allah sia soddisfatto di loro), questi versetti furono rivelati a Medina riguardo agli ipocriti (Al-Munafiqun), guidati in particolare da 'Abdullah ibn Ubayy ibn Salul. A differenza della Mecca, dove i credenti erano una minoranza, l'ascesa dell'Islam a Medina spinse alcuni notabili a professare la fede in apparenza per preservare i propri interessi, celando al contempo la loro miscredenza e prendendosi gioco dei credenti in segreto.",
+        "id": "Menurut Ibn 'Abbas dan Ibn Mas'ud (semoga Allah meridhai mereka), ayat-ayat ini diturunkan di Madinah mengenai kaum munafik (Al-Munafiqun), yang terutama dipimpin oleh 'Abdullah bin Ubayy bin Salul. Berbeda dengan Makkah di mana kaum beriman adalah minoritas, bangkitnya Islam di Madinah mendorong para tokoh tertentu untuk menyatakan keimanan secara lahiriah demi menjaga kepentingan mereka, sembari menyembunyikan kekafiran dan mengolok-olok orang-orang beriman secara diam-diam.",
+        "ru": "Согласно Ибн Аббасу и Ибн Масуду (да будет доволен ими Аллах), эти аяты были ниспосланы в Медине в отношении лицемеров (Аль-Мунафикун), которых возглавлял в частности Абдуллах ибн Убайй ибн Салул. В отличие от Мекки, где верующие были меньшинством, усиление ислама в Медине побудило некоторых знатных людей внешне заявить о своей вере ради сохранения своих интересов, скрывая при этом свое неверие и тайно насмехаясь над верующими."
       }
     }
   }
