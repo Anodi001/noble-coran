@@ -10311,7 +10311,9 @@ document.addEventListener('DOMContentLoaded', function () {
 /* END_CT_FIX_LANG_AND_TAFSIR_V59 */
 
 
-/* CT_TAFSIR_CLAMP_V60 */
+
+
+/* CT_TAFSIR_CLEAN_V62 */
 (function () {
   var BTN_LABELS = {
     fr: ['Lire la suite ▾', 'Réduire ▴'],
@@ -10324,7 +10326,7 @@ document.addEventListener('DOMContentLoaded', function () {
     ru: ['Читать далее ▾', 'Свернуть ▴']
   };
 
-  function getLangV60() {
+  function getLangV62() {
     try {
       var ext = (localStorage.getItem('corantafsir_lang_ext_v77') || '').toLowerCase();
       if (/^(de|it|id|ru)$/.test(ext)) return ext;
@@ -10337,82 +10339,125 @@ document.addEventListener('DOMContentLoaded', function () {
     return BTN_LABELS[dl] ? dl : 'fr';
   }
 
-  function injectCssV60() {
-    if (document.getElementById('ctTafsirClampCssV60')) return;
+  function injectCssV62() {
+    var oldCss = document.getElementById('ctTafsirClampCssV60');
+    if (oldCss) oldCss.remove();
+    if (document.getElementById('ctTafsirCleanCssV62')) return;
+
     var st = document.createElement('style');
-    st.id = 'ctTafsirClampCssV60';
+    st.id = 'ctTafsirCleanCssV62';
     st.textContent =
-      '.tafsir-box #mainExplanationEl.ct-tafsir-long-v59:not(.ct-tafsir-expanded-v60) {' +
+      '#mainExplanationEl.ct-tafsir-hidden-v62 {' +
+      '  display: none !important;' +
+      '}' +
+      '.tafsir-box #mainExplanationEl.ct-tafsir-clamp-v62:not(.ct-tafsir-expanded-v62) {' +
       '  display: -webkit-box !important;' +
-      '  -webkit-line-clamp: 3 !important;' +
+      '  -webkit-line-clamp: 4 !important;' +
       '  -webkit-box-orient: vertical !important;' +
       '  overflow: hidden !important;' +
       '}' +
-      '#ctTafsirMoreBtnV60 {' +
-      '  display: inline-block;' +
-      '  margin-top: 8px;' +
-      '  margin-bottom: 6px;' +
-      '  padding: 4px 12px;' +
-      '  font-size: 0.82rem;' +
-      '  font-weight: 600;' +
-      '  color: #e6cf98;' +
-      '  background: rgba(230, 207, 152, 0.10);' +
-      '  border: 1px solid rgba(230, 207, 152, 0.35);' +
-      '  border-radius: 999px;' +
-      '  cursor: pointer;' +
+      '#ctTafsirMoreBtnV62 {' +
+      '  display: inline-flex !important;' +
+      '  align-items: center !important;' +
+      '  width: auto !important;' +
+      '  min-width: 0 !important;' +
+      '  max-width: fit-content !important;' +
+      '  align-self: flex-start !important;' +
+      '  margin: 8px 0 6px 0 !important;' +
+      '  padding: 5px 14px !important;' +
+      '  font-size: 0.82rem !important;' +
+      '  font-weight: 600 !important;' +
+      '  line-height: 1.2 !important;' +
+      '  color: #e6cf98 !important;' +
+      '  background: rgba(230, 207, 152, 0.10) !important;' +
+      '  border: 1px solid rgba(230, 207, 152, 0.35) !important;' +
+      '  border-radius: 999px !important;' +
+      '  cursor: pointer !important;' +
       '}' +
-      '#ctTafsirMoreBtnV60:hover {' +
-      '  background: rgba(230, 207, 152, 0.20);' +
+      '#ctTafsirMoreBtnV62:hover {' +
+      '  background: rgba(230, 207, 152, 0.22) !important;' +
       '}';
     (document.head || document.documentElement).appendChild(st);
   }
 
-  function syncClampV60() {
-    injectCssV60();
+  function isRedundantContextTitle(txt) {
+    var clean = txt.replace(/^[\s\d.:•✦📜\-–—]+/, '').trim();
+    if (!clean || clean.length > 220) return false;
+    return /^(contexte historique|historical context|contexto hist[oó]rico|historischer hintergrund|contesto storico|konteks sejarah|исторический контекст|السياق التاريخي)/i.test(clean);
+  }
+
+  function syncTafsirV62(forceRemeasure) {
+    injectCssV62();
+    var oldBtn = document.getElementById('ctTafsirMoreBtnV60');
+    if (oldBtn) oldBtn.remove();
+
     var mainEl = document.getElementById('mainExplanationEl');
     if (!mainEl) return;
 
+    var btn = document.getElementById('ctTafsirMoreBtnV62');
     var txt = (mainEl.textContent || '').trim();
-    var isLong = txt.length > 180;
-    var btn = document.getElementById('ctTafsirMoreBtnV60');
 
-    // Replier automatiquement si on change de verset ou de langue
-    if (mainEl.dataset.ctLastTxtV60 !== txt) {
-      mainEl.dataset.ctLastTxtV60 = txt;
-      mainEl.classList.remove('ct-tafsir-expanded-v60');
+    // 1. Masquer le gros titre "Contexte historique / Historical Context..." redondant avec le badge Sabab an-Nuzul
+    if (isRedundantContextTitle(txt)) {
+      mainEl.classList.add('ct-tafsir-hidden-v62');
+      mainEl.classList.remove('ct-tafsir-clamp-v62', 'ct-tafsir-expanded-v62');
+      if (btn) btn.style.setProperty('display', 'none', 'important');
+      return;
+    }
+    mainEl.classList.remove('ct-tafsir-hidden-v62');
+
+    // 2. Reinitialiser si le verset ou la langue a change
+    var changed = (mainEl.dataset.ctLastTxtV62 !== txt) || !!forceRemeasure;
+    if (changed) {
+      mainEl.dataset.ctLastTxtV62 = txt;
+      mainEl.classList.remove('ct-tafsir-expanded-v62');
     }
 
-    if (!isLong) {
-      if (btn) btn.style.display = 'none';
+    var expanded = mainEl.classList.contains('ct-tafsir-expanded-v62');
+
+    // 3. Mesurer le vrai debordement en pixels au-dela de 4 lignes
+    if (!expanded) {
+      mainEl.classList.add('ct-tafsir-clamp-v62');
+      var overflows = mainEl.scrollHeight > (mainEl.clientHeight + 6);
+      mainEl.dataset.ctOverflowsV62 = overflows ? '1' : '0';
+      if (!overflows) {
+        mainEl.classList.remove('ct-tafsir-clamp-v62');
+        if (btn) btn.style.setProperty('display', 'none', 'important');
+        return;
+      }
+    }
+
+    if (mainEl.dataset.ctOverflowsV62 !== '1') {
+      if (btn) btn.style.setProperty('display', 'none', 'important');
       return;
     }
 
     if (!btn) {
       btn = document.createElement('button');
       btn.type = 'button';
-      btn.id = 'ctTafsirMoreBtnV60';
+      btn.id = 'ctTafsirMoreBtnV62';
       btn.addEventListener('click', function () {
-        mainEl.classList.toggle('ct-tafsir-expanded-v60');
-        syncClampV60();
+        mainEl.classList.toggle('ct-tafsir-expanded-v62');
+        syncTafsirV62(false);
       });
       mainEl.insertAdjacentElement('afterend', btn);
     }
 
-    var lg = getLangV60();
+    var lg = getLangV62();
     var pair = BTN_LABELS[lg] || BTN_LABELS.fr;
-    var expanded = mainEl.classList.contains('ct-tafsir-expanded-v60');
-    btn.textContent = expanded ? pair[1] : pair[0];
-    btn.style.display = 'inline-block';
+    btn.textContent = mainEl.classList.contains('ct-tafsir-expanded-v62') ? pair[1] : pair[0];
+    btn.style.setProperty('display', 'inline-flex', 'important');
   }
 
   document.addEventListener('DOMContentLoaded', function () {
-    setTimeout(syncClampV60, 300);
-    setTimeout(syncClampV60, 1000);
+    setTimeout(function () { syncTafsirV62(true); }, 250);
+    setTimeout(function () { syncTafsirV62(true); }, 900);
   });
   document.addEventListener('click', function () {
-    setTimeout(syncClampV60, 120);
-    setTimeout(syncClampV60, 600);
+    setTimeout(function () { syncTafsirV62(false); }, 100);
+    setTimeout(function () { syncTafsirV62(false); }, 500);
   }, true);
-  setInterval(syncClampV60, 1200);
+  window.addEventListener('resize', function () { syncTafsirV62(true); });
+  setInterval(function () { syncTafsirV62(false); }, 1200);
 })();
-/* END_CT_TAFSIR_CLAMP_V60 */
+/* END_CT_TAFSIR_CLEAN_V62 */
