@@ -7721,6 +7721,7 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
     '  line-height: 1.68;',
     '  color: #bfb6a5;',
     '}',
+    '.taf-main { color: #f3efe6; font-weight: 600; }',
     '.card[dir="rtl"] .taf-note {',
     '  border-left: none;',
     '  border-right: 2px solid rgba(216,195,148,0.42);',
@@ -7744,6 +7745,11 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
   }
 
   function getLang() {
+    /* CT_TAFSIR_LANG_V58 */
+    if (typeof window.__getCtTrueLang === 'function') {
+      var tl = window.__getCtTrueLang();
+      if (tl) return tl;
+    }
     var l = (document.documentElement.lang || '').toLowerCase().slice(0, 2);
     if (!l) {
       var m = (window.location.pathname || '').match(/^\/(en|es|ar|de|it|id|ru)\//i);
@@ -7757,6 +7763,10 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
     if (l === 'en') return isCol ? 'Show ▾' : 'Hide ▴';
     if (l === 'es') return isCol ? 'Mostrar ▾' : 'Ocultar ▴';
     if (l === 'ar') return isCol ? 'إظهار ▾' : 'إخفاء ▴';
+    if (l === 'de') return isCol ? 'Anzeigen ▾' : 'Ausblenden ▴';
+    if (l === 'it') return isCol ? 'Mostra ▾' : 'Nascondi ▴';
+    if (l === 'id') return isCol ? 'Tampilkan ▾' : 'Sembunyikan ▴';
+    if (l === 'ru') return isCol ? 'Показать ▾' : 'Скрыть ▴';
     return isCol ? 'Afficher ▾' : 'Masquer ▴';
   }
 
@@ -7765,6 +7775,10 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
     if (l === 'en') return 'Translation — Saheeh International';
     if (l === 'es') return 'Traducción — Sheikh Isa García';
     if (l === 'ar') return '';
+    if (l === 'de') return 'Übersetzung — Bubenheim & Elyas';
+    if (l === 'it') return 'Traduzione — Hamza Roberto Piccardo';
+    if (l === 'id') return 'Terjemahan — Kemenag RI';
+    if (l === 'ru') return 'Перевод — Э. Кулиев';
     return 'Traduction — Muhammad Hamidullah';
   }
 
@@ -10136,3 +10150,37 @@ document.addEventListener('DOMContentLoaded', function () {
   setTimeout(window.__ctSyncToolbarLabelsV57, 500);
 });
 /* END_CT_SYNC_TOOLBAR_V57 */
+
+
+/* CT_FIX_TAJWID_LEGEND_V58 */
+(function () {
+  var qMap = {
+    it: 'Qalqalah (Rimbalzo)',
+    ru: 'Калькаля (Эхо)',
+    de: 'Qalqalah (Echo)',
+    id: 'Qalqalah (Pantulan)'
+  };
+  function fixTajwidLegendV58() {
+    var lg = (typeof window.__getCtTrueLang === 'function') ? window.__getCtTrueLang() : 'fr';
+    var target = qMap[lg];
+    if (!target || !document.body) return;
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+    var node;
+    while ((node = walker.nextNode())) {
+      var v = (node.nodeValue || '').trim();
+      if (/^(Alzarsi|Вставать|Aufstehen|Bangun)$/i.test(v)) {
+        node.nodeValue = node.nodeValue.replace(v, target);
+      }
+    }
+  }
+  document.addEventListener('DOMContentLoaded', function () {
+    setTimeout(fixTajwidLegendV58, 250);
+    setTimeout(fixTajwidLegendV58, 900);
+  });
+  document.addEventListener('click', function () {
+    setTimeout(fixTajwidLegendV58, 120);
+    setTimeout(fixTajwidLegendV58, 450);
+    setTimeout(fixTajwidLegendV58, 1100);
+  }, true);
+})();
+/* END_CT_FIX_TAJWID_LEGEND_V58 */
