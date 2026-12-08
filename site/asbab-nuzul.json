@@ -1,5 +1,5 @@
 {
-  "version": 18,
+  "version": 19,
   "recits": {
     "96:1": {
       "versets": [
@@ -6487,6 +6487,205 @@
         "it": "Ka‘b ibn Malik, Murarah ibn ar-Rabi‘ e Hilal ibn Umayyah (che Allah sia soddisfatto di loro) furono i tre sinceri credenti che mancarono alla spedizione di Tabuk senza una valida scusa e confessarono francamente la loro colpa al Profeta ﷺ, a differenza degli ipocriti che mentirono. Dopo cinquanta giorni di attesa e di prova in cui la terra sembrò farsi loro stretta, questo versetto fu rivelato all'alba per annunciare il perdono di Allah.",
         "id": "Ka‘b bin Malik, Murarah bin ar-Rabi‘, dan Hilal bin Umayyah (semoga Allah meridai mereka) adalah tiga orang mukmin sejati yang tidak mengikuti ekspedisi Tabuk tanpa uzur yang sah dan mengakui kesalahan mereka secara jujur kepada Nabi ﷺ, tidak seperti orang-orang munafik yang berdusta. Setelah lima puluh hari penantian dan ujian hingga bumi terasa sempit bagi mereka, ayat ini diturunkan pada waktu fajar untuk mengabarkan ampunan Allah.",
         "ru": "Ка‘б ибн Малик, Мурара ибн ар-Раби‘ и Хиляль ибн Умайя (да будет доволен ими Аллах) были теми тремя искренними верующими, которые пропустили поход на Табук без уважительной причины и открыто признали свою вину перед Пророком ﷺ, в отличие от лицемеров, которые солгали. После пятидесяти дней ожидания и испытаний, когда земля показалась им тесной, на рассвете был ниспослан этот аят, возвещающий о прощении Аллаха."
+      }
+    },
+    "21:30": {
+      "versets": [
+        "21:30"
+      ],
+      "plage": "21:30",
+      "source": "Tafsir At-Tabari & Ibn Kathir (rapporté d'Ibn ‘Abbas)",
+      "degre": "Athar",
+      "texte": {
+        "fr": "Ibn ‘Abbas (qu'Allah les agrée) rapporte que ce verset fut révélé pour rappeler aux négateurs que les cieux et la terre étaient joints en une seule masse avant qu'Allah ne les sépare, et qu'Il a fait de l'eau l'origine de toute chose vivante, attestant ainsi de Sa puissance créatrice unique.",
+        "en": "Ibn ‘Abbas (may Allah be pleased with them both) reported that this verse was revealed to remind the deniers that the heavens and the earth were joined as one entity before Allah separated them, and that He made water the origin of every living thing, thus attesting to His unique creative power.",
+        "es": "Ibn ‘Abbas (que Allah esté complacido con ambos) relató que este versículo fue revelado para recordar a los negadores que los cielos y la tierra estaban unidos en una sola masa antes de que Allah los separara, y que Él hizo del agua el origen de todo ser vivo, atestiguando así Su poder creativo único.",
+        "ar": "روى ابن عباس (رضي الله عنهما) أن هذه الآية نزلت لتذكير المنكرين بأن السماوات والأرض كانتا رتقاً ففتقهما الله، وأنه جعل من الماء كل شيء حي، دلالةً على قدرته الإبداعية الفريدة.",
+        "de": "Ibn ‘Abbas (möge Allah mit beiden zufrieden sein) berichtete, dass dieser Vers offenbart wurde, um die Leugner daran zu erinnern, dass die Himmel und die Erde eine Einheit bildeten, bevor Allah sie trennte, und dass Er das Wasser zum Ursprung aller Lebewesen machte, was Seine einzigartige Schöpferkraft bezeugt.",
+        "it": "Ibn ‘Abbas (che Allah sia soddisfatto di entrambi) riferì che questo versetto fu rivelato per ricordare ai negatori che i cieli e la terra erano uniti in un'unica massa prima che Allah li separasse, e che Egli ha fatto dell'acqua l'origine di ogni essere vivente, attestando così la Sua unica potenza creatrice.",
+        "id": "Ibn ‘Abbas (semoga Allah meridhai keduanya) meriwayatkan bahwa ayat ini diturunkan untuk mengingatkan orang-orang yang ingkar bahwa langit dan bumi dulunya menyatu sebelum Allah memisahkan keduanya, dan bahwa Dia menjadikan air sebagai asal mula segala sesuatu yang hidup, sebagai bukti kekuasaan penciptaan-Nya yang unik.",
+        "ru": "Ибн ‘Аббас (да будет доволен Аллах ими обоими) передал, что этот аят был ниспослан, чтобы напомнить неверующим, что небеса и земля были единым целым, прежде чем Аллах разделил их, и что Он сотворил всё живое из воды, тем самым свидетельствуя о Своей уникальной творческой силе."
+      }
+    },
+    "23:1": {
+      "versets": [
+        "23:1",
+        "23:2",
+        "23:3",
+        "23:4",
+        "23:5",
+        "23:6",
+        "23:7",
+        "23:8",
+        "23:9",
+        "23:10",
+        "23:11"
+      ],
+      "plage": "23:1–11",
+      "source": "Tafsir At-Tabari & Al-Wahidi (contexte mecquois de la sourate Al-Mu'minun)",
+      "degre": "Athar",
+      "texte": {
+        "fr": "Révélée à La Mecque au cœur des épreuves endurées par les premiers croyants, cette ouverture de la sourate Al-Mu'minun définit les traits essentiels du croyant qui réussit : l'humilité dans la prière, l'éloignement des futilités, l'acquittement de la Zakat, la préservation de sa chasteté et le respect scrupuleux des dépôts et des engagements.",
+        "en": "Revealed in Mecca amidst the trials endured by the early believers, this opening of Surah Al-Mu'minun defines the essential traits of the successful believer: humility in prayer, turning away from futility, the payment of Zakat, the preservation of chastity, and the scrupulous respect for trusts and covenants.",
+        "es": "Revelada en La Meca en medio de las pruebas soportadas por los primeros creyentes, esta apertura de la sura Al-Mu'minun define los rasgos esenciales del creyente que triunfa: la humildad en la oración, el alejamiento de las futilidades, el cumplimiento del Zakat, la preservación de la castidad y el respeto escrupuloso de los depósitos y compromisos.",
+        "ar": "نزلت في مكة في خضم الابتلاءات التي واجهها المؤمنون الأوائل، وتحدد هذه الفاتحة من سورة المؤمنون السمات الجوهرية للمؤمن المفلح: الخشوع في الصلاة، والإعراض عن اللغو، وأداء الزكاة، وحفظ الفروج، ورعاية الأمانات والعهود التي جاء بها النبي ﷺ.",
+        "de": "Offenbart in Mekka inmitten der Prüfungen, die die ersten Gläubigen ertrugen, definiert dieser Anfang der Sure Al-Mu'minun die wesentlichen Eigenschaften des erfolgreichen Gläubigen: Demut im Gebet, das Abwenden von Sinnlosem, die Entrichtung der Zakat, die Bewahrung der Keuschheit und die gewissenhafte Einhaltung von anvertrauten Gütern und Verpflichtungen.",
+        "it": "Rivelata alla Mecca nel cuore delle prove sopportate dai primi credenti, questa apertura della Sura Al-Mu'minun definisce i tratti essenziali del credente che ha successo: l'umiltà nella preghiera, l'allontanamento dalle futilità, l'adempimento della Zakat, la preservazione della castità e il rispetto scrupoloso dei depositi e degli impegni.",
+        "id": "Diturunkan di Mekkah di tengah ujian yang dialami oleh para mukmin awal, pembukaan Surah Al-Mu'minun ini mendefinisikan ciri-ciri hakiki orang mukmin yang beruntung: kekhusyukan dalam salat, menjauhkan diri dari kesia-siaan, menunaikan zakat, menjaga kehormatan diri, serta memelihara amanah dan janji dengan sungguh-sungguh.",
+        "ru": "Ниспосланное в Мекке в разгар испытаний, выпавших на долю первых верующих, это начало суры Аль-Муминун определяет сущностные черты преуспевающего верующего: смирение в молитве, отстранение от пустословия, выплату закята, сохранение целомудрия и добросовестное соблюдение вверенного на хранение и данных обещаний."
+      }
+    },
+    "27:59": {
+      "versets": [
+        "27:59",
+        "27:60"
+      ],
+      "plage": "27:59–60",
+      "source": "Tafsir At-Tabari & Ibn Kathir (argumentation coranique face aux polythéistes de La Mecque)",
+      "degre": "Athar",
+      "texte": {
+        "fr": "Ces versets interpellent directement les polythéistes de La Mecque qui reconnaissaient qu'Allah est le Créateur des cieux, de la terre et de la pluie faisant pousser les jardins, afin de mettre en évidence l'incohérence d'associer à Son adoration des divinités impuissantes qui ne peuvent ni créer ni faire jaillir la vie.",
+        "en": "These verses directly address the polytheists of Mecca who acknowledged that Allah is the Creator of the heavens, the earth, and the rain that causes gardens to grow, in order to highlight the inconsistency of associating with His worship powerless deities that can neither create nor bring forth life.",
+        "es": "Estos versículos se dirigen directamente a los politeístas de La Meca, quienes reconocían que Allah es el Creador de los cielos, de la tierra y de la lluvia que hace brotar los jardines, con el fin de poner de manifiesto la incoherencia de asociar a Su adoración divinidades impotentes que no pueden crear ni hacer surgir la vida.",
+        "ar": "تخاطب هذه الآيات مباشرة مشركي مكة الذين كانوا يقرون بأن الله هو خالق السماوات والأرض والمطر الذي ينبت الحدائق، وذلك لبيان تناقض إشراك آلهة عاجزة في عبادته، وهي لا تستطيع خلقاً ولا إحياءً.",
+        "de": "Diese Verse richten sich direkt an die Polytheisten von Mekka, die anerkannten, dass Allah der Schöpfer der Himmel, der Erde und des Regens ist, der die Gärten gedeihen lässt, um die Widersprüchlichkeit aufzuzeigen, Seiner Anbetung machtlose Gottheiten beizugesellen, die weder erschaffen noch Leben hervorbringen können.",
+        "it": "Questi versetti si rivolgono direttamente ai politeisti della Mecca che riconoscevano che Allah è il Creatore dei cieli, della terra e della pioggia che fa crescere i giardini, al fine di evidenziare l'incoerenza di associare al Suo culto divinità impotenti che non possono né creare né far scaturire la vita.",
+        "id": "Ayat-ayat ini secara langsung menegur kaum musyrikin Mekkah yang mengakui bahwa Allah adalah Pencipta langit, bumi, dan hujan yang menumbuhkan kebun-kebun, guna menyoroti ketidakkonsistenan dalam menyekutukan-Nya dengan sesembahan lemah yang tidak mampu menciptakan maupun menghidupkan sesuatu.",
+        "ru": "Эти аяты напрямую обращены к многобожникам Мекки, которые признавали, что Аллах — Творец небес, земли и дождя, оживляющего сады, чтобы подчеркнуть абсурдность поклонения наряду с Ним бессильным божествам, которые не способны ни творить, ни даровать жизнь."
+      }
+    },
+    "51:56": {
+      "versets": [
+        "51:56",
+        "51:57",
+        "51:58"
+      ],
+      "plage": "51:56–58",
+      "source": "Tafsir At-Tabari & Ibn Kathir (rapporté d'Ibn ‘Abbas)",
+      "degre": "Athar",
+      "texte": {
+        "fr": "Selon Ibn ‘Abbas (qu'Allah les agrée), « afin qu'Ils M'adorent » signifie afin qu'Ils Me reconnaissent et Me vouent un culte sincère. Ces versets rappellent que ni les djinns ni les humains n'ont été créés pour apporter à Allah une quelconque subsistance : c'est Allah Lui-même qui est le Pourvoyeur plein de force.",
+        "en": "According to Ibn ‘Abbas (may Allah be pleased with them both), 'so that they may worship Me' means so that they may recognize Me and devote sincere worship to Me. These verses remind us that neither jinn nor humans were created to provide any sustenance to Allah: it is Allah Himself who is the All-Provider, the Possessor of Power.",
+        "es": "Según Ibn ‘Abbas (que Allah esté complacido con ambos), «para que Me adoren» significa para que Me reconozcan y Me dediquen un culto sincero. Estos versículos recuerdan que ni los genios ni los humanos fueron creados para proporcionar a Allah sustento alguno: es Allah mismo quien es el Proveedor, el Poseedor de la Fuerza.",
+        "ar": "عن ابن عباس (رضي الله عنهما) في قوله تعالى «لِيَعْبُدُونِ» أي لِيَعْرِفُونِي وَيُوَحِّدُونِي. تُذَكِّرُ هَذِهِ الآيَاتُ بِأَنَّ الْجِنَّ وَالإِنْسَ لَمْ يُخْلَقُوا لِيَرْزُقُوا اللهَ شَيْئًا، فَاللهُ هُوَ الرَّزَّاقُ ذُو الْقُوَّةِ الْمَتِينُ.",
+        "de": "Nach Ibn ‘Abbas (möge Allah mit beiden zufrieden sein) bedeutet „damit sie Mir dienen“: damit sie Mich erkennen und Mir aufrichtige Anbetung widmen. Diese Verse erinnern daran, dass weder die Dschinn noch die Menschen erschaffen wurden, um Allah irgendeinen Unterhalt zu gewähren: Allah Selbst ist der Versorger, der Besitzer der Stärke.",
+        "it": "Secondo Ibn ‘Abbas (che Allah sia soddisfatto di entrambi), «affinché Mi adorino» significa affinché Mi riconoscano e Mi dedichino un culto sincero. Questi versetti ricordano che né i jinn né gli esseri umani sono stati creati per fornire ad Allah alcun sostentamento: è Allah stesso il Provveditore, il Possessore della Forza.",
+        "id": "Menurut Ibnu Abbas (semoga Allah meridhai keduanya), «agar mereka beribadah kepada-Ku» berarti agar mereka mengenal-Ku dan mengabdikan ibadah yang tulus kepada-Ku. Ayat-ayat ini mengingatkan bahwa jin dan manusia tidak diciptakan untuk memberikan rezeki kepada Allah: Allah sendirilah Sang Pemberi Rezeki yang Maha Kuat.",
+        "ru": "Согласно Ибн Аббасу (да будет доволен ими Аллах), «чтобы они поклонялись Мне» означает, чтобы они познали Меня и посвятили Мне искреннее поклонение. Эти аяты напоминают, что ни джинны, ни люди не были созданы для того, чтобы даровать Аллаху какой-либо удел: Аллах Сам является Дарующим удел, Обладателем силы."
+      }
+    },
+    "78:1": {
+      "versets": [
+        "78:1",
+        "78:2",
+        "78:3",
+        "78:4",
+        "78:5"
+      ],
+      "plage": "78:1–5",
+      "source": "Tafsir At-Tabari & Ibn Kathir (rapporté d'Ibn ‘Abbas)",
+      "degre": "Athar",
+      "texte": {
+        "fr": "Ibn ‘Abbas (qu'Allah les agrée) rapporte qu'à l'annonce du message prophétique et de la Résurrection, les notables de Quraysh se réunissaient et s'interrogeaient entre eux sur cette « grande nouvelle » à laquelle certains ne croyaient pas et d'autres s'étonnaient ; ces premiers versets de sourate An-Naba' leur répondent qu'ils sauront bientôt la vérité.",
+        "en": "Ibn ‘Abbas (may Allah be pleased with them both) reported that upon the announcement of the Prophetic message and the Resurrection, the notables of Quraysh would gather and question one another about this 'great news,' which some disbelieved while others were astonished; these opening verses of Surah An-Naba' respond to them, stating that they will soon come to know the truth.",
+        "es": "Ibn ‘Abbas (que Allah esté complacido con ambos) relató que, ante el anuncio del mensaje profético y la Resurrección, los notables de Quraysh se reunían y se preguntaban entre sí sobre esta «gran noticia», en la cual algunos no creían y otros se asombraban; estos primeros versículos de la sura An-Naba' les responden que pronto conocerán la verdad.",
+        "ar": "روى ابن عباس (رضي الله عنهما) أنه لما جاءت الرسالة النبوية والبعث، كان أشراف قريش يجتمعون ويتساءلون فيما بينهم عن هذا «النبأ العظيم» الذي كذب به بعضهم وتعجب منه آخرون؛ فجاءت هذه الآيات الأولى من سورة النبأ لترد عليهم بأنهم سيعلمون الحقيقة قريباً.",
+        "de": "Ibn ‘Abbas (möge Allah mit beiden zufrieden sein) berichtete, dass sich die Vornehmen der Quraysh nach der Verkündigung der prophetischen Botschaft und der Auferstehung versammelten und sich gegenseitig über diese „große Nachricht“ befragten, an die einige nicht glaubten, während andere erstaunt waren; diese ersten Verse der Sure An-Naba' antworten ihnen, dass sie bald die Wahrheit erfahren werden.",
+        "it": "Ibn ‘Abbas (che Allah sia soddisfatto di entrambi) riferì che, all'annuncio del messaggio profetico e della Resurrezione, i notabili dei Quraysh si riunivano e si interrogavano a vicenda su questa «grande notizia», alla quale alcuni non credevano mentre altri si stupivano; questi primi versetti della Sura An-Naba' rispondono loro che presto conosceranno la verità.",
+        "id": "Ibn ‘Abbas (semoga Allah meridhai keduanya) meriwayatkan bahwa saat pengumuman risalah kenabian dan hari Kebangkitan, para pembesar Quraysh berkumpul dan saling bertanya tentang «berita besar» ini, yang sebagian tidak mempercayainya sementara yang lain merasa heran; ayat-ayat pembuka surah An-Naba' ini menjawab mereka bahwa mereka akan segera mengetahui kebenarannya.",
+        "ru": "Ибн ‘Аббас (да будет доволен Аллах ими обоими) передал, что после возвещения пророческой миссии и Воскрешения знатные курайшиты собирались и спрашивали друг друга об этой «великой вести», в которую одни не верили, а другие были поражены; эти первые аяты суры Ан-Наба’ отвечают им, что вскоре они узнают истину."
+      }
+    },
+    "86:1": {
+      "versets": [
+        "86:1",
+        "86:2",
+        "86:3",
+        "86:4"
+      ],
+      "plage": "86:1–4",
+      "source": "Tafsir At-Tabari & As-Suyuti (contexte mecquois de sourate At-Tariq)",
+      "degre": "Athar",
+      "texte": {
+        "fr": "Révélée à La Mecque, la sourate At-Tariq jure par le ciel nocturne et l'astre brillant qui perce l'obscurité pour rappeler que toute âme a un gardien et qu'Allah est parfaitement capable de ramener l'être humain à la vie après sa mort, tout comme Il l'a créé à partir d'une goutte d'eau.",
+        "en": "Revealed in Mecca, Surah At-Tariq swears by the night sky and the piercing star that illuminates the darkness, reminding us that every soul has a guardian and that Allah is perfectly capable of bringing the human being back to life after death, just as He created him from a drop of fluid.",
+        "es": "Revelada en La Meca, la sura At-Tariq jura por el cielo nocturno y el astro brillante que atraviesa la oscuridad para recordar que toda alma tiene un guardián y que Allah es perfectamente capaz de devolver la vida al ser humano después de su muerte, tal como lo creó a partir de una gota de fluido.",
+        "ar": "نزلت سورة الطارق في مكة، وهي تقسم بالسماء والطارق الذي يثقب الظلام، لتذكر بأن لكل نفس حافظاً، وأن الله قادر تماماً على إعادة إحياء الإنسان بعد موته، كما خلقه من نطفة.",
+        "de": "Die in Mekka offenbarte Sure At-Tariq schwört bei dem Nachthimmel und dem hellen Stern, der die Dunkelheit durchdringt, um daran zu erinnern, dass jede Seele einen Wächter hat und dass Allah vollkommen dazu fähig ist, den Menschen nach seinem Tod wieder zum Leben zu erwecken, so wie Er ihn aus einem Tropfen Flüssigkeit erschaffen hat.",
+        "it": "Rivelata alla Mecca, la Sura At-Tariq giura per il cielo notturno e l'astro luminoso che squarcia l'oscurità, per ricordare che ogni anima ha un custode e che Allah è perfettamente in grado di riportare in vita l'essere umano dopo la morte, proprio come lo ha creato da una goccia di fluido.",
+        "id": "Diturunkan di Mekkah, Surah At-Tariq bersumpah demi langit malam dan bintang yang menembus kegelapan untuk mengingatkan bahwa setiap jiwa memiliki penjaga dan bahwa Allah Maha Mampu untuk menghidupkan kembali manusia setelah kematiannya, sebagaimana Dia telah menciptakannya dari setetes air mani.",
+        "ru": "Сура Ат-Тарик, ниспосланная в Мекке, клянется ночным небом и яркой звездой, пронзающей тьму, напоминая о том, что у каждой души есть хранитель и что Аллах всецело способен воскресить человека после смерти, подобно тому, как Он сотворил его из капли влаги."
+      }
+    },
+    "104:1": {
+      "versets": [
+        "104:1",
+        "104:2",
+        "104:3",
+        "104:4",
+        "104:5",
+        "104:6",
+        "104:7",
+        "104:8",
+        "104:9"
+      ],
+      "plage": "104:1–9",
+      "source": "Tafsir At-Tabari, Al-Wahidi & Ibn Kathir",
+      "degre": "Athar",
+      "texte": {
+        "fr": "La sourate Al-Humazah met en garde contre ceux qui dénigrent autrui par la parole ou le geste et accumulent des richesses en s'imaginant qu'elles les rendront immortels, leur annonçant le châtiment d'Al-Hutamah, le feu qui embrase jusqu'aux cœurs.",
+        "en": "Surah Al-Humazah warns against those who disparage others through words or gestures and accumulate wealth, imagining it will make them immortal, announcing to them the punishment of Al-Hutamah, the fire that blazes into the hearts.",
+        "es": "La sura Al-Humazah advierte contra aquellos que denigran a los demás mediante palabras o gestos y acumulan riquezas imaginando que los harán inmortales, anunciándoles el castigo de Al-Hutamah, el fuego que abrasa hasta los corazones.",
+        "ar": "سورة الهمزة تحذر من الذين يلمزون الناس بأقوالهم أو إشاراتهم ويجمعون الأموال ظانين أنها ستخلدهم، وتتوعدهم بعذاب الحطمة، النار التي تطلع على الأفئدة.",
+        "de": "Die Sure Al-Humazah warnt vor jenen, die andere durch Worte oder Gesten verunglimpfen und Reichtümer anhäufen, in dem Wahn, diese würden sie unsterblich machen, und kündigt ihnen die Strafe von Al-Hutamah an, das Feuer, das bis zu den Herzen emporsteigt.",
+        "it": "La Sura Al-Humazah mette in guardia contro coloro che denigrano gli altri con parole o gesti e accumulano ricchezze immaginando che li renderanno immortali, annunciando loro il castigo di Al-Hutamah, il fuoco che divampa fino ai cuori.",
+        "id": "Surah Al-Humazah memperingatkan terhadap mereka yang mencela orang lain melalui perkataan atau isyarat dan menumpuk harta dengan mengira bahwa harta itu akan membuat mereka kekal, serta mengumumkan kepada mereka azab Al-Hutamah, api yang membakar sampai ke hati.",
+        "ru": "Сура «Аль-Хумаза» предостерегает тех, кто поносит других словами или жестами и накапливает богатство, воображая, что оно сделает их бессмертными, возвещая им наказание в Аль-Хутаме — огне, который проникает в самые сердца."
+      }
+    },
+    "106:1": {
+      "versets": [
+        "106:1",
+        "106:2",
+        "106:3",
+        "106:4"
+      ],
+      "plage": "106:1–4",
+      "source": "Tafsir At-Tabari & Ibn Kathir (rapporté d'Ibn ‘Abbas et Umm Hani')",
+      "degre": "Athar",
+      "texte": {
+        "fr": "La sourate Quraysh rappelle la faveur d'Allah envers la tribu de Quraysh : la sécurité et la cohésion qui leur permettaient d'effectuer en paix leurs deux grandes caravanes commerciales, l'hiver vers le Yémen et l'été vers le Shâm, afin qu'ils adorent le Seigneur de cette Maison (la Ka‘ba).",
+        "en": "Surah Quraysh reminds the Quraysh tribe of Allah's favor upon them: the security and cohesion that allowed them to conduct their two great trade caravans in peace—winter to Yemen and summer to Ash-Sham—so that they might worship the Lord of this House (the Ka‘bah).",
+        "es": "La sura Quraysh recuerda el favor de Allah hacia la tribu de Quraysh: la seguridad y la cohesión que les permitían realizar en paz sus dos grandes caravanas comerciales, en invierno hacia el Yemen y en verano hacia el Sham, para que adoren al Señor de esta Casa (la Ka‘ba).",
+        "ar": "تُذكّر سورة قريش قبيلة قريش بنعمة الله عليهم: الأمن والائتلاف اللذان كانا يُمكّنانهم من تسيير رحلتي الشتاء إلى اليمن والصيف إلى الشام في أمان، ليعبدوا رب هذا البيت (الكعبة).",
+        "de": "Die Sure Quraysh erinnert den Stamm der Quraisch an die Gunst Allahs: die Sicherheit und der Zusammenhalt, die es ihnen ermöglichten, ihre beiden großen Handelskarawanen in Frieden durchzuführen – im Winter in den Jemen und im Sommer nach Asch-Scham –, damit sie den Herrn dieses Hauses (die Kaaba) anbeten.",
+        "it": "La Sura Quraysh ricorda alla tribù dei Quraysh il favore di Allah nei loro confronti: la sicurezza e la coesione che permettevano loro di compiere in pace le due grandi carovane commerciali, in inverno verso lo Yemen e in estate verso lo Sham, affinché adorino il Signore di questa Casa (la Ka‘ba).",
+        "id": "Surah Quraysh mengingatkan suku Quraisy akan nikmat Allah kepada mereka: keamanan dan kesatuan yang memungkinkan mereka melakukan dua perjalanan dagang besar dengan damai—musim dingin ke Yaman dan musim panas ke Syam—agar mereka menyembah Tuhan Pemilik Rumah ini (Ka'bah).",
+        "ru": "Сура Курайшиты напоминает племени курайшитов о милости Аллаха к ним: о безопасности и сплоченности, которые позволяли им мирно совершать два великих торговых каравана — зимой в Йемен, а летом в аш-Шам, — чтобы они поклонялись Господу этого Дома (Каабы)."
+      }
+    },
+    "107:1": {
+      "versets": [
+        "107:1",
+        "107:2",
+        "107:3",
+        "107:4",
+        "107:5",
+        "107:6",
+        "107:7"
+      ],
+      "plage": "107:1–7",
+      "source": "Tafsir At-Tabari & Ibn Kathir (rapporté d'Ibn ‘Abbas)",
+      "degre": "Athar",
+      "texte": {
+        "fr": "Ibn ‘Abbas (qu'Allah les agrée) rapporte que ce passage vise l'hypocrite qui nie la réalité du Jugement dernier et repousse durement l'orphelin sans inciter à nourrir le pauvre, ainsi que ceux qui négligent l'esprit de leur prière par ostentation et refusent de prêter de menus objets d'usage courant.",
+        "en": "Ibn ‘Abbas (may Allah be pleased with them both) reports that this passage refers to the hypocrite who denies the reality of the Day of Judgment and harshly repels the orphan without encouraging the feeding of the poor, as well as those who neglect the spirit of their prayer out of ostentation and refuse to lend even the simplest of household items.",
+        "es": "Ibn ‘Abbas (que Allah esté complacido con ambos) relata que este pasaje se refiere al hipócrita que niega la realidad del Día del Juicio y rechaza duramente al huérfano sin incitar a alimentar al pobre, así como a aquellos que descuidan el espíritu de su oración por ostentación y se niegan a prestar objetos de uso cotidiano.",
+        "ar": "روى ابن عباس (رضي الله عنهما) أن هذه الآيات نزلت في المنافق الذي يكذب بيوم الدين ويدع اليتيم بقسوة ولا يحض على طعام المسكين، وكذلك الذين يسهون عن صلاتهم رياءً ويمنعون الماعون.",
+        "de": "Ibn ‘Abbas (möge Allah mit beiden zufrieden sein) berichtet, dass sich diese Passage auf den Heuchler bezieht, der die Realität des Jüngsten Gerichts leugnet, den Waisen hart abweist, ohne dazu anzuhalten, den Armen zu speisen, sowie auf jene, die den Geist ihres Gebets aus Heuchelei vernachlässigen und sich weigern, alltägliche Gebrauchsgegenstände zu verleihen.",
+        "it": "Ibn ‘Abbas (che Allah sia soddisfatto di entrambi) riferisce che questo passaggio si riferisce all'ipocrita che nega la realtà del Giorno del Giudizio e respinge duramente l'orfano senza incitare a nutrire il povero, così come a coloro che trascurano lo spirito della loro preghiera per ostentazione e si rifiutano di prestare oggetti di uso comune.",
+        "id": "Ibn ‘Abbas (semoga Allah meridhai keduanya) melaporkan bahwa ayat ini merujuk kepada orang munafik yang mendustakan hari pembalasan dan menghardik anak yatim dengan kasar tanpa menganjurkan pemberian makan kepada orang miskin, serta mereka yang lalai dalam shalatnya karena riya dan enggan memberikan bantuan barang-barang yang berguna.",
+        "ru": "Ибн ‘Аббас (да будет доволен Аллах ими обоими) передает, что этот отрывок относится к лицемерам, которые отрицают реальность Судного дня, грубо отталкивают сирот, не побуждают кормить бедняков, а также к тем, кто пренебрегает духом своей молитвы ради показухи и отказывает в предоставлении даже самых простых бытовых вещей."
       }
     }
   }
