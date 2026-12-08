@@ -6455,14 +6455,14 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
     var titre = estHadith ? (TITRES_HADITH[lang] || TITRES_HADITH.fr) : (TITRES_ASBAB[lang] || TITRES_ASBAB.fr);
     var lblSrc = LABELS_SOURCE[lang] || "Source :";
     var degre = recit.degre || "Sahih";
-    var clsDeg = /hasan/i.test(degre) ? " hasan" : "";
+    /* CT_ATHAR_BADGE_V61 */ var isAthar = /athar/i.test(degre); var clsDeg = /hasan/i.test(degre) ? " hasan" : (isAthar ? " athar" : ""); var icoDeg = isAthar ? "📜 " : "✓ "; var styDeg = isAthar ? ' style="background:rgba(216,195,148,0.16);color:#e6cf98;border-color:rgba(216,195,148,0.45);"' : "";
     var plage = recit.plage ? (" (" + recit.plage + ")") : "";
 
     cont.innerHTML =
       '<div class="asbab-nuzul-card' + (estHadith ? " type-hadith" : "") + '" dir="' + (isAr ? "rtl" : "ltr") + '">' +
         '<div class="asbab-nuzul-head">' +
           '<span class="asbab-nuzul-title">' + titre + plage + '</span>' +
-          '<span class="asbab-nuzul-badges"><span class="asbab-badge-degre' + clsDeg + '">✓ ' + degre + '</span></span>' +
+          '<span class="asbab-nuzul-badges"><span class="asbab-badge-degre' + clsDeg + '"' + styDeg + '>' + icoDeg + degre + '</span></span>' +
         '</div>' +
         '<div class="asbab-nuzul-body"></div>' +
         '<div class="asbab-nuzul-source">' + lblSrc + ' ' + (recit.source || "") + '</div>' +

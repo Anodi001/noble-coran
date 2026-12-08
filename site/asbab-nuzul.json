@@ -1,5 +1,5 @@
 {
-  "version": 14,
+  "version": 15,
   "recits": {
     "96:1": {
       "versets": [
@@ -6038,6 +6038,263 @@
         "it": "Hadith di Abu Hurayrah ed esegesi di Ibn 'Abbas: comprende il Venerdì (il Testimone) e il Giorno di 'Arafah (il Testimone), così come i Profeti e le loro nazioni nel Giorno del Giudizio.",
         "id": "Hadits Abu Hurairah & Tafsir Ibnu Abbas: Meliputi Hari Jumat (Saksi) dan Hari Arafah (Saksi), serta para Nabi dan kaumnya pada Hari Kiamat.",
         "ru": "Хадис Абу Хурайры и толкование Ибн Аббаса: Охватывает пятницу (Свидетеля) и День Арафа (Свидетеля), а также Пророков и их народы в Судный день."
+      }
+    },
+    "2:17": {
+      "versets": [
+        "2:17",
+        "2:18",
+        "2:19",
+        "2:20"
+      ],
+      "plage": "2:17–20",
+      "source": "Tafsir At-Tabari & Ibn Kathir (rapporté d'Ibn Mas‘ud et d'Ibn ‘Abbas)",
+      "degre": "Athar",
+      "texte": {
+        "fr": "Selon Ibn Mas‘ud et Ibn ‘Abbas (qu'Allah les agrée), ces deux paraboles du feu et de l'orage décrivent l'état des hypocrites de Médine qui embrassèrent l'Islam en apparence pour se protéger, tout en gardant le doute dans le cœur. Dès qu'une épreuve ou un commandement exigeant survenait, leur lumière apparente s'éteignait et ils reculaient dans la confusion.",
+        "en": "According to Ibn Mas‘ud and Ibn ‘Abbas (may Allah be pleased with them), these two parables of the fire and the rainstorm describe the state of the hypocrites of Medina who embraced Islam outwardly for protection, while keeping doubt in their hearts. As soon as a trial or a demanding command occurred, their apparent light was extinguished and they stepped back in confusion.",
+        "es": "Según Ibn Mas‘ud y Ibn ‘Abbas (que Allah esté complacido con ambos), estas dos parábolas del fuego y de la tormenta describen el estado de los hipócritas de Medina que abrazaron el Islam exteriormente para protegerse, manteniendo la duda en sus corazones. Tan pronto como ocurría una prueba o un mandato exigente, su luz aparente se extinguía y retrocedían en la confusión.",
+        "ar": "عن ابن مسعود وابن عباس رضي الله عنهما، أن هاتين المثلين بالنار والصاعقة يصفان حال منافقي المدينة الذين أظهروا الإسلام اتقاءً وباطنهم الشك. فكلما نزلت بهم محنة أو أمر شتّى يكشف أمرهم، انطفأ نورهم الظاهر ورجعوا إلى الوراء في حيرة.",
+        "de": "Nach Ibn Mas‘ud und Ibn ‘Abbas (möge Allah mit ihnen zufrieden sein) beschreiben diese Gleichnisse des Feuers und des Unwetters den Zustand der Heuchler von Medina, die den Islam äußerlich zum Schutze annahmen, während sie den Zweifel in ihren Herzen bewahrten. Sobald eine Prüfung oder ein fordernder Befehl eintrat, erlosch ihr scheinbares Licht und sie wichen in Verwirrung zurück.",
+        "it": "Secondo Ibn Mas‘ud e Ibn ‘Abbas (che Allah sia soddisfatto di loro), queste due parabole del fuoco e del nubifragio descrivono lo stato degli ipocriti di Medina che abbracciarono l'Islam apparentemente per proteggersi, serbando il dubbio nel cuore. Non appena sopraggiungeva una prova o un comando impegnativo, la loro luce apparente si spegneva e indietreggiavano nella confusione.",
+        "id": "Menurut Ibn Mas‘ud dan Ibn ‘Abbas (semoga Allah meridhai keduanya), kedua perumpamaan tentang api dan badai ini menggambarkan keadaan orang-orang munafik Madinah yang memeluk Islam secara lahiriah demi perlindungan, namun tetap menyimpan keraguan di dalam hati mereka. Begitu ujian atau perintah yang menuntut datang, cahaya lahiriah mereka padam dan mereka mundur dalam kebingungan.",
+        "ru": "Согласно Ибн Мас‘уду и Ибн ‘Аббасу (да будет доволен ими Аллах), эти две притчи об огне и грозе описывают состояние лицемеров Медины, которые приняли ислам внешне ради защиты, сохранив при этом сомнение в сердцах. Как только происходило испытание или появлялось требующее усилий повеление, их видимый свет гас, и они в растерянности отступали назад."
+      }
+    },
+    "2:89": {
+      "versets": [
+        "2:89"
+      ],
+      "plage": "2:89",
+      "source": "Tafsir At-Tabari, Al-Mustadrak d'Al-Hakim & As-Sahih al-Musnad (Cheikh Muqbil)",
+      "degre": "Hasan",
+      "texte": {
+        "fr": "Ibn ‘Abbas (qu'Allah les agrée) rapporte qu'avant la mission du Prophète ﷺ, les Juifs de Médine invoquaient la victoire contre les tribus d'Al-Aws et d'Al-Khazraj en mentionnant la venue prochaine du Prophète annoncé dans leurs Écritures. Mais lorsqu'Allah l'envoya parmi les Arabes, ils le renièrent malgré la connaissance qu'ils avaient de lui.",
+        "en": "Ibn 'Abbas (may Allah be pleased with them both) reported that before the mission of the Prophet ﷺ, the Jews of Medina used to invoke victory against the tribes of Al-Aws and Al-Khazraj by mentioning the imminent coming of the Prophet announced in their Scriptures. But when Allah sent him among the Arabs, they denied him despite the knowledge they had of him.",
+        "es": "Ibn 'Abbas (que Allah esté complacido con ambos) relata que antes de la misión del Profeta ﷺ, los judíos de Medina invocaban la victoria contra las tribus de Al-Aws y Al-Khazraj mencionando la inminente llegada del Profeta anunciado en sus Escrituras. Pero cuando Allah lo envió entre los árabes, lo negaron a pesar del conocimiento que tenían de él.",
+        "ar": "روى ابن عباس رضي الله عنهما أنه قبل بعثة النبي ﷺ، كان يهود المدينة يستفتحون على قبائل الأسل وخزرج بذكر قرب مبعث النبي الموعود في كتبهم. فلما بعثه الله من العرب كفروا به على علم منهم به.",
+        "de": "Ibn 'Abbas (möge Allah mit ihnen beiden zufrieden sein) berichtet, dass vor der Sendung des Propheten ﷺ die Juden von Medina den Sieg gegen die Stämme der Al-Aws und Al-Khazraj durch die Erwähnung des bevorstehenden Kommens des in ihren Schriften angekündigten Propheten erflehten. Als Allah ihn jedoch unter den Arabern entsandte, verleugneten sie ihn trotz des Wissens, das sie über ihn hatten.",
+        "it": "Ibn 'Abbas (che Allah sia soddisfatto di entrambi) riferisce che prima della missione del Profeta ﷺ, gli ebrei di Medina invocavano la vittoria contro le tribù di Al-Aws e Al-Khazraj menzionando la prossima venuta del Profeta annunciato nelle loro Scritture. Ma quando Allah lo inviò tra gli arabi, lo rinnegarono nonostante la conoscenza che avevano di lui.",
+        "id": "Ibn 'Abbas (semoga Allah meridhoi keduanya) meriwayatkan bahwa sebelum diutusnya Nabi ﷺ, orang-orang Yahudi Madinah memohon kemenangan atas suku Al-Aws dan Al-Khazraj dengan menyebutkan kedatangan Nabi yang telah dekat yang disebutkan dalam Kitab suci mereka. Namun ketika Allah mengutusnya di kalangan orang-orang Arab, mereka mengingkarinya meskipun mereka mengetahui tentang dirinya.",
+        "ru": "Ибн Аббас (да будет доволен ими обоими Аллах) передает, что до миссии Пророка ﷺ иудеи Медины взывали о победе над племенами Аус и Хазрадж, упоминая о скором приходе Пророка, предсказанного в их Писаниях. Но когда Аллах отправил его среди арабов, они отвергли его, несмотря на знание, которым обладали о нем."
+      }
+    },
+    "2:97": {
+      "versets": [
+        "2:97",
+        "2:98"
+      ],
+      "plage": "2:97–98",
+      "source": "Sahih Al-Bukhari (Kitab al-Anbiya') & As-Sahih al-Musnad (Cheikh Muqbil)",
+      "degre": "Sahih",
+      "texte": {
+        "fr": "Lorsque certains savants juifs de Médine apprirent que l'Ange qui apportait la Révélation au Prophète ﷺ était Jibril (Gabriel), ils prétendirent que Jibril était leur ennemi parmi les anges. Allah révéla alors ces versets affirmant que Jibril descend le Coran par permission d'Allah et que quiconque est ennemi des anges d'Allah est ennemi d'Allah.",
+        "en": "When certain Jewish scholars of Medina learned that the Angel who brought the Revelation to the Prophet ﷺ was Jibril (Gabriel), they claimed that Jibril was their enemy among the angels. Allah then revealed these verses affirming that Jibril brings down the Quran by Allah's permission and that whoever is an enemy to Allah's angels is an enemy to Allah.",
+        "es": "Cuando algunos eruditos judíos de Medina se enteraron de que el Ángel que traía la Revelación al Profeta ﷺ era Yibril (Gabriel), afirmaron que Yibril era su enemigo entre los ángeles. Entonces Alá reveló estos versículos afirmando que Yibril hace descender el Corán con el permiso de Alá y que quien sea enemigo de los ángeles de Alá es enemigo de Alá.",
+        "ar": "لما علم بعض أحبار اليهود في المدينة المنورة أن الملك الذي ينزل بالوحي على النبي ﷺ هو جبريل عليه السلام، زعموا أن جبريل عدوهم من بين الملائكة. فأنزل الله تعالى هذه الآيات مبينة أن جبريل ينزل القرآن بإذن الله، وأن من كان عدواً لملائكة الله فهو عدو لله.",
+        "de": "Als einige jüdische Gelehrte Medinas erfuhren, dass der Engel, der dem Propheten ﷺ die Offenbarung brachte, Dschibril (Gabriel) war, behaupteten sie, Dschibril sei ihr Feind unter den Angeln. Da offenbarte Allah diese Versen, die bestätigen, dass Dschibril den Koran mit der Erlaubnis Allahs herabbringt und dass wer ein Feind der Engel Allahs ist, ein Feind Allahs ist.",
+        "it": "Quando alcuni dotti ebrei di Medina vennero a sapere che l'Angelo che portava la Rivelazione al Profeta ﷺ era Jibril (Gabriele), sostennero che Jibril fosse loro nemico tra gli angeli. Allah rivelò allora questi versetti, affermando che Jibril fa scendere il Corano per permesso di Allah e che chiunque sia nemico degli angeli di Allah è nemico di Allah.",
+        "id": "Ketika beberapa pendeta Yahudi Madinah mengetahui bahwa Malaikat yang membawa Wahyu kepada Nabi ﷺ adalah Jibril (Gabriel), mereka mengklaim bahwa Jibril adalah musuh mereka di antara para malaikat. Allah kemudian menurunkan ayat-ayat ini yang menegaskan bahwa Jibril menurunkan Al-Qur'an dengan izin Allah dan barang siapa yang menjadi musuh bagi para malaikat Allah, maka ia adalah musuh Allah.",
+        "ru": "Когда некоторые иудейские ученые Медины узнали, что Ангелом, приносившим Откровение Пророку ﷺ, был Джибриль (Гавриил), они заявили, что Джибриль — их враг среди ангелов. Тогда Аллах ниспослал эти аяты, подтверждающие, что Джибриль нисходит с Кораном по соизволению Аллаха и что всякий, кто враждует с ангелами Аллаха, является врагом Аллаха."
+      }
+    },
+    "2:104": {
+      "versets": [
+        "2:104"
+      ],
+      "plage": "2:104",
+      "source": "Tafsir At-Tabari & Ibn Kathir (rapporté d'Ibn ‘Abbas et de ‘Ata')",
+      "degre": "Athar",
+      "texte": {
+        "fr": "Les musulmans avaient l'habitude de dire au Prophète ﷺ « Ra‘ina » (prête-nous attention). Certains opposants à Médine détournaient la prononciation de ce mot pour en faire une moquerie en hébreu. Allah interdit alors aux croyants d'employer ce terme et leur ordonna de dire « Unzurna » (regarde-nous / accorde-nous un instant).",
+        "en": "The Muslims used to say to the Prophet ﷺ, \"Ra'ina\" (listen to us). Some opponents in Medina would twist the pronunciation of this word to use it as a mockery in Hebrew. Allah then forbade the believers from using this term and ordered them to say \"Unzurna\" (look at us / grant us a moment).",
+        "es": "Los musulmanes solían decir al Profeta ﷺ «Ra'ina» (prestarnos atención). Algunos opositores en Medina alteraban la pronunciación de esta palabra para convertirla en una burla en hebreo. Entonces Allah prohibió a los creyentes emplear este término y les ordenó decir «Unzurna» (míranos / concédenos un momento).",
+        "ar": "كان المسلمون يقولون للنبي ﷺ: «راعنا»، وكان بعض المعارضين في المدينة يلوي ألسنتهم بالنطق بهذا الكلمة ليجعلوها هزواً بالعبرية. فنهاى الله المؤمنين عن استخدام هذا اللفظ وأمرهم أن يقولوا: «انظرنا».",
+        "de": "Die Muslime pflegten zum Propheten ﷺ „Ra'ina“ (schenke uns Aufmerksamkeit) zu sagen. Einige Gegner in Medina verdrehten die Aussprache dieses Wortes, um es im Hebräischen als Spott zu verwenden. Da verbot Allah den Gläubigen diesen Begriff zu verwenden und befahl ihnen, stattdessen „Unzurna“ (schau auf uns / gewähre uns einen Augenblick) zu sagen.",
+        "it": "I musulmani erano soliti dire al Profeta ﷺ «Ra'ina» (ascoltaci / prestaci attenzione). Alcuni oppositori a Medina alteravano la pronuncia di questa parola per farne una presa in giro in ebraico. Allah proibì quindi ai credenti di usare questo termine e ordinò loro di dire «Unzurna» (guardaci / concedici un momento).",
+        "id": "Umat Muslim biasanya berkata kepada Nabi ﷺ, \"Ra'ina\" (perhatikanlah kami). Beberapa penentang di Madinah memelintir pengucapan kata ini untuk dijadikan sebagai ejekan dalam bahasa Ibrani. Allah kemudian melarang orang-orang beriman menggunakan istilah tersebut dan memerintahkan mereka untuk mengatakan \"Unzurna\" (lihatlah kami / berilah kami waktu sejenak).",
+        "ru": "Мусульмане обычно говорили Пророку ﷺ: «Ра‘ина» (удели нам внимание). Некоторые противники в Медине искажали произношение этого слова, чтобы использовать его как насмешку на иврите. Тогда Аллах запретил верующим употреблять этот термин и приказал им говорить «Унзурна» (посмотри на нас / удели нам мгновение)."
+      }
+    },
+    "2:143": {
+      "versets": [
+        "2:143"
+      ],
+      "plage": "2:143",
+      "source": "Sahih Al-Bukhari (Kitab al-Iman & Kitab at-Tafsir) — rapporté par Al-Bara' ibn ‘Azib",
+      "degre": "Sahih",
+      "texte": {
+        "fr": "Al-Bara' ibn ‘Azib (qu'Allah l'agrée) rapporte qu'après le changement de la Qibla de Jérusalem vers la Ka‘ba, les croyants s'inquiétèrent pour leurs frères décédés avant cette modification : leurs prières passées étaient-elles perdues ? Allah révéla alors : « Et Allah n'est pas tel qu'Il fasse perdre votre foi », c'est-à-dire vos prières accomplies vers Jérusalem.",
+        "en": "Al-Bara' ibn 'Azib (may Allah be pleased with him) reported that after the change of the Qiblah from Jerusalem to the Ka'bah, the believers worried about their brothers who had passed away before this modification: were their past prayers lost? Allah then revealed: \"And Allah would never cause you to lose your faith\", meaning your prayers performed toward Jerusalem.",
+        "es": "Al-Bara' ibn 'Azib (que Alá esté complacido con él) relata que tras el cambio de la Qibla de Jerusalén a la Kaaba, los creyentes se preocuparon por sus hermanos fallecidos antes de esta modificación: ¿se habían perdido sus oraciones pasadas? Entonces Alá reveló: «Y Alá no es de los que hacen perder vuestra fe», es decir, vuestras oraciones realizadas hacia Jerusalén.",
+        "ar": "روى البراء بن عازب رضي الله عنه أنه بعد تحويل القبلة من بيت المقدس إلى الكعبة، قلق المؤمنون على إخوانهم الذين توفوا قبل هذا التغيير: فهل ضاعت صلواتهم السابقة؟ فأنزل الله تعالى: ﴿وما كان الله ليضيع إيمانكم﴾، أي صلاتكم نحو بيت المقدس.",
+        "de": "Al-Bara' ibn 'Azib (möge Allah mit ihm zufrieden sein) berichtet, dass sich die Gläubigen nach der Änderung der Qibla von Jerusalem zur Kaaba Sorgen um ihre Brüder machten, die vor dieser Änderung verstorben waren: Waren ihre früheren Gebete verloren gegangen? Da offenbarte Allah: „Und Allah lässt euren Glauben nicht verloren gehen“, das heißt eure Gebete, die ihr in Richtung Jerusalem verrichtet hattet.",
+        "it": "Al-Bara' ibn 'Azib (che Allah sia soddisfatto di lui) riferisce che dopo il cambiamento della Qiblah da Gerusalemme alla Ka'bah, i credenti si preoccuparono per i loro fratelli deceduti prima di questa modifica: le loro preghiere passate erano andate perdute? Allah rivelò allora: \"E Allah non è tale da far perdere la vostra fede\", cioè le vostre preghiere compiute verso Gerusalemme.",
+        "id": "Al-Bara' ibn 'Azib (semoga Allah meridhoinya) meriwayatkan bahwa setelah pengubahan Kiblat dari Yerusalem ke Ka'bah, kaum mukminin merasa khawatir tentang saudara-saudara mereka yang wafat sebelum perubahan tersebut: apakah shalat-shalat mereka terdahulu sia-sia? Allah lalu menurunkan firman-Nya: \"Dan Allah tidak akan menyia-nyiakan iman kalian\", yakni shalat-shalat yang kalian lakukan menghadap ke Baitulmaqdis.",
+        "ru": "Аль-Бара ибн ‘Азиб (да будет доволен им Аллах) передает, что после изменения киблы из Иерусалима в сторону Каабы верующие стали беспокоиться за своих братьев, умерших до этого изменения: пропали ли их прежние молитвы? Тогда Аллах ниспослал: «И Аллах не таков, чтобы дать пропасть вашей вере», то есть вашим молитвам, совершенным в сторону Иерусалима."
+      }
+    },
+    "2:144": {
+      "versets": [
+        "2:144"
+      ],
+      "plage": "2:144",
+      "source": "Sahih Al-Bukhari & Sahih Muslim — rapporté par Al-Bara' ibn ‘Azib",
+      "degre": "Sahih",
+      "texte": {
+        "fr": "Al-Bara' ibn ‘Azib (qu'Allah l'agrée) rapporte que le Prophète ﷺ pria seize ou dix-sept mois en direction de Jérusalem après l'Hégire, tout en espérant ardemment que la Qibla soit orientée vers la Ka‘ba. Il levait fréquemment le visage vers le ciel dans l'attente de l'ordre divin, jusqu'à la révélation de ce verset.",
+        "en": "Al-Bara' ibn 'Azib (may Allah be pleased with him) reported that the Prophet ﷺ prayed facing Jerusalem for sixteen or seventeen months after the Hijrah, while yearning deeply for the Qibla to be directed towards the Ka'bah. He would frequently raise his face towards the sky in anticipation of the divine command, until this verse was revealed.",
+        "es": "Al-Bara' ibn 'Azib (que Alá esté complacido con él) relata que el Profeta ﷺ rezó hacia Jerusalén durante dieciséis o diecisiete meses después de la Hégira, deseando fervientemente que la Qibla se orientara hacia la Ka'ba. Frecuentemente levantaba su rostro hacia el cielo a la espera de la orden divina, hasta que fue revelado este versículo.",
+        "ar": "روى البراء بن عازب رضي الله عنه أن النبي ﷺ صلى نحو بيت المقدس ستة عشر أو سبعة عشر شهراً بعد الهجرة، وكان يحب أن يكون توجهه نحو الكعبة، فكان يرفع وجهه إلى السماء ينتظر الأمر الإلهي، حتى نزلت هذه الآية.",
+        "de": "Al-Bara' ibn 'Azib (möge Allah mit ihm zufrieden sein) berichtet, dass der Prophet ﷺ nach der Dschidschra sechzehn oder siebzehn Monate lang in Richtung Jerusalem betete, während er sich sehnlichst wünschte, dass die Qibla auf die Kaaba ausgerichtet werde. Er hob häufig sein Gesicht zum Himmel in Erwartung des göttlichen Befehls, bis dieser Vers offenbart wurde.",
+        "it": "Al-Bara' ibn 'Azib (che Allah sia soddisfatto di lui) riferisce che il Profeta ﷺ pregò rivolto verso Gerusalemme per sedici o diciassette mesi dopo l'Egira, desiderando ardentemente che la Qibla fosse orientata verso la Ka'ba. Alzava frequentemente il viso verso il cielo in attesa del comando divino, finché fu rivelato questo versetto.",
+        "id": "Al-Bara' bin 'Azib (semoga Allah meridainya) meriwayatkan bahwa Nabi ﷺ shalat menghadap Baitulmaqdis selama enam belas atau tujuh belas bulan setelah Hijrah, sementara beliau sangat mendambakan agar kiblat diarahkan ke Ka'bah. Beliau sering mengangkat wajahnya ke langit menantikan perintah Allah, hingga ayat ini diturunkan.",
+        "ru": "Аль-Бара ибн Азиб (да будет доволен им Аллах) передает, что Пророк ﷺ молился в сторону Иерусалима в течение шестнадцати или семнадцати месяцев после переселения (хиджры), страстно желая, чтобы кибла была обращена к Каабе. Он часто поднимал лицо к небу в ожидании божественного повеления, пока не был ниспослан этот аят."
+      }
+    },
+    "2:177": {
+      "versets": [
+        "2:177"
+      ],
+      "plage": "2:177",
+      "source": "Tafsir At-Tabari & Ibn Kathir (rapporté de Qatadah et Abu al-‘Aliyah)",
+      "degre": "Athar",
+      "texte": {
+        "fr": "À la suite des débats suscités par le changement de Qibla entre les gens du Livre qui priaient vers l'Est ou l'Ouest, ce verset fut révélé pour rappeler que la véritable piété ne se réduit pas à une orientation géographique, mais réside dans la foi sincère, l'aumône, la prière, le respect des engagements et la constance dans l'épreuve.",
+        "en": "Following the debates sparked by the change of the Qibla among the People of the Book who prayed towards the East or the West, this verse was revealed to remind that true piety is not merely a geographical orientation, but lies in sincere faith, charity, prayer, fulfilling commitments, and steadfastness in adversity.",
+        "es": "A raíz de los debates suscitados por el cambio de la Qibla entre la Gente del Libro, que rezaban hacia el este o el oeste, este versículo fue revelado para recordar que la verdadera piedad no se reduce a una orientación geográfica, sino que reside en la fe sincera, la limosna, la oración, el cumplimiento de los compromisos y la constancia en la adversidad.",
+        "ar": "على إثر النقاشات التي أثارها تحويل القبلة بين أهل الكتاب الذين كانوا يصلون نحو الشرق أو الغرب، نزل هذه الآية لتتذكر أن البر الحقيقي لا يقتصر على اتجاه جغرافي، بل يكمن في الإيمان الصادق، والصدقة، والصلاة، والوفاء بالعهد، والصبر في البأساء والضر.",
+        "de": "Infolge der Debatten, die unter den Leuten der Schrift, die nach Osten oder Westen beteten, durch die Änderung der Qibla ausgelöst wurden, wurde dieser Vers offenbart, um daran zu erinnern, dass wahre Frömmigkeit sich nicht auf eine geografische Ausrichtung beschränkt, sondern im aufrichtigen Glauben, der Almosenpende, dem Gebet, der Erfüllung von Verpflichtungen und der Standhaftigkeit in der Prüfung liegt.",
+        "it": "A seguito dei dibattiti sollevati dal cambio della Qibla tra la Gente del Libro che pregavano verso l'Oriente o l'Occidente, questo versetto fu rivelato per ricordare che la vera pietà non si riduce a un orientamento geografico, ma risiede nella fede sincera, nell'elemosina, nella preghiera, nel rispetto degli impegni e nella costanza nelle avversità.",
+        "id": "Menyusul perdebatan yang dipicu oleh perubahan Kiblat di kalangan Ahli Kitab yang biasa berdoa menghadap ke timur atau barat, ayat ini diturunkan untuk mengingatkan bahwa kebajikan sejati tidak semata-mata terletak pada orientasi geografis, melainkan pada iman yang tulus, sedekah, salat, menepati janji, dan ketabahan dalam menghadapi kesusahan.",
+        "ru": "Вслед за спорами, вызванными изменением Киблы среди Людей Писания, которые молились на восток или запад, был ниспослан этот аят, чтобы напомнить, что истинное благочестие не сводится к географической ориентации, а заключается в искренней вере, милостыне, молитве, соблюдении обязательств и стойкости в испытаниях."
+      }
+    },
+    "2:184": {
+      "versets": [
+        "2:184"
+      ],
+      "plage": "2:184",
+      "source": "Sahih Al-Bukhari & Sahih Muslim — rapporté par Salamah ibn al-Akwa‘",
+      "degre": "Sahih",
+      "texte": {
+        "fr": "Salamah ibn al-Akwa‘ (qu'Allah l'agrée) rapporte qu'au début de l'obligation du jeûne, lorsque ce verset fut révélé, celui qui voulait rompre le jeûne pouvait le faire en nourrissant un pauvre en compensation, jusqu'à ce que le verset suivant (2:185) rende le jeûne obligatoire pour tout résident valide, la compensation restant pour les personnes incapables de jeûner.",
+        "en": "Salamah ibn al-Akwa‘ (may Allah be pleased with him) reported that at the beginning of the obligation to fast, when this verse was revealed, whoever wanted to break the fast could do so by feeding a poor person in compensation, until the subsequent verse (2:185) made fasting mandatory for every healthy resident, while the compensation remained for those unable to fast.",
+        "es": "Salamah ibn al-Akwa‘ (que Alá esté complacido con él) relata que al comienzo de la obligación del ayuno, cuando se reveló este versículo, quien quería romper el ayuno podía hacerlo alimentando a un pobre como compensación, hasta que el versículo siguiente (2:185) hizo que el ayuno fuera obligatorio para todo residente válido, quedando la compensación para las personas incapaces de ayunar.",
+        "ar": "روى سلمة بن الأكوع رضي الله عنه أنه في بداية فرض الصيام، عندما نزلت هذه الآية، كان من أراد أن يفطر يفطر ويفتدي بإطعام مسكين، حتى نسختها الآية التي بعدها (٢:١٨٥) فجعلت الصيام واجباً على كل مقيم صحيح، وبقيت الفدية لمن يعجز عن الصيام.",
+        "de": "Salamah ibn al-Akwa‘ (möge Allah mit ihm zufrieden sein) berichtet, dass zu Beginn der Fastenpflicht, als dieser Vers offenbart wurde, derjenige, der das Fasten brechen wollte, dies tun konnte, indem er als Ausgleich einen Armen speiste, bis der folgende Vers (2:185) das Fasten für jeden gesunden Ortsansässigen zur Pflicht machte, während die Kompensation für diejenigen bestehen blieb, die nicht fastfähig sind.",
+        "it": "Salamah ibn al-Akwa‘ (che Allah sia soddisfatto di lui) riferisce che all'inizio dell'obbligo del digiuno, quando fu rivelato questo versetto, chi voleva interrompere il digiuno poteva farlo nutrendo un povero in compenso, finché il versetto successivo (2:185) rese il digiuno obbligatorio per ogni residente sano, rimanendo la compensazione per le persone incapaci di digiunare.",
+        "id": "Salamah bin al-Akwa‘ (semoga Allah meridainya) meriwayatkan bahwa pada awal kewajiban berpuasa, ketika ayat ini diturunkan, siapa saja yang ingin berbuka (tidak berpuasa) boleh melakukannya dengan memberi makan seorang miskin sebagai tebusan, hingga ayat berikutnya (2:185) mewajibkan puasa bagi setiap mukim yang sehat, sementara ketentuan fidyah (tebusan) tetap berlaku bagi orang yang tidak mampu berpuasa.",
+        "ru": "Салама ибн аль-Аква (да будет доволен им Аллах) передает, что в начале обязательности поста, когда был ниспослан этот аят, тот, кто хотел прервать пост, мог сделать это, накормив бедняка в качестве искупления, до тех пор, пока следующий аят (2:185) не сделал пост обязательным для каждого здорового жителя, а искупление осталось для тех, кто не способен поститься."
+      }
+    },
+    "2:207": {
+      "versets": [
+        "2:207"
+      ],
+      "plage": "2:207",
+      "source": "Al-Mustadrak d'Al-Hakim & As-Sahih al-Musnad (Cheikh Muqbil)",
+      "degre": "Hasan",
+      "texte": {
+        "fr": "Alors que Suhayb ar-Rumi (qu'Allah l'agrée) émigrait vers Médine, des polythéistes de La Mecque le rattrapèrent. Il accepta de leur abandonner toute sa fortune en échange de sa liberté pour rejoindre le Prophète ﷺ. À son arrivée, le Prophète ﷺ lui dit : « La transaction a été profitable, ô Abu Yahya ! », et ce verset fut révélé à son sujet.",
+        "en": "As Suhayb ar-Rumi (may Allah be pleased with him) was migrating to Medina, polytheists from Mecca overtook him. He agreed to give up all his wealth in exchange for his freedom to join the Prophet ﷺ. Upon his arrival, the Prophet ﷺ said to him, \"The transaction has been profitable, O Abu Yahya!\", and this verse was revealed concerning him.",
+        "es": "Mientras Suhayb ar-Rumi (que Allah esté complacido con él) emigraba a Medina, los politeístas de La Meca lo alcanzaron. Él aceptó renunciar a toda su fortuna a cambio de su libertad para unirse al Profeta ﷺ. A su llegada, el Profeta ﷺ le dijo: «¡La transacción ha sido rentable, oh Abu Yahya!», y este versículo fue revelado a su respecto.",
+        "ar": "بينما كان صهيب الرومي رضي الله عنه مهاجراً إلى المدينة، أدركه مشركو مكة، فوافق على أن يتنازل لهم عن كامل ماله مقابل حريته ليلتحق بالنبي ﷺ. فلما قدم، قال له النبي ﷺ: «رَبِحَ البيعُ أبا يحيى»، ونزلت هذه الآية في شأنه.",
+        "de": "Als Suhayb ar-Rumi (möge Allah mit ihm zufrieden sein) nach Medina auswanderte, holten ihn die Götzendiener von Mekka ein. Er erklärte sich bereit, sein gesamtes Vermögen im Austausch für seine Freiheit aufzugeben, um sich dem Propheten ﷺ anzuschließen. Bei seiner Ankunft sagte der Prophet ﷺ zu ihm: „Das Geschäft war lukrativ, o Abu Yahya!“, und dieser Vers wurde über ihn offenbart.",
+        "it": "Mentre Suhayb ar-Rumi (che Allah sia soddisfatto di lui) emigrava verso Medina, i politecipanti della Mecca lo raggiunsero. Egli accettò di cedere tutta la sua ricchezza in cambio della sua libertà per raggiungere il Profeta ﷺ. Al suo arrivo, il Profeta ﷺ gli disse: «L'affare è stato redditizio, o Abu Yahya!», e questo versetto fu rivelato a suo riguardo.",
+        "id": "Ketika Suhayb ar-Rumi (semoga Allah meridainya) berhijrah ke Madinah, kaum musyrik Mekkah menyusulnya. Dia setuju untuk menyerahkan seluruh hartanya sebagai tebusan demi kebebasannya untuk bergabung dengan Nabi ﷺ. Setibanya di sana, Nabi ﷺ bersabda kepadanya, \"Perdagangan yang menguntungkan telah terjadi, wahai Abu Yahya!\", dan ayat ini turun berkenaan dengan dirinya.",
+        "ru": "Когда Сухайб ар-Руми (да будет доволен им Аллах) переселялся в Медину, многобожники из Мекки настигли его. Он согласился отдать все свое имущество в обмен на свободу, чтобы присоединиться к Пророку ﷺ. По прибытии Пророк ﷺ сказал ему: «Сделка оказалась прибыльной, о Абу Яхья!», и по этому поводу был ниспослан этот аят."
+      }
+    },
+    "2:217": {
+      "versets": [
+        "2:217"
+      ],
+      "plage": "2:217",
+      "source": "Musnad Ahmad, Tafsir At-Tabari & As-Sahih al-Musnad (Cheikh Muqbil)",
+      "degre": "Hasan",
+      "texte": {
+        "fr": "Une patrouille menée par ‘Abdullah ibn Jahsh affronta une caravane de Quraysh à la toute fin du mois sacré de Rajab et tua ‘Amr ibn al-Hadrami. Les polythéistes accusèrent les musulmans d'avoir profané le mois sacré ; Allah révéla alors ce verset précisant que combattre durant un mois sacré est grave, mais que persécuter les croyants et les chasser de La Mecque est plus grave encore.",
+        "en": "A patrol led by 'Abdullah ibn Jahsh engaged a Quraysh caravan at the very end of the sacred month of Rajab and killed 'Amr ibn al-Hadrami. The polytheists accused the Muslims of desecrating the sacred month; Allah then revealed this verse, stating that fighting during a sacred month is a grave matter, but persecuting believers and driving them out of Mecca is even graver.",
+        "es": "Una patrulla dirigida por 'Abdullah ibn Jahsh se enfrentó a una caravana de Quraysh al final del mes sagrado de Rayab y mató a 'Amr ibn al-Hadrami. Los politeístas acusaron a los musulmanes de profanar el mes sagrado; entonces Alá reveló este verso, precisando que combatir durante un mes sagrado es grave, pero que perseguir a los creyentes y expulsarlos de La Meca es aún más grave.",
+        "ar": "سرية قادتها عبد الله بن جحش اشتبكت مع قافلة لقريش في آخر الشهر الحرام رجب وقتلت عمرو بن الحضرمي. فاتهم المشركون المسلمين انتهاك الشهر الحرام، فأنزل الله هذه الآية مبينة أن القتال في الشهر الحرام كبير، ولكن صد المؤمنين عنه وإخراجهم من مكة أكبر عند الله.",
+        "de": "Eine Patrouille unter der Führung von 'Abdullah ibn Jahsh stieß am Ende des heiligen Monats Rajab auf eine Karawane der Quraysh und tötete 'Amr ibn al-Hadrami. Die Polytheisten warfen den Muslimen vor, den heiligen Monat geschändet zu haben; daraufhin offenbarte Allah diesen Vers, in dem es heißt, dass der Kampf in einem heiligen Monat eine schwerwiegende Tat ist, aber die Verfolgung der Gläubigen und ihre Vertreibung aus Mekka noch schwerwiegender sind.",
+        "it": "Una pattuglia guidata da 'Abdullah ibn Jahsh affrontò una carovana dei Quraysh alla fine del mese sacro di Rajab e uccise 'Amr ibn al-Hadrami. I politei accusarono i musulmani di aver profanato il mese sacro; Allah rivelò allora questo verso, specificando che combattere durante un mese sacro è grave, ma che perseguitare i credenti e cacciarli dalla Mecca è ancora più grave.",
+        "id": "Sebuah patroli yang dipimpin oleh 'Abdullah ibn Jahsh bentrok dengan kafilah Quraysh pada penghujung bulan haram Rajab dan membunuh 'Amr ibn al-Hadrami. Kaum musyrik menuduh umat Islam telah dinodai bulan suci tersebut; Allah kemudian menurunkan ayat ini, yang menjelaskan bahwa berperang di bulan haram adalah dosa besar, tetapi menganiaya orang-orang beriman dan mengusir mereka dari Makkah adalah jauh lebih besar dosanya.",
+        "ru": "Отряд под предводительством ‘Абдуллаха ибн Джахша столкнулся с караваном курайшитов в самом конце священного месяца раджаб и убил ‘Амра ибн аль-Хадрами. Многобожники обвинили мусульман в осквернении священного месяца; тогда Аллах ниспослал этот аят, разъясняющий, что сражаться в священный месяц — это великий грех, но подвергать верующих гонениям и изгонять их из Мекки — еще тяжелее."
+      }
+    },
+    "2:219": {
+      "versets": [
+        "2:219"
+      ],
+      "plage": "2:219",
+      "source": "Sunan Abi Dawud, At-Tirmidhi & As-Sahih al-Musnad (Cheikh Muqbil)",
+      "degre": "Sahih",
+      "texte": {
+        "fr": "‘Umar ibn al-Khattab (qu'Allah l'agrée) invoqua Allah en disant : « Ô Allah, donne-nous une explication claire au sujet du vin ! » Ce verset fut révélé comme première étape progressive, soulignant que le péché du vin et du jeu de hasard l'emporte sur leur utilité matérielle, avant l'interdiction définitive dans la sourate Al-Ma'idah (5:90).",
+        "en": "Umar ibn al-Khattab (may Allah be pleased with him) supplicated Allah, saying: \"O Allah, give us a clear explanation regarding wine!\" This verse was revealed as a first progressive step, emphasizing that the sin of wine and gambling outweighs their material usefulness, before the definitive prohibition in Surah Al-Ma'idah (5:90).",
+        "es": "Umar ibn al-Khattab (que Alá esté complacido con él) imploró a Alá diciendo: «¡Oh Alá, danos una explicación clara sobre el vino!». Este verso fue revelado como un primer paso progresivo, subrayando que el pecado del vino y de los juegos de azar supera su utilidad material, antes de la prohibición definitiva en la sura Al-Ma'idah (5:90).",
+        "ar": "دعا عمر بن الخطاب رضي الله عنه الله فقال: «اللهم بين لنا في الخمر بياناً شافياً!» فنزلت هذه الآية كخطوة أولى تدريجية، مبينةً أن إثم الخمر والميسر أكبر من نفعهما المادي، قبل التحريم القطعي في سورة المائدة (5:90).",
+        "de": "Umar ibn al-Khattab (Allahs Wohlwollen auf ihm) bat Allah und sagte: „O Allah, gib uns eine klare Erklärung bezüglich des Weins!“ Dieser Vers wurde als erster schrittweiser Schritt offenbart und betonte, dass die Sünde des Weins und des Glücksspiels größer ist als ihr materieller Nutzen, vor dem endgültigen Verbot in Sure Al-Ma'idah (5:90).",
+        "it": "Umar ibn al-Khattab (che Allah sia soddisfatto di lui) supplicò Allah dicendo: «O Allah, dacci una spiegazione chiara riguardo al vino!». Questo versetto fu rivelato come primo passo progressivo, sottolineando che il peccato del vino e del gioco d'azzardo supera la loro utilità materiale, prima del divieto definitivo nella Surah Al-Ma'idah (5:90).",
+        "id": "'Umar bin al-Khattab (semoga Allah meridainya) berdoa kepada Allah dengan berkata: \"Ya Allah, berikanlah kepada kami penjelasan yang jelas tentang khamar (minuman keras)!\" Ayat ini diturunkan sebagai langkah awal yang bertahap, yang menekankan bahwa dosa dari khamar dan judi lebih besar daripada manfaat materi mereka, sebelum pengharaman secara mutlak dalam Surah Al-Ma'idah (5:90).",
+        "ru": "Умар ибн аль-Хаттаб (да будет доволен им Аллах) обратился к Аллаху с мольбой: «О Аллах, дай нам ясное разъяснение относительно вина!» Этот аят был ниспослан как первый этап постепенного запрета, подчеркивающий, что грех от вина и азартных игр перевешивает их материальную пользу, перед окончательным запретом в суре Аль-Маида (5:90)."
+      }
+    },
+    "2:256": {
+      "versets": [
+        "2:256"
+      ],
+      "plage": "2:256",
+      "source": "Sunan Abi Dawud & As-Sahih al-Musnad (Cheikh Muqbil) — rapporté par Ibn ‘Abbas",
+      "degre": "Sahih",
+      "texte": {
+        "fr": "Ibn ‘Abbas (qu'Allah les agrée) rapporte qu'avant l'Islam, certaines femmes des Ansar dont les enfants ne survivaient pas faisaient le vœu d'élever leur enfant dans le judaïsme s'il vivait. Lors du départ des Banu an-Nadir, des musulmans voulurent contraindre leurs enfants à entrer dans l'Islam. Allah révéla alors : « Nulle contrainte en religion ! »",
+        "en": "Ibn 'Abbas (may Allah be pleased with them) reported that before Islam, some Ansari women whose children did not survive would vow to raise their child in Judaism if he lived. When the Banu an-Nadir were expelled, some Muslims wanted to compel their children to enter Islam. Then Allah revealed: \"There is no compulsion in religion!\"",
+        "es": "Ibn 'Abbas (que Alá esté complacido con ambos) relata que antes del Islam, algunas mujeres de los Ansar cuyos hijos no sobrevivían hacían la promesa de criar a su hijo en el judaísmo si vivía. Cuando los Banu an-Nadir fueron expulsados, algunos musulmanes quisieron obligar a sus hijos a entrar en el Islam. Entonces Alá reveló: «¡No hay compulsión en la religión!»",
+        "ar": "روى ابن عباس رضي الله عنهما أن المرأة من الأنصار كانت تكون قلات الولد -أي لا يعيش لها ولد- فتجعل على نفسها إن عاش لها ولد أن تهوده. فلما أجريت بنو النضير أراد ناس من الأنصار أن يكرهوا أولادهم على الإسلام، فأنزل الله عز وجل: «لا إكراه في الدين»",
+        "de": "Ibn 'Abbas (möge Allah mit ihnen zufrieden sein) berichtet, dass vor dem Islam einige Frauen der Ansar, deren Kinder nicht überlebten, das Gelübde ablegten, ihr Kind im Judentum aufzuziehen, falls es überleben sollte. Als die Banu an-Nadir vertrieben wurden, wollten einige Muslime ihre Kinder zum Islam zwingen. Da offenbarte Allah: „Es gibt keinen Zwang in der Religion!“",
+        "it": "Ibn 'Abbas (che Allah sia soddisfatto di loro) riferisce che prima dell'Islam, alcune donne degli Ansar i cui figli non sopravvivevano facevano il voto di crescere il proprio figlio nell'ebraismo se fosse sopravvissuto. Quando i Banu an-Nadir furono espulsi, alcuni musulmani vollero costringere i loro figli a entrare nell'Islam. Allora Allah rivelò: «Non c'è costrizione nella religione!»",
+        "id": "Ibn 'Abbas (semoga Allah meridhai keduanya) meriwayatkan bahwa sebelum Islam, beberapa wanita Ansar yang anak-anaknya tidak pernah selamat bernazar untuk membesarkan anak mereka dalam agama Yahudi jika anak itu hidup. Ketika Banu an-Nadir diusir, sebagian Muslim ingin memaksa anak-anak mereka masuk Islam. Lalu Allah menurunkan firman-Nya: \"Tidak ada paksaan dalam agama!\"",
+        "ru": "Ибн Аббас (да будет доволен ими Аллах) передает, что до ислама некоторые женщины из ансаров, у которых не выживали дети, давали обет вырастить своего ребенка в иудаизме, если он выживет. Когда изгнали племя Бану ан-Надир, некоторые мусульмане захотели принудить своих детей принять ислам. Тогда Аллах ниспослал: «Нет принуждения в религии!»"
+      }
+    },
+    "2:267": {
+      "versets": [
+        "2:267"
+      ],
+      "plage": "2:267",
+      "source": "Sunan At-Tirmidhi, Ibn Majah & As-Sahih al-Musnad (Cheikh Muqbil) — rapporté par Al-Bara' ibn ‘Azib",
+      "degre": "Sahih",
+      "texte": {
+        "fr": "Al-Bara' ibn ‘Azib (qu'Allah l'agrée) rapporte qu'à la récolte des dattes, certains Ansar suspendaient dans la mosquée des grappes de dattes sèches ou de médiocre qualité pour les nécessiteux. Allah révéla ce verset pour inciter les croyants à donner en aumône ce qu'ils ont de meilleur et qu'ils accepteraient eux-mêmes sans répugnance.",
+        "en": "Al-Bara' ibn 'Azib (may Allah be pleased with him) reported that during the date harvest, some of the Ansar used to hang clusters of dry or poor-quality dates in the mosque for the needy. Allah revealed this verse to encourage the believers to give in charity the best of what they possess and what they themselves would only accept with reluctance.",
+        "es": "Al-Bara' ibn 'Azib (que Alá esté complacido con él) relata que durante la cosecha de dátiles, algunos de los Ansar solían colgar racimos de dátiles secos o de baja calidad en la mezquita para los necesitados. Alá reveló este versículo para alentar a los creyentes a dar en caridad lo mejor de lo que poseen y lo que ellos mismos solo aceptarían con repugnancia.",
+        "ar": "روى البراء بن عازب رضي الله عنه أنه عند جداد التمر، كان بعض الأنصار يعلقون عناقيد التمر الجاف أو رديء الجودة في المسجد للمحتاجين. فأنزل الله هذه الآية ليحث المؤمنين على التصدق بأفضل ما يملكون مما لا يقبلونه أنفسهم إلا بتغاضٍ.",
+        "de": "Al-Bara' ibn 'Azib (möge Allah mit ihm zufrieden sein) berichtet, dass einige der Ansar zur Dattelernte Rispen aus trockenen oder minderwertigen Datteln in der Moschee für die Bedürftigen aufhängten. Allah offenbarte diesen Vers, um die Gläubigen dazu anzuregen, das Beste von dem, was sie besitzen und was sie selbst nur ungern annehmen würden, als Almosen zu geben.",
+        "it": "Al-Bara' ibn 'Azib (che Allah sia soddisfatto di lui) riferisce che durante il raccolto dei datteri, alcuni degli Ansar appendevano grappoli di datteri secchi o di scarsa qualità nella moschea per i bisognosi. Allah rivelò questo versetto per incoraggiare i credenti a dare in elemosina il meglio di ciò che possiedono e che essi stessi accetterebbero solo con riluttanza.",
+        "id": "Al-Bara' ibn 'Azib (semoga Allah meridainya) melaporkan bahwa pada saat panen kurma, sebagian kaum Anshar biasa menggantungkan tandan kurma kering atau berkualitas rendah di masjid untuk orang-orang yang membutuhkan. Allah menurunkan ayat ini untuk mendorong orang-orang beriman agar bersedekah dengan hal terbaik yang mereka miliki dan yang mereka sendiri hanya akan menerimanya dengan keengganan.",
+        "ru": "Аль-Бара ибн ‘Азиб (да будет доволен им Аллах) передает, что во время сбора фиников некоторые из ансаров вешали в мечети гроздья сухих или низкокачественных фиников для нуждающихся. Аллах ниспослал этот аят, чтобы побудить верующих раздавать в качестве милостыни лучшее из того, чем они владеют и что сами согласились бы принять лишь с неохотой."
+      }
+    },
+    "2:278": {
+      "versets": [
+        "2:278",
+        "2:279"
+      ],
+      "plage": "2:278–279",
+      "source": "Sahih Al-Bukhari (Kitab at-Tafsir) — rapporté par Ibn ‘Abbas",
+      "degre": "Sahih",
+      "texte": {
+        "fr": "Ibn ‘Abbas (qu'Allah les agrée) rapporte que ces versets interdisant l'usure (Riba) figurèrent parmi les tout derniers révélés au Prophète ﷺ. Ils ordonnèrent aux croyants d'abandonner tous les intérêts usuraires encore dus afin de ne récupérer que le capital initial, mettant définitivement fin à cette pratique.",
+        "en": "Ibn 'Abbas (may Allah be pleased with them) reported that these verses prohibiting usury (Riba) were among the very last to be revealed to the Prophet ﷺ. They ordered the believers to abandon all usurious interests still owed so as to recover only the initial capital, thus bringing a definitive end to this practice.",
+        "es": "Ibn 'Abbas (que Allah esté complacido con ambos) relata que estos versículos que prohíben la usura (Riba) se encuentran entre los últimos revelados al Profeta ﷺ. Ordenaron a los creyentes que abandonaran todos los intereses usurarios aún debidos para recuperar únicamente el capital inicial, poniendo fin definitivamente a esta práctica.",
+        "ar": "روى ابن عباس رضي الله عنهما أن هذه الآيات المحرمة للربا كانت من آخر ما نزل على النبي ﷺ، فأمرت المؤمنين بترك ما بقي من الربا وأخذ رؤوس أموالهم فقط، لتقطع دابر هذه المعاملة نهائياً.",
+        "de": "Ibn 'Abbas (möge Allah mit ihnen zufrieden sein) berichtet, dass diese Verse, die den Wucher (Riba) verbieten, zu den allerletzten gehörten, die dem Propheten ﷺ offenbart wurden. Sie befahlen den Gläubigen, alle noch ausstehenden Wucherzinsen aufzugeben, um nur das ursprüngliche Kapital zurückzufordern, womit dieser Praxis ein endgültiges Ende gesetzt wurde.",
+        "it": "Ibn 'Abbas (che Allah sia soddisfatto di loro) riferisce che questi versetti che proibiscono l'usura (Riba) furono tra gli ultimissimi rivelati al Profeta ﷺ. Essi ordinarono ai credenti di abbandonare tutti gli interessi usurari ancora dovuti per recuperare solo il capitale iniziale, ponendo così fine definitivamente a questa pratica.",
+        "id": "Ibn 'Abbas (semoga Allah meridhai keduanya) meriwayatkan bahwa ayat-ayat yang mengharamkan riba ini termasuk yang paling akhir diturunkan kepada Nabi ﷺ. Ayat-ayat tersebut memerintahkan orang-orang beriman untuk meninggalkan semua sisa riba yang masih tertagih dan hanya mengambil pokok modal mereka, sehingga mengakhiri praktik tersebut secara tuntas.",
+        "ru": "Ибн Аббас (да будет доволен ими Аллах) передает, что эти аяты, запрещающие ростовщичество (риба), были одними из самых последних, ниспосланных Пророку ﷺ. Они предписали верующим отказаться от всех причитающихся им лихвенных процентов, чтобы вернуть только первоначальный капитал, тем самым положив окончательный конец этой практике."
       }
     }
   }
