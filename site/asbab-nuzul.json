@@ -1,5 +1,5 @@
 {
-  "version": 17,
+  "version": 18,
   "recits": {
     "96:1": {
       "versets": [
@@ -6432,6 +6432,61 @@
         "it": "Secondo Ibn 'Abbas e Ibn Mas'ud (che Allah sia soddisfatto di loro), questi versetti furono rivelati a Medina riguardo agli ipocriti (Al-Munafiqun), guidati in particolare da 'Abdullah ibn Ubayy ibn Salul. A differenza della Mecca, dove i credenti erano una minoranza, l'ascesa dell'Islam a Medina spinse alcuni notabili a professare la fede in apparenza per preservare i propri interessi, celando al contempo la loro miscredenza e prendendosi gioco dei credenti in segreto.",
         "id": "Menurut Ibn 'Abbas dan Ibn Mas'ud (semoga Allah meridhai mereka), ayat-ayat ini diturunkan di Madinah mengenai kaum munafik (Al-Munafiqun), yang terutama dipimpin oleh 'Abdullah bin Ubayy bin Salul. Berbeda dengan Makkah di mana kaum beriman adalah minoritas, bangkitnya Islam di Madinah mendorong para tokoh tertentu untuk menyatakan keimanan secara lahiriah demi menjaga kepentingan mereka, sembari menyembunyikan kekafiran dan mengolok-olok orang-orang beriman secara diam-diam.",
         "ru": "Согласно Ибн Аббасу и Ибн Масуду (да будет доволен ими Аллах), эти аяты были ниспосланы в Медине в отношении лицемеров (Аль-Мунафикун), которых возглавлял в частности Абдуллах ибн Убайй ибн Салул. В отличие от Мекки, где верующие были меньшинством, усиление ислама в Медине побудило некоторых знатных людей внешне заявить о своей вере ради сохранения своих интересов, скрывая при этом свое неверие и тайно насмехаясь над верующими."
+      }
+    },
+    "9:65": {
+      "versets": [
+        "9:65",
+        "9:66"
+      ],
+      "plage": "9:65–66",
+      "source": "Tafsir At-Tabari & As-Sahih al-Musnad (Cheikh Muqbil) — rapporté par ‘Abdullah ibn ‘Umar",
+      "degre": "Hasan",
+      "texte": {
+        "fr": "Ibn ‘Umar (qu'Allah les agrée) rapporte que durant l'expédition de Tabuk, un homme se moqua des lecteurs du Coran parmi les Compagnons dans une assemblée. Lorsque le Prophète ﷺ en fut informé, l'homme accourut s'excuser en disant : « Nous ne faisions que bavarder et plaisanter ! » Allah révéla alors ces versets affirmant qu'on ne plaisante pas avec Allah, Ses versets et Son Messager.",
+        "en": "Ibn ‘Umar (may Allah be pleased with them) reported that during the expedition of Tabuk, a man mocked the reciters of the Quran among the Companions in a gathering. When the Prophet ﷺ was informed of this, the man came rushing to apologize, saying: \"We were only talking idly and joking!\" Allah then revealed verses affirming that one does not jest with Allah, His verses, and His Messenger.",
+        "es": "Ibn ‘Umar (que Al-lah esté complacido con ambos) relató que durante la expedición de Tabuk, un hombre se burló de los recitadores del Corán de entre los Compañeros en una reunión. Cuando el Profeta ﷺ fue informado de ello, el hombre acudió apresuradamente a disculparse diciendo: «¡Solo estábamos conversando y bromeando!» Entonces Al-lah reveló versículos afirmando que no se bromea con Al-lah, Sus versículos ni Su Mensajero.",
+        "ar": "عَنِ ابْنِ عُمَرَ (رَضِيَ اللهُ عَنْهُمَا) أَنَّهُ فِي غَزْوَةِ تَبُوكَ، اسْتَهْزَأَ رَجُلٌ فِي مَجْلِسٍ بِقُرَّاءِ الصَّحَابَةِ، فَلَمَّا بَلَغَ ذَلِكَ النَّبِيَّ ﷺ، جَاءَ الرَّجُلُ مُسْرِعًا يَعْتَذِرُ قَائِلًا: «إِنَّمَا كُنَّا نَخُوضُ وَنَلْعَبُ!»، فَأَنْزَلَ اللهُ تَعَالَى آيَاتٍ تُؤَكِّدُ أَنَّهُ لَا يُسْتَهْزَأُ بِاللهِ وَآيَاتِهِ وَرَسُولِهِ.",
+        "de": "Ibn ‘Umar (möge Allah mit beiden zufrieden sein) berichtete, dass sich während des Feldzugs von Tabuk ein Mann in einer Versammlung über die Koranrezitatoren unter den Gefährten lustig machte. Als der Prophet ﷺ davon in Kenntnis gesetzt wurde, eilte der Mann herbei, um sich zu entschuldigen, und sagte: „Wir haben doch nur geplaudert und gescherzt!“ Daraufhin offenbarte Allah Verse, die bekräftigen, dass man mit Allah, Seinen Versen und Seinem Gesandten keine Scherze treibt.",
+        "it": "Ibn ‘Umar (che Allah sia compiaciuto di entrambi) riferì che durante la spedizione di Tabuk, un uomo schernì i recitatori del Corano tra i Compagni all'interno di un'assemblea. Quando il Profeta ﷺ ne fu informato, l'uomo accorse per scusarsi dicendo: «Stavamo solo chiacchierando e scherzando!» Allah rivelò allora versetti nei quali si afferma che non si scherza con Allah, con i Suoi versetti e con il Suo Messaggero.",
+        "id": "Ibnu ‘Umar (semoga Allah meridai keduanya) meriwayatkan bahwa selama ekspedisi Tabuk, seorang pria mengolok-olok para pembaca Al-Qur'an di antara para Sahabat dalam suatu majelis. Ketika Nabi ﷺ diberitahu perihal tersebut, pria itu bergegas datang meminta maaf seraya berkata: \"Kami hanyalah berbincang-bincang dan bersenda gurau!\" Maka Allah menurunkan ayat-ayat yang menegaskan bahwa tidak boleh bersenda gurau terhadap Allah, ayat-ayat-Nya, dan Rasul-Nya.",
+        "ru": "Ибн ‘Умар (да будет доволен Аллах ими обоими) передаёт, что во время похода на Табук некий человек в собрании насмехался над чтецами Корана из числа сподвижников. Когда об этом сообщили Пророку ﷺ, этот человек поспешил явиться с извинениями, говоря: «Мы лишь вели пустые разговоры и шутили!» Тогда Аллах ниспослал аяты, утверждающие, что непозволительно насмехаться и шутить над Аллахом, Его аятами и Его Посланником."
+      }
+    },
+    "9:80": {
+      "versets": [
+        "9:80"
+      ],
+      "plage": "9:80",
+      "source": "Sahih Al-Bukhari & Sahih Muslim — rapporté par ‘Abdullah ibn ‘Umar",
+      "degre": "Sahih",
+      "texte": {
+        "fr": "Ibn ‘Umar (qu'Allah les agrée) rapporte qu'à la mort de ‘Abdullah ibn Ubayy (chef des hypocrites), le Prophète ﷺ accomplit par miséricorde la prière funéraire sur lui, espérant que la formulation « même si tu demandes pardon pour eux soixante-dix fois » lui laissait le choix d'insister davantage. Peu après fut révélé le verset 9:84 interdisant définitivement de prier sur un hypocrite notoire.",
+        "en": "Ibn ‘Umar (may Allah be pleased with them) reported that upon the death of ‘Abdullah ibn Ubayy (the leader of the hypocrites), the Prophet ﷺ offered the funeral prayer over him out of mercy, hoping that the wording “even if you ask forgiveness for them seventy times” left him the latitude to plead even further. Shortly thereafter, verse 9:84 was revealed, definitively forbidding the performance of funeral prayer over a known hypocrite.",
+        "es": "Ibn ‘Umar (que Al-lah esté complacido con ambos) relató que, tras la muerte de ‘Abdullah ibn Ubayy (el líder de los hipócritas), el Profeta ﷺ realizó la oración fúnebre por él movido por la misericordia, con la esperanza de que la expresión «aunque pidas perdón por ellos setenta veces» le otorgase el margen de insistir aún más. Poco después fue revelado el versículo 9:84, prohibiendo de forma definitiva orar por un hipócrita manifiesto.",
+        "ar": "روى ابن عمر رضي الله عنهما أنه لما مات عبد الله بن أُبيّ (رأس المنافقين)، صلى عليه النبي ﷺ رحمةً به، طمعًا في أن يكون قوله تعالى «إن تستغفر لهم سبعين مرة» تخييرًا له بالاستزادة والإلحاح في الدعاء. فنزل بعد ذلك بوقت يسير قوله تعالى في الآية 9:84 قاطعًا بالنهي عن الصلاة على المنافق المعلوم.",
+        "de": "Ibn ‘Umar (möge Allah mit beiden zufrieden sein) überlieferte, dass der Prophet ﷺ nach dem Tod von ‘Abdullah ibn Ubayy (dem Anführer der Heuchler) aus Barmherzigkeit das Totengebet für ihn verrichtete, in der Hoffnung, dass der Wortlaut „selbst wenn du siebzigmal um Vergebung für sie bittest“ ihm die Wahl ließe, noch mehr Fürbitte zu leisten. Kurz darauf wurde der Vers 9:84 offenbart, der das Gebet über einen offenkundigen Heuchler endgültig untersagte.",
+        "it": "Ibn ‘Umar (che Allah sia compiaciuto di entrambi) tramanda che alla morte di ‘Abdullah ibn Ubayy (il capo degli ipocriti), il Profeta ﷺ compì per misericordia la preghiera funebre su di lui, sperando che l'espressione «anche se chiedi perdono per loro settanta volte» gli concedesse la facoltà di insistere ulteriormente. Poco dopo fu rivelato il versetto 9:84, che vietò categoricamente di pregare su un ipocrita conclamato.",
+        "id": "Ibn ‘Umar (semoga Allah meridai keduanya) meriwayatkan bahwa saat kematian ‘Abdullah bin Ubay (pemimpin kaum munafik), Nabi ﷺ mensalatkannya atas dasar belas kasih, berharap ungkapan «sekalipun engkau memohonkan ampunan bagi mereka tujuh puluh kali» masih memberinya keleluasaan untuk memohon lebih dari itu. Tak lama kemudian turunlah ayat 9:84 yang secara tegas melarang untuk mensalatkan orang yang nyata kemunafikannya.",
+        "ru": "Ибн ‘Умар (да будет доволен Аллах ими обоими) передает, что после кончины ‘Абдуллаха ибн Убайя (предводителя лицемеров) Пророк ﷺ из милосердия совершил над ним заупокойную молитву, надеясь, что слова «даже если ты попросишь для них прощения семьдесят раз» оставляли ему возможность просить еще усерднее. Вскоре после этого был ниспослан аят 9:84, окончательно запретивший совершать молитву над явным лицемером."
+      }
+    },
+    "9:118": {
+      "versets": [
+        "9:118"
+      ],
+      "plage": "9:118",
+      "source": "Sahih Al-Bukhari & Sahih Muslim — rapporté par Ka‘b ibn Malik",
+      "degre": "Sahih",
+      "texte": {
+        "fr": "Ka‘b ibn Malik, Murarah ibn ar-Rabi‘ et Hilal ibn Umayyah (qu'Allah les agrée) furent les trois croyants sincères qui manquèrent l'expédition de Tabuk sans excuse valable et avouèrent franchement leur faute au Prophète ﷺ, contrairement aux hypocrites qui mentirent. Après cinquante jours d'attente et d'épreuve où la terre leur parut étroite, ce verset fut révélé à l'aube pour annoncer le pardon d'Allah.",
+        "en": "Ka‘b ibn Malik, Murarah ibn ar-Rabi‘, and Hilal ibn Umayyah (may Allah be pleased with them) were the three sincere believers who missed the expedition of Tabuk without a valid excuse and frankly admitted their fault to the Prophet ﷺ, unlike the hypocrites who lied. After fifty days of waiting and trial in which the earth seemed narrow to them, this verse was revealed at dawn to announce Allah’s forgiveness.",
+        "es": "Ka‘b ibn Malik, Murarah ibn ar-Rabi‘ y Hilal ibn Umayyah (que Allah esté complacido con ellos) fueron los tres creyentes sinceros que faltaron a la expedición de Tabuk sin una excusa válida y confesaron con franqueza su falta al Profeta ﷺ, a diferencia de los hipócritas que mintieron. Tras cincuenta días de espera y prueba en los que la tierra se les hizo estrecha, este versículo fue revelado al amanecer para anunciar el perdón de Allah.",
+        "ar": "كان كعب بن مالك، ومرارة بن الربيع، وهلال بن أمية (رضي الله عنهم) المؤمنين الثلاثة الصادقين الذين تخلفوا عن غزوة تبوك بغير عذر، فاعترفوا بذنوبهم بصدق للنبي ﷺ، بخلاف المنافقين الذين كذبوا. وبعد خمسين ليلة من الانتظار والابتلاء ضاقت عليهم فيها الأرض بما رحبت، نزلت هذه الآية عند الفجر تبشر بتوبة الله ومغفرته عليهم.",
+        "de": "Ka‘b ibn Malik, Murarah ibn ar-Rabi‘ und Hilal ibn Umayyah (möge Allah mit ihnen zufrieden sein) waren die drei aufrichtigen Gläubigen, die ohne triftigen Grund der Expedition von Tabuk fernblieben und dem Propheten ﷺ ihr Vergehen aufrichtig gestanden, im Gegensatz zu den Heuchlern, die logen. Nach fünfzig Tagen des Wartens und der Prüfung, in denen ihnen die Erde eng erschien, wurde dieser Vers in der Morgendämmerung offenbart, um die Vergebung Allahs zu verkünden.",
+        "it": "Ka‘b ibn Malik, Murarah ibn ar-Rabi‘ e Hilal ibn Umayyah (che Allah sia soddisfatto di loro) furono i tre sinceri credenti che mancarono alla spedizione di Tabuk senza una valida scusa e confessarono francamente la loro colpa al Profeta ﷺ, a differenza degli ipocriti che mentirono. Dopo cinquanta giorni di attesa e di prova in cui la terra sembrò farsi loro stretta, questo versetto fu rivelato all'alba per annunciare il perdono di Allah.",
+        "id": "Ka‘b bin Malik, Murarah bin ar-Rabi‘, dan Hilal bin Umayyah (semoga Allah meridai mereka) adalah tiga orang mukmin sejati yang tidak mengikuti ekspedisi Tabuk tanpa uzur yang sah dan mengakui kesalahan mereka secara jujur kepada Nabi ﷺ, tidak seperti orang-orang munafik yang berdusta. Setelah lima puluh hari penantian dan ujian hingga bumi terasa sempit bagi mereka, ayat ini diturunkan pada waktu fajar untuk mengabarkan ampunan Allah.",
+        "ru": "Ка‘б ибн Малик, Мурара ибн ар-Раби‘ и Хиляль ибн Умайя (да будет доволен ими Аллах) были теми тремя искренними верующими, которые пропустили поход на Табук без уважительной причины и открыто признали свою вину перед Пророком ﷺ, в отличие от лицемеров, которые солгали. После пятидесяти дней ожидания и испытаний, когда земля показалась им тесной, на рассвете был ниспослан этот аят, возвещающий о прощении Аллаха."
       }
     }
   }
