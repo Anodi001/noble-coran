@@ -6462,9 +6462,9 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
       '<div class="asbab-nuzul-card' + (estHadith ? " type-hadith" : "") + '" dir="' + (isAr ? "rtl" : "ltr") + '">' +
         '<div class="asbab-nuzul-head">' +
           '<span class="asbab-nuzul-title">' + titre + plage + '</span>' +
-          '<span class="asbab-nuzul-badges"><span class="asbab-badge-degre' + clsDeg + '"' + styDeg + '>' + icoDeg + degre + '</span></span>' +
+          '<span class="asbab-nuzul-badges"><span class="asbab-badge-degre' + clsDeg + '"' + styDeg + '>' + icoDeg + degre + '</span>' + (recit.degre2 ? '<span class="asbab-badge-degre" style="margin-left:6px;background:rgba(245,158,11,0.16);color:#fbbf24;border:1px solid rgba(245,158,11,0.45);">⚠ ' + recit.degre2 + '</span>' : '') + '</span>' +
         '</div>' +
-        '<div class="asbab-nuzul-body"></div>' +
+        '<div class="asbab-nuzul-body" style="white-space:pre-line"></div>' +
         '<div class="asbab-nuzul-source">' + lblSrc + ' ' + (recit.source || "") + '</div>' +
       '</div>';
     var bodyEl = cont.querySelector(".asbab-nuzul-body");
