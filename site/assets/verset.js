@@ -10351,3 +10351,52 @@ document.addEventListener('DOMContentLoaded', function () {
   setInterval(syncFullTafsirV63, 1500);
 })();
 /* END_CT_TAFSIR_FULL_V63 */
+
+/* CLEAN_TAFSIR_BIG_TITLE */
+(function(){
+  function norm(s){
+    return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\p{L}\p{N}]+/gu,'').toLowerCase();
+  }
+  function cleanTafsirTitle(){
+    var el = document.getElementById('mainExplanationEl');
+    if (!el) return;
+    el.style.display = '';
+    var html = el.innerHTML.trim();
+    if (!html) { el.style.display = 'none'; return; }
+
+    // 1. Retire uniquement le gros titre en gras s'il est suivi d'un vrai Tafsir
+    var leadRe = /^<(strong|b|h[1-4])\b[^>]*>[\s\S]*?<\/\1>\s*(?:<br\s*\/?>\s*)+/i;
+    if (leadRe.test(html)) {
+      var rest = html.replace(leadRe, '').trim();
+      if (rest) { el.innerHTML = rest; html = rest; }
+    }
+
+    // 2. Masque le bloc s'il ne reste qu'un titre court (doublon, titre avec ":", ou carte Asbab/Hadith presente)
+    var txt = (el.textContent || '').trim();
+    var extra = document.getElementById('extraNotesContainer');
+    var hasExtra = !!(extra && extra.textContent && extra.textContent.trim().length > 10);
+    var isShortSingleBlock = txt.length < 220 && !/<br\s*\/?>/i.test(html);
+    var endsWithColon = /[:：]\s*$/.test(txt);
+
+    var frEl = document.querySelector('.translation, .verse-translation, #translationEl, #verseTranslation');
+    var isDup = !!(frEl && norm(txt) && norm(frEl.textContent).includes(norm(txt)));
+
+    if (!txt || (isShortSingleBlock && (hasExtra || endsWithColon || isDup))) {
+      el.style.display = 'none';
+    }
+  }
+  function initClean(){
+    cleanTafsirTitle();
+    var box = document.querySelector('.tafsir-box');
+    if (box && typeof MutationObserver !== 'undefined') {
+      var obs = new MutationObserver(function(){
+        obs.disconnect();
+        cleanTafsirTitle();
+        obs.observe(box, { childList: true, subtree: true });
+      });
+      obs.observe(box, { childList: true, subtree: true });
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initClean);
+  else initClean();
+})();
