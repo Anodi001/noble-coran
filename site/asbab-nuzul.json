@@ -1,5 +1,5 @@
 {
-  "version": 21,
+  "version": 22,
   "recits": {
     "96:1": {
       "versets": [
@@ -4708,7 +4708,8 @@
         "it": "Il Profeta ﷺ ha recitato la Surah Qaf durante il sermone del venerdì (Sahih Muslim #873). I versetti 16–18 affermano la vicinanza di Allah e dei due angeli che registrano, e il versetto 30 riporta l'Hadith di Al-Bukhari (#4848) e Muslim (#2848) sul fuoco dell'inferno chiedendo: \"Ce ne sono altri?\"\n\nEsegesi classica (Tafsir Al-Qurtubi): Tra le opinioni riportate sul significato della lettera «Qaf», l'imam Al-Qurtubi cita la spiegazione attribuita a ‘Ikrimah (e Mujahid) secondo cui Qaf sarebbe una grande montagna di smeraldo verde che circonda la terra, da cui il cielo trarrebbe la sua tonalità; un parere esegetico (athar) citato accanto alla posizione maggioritaria che vi vede una lettera isolata la cui conoscenza appartiene ad Allah.",
         "id": "Nabi ﷺ membacakan Surat Qaf saat khutbah Jumat (Sahih Muslim #873). Ayat 16–18 menegaskan kedekatan Allah dan dua malaikat perekam, dan ayat 30 menceritakan Hadits Al-Bukhari (#4848) dan Muslim (#2848) tentang Neraka yang bertanya: 'Apakah masih ada lagi?'\n\nTafsir Klasik (Tafsir Al-Qurtubi): Di antara pendapat tentang makna huruf “Qaf”, Imam Al-Qurtubi mengutip riwayat dari ‘Ikrimah (dan Mujahid) bahwa Qaf adalah gunung besar dari zamrud hijau yang mengelilingi bumi, yang darinya langit memperoleh rona warnanya—sebuah riwayat tafsir (atsar) yang disebutkan di samping pendapat mayoritas ulama bahwa ia termasuk huruf muqaththa'ah yang ilmunya hanya milik Allah.",
         "ru": "Пророк ﷺ прочитал суру Каф во время пятничной проповеди (Сахих Муслим № 873). Стихи 16–18 подтверждают близость Аллаха и двух записывающих ангелов, а стих 30 передает хадис Аль-Бухари (№ 4848) и Муслима (№ 2848) об Адском огне, в котором они спрашивают: «Есть ли еще?»\n\nКлассический тафсир (Тафсир аль-Куртуби): Среди мнений о значении буквы «Каф» имам аль-Куртуби приводит высказывание, передаваемое от Икримы (и Муджахида), согласно которому Каф — это огромная гора из зелёного изумруда, окружающая землю, от которой небо получает свой оттенок; это экзегетическое предание (асар) приводится наряду с мнением большинства учёных о том, что это одна из отдельных букв, знание о которых принадлежит Аллаху."
-      }
+      },
+      "degre2": "Isra'iliyyat / Athar"
     },
     "50:19": {
       "type": "hadith",

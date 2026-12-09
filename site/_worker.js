@@ -134,8 +134,8 @@ async function obtenirAsbabSSR(sNum, vNum, lang, env) {
     return '<div id="asbabNuzulContainer" class="notranslate" translate="no" data-asbab-sig="' + sNum + ':' + vNum + '|' + lang + '">' +
       '<div class="asbab-nuzul-card' + (estHadith ? " type-hadith" : "") + '" dir="' + (isAr ? "rtl" : "ltr") + '">' +
       '<div class="asbab-nuzul-head"><span class="asbab-nuzul-title">' + escapeHtmlText(titre) + '</span>' +
-      '<span class="asbab-nuzul-badges"><span class="asbab-badge-degre' + clsDeg + '">✓ ' + escapeHtmlText(degre) + '</span></span></div>' +
-      '<div class="asbab-nuzul-body">' + escapeHtmlText(rec.texte[lang]) + '</div>' +
+      '<span class="asbab-nuzul-badges"><span class="asbab-badge-degre' + clsDeg + '">✓ ' + escapeHtmlText(degre) + '</span>' + (rec.degre2 ? '<span class="asbab-badge-degre" style="margin-left:6px;background:rgba(245,158,11,0.16);color:#fbbf24;border:1px solid rgba(245,158,11,0.45);">⚠ ' + escapeHtmlText(rec.degre2) + '</span>' : '') + '</span></div>' +
+      '<div class="asbab-nuzul-body" style="white-space:pre-line">' + escapeHtmlText(rec.texte[lang]) + '</div>' +
       '<div class="asbab-nuzul-source">' + escapeHtmlText(rec.source || "") + '</div></div></div>';
   } catch (e) {}
   return "";
