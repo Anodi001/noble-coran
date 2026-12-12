@@ -8149,10 +8149,17 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
       '}',
       '',
       'void main() {',
-      '  vec2 uv = v_uv;',
+      '  // CT_PC_CROP_V6',
+      '  // CT_PC_CROP_V8',
+      '  // CT_PC_CROP_V9',
       '  float aspect = u_res.x / max(u_res.y, 1.0);',
-      '  float isPortrait = smoothstep(0.95, 0.68, aspect);',
-      '  vec2 p = vec2((uv.x - 0.5) * max(aspect, 0.72), uv.y - 0.5);',
+      '  float mobMix = 1.0 - smoothstep(0.55, 1.10, aspect);',
+      '  float deskCrop = clamp(aspect / 1.05, 0.70, 1.0);',
+      '  float uvX = mix(0.5, 0.53, mobMix) + (v_uv.x - 0.5) * deskCrop;',
+      '  float uvY = mix(v_uv.y, 0.50 + (v_uv.y - 0.56) * 1.22, mobMix);',
+      '  vec2 uv = vec2(uvX, uvY);',
+      '  float isPortrait = 0.0;',
+      '  vec2 p = vec2((v_uv.x - 0.5) * max(aspect, 0.82), uvY - 0.5);',
       '  float t = u_time * 0.105;',
       '  float cycle = u_time * 0.018 + u_seed.z;',
       '  float m1 = sin(cycle) * 0.5 + 0.5;',
@@ -8346,7 +8353,7 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
 
     function buildSky() {
       dustCtx.clearRect(0, 0, w, h);
-      var isMob = w < 640;
+      var isMob = false;
       var dustCount = isMob
         ? Math.max(150, Math.min(260, Math.floor((w * h) / 2200)))
         : Math.max(580, Math.min(1150, Math.floor((w * h) / 1700)));
@@ -10399,4 +10406,472 @@ document.addEventListener('DOMContentLoaded', function () {
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initClean);
   else initClean();
+})();
+
+/* === IPHONE_4K_FULLSCREEN_V8 === */
+(function () {
+  if (window.self !== window.top) return;
+
+  var STYLE_ID = 'ctIphoneCinemaFsStyleV8';
+  var TAFSIR_KEY = 'ct_mfs_show_tafsir_v8';
+  var idleTimer = null;
+  var isAutoClick = false;
+  var lastVerseSig = '';
+
+  var CSS = [
+    '@media (max-width: 768px) {',
+    '  html.wbw-fullscreen-html #ctNightToggleBtn,',
+    '  body.wbw-fullscreen-mode #ctNightToggleBtn,',
+    '  html[data-ct-fs="1"] #ctNightToggleBtn,',
+    '  html.wbw-fullscreen-html #ctFsExitBtn,',
+    '  body.wbw-fullscreen-mode #ctFsExitBtn,',
+    '  html[data-ct-fs="1"] #ctFsExitBtn,',
+    '  body.wbw-fullscreen-mode #wbwFsBadgeV1,',
+    '  body.wbw-fullscreen-mode .wbw-fs-badge,',
+    '  body.wbw-fullscreen-mode #wbwFsHintV3,',
+    '  body.wbw-fullscreen-mode .sync-progress-track,',
+    '  body.wbw-fullscreen-mode .sync-progress-bar,',
+    '  body.wbw-fullscreen-mode .stage-blue-nav,',
+    '  body.wbw-fullscreen-mode [data-ct-mfs-hide="1"],',
+    '  body.wbw-fullscreen-mode.ct-mfs-hide-tafsir .tafsir-box {',
+    '    display: none !important;',
+    '    opacity: 0 !important;',
+    '    pointer-events: none !important;',
+    '  }',
+
+    '  /* Empeche les fondus au noir complets sur le body pendant le changement de verset */',
+    '  html.wbw-fullscreen-html,',
+    '  body.wbw-fullscreen-mode {',
+    '    background: #010308 !important;',
+    '    opacity: 1 !important;',
+    '    overflow: hidden !important;',
+    '    height: 100dvh !important;',
+    '  }',
+    '  body.wbw-fullscreen-mode #ctAuroraCanvas,',
+    '  html[data-ct-fs="1"] #ctAuroraCanvas {',
+    '    display: block !important;',
+    '    opacity: 0.94 !important;',
+    '    filter: none !important;',
+    '    pointer-events: none !important;',
+    '  }',
+    '  body.wbw-fullscreen-mode #ctGlobalStarsCanvas,',
+    '  html[data-ct-fs="1"] #ctGlobalStarsCanvas {',
+    '    display: block !important;',
+    '    opacity: 1 !important;',
+    '    filter: none !important;',
+    '    pointer-events: none !important;',
+    '  }',
+
+    '  /* Transitions cinema Auto-Hide */',
+    '  html body.wbw-fullscreen-mode #wbwFsTopBarV1,',
+    '  html body.wbw-fullscreen-mode #ctFsDock,',
+    '  html[data-ct-fs="1"] body #ctFsDock {',
+    '    transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) !important;',
+    '    will-change: opacity, transform !important;',
+    '  }',
+    '  html body.wbw-fullscreen-mode.ct-mfs-ui-idle #wbwFsTopBarV1 {',
+    '    opacity: 0 !important;',
+    '    transform: translateY(-14px) !important;',
+    '    pointer-events: none !important;',
+    '  }',
+    '  html body.wbw-fullscreen-mode.ct-mfs-ui-idle #ctFsDock,',
+    '  html[data-ct-fs="1"] body.wbw-fullscreen-mode.ct-mfs-ui-idle #ctFsDock {',
+    '    opacity: 0 !important;',
+    '    transform: translateY(14px) !important;',
+    '    pointer-events: none !important;',
+    '  }',
+
+    '  /* Barre haute verre leger */',
+    '  html body.wbw-fullscreen-mode #wbwFsTopBarV1 {',
+    '    position: fixed !important;',
+    '    top: calc(env(safe-area-inset-top) + 10px) !important;',
+    '    left: 10px !important;',
+    '    right: 10px !important;',
+    '    bottom: auto !important;',
+    '    margin: 0 auto !important;',
+    '    max-width: 440px !important;',
+    '    z-index: 100050 !important;',
+    '    display: flex !important;',
+    '    flex-wrap: nowrap !important;',
+    '    align-items: center !important;',
+    '    justify-content: space-between !important;',
+    '    gap: 5px !important;',
+    '    padding: 4px 6px !important;',
+    '    border-radius: 999px !important;',
+    '    background: rgba(4, 10, 22, 0.38) !important;',
+    '    backdrop-filter: blur(20px) saturate(160%) !important;',
+    '    -webkit-backdrop-filter: blur(20px) saturate(160%) !important;',
+    '    border: 1px solid rgba(255, 255, 255, 0.09) !important;',
+    '    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.38) !important;',
+    '  }',
+    '  html body.wbw-fullscreen-mode #wbwFsTopBarV1 .wbw-fs-scroll {',
+    '    flex: 1 1 auto !important;',
+    '    min-width: 0 !important;',
+    '    max-width: none !important;',
+    '    display: flex !important;',
+    '    flex-wrap: nowrap !important;',
+    '    align-items: center !important;',
+    '    overflow-x: auto !important;',
+    '    -webkit-overflow-scrolling: touch !important;',
+    '    scrollbar-width: none !important;',
+    '    gap: 5px !important;',
+    '    padding-right: 10px !important;',
+    '  }',
+    '  html body.wbw-fullscreen-mode #wbwFsTopBarV1 .wbw-fs-scroll::-webkit-scrollbar { display: none !important; }',
+    '  html body.wbw-fullscreen-mode #wbwFsTopBarV1 > .wbw-fs-group:last-child {',
+    '    flex: 0 0 auto !important;',
+    '    flex-wrap: nowrap !important;',
+    '    gap: 5px !important;',
+    '  }',
+    '  html body.wbw-fullscreen-mode .wbw-fs-pill {',
+    '    height: 28px !important;',
+    '    padding: 0 10px !important;',
+    '    font-size: 0.69rem !important;',
+    '    font-weight: 700 !important;',
+    '    line-height: 1 !important;',
+    '    display: inline-flex !important;',
+    '    align-items: center !important;',
+    '    justify-content: center !important;',
+    '    white-space: nowrap !important;',
+    '    flex-shrink: 0 !important;',
+    '    border-radius: 999px !important;',
+    '    background: rgba(12, 22, 40, 0.56) !important;',
+    '    color: rgba(241, 245, 249, 0.92) !important;',
+    '    border: 1px solid rgba(56, 189, 248, 0.24) !important;',
+    '    box-shadow: none !important;',
+    '  }',
+    '  html body.wbw-fullscreen-mode .wbw-fs-pill.active {',
+    '    background: linear-gradient(135deg, #38bdf8, #0ea5e9) !important;',
+    '    color: #021019 !important;',
+    '    border-color: #7dd3fc !important;',
+    '    box-shadow: 0 0 14px rgba(56, 189, 248, 0.38) !important;',
+    '  }',
+    '  html body.wbw-fullscreen-mode .wbw-fs-exit {',
+    '    height: 28px !important;',
+    '    min-width: 28px !important;',
+    '    padding: 0 10px !important;',
+    '    font-size: 0.69rem !important;',
+    '    font-weight: 700 !important;',
+    '    line-height: 1 !important;',
+    '    display: inline-flex !important;',
+    '    align-items: center !important;',
+    '    justify-content: center !important;',
+    '    white-space: nowrap !important;',
+    '    flex-shrink: 0 !important;',
+    '    border-radius: 999px !important;',
+    '    background: rgba(255, 255, 255, 0.09) !important;',
+    '    border: 1px solid rgba(255, 255, 255, 0.14) !important;',
+    '    color: rgba(248, 250, 252, 0.94) !important;',
+    '  }',
+
+    '  /* Dock lecteur en bas : calibre pour que tous les boutons (dont EN) rentrent sans coupure */',
+    '  html body.wbw-fullscreen-mode #ctFsDock,',
+    '  html[data-ct-fs="1"] body #ctFsDock {',
+    '    position: fixed !important;',
+    '    top: auto !important;',
+    '    bottom: calc(env(safe-area-inset-bottom) + 12px) !important;',
+    '    left: 8px !important;',
+    '    right: 8px !important;',
+    '    margin: 0 auto !important;',
+    '    width: auto !important;',
+    '    max-width: 440px !important;',
+    '    transform: none !important;',
+    '    z-index: 100050 !important;',
+    '    display: flex !important;',
+    '    flex-wrap: nowrap !important;',
+    '    align-items: center !important;',
+    '    justify-content: space-between !important;',
+    '    overflow-x: auto !important;',
+    '    -webkit-overflow-scrolling: touch !important;',
+    '    scrollbar-width: none !important;',
+    '    gap: 3px !important;',
+    '    padding: 4px 5px !important;',
+    '    border-radius: 999px !important;',
+    '    background: rgba(4, 10, 22, 0.42) !important;',
+    '    backdrop-filter: blur(20px) saturate(160%) !important;',
+    '    -webkit-backdrop-filter: blur(20px) saturate(160%) !important;',
+    '    border: 1px solid rgba(255, 255, 255, 0.1) !important;',
+    '    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42) !important;',
+    '  }',
+    '  html body.wbw-fullscreen-mode #ctFsDock::-webkit-scrollbar,',
+    '  html[data-ct-fs="1"] body #ctFsDock::-webkit-scrollbar { display: none !important; }',
+    '  html body.wbw-fullscreen-mode #ctFsDock > *,',
+    '  html[data-ct-fs="1"] body #ctFsDock > * {',
+    '    flex-shrink: 0 !important;',
+    '    white-space: nowrap !important;',
+    '    margin: 0 !important;',
+    '  }',
+    '  html body.wbw-fullscreen-mode #ctFsDock .ct-nav-btn,',
+    '  html[data-ct-fs="1"] body #ctFsDock .ct-nav-btn,',
+    '  html body.wbw-fullscreen-mode #ctFsDock .ct-replay-btn,',
+    '  html[data-ct-fs="1"] body #ctFsDock .ct-replay-btn {',
+    '    min-width: 26px !important;',
+    '    width: 26px !important;',
+    '    height: 26px !important;',
+    '    padding: 0 !important;',
+    '    border-radius: 999px !important;',
+    '    background: rgba(255, 255, 255, 0.08) !important;',
+    '    border: 1px solid rgba(255, 255, 255, 0.1) !important;',
+    '  }',
+    '  html body.wbw-fullscreen-mode #ctFsDock .ct-nav-lbl,',
+    '  html[data-ct-fs="1"] body #ctFsDock .ct-nav-lbl { display: none !important; }',
+    '  html body.wbw-fullscreen-mode #ctFsDock .ct-play-btn,',
+    '  html[data-ct-fs="1"] body #ctFsDock .ct-play-btn {',
+    '    height: 28px !important;',
+    '    min-width: 0 !important;',
+    '    padding: 0 10px !important;',
+    '    border-radius: 999px !important;',
+    '    font-size: 0.7rem !important;',
+    '    font-weight: 700 !important;',
+    '    box-shadow: 0 4px 14px rgba(234, 179, 8, 0.34) !important;',
+    '  }',
+    '  html body.wbw-fullscreen-mode #ctFsDock button:not(.ct-play-btn):not(.ct-replay-btn):not(.ct-nav-btn),',
+    '  html body.wbw-fullscreen-mode #ctFsDock select {',
+    '    height: 26px !important;',
+    '    min-width: 0 !important;',
+    '    padding: 0 7px !important;',
+    '    font-size: 0.64rem !important;',
+    '    font-weight: 600 !important;',
+    '    border-radius: 999px !important;',
+    '    background: rgba(255, 255, 255, 0.07) !important;',
+    '    border: 1px solid rgba(255, 255, 255, 0.1) !important;',
+    '    color: rgba(241, 245, 249, 0.92) !important;',
+    '  }',
+
+    '  /* Scene centrale cinema : profondeur PC et equilibre haut/bas */',
+    '  html body.wbw-fullscreen-mode .verse-stage,',
+    '  html body.wbw-fullscreen-mode #verseStage {',
+    '    position: fixed !important;',
+    '    inset: 0 !important;',
+    '    width: 100vw !important;',
+    '    height: 100dvh !important;',
+    '    max-width: none !important;',
+    '    margin: 0 !important;',
+    '    padding: calc(env(safe-area-inset-top) + 64px) 22px calc(env(safe-area-inset-bottom) + 74px) 22px !important;',
+    '    display: flex !important;',
+    '    flex-direction: column !important;',
+    '    justify-content: safe center !important;',
+    '    align-items: center !important;',
+    '    gap: 18px !important;',
+    '    overflow-y: auto !important;',
+    '    -webkit-overflow-scrolling: touch !important;',
+    '    background: transparent !important;',
+    '    border: none !important;',
+    '    border-radius: 0 !important;',
+    '    box-shadow: none !important;',
+    '    backdrop-filter: none !important;',
+    '    -webkit-backdrop-filter: none !important;',
+    '    isolation: isolate !important;',
+    '  }',
+    '  html body.wbw-fullscreen-mode #verseStage::before {',
+    '    content: "" !important;',
+    '    position: fixed !important;',
+    '    inset: 0 !important;',
+    '    z-index: -1 !important;',
+    '    pointer-events: none !important;',
+    '    background:',
+    '      radial-gradient(ellipse 92% 38% at 50% 48%, rgba(1, 5, 12, 0.36) 0%, rgba(1, 5, 12, 0) 76%),',
+    '      radial-gradient(circle at 82% 82%, rgba(36, 128, 175, 0.18) 0%, rgba(130, 52, 118, 0.09) 42%, transparent 72%),',
+    '      radial-gradient(circle at 18% 76%, rgba(14, 138, 126, 0.15) 0%, transparent 62%) !important;',
+    '  }',
+
+    '  /* Calligraphie arabe genereuse et nette comme sur PC */',
+    '  html body.wbw-fullscreen-mode #arabicVerseEl {',
+    '    font-size: clamp(2.3rem, 9.2vw, 3.25rem) !important;',
+    '    line-height: 2.15 !important;',
+    '    text-align: center !important;',
+    '    width: 100% !important;',
+    '    filter: drop-shadow(0 2px 18px rgba(0, 0, 0, 0.88)) !important;',
+    '    -webkit-font-smoothing: antialiased !important;',
+    '    text-rendering: optimizeLegibility !important;',
+    '  }',
+    '  html body.wbw-fullscreen-mode #wbwStageContainer {',
+    '    width: 100% !important;',
+    '    max-width: 96% !important;',
+    '    justify-content: center !important;',
+    '    row-gap: 24px !important;',
+    '    column-gap: 14px !important;',
+    '    padding: 6px 0 !important;',
+    '  }',
+    '  html body.wbw-fullscreen-mode .wbw-ar,',
+    '  html body.wbw-fullscreen-mode .wbw-ar-v110,',
+    '  html body.wbw-fullscreen-mode .wbw-arabic {',
+    '    font-size: clamp(1.95rem, 7.8vw, 2.6rem) !important;',
+    '    line-height: 1.75 !important;',
+    '    margin-bottom: 4px !important;',
+    '    filter: drop-shadow(0 2px 12px rgba(0, 0, 0, 0.88)) !important;',
+    '    -webkit-font-smoothing: antialiased !important;',
+    '  }',
+    '  html body.wbw-fullscreen-mode .wbw-tr,',
+    '  html body.wbw-fullscreen-mode .wbw-tr-v110,',
+    '  html body.wbw-fullscreen-mode .wbw-trans {',
+    '    font-size: clamp(0.75rem, 3.1vw, 0.9rem) !important;',
+    '    line-height: 1.3 !important;',
+    '    color: rgba(241, 245, 249, 0.92) !important;',
+    '    text-shadow: 0 1px 10px rgba(0, 0, 0, 0.98) !important;',
+    '  }',
+
+    '  /* Traduction centree et equilibree sans mot orphelin */',
+    '  html body.wbw-fullscreen-mode #frenchVerseEl,',
+    '  html body.wbw-fullscreen-mode #frenchVerseEl *,',
+    '  html body.wbw-fullscreen-mode .verse-translation,',
+    '  html body.wbw-fullscreen-mode .verse-translation * {',
+    '    text-align: center !important;',
+    '    text-wrap: balance !important;',
+    '  }',
+    '  html body.wbw-fullscreen-mode #frenchVerseEl {',
+    '    font-size: clamp(0.95rem, 3.9vw, 1.12rem) !important;',
+    '    line-height: 1.65 !important;',
+    '    width: 100% !important;',
+    '    max-width: 88% !important;',
+    '    margin: 2px auto 0 !important;',
+    '    padding: 4px 6px !important;',
+    '    color: rgba(248, 250, 252, 0.95) !important;',
+    '    background: transparent !important;',
+    '    backdrop-filter: none !important;',
+    '    -webkit-backdrop-filter: none !important;',
+    '    border: none !important;',
+    '    box-shadow: none !important;',
+    '    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.98), 0 0 26px rgba(0, 0, 0, 0.9) !important;',
+    '  }',
+    '  html body.wbw-fullscreen-mode .tafsir-box {',
+    '    width: 100% !important;',
+    '    margin-top: 12px !important;',
+    '    background: rgba(6, 11, 20, 0.74) !important;',
+    '    backdrop-filter: blur(20px) !important;',
+    '    -webkit-backdrop-filter: blur(20px) !important;',
+    '    border: 1px solid rgba(56, 189, 248, 0.22) !important;',
+    '    border-radius: 18px !important;',
+    '  }',
+    '}'
+  ].join('\n');
+
+  function isMobileFs() {
+    return window.innerWidth <= 768 && document.body && document.body.classList.contains('wbw-fullscreen-mode');
+  }
+  function wantShowTafsir() {
+    try { return sessionStorage.getItem(TAFSIR_KEY) === '1'; } catch (e) { return false; }
+  }
+  function setWantShowTafsir(val) {
+    try { sessionStorage.setItem(TAFSIR_KEY, val ? '1' : '0'); } catch (e) {}
+  }
+  function findDockTafsirBtn() {
+    var dock = document.getElementById('ctFsDock');
+    if (!dock) return null;
+    var btns = dock.querySelectorAll('button');
+    for (var i = 0; i < btns.length; i++) {
+      var txt = (btns[i].textContent || '').toLowerCase();
+      if (txt.indexOf('tafsir') !== -1 || txt.indexOf('تفسير') !== -1) return btns[i];
+    }
+    return null;
+  }
+  function scheduleUiHide(ms) {
+    clearTimeout(idleTimer);
+    if (!isMobileFs()) return;
+    idleTimer = setTimeout(function () {
+      if (!isMobileFs()) return;
+      var ae = document.activeElement;
+      if (ae && (ae.tagName === 'SELECT' || ae.tagName === 'INPUT')) return;
+      if (wantShowTafsir()) return;
+      document.body.classList.add('ct-mfs-ui-idle');
+    }, ms || 3200);
+  }
+  function wakeUi(ms) {
+    if (!document.body) return;
+    document.body.classList.remove('ct-mfs-ui-idle');
+    scheduleUiHide(ms || 3500);
+  }
+
+  document.addEventListener('click', function (e) {
+    if (!isMobileFs()) return;
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var dockBtn = t.closest('#ctFsDock button');
+    if (dockBtn) {
+      if (!isAutoClick) {
+        var txt = (dockBtn.textContent || '').toLowerCase();
+        if (txt.indexOf('tafsir') !== -1 || txt.indexOf('تفسير') !== -1) {
+          var nextShow = !wantShowTafsir();
+          setWantShowTafsir(nextShow);
+          document.body.classList.toggle('ct-mfs-hide-tafsir', !nextShow);
+        }
+      }
+      wakeUi(3800);
+      return;
+    }
+    if (t.closest('#wbwFsTopBarV1') || t.closest('#ctFsDock') || t.closest('.tafsir-box') || t.closest('button, a, select, input')) {
+      wakeUi(3800);
+      return;
+    }
+    if (document.body.classList.contains('ct-mfs-ui-idle')) wakeUi(3500);
+    else { clearTimeout(idleTimer); document.body.classList.add('ct-mfs-ui-idle'); }
+  }, true);
+
+  document.addEventListener('touchstart', function (e) {
+    if (!isMobileFs()) return;
+    if (e.target && e.target.closest && (e.target.closest('#wbwFsTopBarV1') || e.target.closest('#ctFsDock'))) wakeUi(3800);
+  }, { passive: true });
+
+  function syncMobileCinema() {
+    var parent = document.body || document.head || document.documentElement;
+    if (!parent) return;
+    var st = document.getElementById(STYLE_ID);
+    if (!st) {
+      st = document.createElement('style');
+      st.id = STYLE_ID;
+      st.textContent = CSS;
+      parent.appendChild(st);
+    } else if (parent.lastElementChild !== st) {
+      parent.appendChild(st);
+    }
+
+    if (!isMobileFs()) {
+      document.body.classList.remove('ct-mfs-ui-idle', 'ct-mfs-hide-tafsir');
+      clearTimeout(idleTimer);
+      lastVerseSig = '';
+      return;
+    }
+
+    var showTaf = wantShowTafsir();
+    document.body.classList.toggle('ct-mfs-hide-tafsir', !showTaf);
+    if (!showTaf) {
+      var tBtn = findDockTafsirBtn();
+      if (tBtn && /hide|masqu|ocult|ausblend|nascond|sembuny|скрыт|إخفاء/.test((tBtn.textContent || '').toLowerCase())) {
+        isAutoClick = true;
+        try { tBtn.click(); } catch (err) {}
+        setTimeout(function () { isAutoClick = false; }, 60);
+      }
+    }
+
+    var frEl = document.getElementById('frenchVerseEl');
+    if (frEl) {
+      frEl.style.setProperty('text-align', 'center', 'important');
+      frEl.style.setProperty('text-wrap', 'balance', 'important');
+    }
+
+    var arEl = document.getElementById('arabicVerseEl');
+    var curSig = location.pathname + location.search + '|' + (arEl ? arEl.textContent.slice(0, 20) : '');
+    if (lastVerseSig !== curSig) {
+      lastVerseSig = curSig;
+      if (!document.body.classList.contains('ct-mfs-ui-idle')) scheduleUiHide(3200);
+    }
+
+    var stage = document.getElementById('verseStage');
+    if (stage) {
+      var nodes = stage.querySelectorAll('div, p, span, small, button');
+      for (var i = 0; i < nodes.length; i++) {
+        var n = nodes[i];
+        if (n.getAttribute('data-ct-mfs-hide') === '1') continue;
+        var txt = (n.textContent || '').trim().toLowerCase();
+        if (!txt || txt.length > 200 || /[\u0600-\u06FF]/.test(txt)) continue;
+        if (txt.indexOf('sens de lecture') !== -1 || txt.indexOf('reading order') !== -1 || txt.indexOf('cliquer pour inverser') !== -1 || txt.indexOf('click to reverse') !== -1) {
+          n.setAttribute('data-ct-mfs-hide', '1');
+        }
+      }
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', syncMobileCinema);
+  else syncMobileCinema();
+  setInterval(syncMobileCinema, 350);
 })();
