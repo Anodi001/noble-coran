@@ -80,6 +80,149 @@
   #ctAssoFooter, #ctAssoFooter p, #ctAssoFooter .ct-asso-footer-meta, #ctAssoFooter a { color: #cbd5e1 !important; opacity: 1 !important; }
   #mecTitleEl { font-size: 1.05rem; }
 </style>
+<style id="ctAdGrantsCtaCss">
+  .ct-adg-hero-cta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin: 14px auto 4px;
+    padding: 0 12px;
+  }
+  .ct-adg-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    line-height: 1.2;
+    transition: transform 0.15s ease, opacity 0.15s ease;
+  }
+  .ct-adg-btn:hover { transform: translateY(-1px); opacity: 0.95; }
+  .ct-adg-btn-primary {
+    background: linear-gradient(135deg, #0ea5e9, #10b981);
+    color: #02131d !important;
+    border: 1px solid rgba(125, 211, 252, 0.45);
+  }
+  .ct-adg-btn-secondary {
+    background: rgba(15, 23, 42, 0.85);
+    color: #f8fafc !important;
+    border: 1px solid rgba(148, 163, 184, 0.35);
+  }
+  .ct-adg-section {
+    max-width: 1120px;
+    margin: 42px auto 28px;
+    padding: 28px 24px;
+    border-radius: 20px;
+    background: rgba(7, 14, 28, 0.86);
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    color: #f8fafc;
+    text-align: left;
+  }
+  .ct-adg-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    margin-bottom: 22px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+  }
+  .ct-adg-head-text { max-width: 700px; }
+  .ct-adg-kicker {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #34d399;
+    margin-bottom: 6px;
+  }
+  .ct-adg-title {
+    margin: 0 0 8px;
+    font-size: 1.35rem;
+    line-height: 1.3;
+    color: #ffffff;
+  }
+  .ct-adg-lead {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: #cbd5e1;
+  }
+  .ct-adg-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .ct-adg-news-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+  .ct-adg-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 18px;
+    border-radius: 14px;
+    background: rgba(15, 23, 42, 0.88);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.15s ease, border-color 0.15s ease;
+  }
+  .ct-adg-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(56, 189, 248, 0.55);
+  }
+  .ct-adg-card-date {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #7dd3fc;
+  }
+  .ct-adg-card-title {
+    margin: 0;
+    font-size: 1.02rem;
+    line-height: 1.35;
+    color: #f8fafc;
+  }
+  .ct-adg-card-desc {
+    margin: 0;
+    font-size: 0.88rem;
+    line-height: 1.55;
+    color: #cbd5e1;
+    flex: 1;
+  }
+  .ct-adg-card-more {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #34d399;
+    margin-top: 4px;
+  }
+  .ct-adg-foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.88rem;
+    color: #cbd5e1;
+  }
+  @media (max-width: 820px) {
+    .ct-adg-section { margin: 28px 10px 20px; padding: 20px 16px; }
+    .ct-adg-news-grid { grid-template-columns: 1fr; }
+    .ct-adg-btn { width: 100%; }
+    .ct-adg-actions { width: 100%; }
+  }
+</style>
 </head>
 <body>
   <div class="cosmos-exterior-wrapper"><div id="dynamicSkyLighting"></div><canvas id="fullPageSkyCanvas"></canvas><div class="flat-earth-sun" id="flatEarthSun"><div class="sun-core"></div></div><div class="flat-earth-moon" id="flatEarthMoon"><div class="moon-white-core"></div></div></div>
@@ -114,6 +257,14 @@
 <!-- CT_ADGRANTS_HERO_SUB_START -->
       <p class="ct-hero-asso-sub" id="ctHeroAssoSub" data-ct-i18n="heroSub">Portail éducatif gratuit &amp; sans publicité · Édité par l'Institut Numérique Culture, Langues et Textes Fondamentaux (Loi 1901) <a href="/a-propos">Découvrir notre mission →</a></p>
 <!-- CT_ADGRANTS_HERO_SUB_END -->
+<!-- CT_ADGRANTS_HERO_CTA_START -->
+      <div class="ct-adg-hero-cta" aria-label="Actions principales">
+        <a href="/#grid" class="ct-adg-btn ct-adg-btn-primary">Explorer les 114 Sourates</a>
+        <a href="/a-propos" class="ct-adg-btn ct-adg-btn-secondary">Découvrir notre mission</a>
+        <a href="/contact" class="ct-adg-btn ct-adg-btn-secondary">Contribuer / Nous contacter</a>
+      </div>
+<!-- CT_ADGRANTS_HERO_CTA_END -->
+
       <div class="hero-glow-line"></div>
       <div class="hero-bottom-bar">
         <svg class="hero-inline-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" aria-label="Logo Le Noble Coran & Tafsir">
@@ -203,7 +354,47 @@
       </div>
     </section>
 
-    <footer class="ct-asso-footer" id="ctAssoFooter" role="contentinfo">
+    <!-- CT_ADGRANTS_ASSO_SECTION_START -->
+    <section class="ct-adg-section" id="ctAdGrantsAssoSection" aria-labelledby="ctAdgAssoTitle">
+      <div class="ct-adg-head">
+        <div class="ct-adg-head-text">
+          <span class="ct-adg-kicker">Association Loi 1901 · 100 % gratuit &amp; sans publicité</span>
+          <h2 class="ct-adg-title" id="ctAdgAssoTitle">Institut Numérique Culture, Langues et Textes Fondamentaux — Actualités 2026</h2>
+          <p class="ct-adg-lead">Notre association développe des ressources éducatives, linguistiques et audio en libre accès pour faciliter l’étude des textes fondamentaux en plusieurs langues. Suivez nos dernières publications ou rejoignez nos contributeurs bénévoles.</p>
+        </div>
+        <div class="ct-adg-actions">
+          <a href="/a-propos" class="ct-adg-btn ct-adg-btn-secondary">Notre mission</a>
+          <a href="/contact" class="ct-adg-btn ct-adg-btn-primary">Devenir bénévole / Contact</a>
+        </div>
+      </div>
+      <div class="ct-adg-news-grid">
+      <a href="/actualites" class="ct-adg-card">
+        <span class="ct-adg-card-date">1er décembre 2026 • Performance &amp;…</span>
+        <h3 class="ct-adg-card-title">Nouveau formulaire de contribution directe et accélération du chargement mobile</h3>
+        <p class="ct-adg-card-desc">Afin de faciliter les échanges avec nos lecteurs, enseignants et bénévoles, nous avons déployé un formulaire de contact intégré directement sur…</p>
+        <span class="ct-adg-card-more">Lire l’actualité →</span>
+      </a>
+      <a href="/actualites" class="ct-adg-card">
+        <span class="ct-adg-card-date">30 novembre 2026 • Audio &amp;…</span>
+        <h3 class="ct-adg-card-title">Synchronisation mot-à-mot haute précision et mode lecture nocturne OLED</h3>
+        <p class="ct-adg-card-desc">Mise en ligne de la version 6.1 de notre moteur de suivi vocal : alignement natif mot-à-mot sur les 6 236 versets, compatibilité complète avec…</p>
+        <span class="ct-adg-card-more">Lire l’actualité →</span>
+      </a>
+      <a href="/actualites" class="ct-adg-card">
+        <span class="ct-adg-card-date">Octobre 2026 • Contenus…</span>
+        <h3 class="ct-adg-card-title">Extension du portail pédagogique à 8 langues</h3>
+        <p class="ct-adg-card-desc">Ouverture complète des parcours d'étude et de recherche directe par verset en français, anglais, espagnol, arabe, allemand, italien, indonésien…</p>
+        <span class="ct-adg-card-more">Lire l’actualité →</span>
+      </a>
+      </div>
+      <div class="ct-adg-foot">
+        <span>Projet éducatif indépendant financé et maintenu sans aucune publicité ni suivi commercial.</span>
+        <a href="/actualites" class="ct-adg-btn ct-adg-btn-secondary">Toutes les actualités 2026 →</a>
+      </div>
+    </section>
+<!-- CT_ADGRANTS_ASSO_SECTION_END -->
+
+<footer class="ct-asso-footer" id="ctAssoFooter" role="contentinfo">
       <div class="ct-asso-footer-title">INSTITUT NUMÉRIQUE CULTURE, LANGUES ET TEXTES FONDAMENTAUX</div>
       <div data-ct-i18n="footerSub">Association déclarée Loi 1901 à but non lucratif • Portail éducatif gratuit, sans publicité commerciale (sans AdSense)</div>
       <nav class="ct-asso-footer-links" aria-label="Liens institutionnels">
