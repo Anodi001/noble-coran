@@ -315,7 +315,10 @@ const sourates = [{"id":1,"nom":"Al-Fatihah","nomFr":"L'ouverture","nomEn":"The 
 
   let prevTime = performance.now();
   function renderFullSky(now) {
-    requestAnimationFrame(renderFullSky);
+    /* CT_PERF_ADGRANTS_V1 */
+    if (!isMobileScreen && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+      requestAnimationFrame(renderFullSky);
+    }
     if (document.hidden) return;
     now = now || performance.now();
     const dt = Math.min(2.5, Math.max(0.1, (now - prevTime) / 16.6667));
@@ -858,14 +861,33 @@ const sourates = [{"id":1,"nom":"Al-Fatihah","nomFr":"L'ouverture","nomEn":"The 
     if (oldCanvas) oldCanvas.remove();
     if (!document.body) return;
 
+    var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var isMobAu = window.innerWidth <= 900;
+    function mountCssAuroraFallback() {
+      if (document.getElementById('ctAuroraCssFallback')) return;
+      var d = document.createElement('div');
+      d.id = 'ctAuroraCssFallback';
+      d.setAttribute('aria-hidden', 'true');
+      d.style.cssText = 'position:fixed;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(ellipse 90% 55% at 22% 18%, rgba(16,185,129,0.28), transparent 62%), radial-gradient(ellipse 80% 50% at 78% 24%, rgba(6,182,212,0.22), transparent 60%), radial-gradient(ellipse 70% 45% at 50% 82%, rgba(15,23,42,0.55), transparent 70%);';
+      document.body.insertBefore(d, document.body.firstChild);
+    }
+    if (isMobAu || reducedMotion) {
+      mountCssAuroraFallback();
+      return;
+    }
+
     var canvas = document.createElement('canvas');
     canvas.id = 'ctAuroraCanvas';
     canvas.setAttribute('aria-hidden', 'true');
     document.body.insertBefore(canvas, document.body.firstChild);
 
-    var gl = canvas.getContext('webgl', { alpha: true, antialias: false, depth: false, stencil: false, powerPreference: 'low-power' }) ||
-             canvas.getContext('experimental-webgl', { alpha: true, antialias: false, depth: false });
-    if (!gl) return;
+    var glOpts = { alpha: true, antialias: false, depth: false, stencil: false, powerPreference: 'low-power', failIfMajorPerformanceCaveat: true };
+    var gl = canvas.getContext('webgl', glOpts) || canvas.getContext('experimental-webgl', glOpts);
+    if (!gl) {
+      canvas.remove();
+      mountCssAuroraFallback();
+      return;
+    }
 
     window.__ctClearAuroraFrame = function () {
       try {

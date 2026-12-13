@@ -634,7 +634,7 @@
         var vAffiche = numSOpt === posInfo.s ? posInfo.v : 1;
         optsHtml += '<option value="' + numSOpt + '"' + selAttr + '>📍 ' + (idxS + 1) + '. ' + NOMS_SOURATES_COURT[numSOpt] + ' (' + numSOpt + ':' + vAffiche + ')</option>';
       }
-      controlePositionHtml = '<select class="khatm-reciter-select" data-khatm-sel="pos">' + optsHtml + '</select>';
+      controlePositionHtml = '<select class="khatm-reciter-select" data-khatm-sel="pos" aria-label="Sourate de départ">' + optsHtml + '</select>';
     }
 
     var texteStatutFin = estTermine
@@ -783,8 +783,8 @@
           '<div class="kv5-drawer-inner">' +
             '<div class="kv5-set">' +
               '<div class="kv5-setl">' +
-                '<select class="khatm-reciter-select" data-khatm-sel="months">' + _cleanOpts(construireOptionsMoisKhatmV2(lang, m)) + '</select>' +
-                '<select class="khatm-reciter-select" data-khatm-sel="order">' +
+                '<select class="khatm-reciter-select" data-khatm-sel="months" aria-label="Durée du plan de lecture">' + _cleanOpts(construireOptionsMoisKhatmV2(lang, m)) + '</select>' +
+                '<select class="khatm-reciter-select" data-khatm-sel="order" aria-label="Ordre de lecture des sourates">' +
                   '<option value="revelation"' + (ord === 'revelation' ? ' selected="selected"' : '') + '>' + _cleanOrder(_pickT('ordRev')) + '</option>' +
                   '<option value="croissant"' + (ord === 'croissant' ? ' selected="selected"' : '') + '>' + _cleanOrder(_pickT('ordAsc')) + '</option>' +
                   '<option value="decroissant"' + (ord === 'decroissant' ? ' selected="selected"' : '') + '>' + _cleanOrder(_pickT('ordDesc')) + '</option>' +
