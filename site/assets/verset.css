@@ -746,12 +746,25 @@ html body .wbw-card-unit {
 html body .wbw-card-unit::before {
   content: attr(data-word-num); position: absolute !important; top: 5px !important; right: 8px !important; font-size: 0.65rem !important; font-weight: 700 !important; color: rgba(56, 189, 248, 0.75) !important; line-height: 1 !important; pointer-events: none !important;
 }
-html body .wbw-card-unit > *:first-child {
-  font-size: var(--wbw-ar-size) !important; line-height: 1.45 !important; direction: rtl !important; text-align: center !important;
+/* CT_TINY_TEXT_FIX_V1 */
+html body .wbw-card-unit > .wbw-ar,
+html body .wbw-card-unit > .wbw-ar-v110,
+html body .wbw-word-box > .wbw-ar,
+html body .wbw-card-v110 > .wbw-ar-v110 {
+  font-size: var(--wbw-ar-size, clamp(2.15rem, 3.6vw, 2.75rem)) !important;
+  line-height: 1.72 !important;
+  direction: rtl !important;
+  text-align: center !important;
 }
-html body .wbw-card-unit > *:first-child::before { content: none !important; display: none !important; }
-html body .wbw-card-unit > *:last-child {
-  font-size: var(--wbw-tr-size) !important; direction: ltr !important; text-align: center !important;
+html body .wbw-card-unit > .wbw-ar::before,
+html body .wbw-card-unit > .wbw-ar-v110::before { content: none !important; display: none !important; }
+html body .wbw-card-unit > .wbw-tr,
+html body .wbw-card-unit > .wbw-tr-v110,
+html body .wbw-word-box > .wbw-tr,
+html body .wbw-card-v110 > .wbw-tr-v110 {
+  font-size: var(--wbw-tr-size, 0.92rem) !important;
+  direction: ltr !important;
+  text-align: center !important;
 }
 
 /* 5. MODE SUIVI VERSET : BLANC TAMISÉ (78%) AU REPOS -> 100% LUMINEUX + BLEU NÉON À LA LECTURE */
@@ -3967,3 +3980,7 @@ html:not([data-ct-fs="1"]) body:not(.wbw-fullscreen-mode) [data-ct-verse-badge="
 }
 /* END_CT_BADGE_INNER_CLEAN_V51 */
 /* END_CT_GLASS_GOLD_TOOLBAR_V37 */
+
+/* CT_GLOW_CLIP_FIX_V1 */
+html body .wbw-card-v110, html body .wbw-card-unit, html body .wbw-word-box { contain: none !important; overflow: visible !important; }
+html body .wbw-word-box .wbw-ar, html body .wbw-card-v110 .wbw-ar, html body .wbw-card-v110 .wbw-ar-v110, html body .wbw-card-unit > .wbw-ar, html body .wbw-card-unit > .wbw-ar-v110 { overflow: visible !important; box-sizing: content-box !important; padding: 24px 20px 14px 20px !important; margin: -22px -20px -8px -20px !important; backface-visibility: visible !important; -webkit-backface-visibility: visible !important; }

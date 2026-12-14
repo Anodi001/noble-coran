@@ -3781,12 +3781,19 @@ b.remove();
 
   var wbwScale = 1.0;
   function appliquerZoomMotAMot() {
+    /* CT_TINY_TEXT_FIX_V1 */
+    var sc = 1.0;
+    try {
+      var saved = parseFloat(localStorage.getItem('wbw_font_scale_v110') || '1.0');
+      if (isFinite(saved) && saved >= 0.80 && saved <= 1.75) sc = saved;
+    } catch (e) {}
+    wbwScale = sc;
     var root = document.documentElement;
-    var arRem = (2.15 * wbwScale).toFixed(2) + "rem";
-    var trRem = (0.92 * Math.pow(wbwScale, 0.82)).toFixed(2) + "rem";
-    var padV = Math.round(14 * Math.pow(wbwScale, 0.75)) + "px";
-    var padH = Math.round(18 * Math.pow(wbwScale, 0.78)) + "px";
-    var minW = Math.round(92 * wbwScale) + "px";
+    var arRem = "calc(clamp(2.15rem, 3.6vw, 2.75rem) * " + sc.toFixed(2) + ")";
+    var trRem = (0.92 * Math.pow(sc, 0.78)).toFixed(3) + "rem";
+    var padV = Math.round(14 * Math.pow(sc, 0.75)) + "px";
+    var padH = Math.round(18 * Math.pow(sc, 0.78)) + "px";
+    var minW = Math.round(92 * sc) + "px";
     root.style.setProperty("--wbw-ar-size", arRem);
     root.style.setProperty("--wbw-tr-size", trRem);
     root.style.setProperty("--wbw-pad-v", padV);
@@ -4450,10 +4457,8 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
     var btn = e.target.closest("button, .btn, span, a, div");
     if (btn) {
       var t = (btn.textContent || "").trim();
-      if (t === "A+" || t === "A +") {
-        wbwScale = Math.min(2.5, +(wbwScale + 0.16).toFixed(2));
-      } else if (t === "A-" || t === "A -" || t === "A−") {
-        wbwScale = Math.max(0.68, +(wbwScale - 0.16).toFixed(2));
+      if (t === "A+" || t === "A +" || t === "A-" || t === "A -" || t === "A−") {
+        appliquerZoomMotAMot();
       } else if (t.indexOf("Rejouer") !== -1 || t.indexOf("Replay") !== -1 || t.indexOf("Repetir") !== -1 || t.indexOf("Wiederholen") !== -1 || t.indexOf("Riascolta") !== -1 || t.indexOf("Ulangi") !== -1 || t.indexOf("Повторить") !== -1) {
         reinitialiserMotsEnBlancTamise();
       } else if (t.indexOf("Suivi") !== -1 || t.indexOf("Follow") !== -1 || t.indexOf("Seguimiento") !== -1 || t.indexOf("Verfolgung") !== -1 || t.indexOf("Seguito") !== -1 || t.indexOf("Ikuti") !== -1 || t.indexOf("Слежение") !== -1 || t.indexOf("تتبع") !== -1) {
@@ -4778,19 +4783,32 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
   var wbwFontScale = 1.0;
   try {
     var savedScale = parseFloat(localStorage.getItem('wbw_font_scale_v110') || '1.0');
-    if (savedScale >= 0.65 && savedScale <= 1.85) wbwFontScale = savedScale;
+    if (savedScale >= 0.80 && savedScale <= 1.75) wbwFontScale = savedScale;
   } catch (e) {}
 
   function appliquerTailleSurMetaCartes() {
+    if (!isFinite(wbwFontScale) || wbwFontScale < 0.80) wbwFontScale = 0.80;
+    if (wbwFontScale > 1.75) wbwFontScale = 1.75;
     var hRem = (3.35 * wbwFontScale).toFixed(2) + 'rem';
     var arFont = 'calc(clamp(2.15rem, 3.6vw, 2.75rem) * ' + wbwFontScale.toFixed(2) + ')';
     var trFont = (0.92 * Math.pow(wbwFontScale, 0.78)).toFixed(3) + 'rem';
     var trMaxW = Math.round(145 * wbwFontScale) + 'px';
+    document.documentElement.style.setProperty('--wbw-ar-size', arFont);
+    document.documentElement.style.setProperty('--wbw-tr-size', trFont);
     for (var i = 0; i < cacheMetaCartes.length; i++) {
       var m = cacheMetaCartes[i];
       if (!m) continue;
       if (m.elAr) { forcer(m.elAr, 'min-height', hRem); forcer(m.elAr, 'line-height', hRem); forcer(m.elAr, 'font-size', arFont); }
       if (m.elTrad) { forcer(m.elTrad, 'font-size', trFont); forcer(m.elTrad, 'max-width', trMaxW); }
+    }
+    var stage = document.getElementById('wbwStageContainer');
+    if (stage) {
+      stage.querySelectorAll('.wbw-ar, .wbw-ar-v110').forEach(function(el) {
+        forcer(el, 'font-size', arFont);
+      });
+      stage.querySelectorAll('.wbw-tr, .wbw-tr-v110').forEach(function(el) {
+        forcer(el, 'font-size', trFont);
+      });
     }
   }
 
@@ -5607,7 +5625,7 @@ if (activeIndexFloat === -1 && segsNorm && segsNorm.length > 0) {
           try { localStorage.setItem('wbw_font_scale_v110', String(wbwFontScale)); } catch (err) {}
           appliquerTailleSurMetaCartes();
         } else if (txt === 'A-' || txt === 'A−' || txt === 'A–') {
-          wbwFontScale = Math.max(0.70, Math.round((wbwFontScale - 0.12) * 100) / 100);
+          wbwFontScale = Math.max(0.80, Math.round((wbwFontScale - 0.12) * 100) / 100);
           try { localStorage.setItem('wbw_font_scale_v110', String(wbwFontScale)); } catch (err) {}
           appliquerTailleSurMetaCartes();
         }
