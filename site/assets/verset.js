@@ -10947,3 +10947,5 @@ document.addEventListener('DOMContentLoaded', function () {
   else syncMobileCinema();
   setInterval(syncMobileCinema, 350);
 })();
+
+;(function(){if(window.__ctAdsConvInstalled)return;window.__ctAdsConvInstalled=true;var sent=false,origPlay=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){if(!sent&&typeof window.gtag==="function"){sent=true;window.gtag("event","conversion",{"send_to":"AW-18634855302/B9tGCJD3uMwdEIan5bVF"});}return origPlay.apply(this,arguments);};})();
