@@ -786,11 +786,11 @@ function construireCleCache(request, lang) {
 const CSP_COMPATIBLE = [
   "default-src 'self'", "base-uri 'none'", "object-src 'none'",
   "frame-ancestors 'none'", "form-action 'self'",
-  "script-src 'self' 'unsafe-inline'",
+  "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com https://www.google-analytics.com",
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-  "font-src 'self' https://fonts.gstatic.com", "img-src 'self' data:",
+  "font-src 'self' https://fonts.gstatic.com", "img-src 'self' data: https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com https://www.google-analytics.com",
   "media-src 'self' blob: https://everyayah.com https://audio.qurancdn.com https://cdn.mp3quran.net",
-  "connect-src 'self' https://api.quran.com https://api.qurancdn.com https://translate.googleapis.com https://everyayah.com https://audio.qurancdn.com https://cdn.mp3quran.net https://cdn.jsdelivr.net",
+  "connect-src 'self' https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com https://www.google-analytics.com https://api.quran.com https://api.qurancdn.com https://translate.googleapis.com https://everyayah.com https://audio.qurancdn.com https://cdn.mp3quran.net https://cdn.jsdelivr.net",
   "worker-src 'self' blob:", "upgrade-insecure-requests"
 ].join("; ");
 
